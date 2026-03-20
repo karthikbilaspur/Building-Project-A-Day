@@ -34,7 +34,7 @@ To get a local copy up and running, follow these simple steps:
 
 1. Clone the repository (or copy the files):
 
-    If
+If
 git clone [repositoryurl]
 cd enhancedproductsearch
 

@@ -1,6 +1,5 @@
-# This updated code dynamically generates and animates incrementing counters using JavaScript and Handlebars. Key improvements include
+# Dynamic Counter Management: Initial counters are defined in JavaScript, and a Handlebars template renders them, allowing for easy additions or modifications
 
-Dynamic Counter Management: Initial counters are defined in JavaScript, and a Handlebars template renders them, allowing for easy additions or modifications.
 Smoother Animation: Counter animations now use requestAnimationFrame for a more fluid, consistent visual experience.
 Interactive Counter Addition: A new HTML form allows users to input details for new counters (icon, target number, label) and add them to the display without reloading the page.
 Enhanced Error Handling: A centralized handleError function logs issues and displays user-friendly messages on the page, with global error catching.

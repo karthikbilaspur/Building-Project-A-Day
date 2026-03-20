@@ -3,14 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Memory Game</title>
+    <title>Memory Game Ultra</title>
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div id="game-container"></div>
+    <div id="game-container">
+        <!-- Phaser game will render here -->
+    </div>
+
+    <div id="ui-overlay">
+        <h1 id="game-title">Memory Game Ultra</h1>
+        
+        <div id="pre-game-setup" class="panel">
+            <h2>Choose Difficulty</h2>
+            <div class="difficulty-options">
+                <button class="btn btn-info difficulty-btn" data-pairs="6">Easy (6 Pairs)</button>
+                <button class="btn btn-warning difficulty-btn" data-pairs="9">Medium (9 Pairs)</button>
+                <button class="btn btn-danger difficulty-btn" data-pairs="12">Hard (12 Pairs)</button>
+            </div>
+            <button id="startButton" class="btn btn-success btn-lg">Start Game</button>
+        </div>
+
+        <div id="game-stats" class="panel">
+            <p id="game-message">Match the pairs!</p>
+            <div class="info-panel">
+                <span id="scoreText">Score: 0</span> | <span id="timerText">Time: --</span>
+            </div>
+        </div>
+
+        <div id="post-game-summary" class="panel">
+            <p id="finalGameMessage"></p>
+            <p>Your Score: <span id="finalScore"></span></p>
+            <p>Time Taken: <span id="timeTaken"></span></p>
+            <button id="playAgainButton" class="btn btn-primary btn-lg">Play Again</button>
+        </div>
+        
+        <div class="controls-panel">
+            <button id="pauseButton" class="btn btn-secondary btn-sm" style="display: none;">Pause</button>
+            <button id="muteButton" class="btn btn-secondary btn-sm">Mute Sounds</button>
+        </div>
+    </div>
+
     <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/phaser@3.50.1/dist/phaser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/js-confetti@latest/dist/js-confetti.min.js"></script> <!-- Confetti library -->
     <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Labyrinth</title>
+    <!-- Link to your CSS file -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Link to Google Fonts for 'Press Start 2P' -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="start-screen-overlay">
+        <div id="start-screen-content">
+            <h2>Welcome to the Labyrinth!</h2>
+            <p>Your goal is to find your way through the confusing corridors and reach the golden exit before time runs out!</p>
+            <ul>
+                <li>➡️ Use <strong>Arrow Keys</strong> to move</li>
+                <li>👁️ Keep an eye on the <strong>Mini-Map</strong> for your general location</li>
+                <li>⏰ Watch the <strong>Timer</strong>!</li>
+            </ul>
+            <button id="startButton">Start Game</button>
+        </div>
+    </div>
+
+    <h1>Labyrinth</h1>
+    <div id="game-container">
+        <canvas id="mazeCanvas"></canvas>
+        <canvas id="miniMapCanvas"></canvas>
+    </div>
+    <div id="game-info"></div>
+    <button id="restartButton" disabled>Restart Game</button>
+
+    <!-- Link to your JavaScript file (defer ensures HTML is loaded first) -->
+    <script src="script.js" defer></script>
+</body>
+</html>

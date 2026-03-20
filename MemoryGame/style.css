@@ -1,27 +1,182 @@
-#game-container {
-    width: 100%;
-    height: 100vh;
-    margin: 0 auto;
+body {
+    margin: 0;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(to right, #2c3e50, #34495e);
+    font-family: 'Press Start 2P', cursive;
+    color: #ecf0f1;
 }
 
-.card {
-    width: 30%;
-    height: 30%;
-    margin: 10px;
-    border: 1px solid #ddd;
+#game-container {
+    position: absolute; /* Allows UI to layer on top */
+    width: 100vw;
+    height: 100vh;
+    background-color: transparent; /* Phaser canvas will fill this */
+}
+
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    /* pointer-events: none; - REMOVED: UI elements need to be clickable */
+    z-index: 10;
+    box-sizing: border-box; /* Include padding in width/height */
+}
+
+#game-title {
+    margin-top: 20px;
+    color: #f39c12;
+    text-shadow: 2px 2px #e67e22;
+    font-size: clamp(1.5em, 5vw, 2.5em); /* Responsive font size */
+    pointer-events: auto;
+    text-align: center;
+}
+
+.panel {
+    background-color: rgba(44, 62, 80, 0.9);
     border-radius: 10px;
-    cursor: pointer;
-    background-color: #f0f0f0;
+    padding: 30px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    text-align: center;
+    pointer-events: auto; /* Ensure panel is clickable */
+    max-width: 90%;
+    margin: 10px; /* Space out panels */
 }
 
-.card.flipped {
-    transform: rotateY(180deg);
+#pre-game-setup {
+    display: flex; /* Hidden by JS initially */
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+#pre-game-setup h2 {
+    color: #3498db;
+    margin-bottom: 15px;
+    font-size: clamp(1em, 4vw, 1.5em);
+}
+.difficulty-options {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    gap: 15px;
+    justify-content: center;
+}
+.difficulty-btn {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(0.7em, 3vw, 0.9em);
+    padding: 10px 15px;
+    text-transform: uppercase;
+    box-shadow: 2px 2px #2c3e50;
+}
+#startButton {
+    font-family: 'Press Start 2P', cursive;
+    text-transform: uppercase;
+    box-shadow: 3px 3px #2c3e50;
+    transition: all 0.2s ease-in-out;
+    font-size: clamp(0.9em, 4vw, 1.2em);
+    padding: 12px 25px;
+}
+#startButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 5px 5px #2c3e50;
 }
 
-.card.matched {
-    background-color: #dff0d8;
-    border: 1px solid #3e8e41;
+#game-stats {
+    display: none; /* Hidden by JS initially */
+    width: 100%;
+    padding: 0;
+    background-color: transparent; /* Make info panel transparent */
+    box-shadow: none;
+    flex-grow: 1; /* Pushes other elements to edges */
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+#game-message {
+    font-size: clamp(1em, 4vw, 1.5em);
+    color: #ecf0f1;
+    text-shadow: 1px 1px #2c3e50;
+    background-color: rgba(44, 62, 80, 0.7);
+    padding: 10px 20px;
+    border-radius: 5px;
+    pointer-events: auto;
+    margin: 0; /* Remove default margin */
+}
+
+.info-panel {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    font-size: clamp(0.9em, 3vw, 1.2em);
+    background-color: rgba(44, 62, 80, 0.8);
+    border-top: 2px solid #34495e;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.3);
+    pointer-events: auto;
+    order: 10; /* Force to bottom */
+    margin-top: auto; /* Push to bottom */
+}
+
+#post-game-summary {
+    display: none; /* Hidden by JS initially */
+    flex-direction: column;
+    gap: 10px;
+}
+#post-game-summary p {
+    margin: 5px 0;
+    font-size: clamp(0.8em, 3vw, 1.1em);
+}
+#finalGameMessage {
+    font-size: clamp(1.2em, 5vw, 2em);
+    color: #f39c12;
+    text-shadow: 2px 2px #e67e22;
+}
+#playAgainButton {
+    font-family: 'Press Start 2P', cursive;
+    text-transform: uppercase;
+    box-shadow: 3px 3px #2c3e50;
+    transition: all 0.2s ease-in-out;
+    font-size: clamp(0.9em, 4vw, 1.2em);
+    padding: 12px 25px;
+    margin-top: 20px;
+}
+#playAgainButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 5px 5px #2c3e50;
+}
+
+.controls-panel {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px; /* Spacing from bottom */
+    pointer-events: auto;
+    order: 11; /* Force below info panel */
+}
+
+#pauseButton, #muteButton {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(0.6em, 2.5vw, 0.8em);
+    padding: 8px 15px;
+    box-shadow: 2px 2px #2c3e50;
+}
+#pauseButton:hover, #muteButton:hover {
+    transform: translateY(-1px);
+    box-shadow: 3px 3px #2c3e50;
+}
+
+/* Specific color for the timer when it's low */
+.timer-low {
+    color: #e74c3c;
 }

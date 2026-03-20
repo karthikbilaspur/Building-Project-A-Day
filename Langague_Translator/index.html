@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Advanced Live Language Translator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 Super Advanced Live Translator</h1>
+
+        <div class="main-translator">
+            <div class="input-section">
+                <div class="controls-top">
+                    <span id="detectedLang">Detected: Auto</span>
+                    <div class="action-buttons">
+                        <button id="clearInputBtn" class="control-btn small-btn" title="Clear input"><i class="fas fa-times"></i></button>
+                        <button id="voiceInputBtn" class="control-btn" title="Speak to translate"><i class="fas fa-microphone"></i> Speak</button>
+                    </div>
+                </div>
+                <textarea id="inputText" placeholder="Enter text to translate or speak into the microphone..." rows="6"></textarea>
+                <div class="char-word-count">
+                    <span id="charCount">0 characters</span> | <span id="wordCount">0 words</span>
+                </div>
+            </div>
+
+            <div class="language-selection">
+                <select id="targetLanguage">
+                    <!-- Options populated by JavaScript -->
+                </select>
+                <button id="swapLanguagesBtn" class="control-btn" title="Swap languages"><i class="fas fa-exchange-alt"></i></button>
+            </div>
+
+            <div class="output-section">
+                <div class="controls-top">
+                    <span>Translated Text</span>
+                    <div class="action-buttons">
+                        <span id="loader" class="loader" style="display:none;"></span>
+                        <button id="copyOutputBtn" class="control-btn small-btn" title="Copy translation"><i class="fas fa-copy"></i></button>
+                        <button id="voiceOutputBtn" class="control-btn" title="Listen to translation"><i class="fas fa-volume-up"></i> Listen</button>
+                    </div>
+                </div>
+                <textarea id="outputText" placeholder="Translated text will appear here..." rows="6" readonly></textarea>
+                <button id="addToHistoryBtn" class="control-btn" title="Add to history" style="display:none;"><i class="fas fa-history"></i> Add to History</button>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <h2>Translation History <button id="clearHistoryBtn" class="control-btn small-btn" title="Clear all history"><i class="fas fa-trash-alt"></i></button></h2>
+            <div id="historyList">
+                <p class="no-history-msg">No history yet.</p>
+                <!-- History items populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
