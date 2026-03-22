@@ -1,0 +1,467 @@
+:root {
+    --primary-color: #3498db; /* Blue */
+    --secondary-color: #2ecc71; /* Green */
+    --background-color-light: #ecf0f1; /* Light gray */
+    --text-color-light: #2c3e50; /* Dark gray */
+    --shadow-color-light: rgba(0, 0, 0, 0.2);
+    --initial-gradient-start-light: #e0e0e0;
+    --initial-gradient-end-light: #c0c0c0;
+
+    --background-color-dark: #222d3a; /* Dark background */
+    --text-color-dark: #ecf0f1; /* Light text */
+    --shadow-color-dark: rgba(0, 0, 0, 0.5);
+    --initial-gradient-start-dark: #34495e;
+    --initial-gradient-end-dark: #2c3e50;
+
+    /* Active theme variables */
+    --current-bg-color: var(--background-color-light);
+    --current-text-color: var(--text-color-light);
+    --current-shadow-color: var(--shadow-color-light);
+    --current-gradient-start: var(--initial-gradient-start-light);
+    --current-gradient-end: var(--initial-gradient-end-light);
+}
+
+body.dark-mode {
+    --current-bg-color: var(--background-color-dark);
+    --current-text-color: var(--text-color-dark);
+    --current-shadow-color: var(--shadow-color-dark);
+    --current-gradient-start: var(--initial-gradient-start-dark);
+    --current-gradient-end: var(--initial-gradient-end-dark);
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden; /* Prevent scrollbars during preloader */
+    background-color: var(--current-bg-color);
+    color: var(--current-text-color);
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Preloader styles (from CSS Preloader snippet) */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, var(--current-bg-color), #bdc3c7);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+}
+
+.preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.preloader.loader svg {
+    width: 100px;
+    height: 100px;
+    animation: rotate 2s linear infinite;
+}
+
+.preloader.loader circle {
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 6;
+    stroke-miterlimit: 10;
+    stroke-dasharray: 240;
+    stroke-dashoffset: 0;
+    transform-origin: center;
+    animation: dash 1.5s ease-in-out infinite, colorChange 4s ease-in-out infinite alternate;
+}
+
+.preloader.loader p {
+    color: var(--current-text-color);
+    margin-top: 15px;
+    font-size: 1.1em;
+    font-weight: bold;
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes dash {
+    0% { stroke-dashoffset: 240; }
+    50% { stroke-dashoffset: 60; }
+    100% { stroke-dashoffset: 240; }
+}
+
+@keyframes colorChange {
+    0% { stroke: var(--primary-color); }
+    50% { stroke: var(--secondary-color); }
+    100% { stroke: var(--primary-color); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.05); opacity: 0.8; }
+}
+
+/* Body scroll after preloader */
+body.preloader-hidden {
+    overflow: auto;
+}
+
+/* Game Layout */
+.navbar {
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.navbar-nav.nav-link {
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+.navbar-nav.nav-link:hover {
+    color: var(--primary-color)!important;
+}
+
+.game-bg {
+    margin-top: 56px; /* Adjust for fixed navbar height */
+    transition: background-image 0.8s ease-in-out; /* Transition gradient */
+    background-image: linear-gradient(135deg, var(--current-gradient-start), var(--current-gradient-end));
+}
+
+.game-area {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    margin-top: 20px;
+    max-width: 90%;
+    max-height: calc(100vh - 180px); /* Adjust for header/footer and controls */
+    aspect-ratio: 16 / 9; /* Maintain aspect ratio */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Explorer Character */
+.character {
+    width: 32px; /* Individual frame width */
+    height: 32px; /* Individual frame height */
+    background-image: url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/153174/female_spritesheet.png'); /* Example character sprite sheet */
+    background-repeat: no-repeat;
+    position: absolute;
+    transition: transform 0.05s linear; /* Smooth collision shake */
+    z-index: 10;
+    image-rendering: pixelated; /* Keeps pixel art sharp */
+}
+.character.hit {
+    animation: shake 0.2s cubic-bezier(.36,.07,.19,.97) both;
+}
+@keyframes shake {
+  10%, 90% { transform: translate(-50%, -50%) translateX(-1px); }
+  20%, 80% { transform: translate(-50%, -50%) translateX(2px); }
+  30%, 50%, 70% { transform: translate(-50%, -50%) translateX(-4px); }
+  40%, 60% { transform: translate(-50%, -50%) translateX(4px); }
+}
+
+/* Directional and Idle Animations for Explorer */
+.character.idle { animation-play-state: running; }
+.character.walk { animation-play-state: running; }
+.character.idle,.character.walk {
+    animation-duration: 0.8s; /* Consistent speed */
+    animation-iteration-count: infinite;
+    animation-timing-function: steps(8);
+}
+.character.moving-up { animation-name: walk-up; }
+.character.moving-left { animation-name: walk-left; }
+.character.moving-down { animation-name: walk-down; }
+.character.moving-right { animation-name: walk-right; }
+
+/* Idle animations (using first frame of each row for a static idle) */
+.character.idle.up { background-position: 0 -96px; animation-name: none; }
+.character.idle.left { background-position: 0 -32px; animation-name: none; }
+.character.idle.right { background-position: 0 -64px; animation-name: none; }
+.character.idle.down { background-position: 0 0; animation-name: none; }
+
+/* Sprite sheet rows: 0=down, 1=left, 2=right, 3=up (adjust based on your sprite sheet) */
+/* Walk animations (using the entire row) */
+@keyframes walk-down { from { background-position: 0 0; } to { background-position: -256px 0; } } /* 8 frames * 32px */
+@keyframes walk-left { from { background-position: 0 -32px; } to { background-position: -256px -32px; } }
+@keyframes walk-right { from { background-position: 0 -64px; } to { background-position: -256px -64px; } }
+@keyframes walk-up { from { background-position: 0 -96px; } to { background-position: -256px -96px; } }
+
+/* Collectible, Obstacle, Enemy */
+.collectible {
+    width: 30px;
+    height: 30px;
+    background-color: gold;
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 0 0 10px gold;
+    z-index: 5;
+    animation: float 2s ease-in-out infinite alternate;
+}
+
+.collectible.special {
+    background-color: #87ceeb; /* Light blue for power-up collectible */
+    box-shadow: 0 0 15px #87ceeb, 0 0 5px rgba(255,255,255,0.7) inset;
+    border-radius: 50%;
+}
+
+.obstacle {
+    width: 40px;
+    height: 40px;
+    background-color: darkred;
+    border-radius: 5px;
+    position: absolute;
+    box-shadow: 0 0 10px darkred;
+    z-index: 5;
+}
+
+.enemy { /* Slime enemy */
+    width: 32px;
+    height: 32px;
+    background-image: url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/153174/slime.png'); /* Example slime sprite sheet */
+    background-repeat: no-repeat;
+    position: absolute;
+    z-index: 5;
+    image-rendering: pixelated;
+    animation: slime-move 1s steps(4) infinite;
+}
+@keyframes slime-move {
+    from { background-position: 0px 0; }
+    to { background-position: -128px 0; } /* 4 frames * 32px */
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-8px) scale(1.05); }
+    100% { transform: translateY(0px) scale(1); }
+}
+
+/* Power-up Effect (from Animated & Transitions snippet) */
+.power-up-effect {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: rgba(135, 206, 250, 0.5); /* Light blue, semi-transparent */
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0); /* Start hidden and small */
+    transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+    opacity: 0;
+    z-index: 15;
+}
+
+.power-up-effect.active {
+    transform: translate(-50%, -50%) scale(2); /* Grow and rotate */
+    opacity: 1;
+    animation: rotate-powerup 2s linear infinite;
+}
+
+@keyframes rotate-powerup {
+    0% { transform: translate(-50%, -50%) scale(2) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) scale(2) rotate(360deg); }
+}
+
+/* Dynamic Loader Overlay (from CSS Loader snippet, reusing loader-1) */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.loading-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loader-component {
+    width: 100px;
+    height: 100px;
+    border-radius: 100%;
+    position: relative;
+}
+
+.loader-component#loader-1:before,.loader-component#loader-1:after{
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 100%;
+    height: 100%;
+    border-radius: 100%;
+    border: 10px solid transparent;
+    border-top-color: #3498db;
+}
+
+.loader-component#loader-1:before{
+    z-index: 100;
+    animation: spin 1s infinite;
+}
+
+.loader-component#loader-1:after{
+    border: 10px solid #ccc;
+}
+
+/* Animation for H1 in controls section */
+.game-controls h1 {
+    color: var(--current-text-color);
+    text-shadow: 2px 2px 8px var(--current-shadow-color);
+    animation: text-pulse 3s infinite ease-in-out;
+}
+
+@keyframes text-pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.9; } /* <--- Error was here */
+    100% { transform: scale(1); opacity: 1; }
+}
+/* Game UI specific styles */
+.game-ui {
+    z-index: 100;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding: 0.75rem 1.5rem!important;
+    max-width: 90%;
+    top: 56px!important; /* Below navbar */
+    left: 50%!important;
+    transform: translateX(-50%)!important;
+    display: flex;
+}
+
+.game-ui.score-display,.game-ui.health-bar-container,.game-ui.powerup-inventory {
+    white-space: nowrap;
+}
+
+.health-bar-container {
+    display: flex;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+}
+
+.health-bar-bg {
+    width: 100px;
+    height: 15px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-left: 5px;
+    margin-right: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.health-bar-fill {
+    height: 100%;
+    width: 100%; /* Default to full */
+    background-color: #2ecc71; /* Green */
+    transition: width 0.3s ease-out, background-color 0.3s ease-out;
+}
+.health-bar-fill.warning { background-color: orange; }
+.health-bar-fill.danger { background-color: red; }
+
+.powerup-timer {
+    width: 30px;
+    height: 30px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    margin-left: 10px;
+    display: none; /* Hidden by default */
+    border: 2px solid #ffc107;
+}
+
+.powerup-timer.active {
+    display: block;
+}
+
+.powerup-timer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.4); /* Overlay to show countdown */
+    transform-origin: bottom;
+    transition: transform linear; /* Managed by JS */
+    transform: scaleY(0); /* Starts filled, shrinks down */
+}
+
+/* Message Area for score popups */
+.message-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allow clicks to pass through */
+    overflow: hidden;
+}
+
+.score-message {
+    position: absolute;
+    font-weight: bold;
+    font-size: 1.2em;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+    animation: fade-up 1.5s forwards;
+    white-space: nowrap;
+    z-index: 100;
+}
+.score-message.plus { color: #2ecc71; } /* Green for positive */
+.score-message.minus { color: #e74c3c; } /* Red for negative */
+.score-message.powerup { color: #f1c40f; } /* Yellow for powerup related */
+.score-message.info { color: #17a2b8; } /* Info blue */
+
+@keyframes fade-up {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-50px); opacity: 0; }
+}
+
+.text-purple { color: #8A2BE2; } /* Custom color for enemy instructions */
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 992px) { /* Adjust breakpoint for navbar collapse */
+   .game-ui {
+        flex-direction: column;
+        align-items: flex-start!important;
+        background-color: rgba(0, 0, 0, 0.5)!important;
+    }
+   .game-ui.score-display,.game-ui.health-bar-container,.game-ui.powerup-inventory {
+        margin-bottom: 0.5rem;
+        width: 100%; /* Stack them */
+        justify-content: space-between;
+    }
+   .health-bar-bg { width: 60px; }
+   .score-display {
+        font-size: 0.8em!important;
+        padding: 0.5rem!important;
+    }
+   .game-area {
+        max-height: calc(100vh - 250px); /* More space for UI on small screens */
+    }
+   .character,.enemy { /* Explorer and Enemy */
+        width: 24px;
+        height: 24px;
+    }
+    /* Adjust sprite sheet animation for smaller character */
+    @keyframes walk-down { from { background-position: 0 0; } to { background-position: -192px 0; } } /* 8 frames * 24px */
+    @keyframes walk-left { from { background-position: 0 -24px; } to { background-position: -192px -24px; } }
+    @keyframes walk-right { from { background-position: 0 -48px; } to { background-position: -192px -48px; } }
+    @keyframes walk-up { from { background-position: 0 -72px; } to { background-position: -192px -72px; } }
+
+   .character.idle.up { background-position: 0 -72px; }
+   .character.idle.left { background-position: 0 -24px; }
+   .character.idle.right { background-position: 0 -48px; }
+   .character.idle.down { background-position: 0 0; }
+
+    @keyframes slime-move {
+        from { background-position: 0px 0; }
+        to { background-position: -96px 0; } /* 4 frames * 24px */
+    }
+}

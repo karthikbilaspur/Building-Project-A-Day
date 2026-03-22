@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"> <!-- Added lang attribute for accessibility -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetherium Showcase - Unveiling the Future of Interaction</title>
+
+    <!-- FAVICON (Recommended: Replace with your actual icon files) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#0d0d1a">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Discover Aetherium, the ultimate convergence of technology and experience. Pre-order now and transcend reality.">
+    <meta name="keywords" content="Aetherium, FutureTech, Gadget, Pre-order, AI, Holographic, Three.js, React, WebGL">
+    <meta name="author" content="FutureTech Innovations Inc.">
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.yourwebsite.com/"> <!-- Replace with your actual URL -->
+    <meta property="og:title" content="Aetherium Showcase - Unveiling the Future of Interaction">
+    <meta property="og:description" content="Discover Aetherium, the ultimate convergence of technology and experience. Pre-order now and transcend reality.">
+    <meta property="og:image" content="https://www.yourwebsite.com/aetherium-social-share.jpg"> <!-- Create a social share image -->
+
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.yourwebsite.com/"> <!-- Replace with your actual URL -->
+    <meta property="twitter:title" content="Aetherium Showcase - Unveiling the Future of Interaction">
+    <meta property="twitter:description" content="Discover Aetherium, the ultimate convergence of technology and experience. Pre-order now and transcend reality.">
+    <meta property="twitter:image" content="https://www.yourwebsite.com/aetherium-social-share.jpg"> <!-- Create a social share image -->
+
+    <!-- Preload/Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com"> <!-- For Three.js CDN -->
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Main CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="homepage-container">
+        <header class="hero-section">
+            <h1 class="hero-headline">
+                <span id="auto-text-effect"></span><span class="typing-cursor"></span>
+            </h1>
+            <p class="tagline">The ultimate convergence of technology and experience. Pre-order now!</p>
+            <div class="countdown-wrapper">
+                <div id="animated-countdown" class="animated-countdown" aria-live="polite">
+                    <!-- Countdown units will be injected here by JavaScript -->
+                </div>
+                <audio id="launch-sound" src="launch_sound.mp3" preload="auto" aria-hidden="true"></audio>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="product-showcase">
+                <div class="product-visual">
+                    <div id="three-d-box" class="three-d-canvas-container" role="img" aria-label="3D model of Aetherium device">
+                        <!-- Three.js canvas will be injected here -->
+                    </div>
+                </div>
+                <div class="product-controls">
+                    <h2 class="section-title">The "Aetherium" Device</h2>
+                    <p class="product-description">
+                        Prepare to transcend reality with Aetherium, our flagship device designed
+                        to blend seamlessly with your imagination. Pick your edition below!
+                    </p>
+                    <div id="dropdown-menu-container" class="dropdown-container">
+                        <button id="dropdown-toggle" class="dropdown-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose Your Aetherium Edition">
+                            <span id="selected-option-text" data-text="Choose Your Aetherium Edition">Choose Your Aetherium Edition</span>
+                            <span class="dropdown-arrow">▼</span>
+                        </button>
+                        <ul id="dropdown-list" class="dropdown-list" role="listbox" style="display: none;">
+                            <!-- Options will be injected by JavaScript -->
+                        </ul>
+                    </div>
+                    <button id="cta-button" class="cta-button">Pre-order Now</button>
+                </div>
+            </section>
+
+            <section class="details-section">
+                <h2 class="section-title">Explore Its Depths</h2>
+                <div id="accordion-container" class="accordion-container">
+                    <!-- Accordion items will be injected by JavaScript -->
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer-section">
+            <p>&copy; <span id="current-year"></span> Aeitherium Demo |
+                <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a> |
+                <a href="/terms-of-service.html" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+            </p>
+            <div class="social-links">
+                <a href="https://facebook.com/your-page" class="social-icon" aria-label="Follow us on Facebook" target="_blank" rel="noopener noreferrer">F</a>
+                <a href="https://instagram.com/your-handle" class="social-icon" aria-label="Follow us on Instagram" target="_blank" rel="noopener noreferrer">I</a>
+                <a href="https://twitter.com/your-handle" class="social-icon" aria-label="Follow us on X (Twitter)" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Three.js library for 3D rendering (ES modules for modern approach) -->
+    <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.158.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.158.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <!-- Main JavaScript File -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
