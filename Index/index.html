@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta Tags for SEO and Social Media Sharing -->
+    <meta name="description" content="A collection of interactive web components built with HTML, CSS, and JavaScript. Explore password generators, countdowns, news feeds, and more!">
+    <meta name="keywords" content="HTML, CSS, JavaScript, Web Components, Interactive UI, Password Generator, Countdown Timer, Pomodoro, Drag and Drop, News Feed, Expanding Cards">
+    <meta name="author" content="Your Name or Project Name"> <!-- Changed: Neutral author -->
+    
+    <!-- Open Graph Meta Tags for Facebook, LinkedIn, etc. -->
+    <meta property="og:title" content="Feature Showcase App">
+    <meta property="og:description" content="A collection of interactive web components built with HTML, CSS, and JavaScript.">
+    <meta property="og:image" content="https://picsum.photos/1200/630?grayscale">
+    <meta property="og:url" content="https://yourwebsite.com">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Feature Showcase App">
+    <meta name="twitter:description" content="Explore interactive web components in one place.">
+    <meta name="twitter:image" content="https://picsum.photos/1200/675?grayscale">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+    <title>Feature Showcase App - Interactive Web Components</title>
+    
+    <!-- Link to our separate CSS file -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts - for a nicer look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Social Media Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Basic style for sr-only, usually in style.css -->
+    <style>
+       .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Feature Showcase</h1>
+        <p>A playground of interactive web components</p>
+    </header>
+
+    <div class="dropdown" role="navigation" aria-label="Feature navigation">
+        <button class="dropbtn" aria-haspopup="true" aria-expanded="false" id="dropdown-button">Select a Feature</button>
+        <div class="dropdown-content" aria-labelledby="dropdown-button" role="menu" id="dropdown-menu"> 
+            <a href="#mobile-nav" role="menuitem">Mobile Tab Navigation</a>
+            <a href="#password-gen" role="menuitem">Password Generator</a>
+            <a href="#news-feed" role="menuitem">News Feed</a>
+            <a href="#background-slider" role="menuitem">Background Slider</a>
+            <a href="#auto-text" role="menuitem">Auto Text Effect</a>
+            <a href="#countdown" role="menuitem">Countdown</a>
+            <a href="#drag-drop" role="menuitem">Drag and Drop</a>
+            <a href="#expanding-cards" role="menuitem">Expanding Cards</a>
+            <a href="#form" role="menuitem">Form</a>
+            <a href="#pomodoro" role="menuitem">Pomodoro Timer</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- 1. Mobile Tab Navigation -->
+        <section id="mobile-nav" aria-labelledby="mobile-nav-heading">
+            <h2 id="mobile-nav-heading">Mobile Tab Navigation</h2>
+            <p>Click the tabs to switch content.</p>
+            <div class="tab-buttons" role="tablist">
+                <button class="tab-button" role="tab" id="tab1-button" aria-controls="Tab1" aria-selected="true">Tab 1</button>
+                <button class="tab-button" role="tab" id="tab2-button" aria-controls="Tab2" aria-selected="false">Tab 2</button>
+                <button class="tab-button" role="tab" id="tab3-button" aria-controls="Tab3" aria-selected="false">Tab 3</button>
+                <div class="tab-indicator"></div>
+            </div>
+            <div id="Tab1" class="tab-content-item" role="tabpanel" aria-labelledby="tab1-button" tabindex="0">
+                <h3>Content for Tab 1</h3>
+                <p>This is the first tab's content.</p>
+            </div>
+            <div id="Tab2" class="tab-content-item" role="tabpanel" aria-labelledby="tab2-button" tabindex="0">
+                <h3>Content for Tab 2</h3>
+                <p>Here's some information for the second tab.</p>
+            </div>
+            <div id="Tab3" class="tab-content-item" role="tabpanel" aria-labelledby="tab3-button" tabindex="0">
+                <h3>Content for Tab 3</h3>
+                <p>And finally, content for the third tab.</p>
+            </div>
+        </section>
+
+        <!-- 2. Password Generator (Enhanced) -->
+        <section id="password-gen" aria-labelledby="password-gen-heading">
+            <h2 id="password-gen-heading">Password Generator</h2>
+            <p>Customize your password below and click "Generate".</p>
+            <div class="password-generator-controls">
+                <div>
+                    <label for="password-length">Password Length:</label>
+                    <input type="number" id="password-length" value="12" min="4" max="50" aria-label="Password length">
+                </div>
+                <div>
+                    <input type="checkbox" id="include-uppercase" checked>
+                    <label for="include-uppercase">Include Uppercase (ABC)</label><br>
+                    <input type="checkbox" id="include-lowercase" checked>
+                    <label for="include-lowercase">Include Lowercase (abc)</label><br>
+                    <input type="checkbox" id="include-numbers" checked>
+                    <label for="include-numbers">Include Numbers (123)</label><br>
+                    <input type="checkbox" id="include-symbols">
+                    <label for="include-symbols">Include Symbols (!@#$)</label><br>
+                    <input type="checkbox" id="exclude-ambiguous">
+                    <label for="exclude-ambiguous">Exclude Ambiguous (iL1o0O)</label>
+                </div>
+                <button id="generate-password-btn">Generate Password</button>
+                <button id="copy-password-btn">Copy</button>
+                <div id="password-strength" class="strength-indicator" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Password strength">
+                    <div class="strength-bar"></div>
+                </div>
+            </div>
+            <div id="password-display" role="textbox" aria-readonly="true" title="Generate_Password">Your generated password</div>
+        </section>
+
+        <!-- 3. News Feed (Enhanced) -->
+        <section id="news-feed" aria-labelledby="news-feed-heading">
+            <h2 id="news-feed-heading">News Feed</h2>
+            <p>A list of news items. Navigate through pages to see more stories!</p>
+            <div id="news-container" role="feed">
+                <!-- News items will be loaded here by JS -->
+            </div>
+            <div id="news-pagination" class="pagination" role="navigation" aria-label="News pagination"></div>
+        </section>
+
+        <!-- 4. Background Slider (Enhanced) -->
+        <section id="background-slider" aria-labelledby="background-slider-heading">
+            <h2 id="background-slider-heading">Background Slider</h2>
+            <p>Click the arrows to navigate or toggle autoplay.</p>
+            <div class="slider-controls-container" role="region" aria-label="Background image slider">
+                <button id="prev-slide-btn" class="slider-arrow left-arrow" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+                <button id="next-slide-btn" class="slider-arrow right-arrow" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+                <button id="autoplay-btn" class="slider-autoplay-button" aria-live="polite" aria-label="Pause Autoplay">Pause Autoplay</button>
+            </div>
+        </section>
+
+        <!-- 5. Auto Text Effect (Enhanced) -->
+        <section id="auto-text" aria-labelledby="auto-text-heading">
+            <h2 id="auto-text-heading">Auto Text Effect</h2>
+            <p>Watch as the text types itself, cycling through phrases. You can even type your own!</p>
+            <span id="auto-text-display" role="status" aria-live="polite"></span>
+            <div class="typing-speed-control">
+                <label for="typing-speed">Typing Speed (ms per char):</label>
+                <input type="range" id="typing-speed" min="10" max="200" value="70" aria-valuemin="10" aria-valuemax="200" aria-valuenow="70" aria-label="Typing speed in milliseconds per character">
+                <span id="speed-value">70</span>ms
+            </div>
+            <input type="text" id="user-text-input" placeholder="Type your own text here" aria-label="Enter text for auto typing effect">
+            <button id="reset-text-btn" aria-label="Reset auto text effect">Reset Text</button>
+        </section>
+
+        <!-- 6. Countdown (Enhanced) -->
+        <section id="countdown" aria-labelledby="countdown-heading">
+            <h2 id="countdown-heading">Countdown</h2>
+            <p>Set a target date and time, and even give your countdown a label!</p>
+            <div class="countdown-controls">
+                <div>
+                    <label for="countdown-label">What's it for?</label>
+                    <input type="text" id="countdown-label" placeholder="e.g., Project Deadline">
+                </div>
+                <div>
+                    <label for="countdown-target-date">Target Date:</label>
+                    <input type="date" id="countdown-target-date" aria-label="Countdown target date">
+                </div>
+                <div>
+                    <label for="countdown-target-time">Target Time:</label>
+                    <input type="time" id="countdown-target-time" aria-label="Countdown target time">
+                </div>
+                <button id="set-countdown-btn">Set Countdown</button>
+                <button id="stop-countdown-btn">Stop Countdown</button>
+            </div>
+            <div id="countdown-display" role="timer" aria-live="assertive">--d --h --m --s</div>
+            <div id="countdown-message" role="status" aria-live="polite"></div>
+            <button id="request-notification-btn" class="notification-permission-btn" aria-label="Enable desktop notifications">Enable Notifications</button>
+        </section>
+
+        <!-- 7. Drag and Drop (Enhanced) -->
+        <section id="drag-drop" aria-labelledby="drag-drop-heading">
+            <h2 id="drag-drop-heading">Drag and Drop</h2>
+            <p>Drag the colored boxes into any of the drop zones!</p>
+            <div class="draggable-items-container" id="draggable-items-origin">
+                <!-- Removed role="button" from draggable divs -->
+                <div class="draggable" id="draggable1" draggable="true" tabindex="0" aria-grabbed="false">Item 1</div>
+                <div class="draggable" id="draggable2" draggable="true" tabindex="0" aria-grabbed="false">Item 2</div>
+                <div class="draggable" id="draggable3" draggable="true" tabindex="0" aria-grabbed="false">Item 3</div>
+            </div>
+            <div class="dropzones-container">
+                <div class="dropzone" id="dropzone1" role="region" aria-label="Drop Zone 1" tabindex="0">Drop Zone 1</div>
+                <div class="dropzone" id="dropzone2" role="region" aria-label="Drop Zone 2" tabindex="0">Drop Zone 2</div>
+            </div>
+            <button id="reset-drag-drop-btn">Reset Draggables</button>
+            <span id="drag-drop-instructions" class="sr-only">To drag an item, press the spacebar or enter key to pick it up. Once picked up, use the arrow keys to move it. Press spacebar or enter again to drop it.</span>
+        </section>
+
+        <!-- 8. Expanding Cards (Enhanced) -->
+        <section id="expanding-cards" aria-labelledby="expanding-cards-heading">
+            <h2 id="expanding-cards-heading">Expanding Cards</h2>
+            <p>Click on a card to expand it and reveal its content!</p>
+            <div class="expanding-cards-container">
+                <!-- Changed div.card to button.card -->
+                <button class="card" aria-expanded="false" aria-label="Card One">
+                    <div class="card-content">
+                        <!-- close-card-btn now has tabindex="-1" by default, set to 0 when card is active by JS -->
+                        <button class="close-card-btn" aria-label="Close card (and collapse card if expanded)" tabindex="-1"><i class="fas fa-times"></i></button>
+                        <h4>Card One Title</h4>
+                        <p>Details for the first card. Lorem ipsum dolor sit amet.</p>
+                    </div>
+                </button>
+                <button class="card" aria-expanded="false" aria-label="Card Two">
+                    <div class="card-content">
+                        <button class="close-card-btn" aria-label="Close card (and collapse card if expanded)" tabindex="-1"><i class="fas fa-times"></i></button>
+                        <h4>Card Two Title</h4>
+                        <p>More info for card two. Consectetur adipiscing elit.</p>
+                    </div>
+                </button>
+                <button class="card" aria-expanded="false" aria-label="Card Three">
+                    <div class="card-content">
+                        <button class="close-card-btn" aria-label="Close card (and collapse card if expanded)" tabindex="-1"><i class="fas fa-times"></i></button>
+                        <h4>Card Three Title</h4>
+                        <p>And here's the content for card three. Sed do eiusmod.</p>
+                    </div>
+                </button>
+                <button class="card" aria-expanded="false" aria-label="Card Four">
+                    <div class="card-content">
+                        <button class="close-card-btn" aria-label="Close card (and collapse card if expanded)" tabindex="-1"><i class="fas fa-times"></i></button>
+                        <h4>Card Four Title</h4>
+                        <p>Final card details. Tempor incididunt ut labore et dolore magna aliqua.</p>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- 9. Form (Enhanced) -->
+        <section id="form" aria-labelledby="form-heading">
+            <h2 id="form-heading">Enhanced Form with Validation</h2>
+            <form id="demo-form" novalidate>
+                <div id="form-validation-summary" class="error-message" role="alert" aria-live="assertive"></div>
+                <div>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required aria-describedby="name-error">
+                    <span id="name-error" class="error-message"></span>
+                </div>
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required aria-describedby="email-error">
+                    <span id="email-error" class="error-message"></span>
+                </div>
+                <div>
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="4" required aria-describedby="message-error"></textarea>
+                    <span id="message-error" class="error-message"></span>
+                </div>
+                <div>
+                    <input type="checkbox" id="terms" name="terms" required aria-describedby="terms-error">
+                    <label for="terms">I agree to the terms and conditions</label>
+                    <span id="terms-error" class="error-message"></span>
+                </div>
+                <button type="submit">Submit</button>
+                <button type="button" id="clear-form-btn">Clear</button>
+                <div id="form-message" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <!-- 10. Pomodoro Timer (Enhanced) -->
+        <section id="pomodoro" aria-labelledby="pomodoro-heading">
+            <h2 id="pomodoro-heading">Pomodoro Timer</h2>
+            <p>Focus with a structured work and break cycle. Enable notifications for alerts!</p>
+            <div class="pomodoro-container">
+                <div id="timer-display" role="timer" aria-live="assertive">25:00</div>
+                <div id="pomodoro-progress-bar-container" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Pomodoro progress">
+                    <div id="pomodoro-progress-bar"></div>
+                </div>
+                <div id="pomodoro-controls">
+                    <button id="start-pomodoro-btn" aria-label="Start Pomodoro timer">Start</button>
+                    <button id="stop-pomodoro-btn" aria-label="Stop Pomodoro timer">Stop</button>
+                    <button id="reset-pomodoro-btn" aria-label="Reset Pomodoro timer">Reset</button>
+                    <button id="skip-pomodoro-btn" aria-label="Skip current Pomodoro phase">Skip</button>
+                </div>
+                <p id="pomodoro-status" role="status" aria-live="polite">Ready to focus!</p>
+                <div class="pomodoro-settings">
+                    <label for="work-duration">Work (min):</label>
+                    <input type="number" id="work-duration" value="25" min="1" aria-label="Work duration in minutes">
+                    <label for="short-break-duration">Short Break (min):</label>
+                    <input type="number" id="short-break-duration" value="5" min="1" aria-label="Short break duration in minutes">
+                    <label for="long-break-duration">Long Break (min):</label>
+                    <input type="number" id="long-break-duration" value="15" min="1" aria-label="Long break duration in minutes">
+                </div>
+                <button id="pomodoro-request-notification-btn" class="notification-permission-btn" aria-label="Enable desktop notifications">Enable Notifications</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>&copy; <span id="current-year"></span> Feature Showcase App. All rights reserved.</p>
+            <div class="social-links">
+                <!-- Add your own social links here if desired -->
+            </div>
+        </div>
+    </footer>
+
+    <!-- Link to our separate JavaScript file -->
+    <script src="script.js"></script>
+    <!-- New script for dropdown menu functionality -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dropdownButton = document.getElementById('dropdown-button');
+            const dropdownMenu = document.getElementById('dropdown-menu');
+
+            if (dropdownButton && dropdownMenu) {
+                dropdownButton.addEventListener('click', () => {
+                    const expanded = dropdownButton.getAttribute('aria-expanded') === 'true' || false;
+                    dropdownButton.setAttribute('aria-expanded',!expanded);
+                    dropdownMenu.style.display = expanded? 'none' : 'block';
+                });
+
+                // Close the dropdown if the user clicks outside of it
+                document.addEventListener('click', (event) => {
+                    if (!dropdownButton.contains(event.target) &&!dropdownMenu.contains(event.target)) {
+                        dropdownButton.setAttribute('aria-expanded', 'false');
+                        dropdownMenu.style.display = 'none';
+                    }
+                });
+
+                // Close dropdown when a link is clicked
+                dropdownMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        dropdownButton.setAttribute('aria-expanded', 'false');
+                        dropdownMenu.style.display = 'none';
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

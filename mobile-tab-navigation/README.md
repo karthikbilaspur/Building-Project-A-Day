@@ -1,4 +1,5 @@
-Mobile Tab Navigation
+# Mobile Tab Navigation
+
 A responsive mobile tab navigation system built with HTML, CSS, and JavaScript.
 Features
 Responsive design that adapts to different screen sizes
@@ -19,6 +20,3 @@ Font Awesome icons used in the tab navigation system
 Inspiration from various online resources and tutorials
 Contributing
 If you'd like to contribute to this project, please fork the repository and submit a pull request with your changes. All contributions are welcome!
-Author 
-V.Karthik
-
