@@ -111,4 +111,3 @@ cd 100Days100Projects/ProjectName
 Open an issue with `good first issue` label!
 
 ---
-*Last updated: Auto-generated for new viral README structure. Please verify folder names against your actual repo and update demo links.*
