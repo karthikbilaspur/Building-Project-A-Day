@@ -1,9 +1,3 @@
-Got it. Here's a viral-ready README for you. This is built for stars — hook in first 5 seconds, GIFs > tables, and beginner-friendly.
-
-Just copy-paste this into your `README.md`. Replace the image links with your own screenshots later.
-
-### New Viral README:
-
 ```markdown
 # 100 Days, 100 Projects — Vanilla JS Mastery 🚀
 
