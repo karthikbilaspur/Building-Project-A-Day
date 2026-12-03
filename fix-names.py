@@ -22,7 +22,7 @@ TYPO_FIXES = {
 
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".vscode"}
 
-def clean_name(name):
+def clean_name(name: str) -> str:
     # Keep extension separate
     if "." in name and not name.startswith("."):
         base, ext = os.path.splitext(name)
@@ -58,7 +58,7 @@ def main():
     args = parser.parse_args()
 
     root = os.getcwd()
-    renames = []
+    renames: list[tuple[str, str]] = []
 
     for dirpath, dirnames, filenames in os.walk(root, topdown=False):
         # Skip .git etc
