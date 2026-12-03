@@ -1,4 +1,5 @@
-CSS Quiz
+# CSS Quiz
+
 A simple quiz application that tests your knowledge of CSS.
 Features
 10 multiple-choice questions that cover various aspects of CSS
@@ -23,7 +24,4 @@ You can restart the quiz at any time by clicking on the "Restart Quiz" button.
 Contributing
 Pull requests are welcome! If you'd like to contribute to this project, please fork the repository and submit a pull request with your changes.
 License
-This project is licensed under the MIT License. See the LICENSE file for details.
-Acknowledgments
-Thanks to [Your Name] for creating this project!
-
+This project is licensed under the MIT License. See the LICENSE file for details
