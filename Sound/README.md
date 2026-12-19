@@ -1,4 +1,5 @@
-Soundboard
+# Soundboard
+
 A web-based soundboard application that allows users to play different sounds.
 Features
 Play different sounds, such as applause, boos, and cheering
@@ -24,5 +25,5 @@ This project is licensed under the MIT License. See the LICENSE file for details
 Acknowledgments
 Thanks to the GitHub community for providing a platform for open-source collaboration.
 Thanks to the Scss community for providing a powerful CSS preprocessor.
-Author 
-V.karthik 
+Author
+V.karthik

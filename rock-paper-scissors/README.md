@@ -1,4 +1,5 @@
-Rock Paper Scissors Game
+# Rock Paper Scissors Game
+
 A simple implementation of the classic Rock Paper Scissors game in HTML, CSS, and JavaScript.
 Game Rules
 Rock beats Scissors
@@ -32,4 +33,3 @@ Contributing
 Pull requests and issues are welcome!
 Author
 V.Karthik
-

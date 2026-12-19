@@ -1,4 +1,5 @@
-Sticky Navigation Bar
+# Sticky Navigation Bar
+
 A responsive and accessible sticky navigation bar with a dropdown menu.
 Features
 Responsive design that adapts to different screen sizes
@@ -11,9 +12,14 @@ Technologies Used
 HTML5
 CSS3
 JavaScript (ES6+)
-Installation
-Clone the repository using git clone https://github.com/your-username/sticky-navigation-bar.git
-Open the index.html file in a web browser to view the navigation bar
+
+## Installation
+
+```bash
+git clone https://github.com/your-username/sticky-navigation-bar.git
+```
+
+Open `index.html` in a web browser to view the navigation bar
 Usage
 Click on the navigation links to navigate to different pages
 Hover over the dropdown menu to view the submenu items

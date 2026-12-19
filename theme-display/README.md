@@ -1,4 +1,5 @@
-Analog Clock with Digital Display and Theme Switcher
+# Analog Clock with Digital Display and Theme Switcher
+
 A responsive and interactive analog clock with digital display and theme switcher built using HTML, CSS, and JavaScript.
 Features
 Responsive design that adapts to different screen sizes
@@ -25,5 +26,5 @@ This project is licensed under the MIT License. See the LICENSE file for details
 Acknowledgments
 Inspired by various analog clock designs and implementations.
 Built using standard web technologies (HTML, CSS, JavaScript).
-Author 
+Author
 V.Karthik

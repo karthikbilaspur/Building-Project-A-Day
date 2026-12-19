@@ -1,4 +1,5 @@
-Resume Website
+# Resume Website
+
 A responsive and accessible resume website built with HTML, CSS, and JavaScript.
 Features
 Responsive design for mobile devices

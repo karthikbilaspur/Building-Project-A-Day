@@ -1,4 +1,5 @@
-Tic Tac Toe Game
+# Tic Tac Toe Game
+
 A simple yet engaging Tic Tac Toe game built with Phaser 3 and socket.io.
 Features
 Multiplayer support using socket.io
@@ -7,10 +8,10 @@ Animations and sound effects for an enhanced user experience
 Responsive design for a seamless experience across devices
 Modal window for game over messages and restart
 Getting Started
-Clone the repository: git clone https://github.com/your-username/tic-tac-toe.git
-Install dependencies: npm install
-Start the game: npm start
-Open your browser and navigate to http://localhost:3000
+Clone the repository: `git clone https://github.com/your-username/tic-tac-toe.git`
+Install dependencies: `npm install`
+Start the game: `npm start`
+Open your browser and navigate to <http://localhost:3000>
 How to Play
 Select your game mode: Player vs Player, Player vs AI, or Multiplayer
 Enter your player names (if applicable)
@@ -26,4 +27,4 @@ Phaser 3: A fantastic game engine for building HTML5 games
 socket.io: A powerful library for real-time communication
 Minimax algorithm: A clever algorithm for building intelligent AI opponents
 Author
-V.Karthik 
+V.Karthik

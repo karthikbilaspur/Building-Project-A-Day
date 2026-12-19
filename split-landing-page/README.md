@@ -1,4 +1,4 @@
-# Splitscreen Landing Page:
+# Splitscreen Landing Page
 
 We've given your page a significant upgrade across the board:
 

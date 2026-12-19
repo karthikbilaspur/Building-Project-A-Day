@@ -1,4 +1,5 @@
-Snake Game
+# Snake Game
+
 A classic Snake Game built with HTML, CSS, and JavaScript.
 Gameplay
 Use the arrow keys to control the snake's direction.
@@ -24,5 +25,5 @@ This project is licensed under the MIT License. See the LICENSE file for details
 Acknowledgments
 Thanks to the Phaser community for inspiration and resources.
 Thanks to the GitHub community for providing a platform for open-source collaboration.
-Author 
+Author
 V.Karthik  

@@ -1,4 +1,5 @@
-Testimonial Box Switcher
+# Testimonial Box Switcher
+
 A responsive and interactive testimonial box switcher built with HTML, CSS, and JavaScript.
 Features
 Responsive design that adapts to different screen sizes
@@ -23,5 +24,5 @@ This project is licensed under the MIT License. See the LICENSE file for details
 Acknowledgments
 Inspired by various testimonial box switcher designs and implementations.
 Built using standard web technologies (HTML, CSS, JavaScript).
-Author 
-V.Karthik 
+Author
+V.Karthik

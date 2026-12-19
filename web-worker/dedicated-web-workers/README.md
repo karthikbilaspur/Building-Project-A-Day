@@ -1,4 +1,5 @@
-Mandelbrot Set Explorer
+# Mandelbrot Set Explorer
+
 A web application for exploring the Mandelbrot set, a famous mathematical fractal.
 Features
 Interactive canvas for exploring the Mandelbrot set
@@ -24,4 +25,3 @@ Contributing
 Contributions are welcome! Please submit pull requests or issues on the GitHub repository.
 Acknowledgments
 [Any acknowledgments or thanks]
-

@@ -1,4 +1,5 @@
-Travel Website
+# Travel Website
+
 A responsive travel website built with HTML, CSS, and JavaScript.
 Features
 User authentication
@@ -13,7 +14,7 @@ CSS3
 JavaScript (ES6+)
 LocalStorage for data storage
 Installation
-Clone the repository: git clone https://github.com/your-username/travel-website.git
+Clone the repository: `git clone https://github.com/your-username/travel-website.git`
 Open the index.html file in a web browser
 Usage
 Register for an account by filling out the registration form.

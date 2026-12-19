@@ -1,4 +1,5 @@
-Scientific Calculator
+# Scientific Calculator
+
 A web-based scientific calculator built with HTML, CSS, and JavaScript.
 Features
 Basic arithmetic operations: addition, subtraction, multiplication, and division
@@ -24,4 +25,3 @@ License
 This project is licensed under the MIT License.
 Author
 V.Karthik  
-

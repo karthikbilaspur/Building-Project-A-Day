@@ -1,4 +1,5 @@
-Random Webpage
+# Random Webpage
+
 A simple webpage created using HTML, CSS, and JavaScript.
 Features:
 Responsive design for optimal viewing on different devices
@@ -27,4 +28,3 @@ This project is licensed under the MIT License. See the LICENSE file for details
 Acknowledgments:
 Thanks to [Your Name] for creating this project
 Thanks to [Other Contributors] for their contributions to this project
-

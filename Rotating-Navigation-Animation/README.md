@@ -1,4 +1,5 @@
-Rotating Navigation
+# Rotating Navigation
+
 A responsive and accessible navigation menu with a rotating animation.
 Features
 Responsive design for mobile and desktop devices
@@ -32,4 +33,3 @@ License
 This project is licensed under the MIT License.
 Author
 V.karthik
-
