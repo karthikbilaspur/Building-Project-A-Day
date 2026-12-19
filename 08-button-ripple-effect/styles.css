@@ -1,0 +1,251 @@
+/* Basic Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #1a1a2e;
+  font-family: 'Roboto', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  color: #e0e0e0;
+  padding: 40px 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 3em;
+  color: #e94560;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2em;
+  color: #a0a0a0;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 900px;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.ripple-section {
+  background-color: #0f3460;
+  padding: 30px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.ripple-section h2 {
+  font-size: 1.8em;
+  margin-bottom: 25px;
+  color: #bae8e8;
+  text-align: center;
+}
+
+/* Keyframes for Ripple */
+@keyframes scale {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes bigPulseScale {
+  0% {
+    transform: translate(-50%, -50%) scale(0.05);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Base Button Styles */
+.ripple {
+  --button-color: #e94560;
+  --button-hover-color: #d13a52;
+  --ripple-color: rgba(255, 255, 255, 0.7);
+  --animation-name: scale;
+  --animation-duration: 600ms;
+  --animation-timing: ease-out;
+  --button-width: 220px;
+  --button-height: 60px;
+  --button-border-radius: 30px;
+
+  background-color: var(--button-color);
+  color: #fff;
+  border: none;
+  font-family: inherit;
+  font-size: 1.1em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 15px 30px;
+  overflow: hidden;
+  margin: 10px 0;
+  position: relative;
+  cursor: pointer;
+  width: var(--button-width);
+  height: var(--button-height);
+  border-radius: var(--button-border-radius);
+  transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.ripple > span {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ripple:focus-visible {
+  outline: 3px solid var(--button-color);
+  outline-offset: 3px;
+}
+
+.ripple:hover {
+  background-color: var(--button-hover-color);
+  transform: translateY(-2px);
+}
+
+.ripple:active {
+  transform: translateY(0);
+}
+
+.ripple .circle {
+  position: absolute;
+  background-color: var(--ripple-color);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  animation: var(--animation-name) var(--animation-duration) var(--animation-timing);
+  pointer-events: none;
+}
+
+/* --- Ripple Variations --- */
+
+/* Classic Ripple */
+.classic-ripple {
+  --button-color: #e94560;
+  --button-hover-color: #d13a52;
+  --ripple-color: rgba(255, 255, 255, 0.6);
+  --animation-duration: 700ms;
+}
+
+/* Gentle Wave */
+.gentle-wave {
+  --button-color: #0e86b4;
+  --button-hover-color: #0b6c91;
+  --ripple-color: rgba(255, 255, 255, 0.4);
+  --animation-duration: 1000ms;
+  --animation-timing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Fast Flash */
+.fast-flash {
+  --button-color: #ffee00;
+  --button-hover-color: #e6dd00;
+  --ripple-color: rgba(0, 0, 0, 0.5);
+  --animation-duration: 300ms;
+  color: #1a1a2e;
+}
+
+/* Big Pulse */
+.big-pulse {
+  --button-color: #6a1b9a;
+  --button-hover-color: #5a1584;
+  --ripple-color: rgba(255, 255, 255, 0.8);
+  --animation-duration: 1200ms;
+  --animation-timing: ease-in-out;
+  --animation-name: bigPulseScale;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ripple {
+    transition: none;
+  }
+
+  .ripple:hover,
+  .ripple:active {
+    transform: none;
+  }
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  header h1 {
+    font-size: 2.2em;
+  }
+
+  header p {
+    font-size: 1em;
+  }
+
+  .ripple-section {
+    padding: 20px;
+  }
+
+  .ripple-section h2 {
+    font-size: 1.5em;
+  }
+
+  .ripple {
+    --button-width: 180px;
+    --button-height: 50px;
+    font-size: 1em;
+    padding: 12px 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 24px 16px;
+  }
+
+  .ripple {
+    --button-width: 150px;
+    --button-height: 45px;
+    --button-border-radius: 25px;
+    font-size: 0.9em;
+    padding: 10px 20px;
+  }
+
+  header {
+    margin-bottom: 20px;
+  }
+
+  header h1 {
+    font-size: 1.8em;
+  }
+
+  header p {
+    font-size: 0.9em;
+  }
+}

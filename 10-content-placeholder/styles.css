@@ -1,0 +1,246 @@
+:root {
+  --bg: #ecf0f1;
+  --card-bg: #ffffff;
+  --text: #222222;
+  --muted: #595959;
+  --faint: #6b6b6b;
+  --skeleton-a: #f6f7f8;
+  --skeleton-b: #dde1e5;
+  --btn-bg: #2e7d32;
+  --btn-bg-hover: #1b5e20;
+  --btn-text: #ffffff;
+}
+
+:root.dark-mode {
+  --bg: #222222;
+  --card-bg: #333333;
+  --text: #f0f0f0;
+  --muted: #cccccc;
+  --faint: #bdbdbd;
+  --skeleton-a: #4a4a4a;
+  --skeleton-b: #5f5f5f;
+  --btn-bg: #66bb6a;
+  --btn-bg-hover: #81c784;
+  --btn-text: #10240f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;   /* ye add karo */
+  align-items: center;
+  justify-content: flex-start;   /* center ki jagah */
+  min-height: 100dvh;
+  padding: 16px;
+  gap: 20px;   /* nav aur chatbot ke beech jagah */
+}
+
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.card {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  width: min(350px, 100%);
+  background-color: var(--card-bg);
+  transition: background-color 0.3s ease;
+}
+
+.card-header {
+  height: 200px;
+}
+
+.card-header img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content {
+  padding: 30px;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.card.loading .card-title {
+  height: 20px;
+}
+
+.card-excerpt {
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 10px 0 20px;
+  overflow-wrap: break-word;
+}
+
+.card-excerpt .animated-bg-text {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+}
+
+.profile-img {
+  border-radius: 50%;
+  overflow: hidden;
+  height: 40px;
+  width: 40px;
+  flex-shrink: 0;
+}
+
+.profile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-left: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.author-info strong,
+.author-info small {
+  overflow-wrap: break-word;
+}
+
+.author-info small {
+  color: var(--faint);
+}
+
+.card.loading .animated-bg {
+  background-image: linear-gradient(
+    to right,
+    var(--skeleton-a) 0%,
+    var(--skeleton-b) 20%,
+    var(--skeleton-a) 40%,
+    var(--skeleton-a) 100%
+  );
+  background-size: 200% 100%;
+  animation: bgPos 1.2s linear infinite;
+}
+
+.card.loading .animated-bg-text {
+  border-radius: 50px;
+  display: block;
+  height: 10px;
+  width: 100%;
+}
+
+.card.loading .author-info .animated-bg-text {
+  width: 70%;
+}
+
+.card.loading .author-info small.animated-bg-text {
+  width: 45%;
+}
+
+@keyframes bgPos {
+  0% { background-position: 50% 0; }
+  100% { background-position: -150% 0; }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  cursor: pointer;
+  font-size: 16px;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--btn-bg-hover);
+}
+
+button:focus-visible {
+  outline: 3px solid #1976d2;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.spinner {
+  display: none;
+  border: 3px solid rgba(127, 127, 127, 0.35);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  animation: spin 0.8s linear infinite;
+}
+
+button.loading .spinner {
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .card,
+  button {
+    transition: none;
+  }
+
+  .card.loading .animated-bg {
+    animation: none;
+  }
+
+  .spinner {
+    animation-duration: 2s;
+  }
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediBot - AI Health Information Assistant</title>
+  <meta name="description" content="Chat with MediBot for general health information and common ailment guidance. Not a substitute for professional medical consultation." />
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]" />
+<link rel="stylesheet" href="../nav.css"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="chatbot-container">
+    <header class="chat-header">
+      <h1>MediBot - Your Health Assistant</h1>
+      <button type="button" id="clear-chat-button" class="header-button">Clear Chat</button>
+    </header>
+
+    <div class="chat-display" id="chat-display" aria-live="polite" aria-label="Chat messages"></div>
+
+    <div class="quick-replies" id="quick-replies" aria-label="Quick questions">
+      <button type="button" class="quick-button" data-question="What are cold symptoms?">Cold Symptoms</button>
+      <button type="button" class="quick-button" data-question="I have a headache">Headache</button>
+      <button type="button" class="quick-button" data-question="What should I do for fever?">Fever</button>
+      <button type="button" class="quick-button" data-question="Tell me about stomach ache">Stomach Ache</button>
+      <button type="button" class="quick-button" data-question="Thank you">Thank you</button>
+    </div>
+
+    <form class="chat-input-area" id="chat-form">
+      <label class="visually-hidden" for="user-input">Ask your health question</label>
+      <input type="text" id="user-input" placeholder="Ask your health question..." autocomplete="off" />
+      <button type="submit" id="send-button">Send</button>
+    </form>
+
+    <p class="disclaimer">General health information only. Not medical advice, diagnosis, or treatment. In an emergency, contact your local emergency services.</p>
+  </main>
+<script src="../nav.js" data-project="09-chatbot-interface"></script>
+<script src="script.js" defer></script>
+</body>
+</html>

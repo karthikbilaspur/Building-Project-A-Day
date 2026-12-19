@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Countdown Timer</title>
+  <meta name="description" content="Set a deadline, watch the countdown, save multiple countdowns, and get notified before time runs out." />
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]" />
+<link rel="stylesheet" href="../nav.css"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 class="countdown-title">Dynamic Countdown Timer</h1>
+  </header>
+
+  <main>
+    <section class="current-countdown">
+      <h2 id="current-title">Current Countdown</h2>
+      <div class="countdown-container" role="timer" aria-label="Time remaining">
+        <div class="countdown-segment">
+          <span class="countdown-time" id="current-days">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-segment">
+          <span class="countdown-time" id="current-hours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-segment">
+          <span class="countdown-time" id="current-minutes">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-segment">
+          <span class="countdown-time" id="current-seconds">00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+      <p id="countdown-message" class="message" role="status"></p>
+    </section>
+
+    <section class="controls-panel">
+      <div class="deadline-input-group">
+        <label for="countdown-name">Countdown Name:</label>
+        <input type="text" id="countdown-name" placeholder="e.g. Project deadline" maxlength="60" />
+      </div>
+      <div class="deadline-input-group">
+        <label for="new-deadline">Set New Deadline:</label>
+        <input type="datetime-local" id="new-deadline" />
+      </div>
+
+      <div class="countdown-actions">
+        <button type="button" id="start-new-countdown">Start New Countdown</button>
+        <button type="button" id="stop-current-countdown">Stop Current</button>
+        <button type="button" id="reset-current-countdown">Reset Current</button>
+      </div>
+
+      <div class="notification-settings">
+        <label>
+          <input type="checkbox" id="enable-notifications" /> Enable Notifications
+        </label>
+        <div class="notification-time-input">
+          <label for="notification-threshold">Notify (minutes before):</label>
+          <input type="number" id="notification-threshold" value="5" min="1" max="10080" />
+        </div>
+      </div>
+    </section>
+
+    <section class="saved-countdowns">
+      <h2>My Saved Countdowns</h2>
+      <ul id="countdowns-list"></ul>
+    </section>
+
+    <section class="social-media">
+      <h2>Share This Timer</h2>
+      <div class="social-media-container">
+        <a id="share-facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
+        <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> V.Karthik. All Rights Reserved.</p>
+  </footer>
+  <script src="../nav.js" data-project="11-countdown-timer"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
