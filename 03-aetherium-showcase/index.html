@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aetherium Showcase - Unveiling the Future of Interaction</title>
+<meta name="description" content="Discover Aetherium, the ultimate convergence of technology and experience.">
+<meta name="theme-color" content="#0d0d1a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../nav.css"><link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div class="homepage-container">
+ <header class="hero-section">
+  <h1 class="hero-headline"><span id="auto-text-effect">Unveiling the Future of Interaction.</span><span class="typing-cursor" aria-hidden="true"></span></h1>
+  <p class="tagline">The ultimate convergence of technology and experience. Pre-order now!</p>
+  <div class="countdown-wrapper"><div id="animated-countdown" class="animated-countdown"></div></div>
+ </header>
+ <main class="main-content">
+  <section class="product-showcase">
+   <div class="product-visual"><div id="three-d-box" class="three-d-canvas-container" role="img" aria-label="3D model of Aetherium device"></div></div>
+   <div class="product-controls">
+    <h2 class="section-title">The "Aetherium" Device</h2>
+    <p class="product-description">Prepare to transcend reality with Aetherium. Pick your edition below!</p>
+    <div id="dropdown-menu-container" class="dropdown-container">
+     <button type="button" id="dropdown-toggle" class="dropdown-toggle" aria-haspopup="listbox" aria-expanded="false">
+      <span id="selected-option-text" data-text="Choose Your Aetherium Edition">Choose Your Aetherium Edition</span>
+      <span class="dropdown-arrow" aria-hidden="true">▼</span>
+     </button>
+     <ul id="dropdown-list" class="dropdown-list" role="listbox" hidden></ul>
+    </div>
+    <br><button type="button" id="cta-button" class="cta-button">Pre-order Now</button>
+    <p id="cta-message" class="cta-message" role="status"></p>
+   </div>
+  </section>
+  <section class="details-section">
+   <h2 class="section-title">Explore Its Depths</h2>
+   <div id="accordion-container" class="accordion-container"></div>
+  </section>
+ </main>
+ <footer class="footer-section"><p>&copy; <span id="current-year"></span> Aetherium Demo</p></footer>
+</div>
+<script src="../nav.js" data-project="03-aetherium-showcase"></script>
+<script type="module" src="script.js"></script>
+</body></html>

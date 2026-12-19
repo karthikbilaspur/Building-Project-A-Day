@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../nav.css"><link rel="stylesheet" href="styles.css">
+<title>Inspirational Quote Typer</title></head>
+<body>
+<main>
+  <div class="animation-container" aria-hidden="true"><div class="animation-box"></div></div>
+  <h1 id="text">Starting...</h1>
+  <p class="sr-only" role="status" id="sr-status"></p>
+  <div class="controls-group">
+    <button type="button" id="next-quote-btn">Next Quote</button>
+    <button type="button" id="pause-play-btn" aria-pressed="false">Pause</button>
+  </div>
+  <div class="speed-control">
+    <label for="speed">Speed:</label>
+    <input type="number" name="speed" id="speed" value="1" min="1" max="10" step="1">
+    <button type="button" id="reset-btn">Reset</button>
+  </div>
+</main>
+<script src="../nav.js" data-project="05-inspirational-quote-typer"></script>
+<script src="script.js" defer></script>
+</body></html>

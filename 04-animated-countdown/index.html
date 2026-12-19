@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../nav.css"><link rel="stylesheet" href="styles.css">
+<title>Animated Countdown</title></head>
+<body>
+<main class="counter-container">
+  <section class="counter" id="counter">
+    <div class="nums" aria-hidden="true">
+      <span class="num">3</span><span class="num">2</span><span class="num">1</span><span class="num">0</span>
+    </div>
+    <h1>Get Ready</h1>
+    <p class="timer">Time remaining: <span id="time-remaining">3</span> seconds</p>
+    <p class="sr-only" role="status" id="sr-status"></p>
+    <button type="button" id="pause-button" class="btn" aria-pressed="false">Pause</button>
+  </section>
+  <section class="final-message" id="final-message" hidden>
+    <h2>GO!</h2>
+    <button type="button" id="replay-button" class="btn">Replay</button>
+  </section>
+</main>
+<script src="../nav.js" data-project="04-animated-countdown"></script>
+<script src="script.js"></script>
+</body></html>

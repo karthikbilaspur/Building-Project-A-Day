@@ -1,0 +1,21 @@
+
+*{box-sizing:border-box}
+body{font-family:'Roboto',sans-serif;background:#fafafa;margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:76px 16px 24px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.counter-container{width:min(92vw,560px);text-align:center}
+.counter{background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.1);padding:32px 20px}
+.counter[hidden],.final-message[hidden]{display:none}
+.nums{display:flex;gap:10px;justify-content:center;margin-bottom:20px}
+.num{flex:1;max-width:110px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#e8e8e8;color:#999;border-radius:10px;font-size:clamp(2rem,10vw,3.2rem);font-weight:bold;transition:background-color .3s,color .3s}
+.num.in{background:#f9ca24;color:#fff;animation:pulse 1s ease-in-out}
+.num.out{background:#ccc;color:#fff}
+body.paused .num.in{animation-play-state:paused}
+@keyframes pulse{50%{transform:scale(1.12) rotate(-3deg)}}
+h1{margin:0 0 10px;font-size:1.6rem}
+.timer{font-size:1.2rem;font-weight:bold;margin:0 0 20px}
+.btn{background:#f9ca24;color:#fff;font-size:16px;padding:12px 22px;border:0;border-radius:6px;cursor:pointer}
+.btn:hover{background:#e0b400}
+.btn:focus-visible{outline:3px solid #111;outline-offset:3px}
+.final-message{background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.1);padding:48px 20px}
+.final-message h2{font-size:4rem;margin:0 0 20px;color:#2ecc71}
+@media(prefers-reduced-motion:reduce){.num.in{animation:none}.num{transition:none}}
