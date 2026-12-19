@@ -10,6 +10,15 @@ const PROJECTS = [
   { folder: '09-chatbot-interface', title: 'Chatbot Interface' },
   { folder: '10-content-placeholder', title: 'Content Placeholder' },
   { folder: '11-countdown-timer', title: 'Countdown Timer' },
+  { folder: '12-animated-example', title: 'Animated Example' },
+  { folder: '13-dynamic-background-color', title: 'Dynamic Background Color'},
+  { folder: '14-css-loaders', title:'Css Loaders'},
+  { folder: '15-css-preloader', title: 'Css Preloader'},
+  { folder: '16-coin-collection', title: 'Coin Collection'},
+  { folder: '17-image-gallery', title: 'Image Gallery'},
+  { folder: '18-portfolio-website', title: 'Portfolio Website'},
+  { folder: '19-simple-blog', title: 'Simple Blog'},
+  { folder: '20-responsive-dashboard', title: 'Responsive Dashboard'},
 ];
 
 (function buildNav() {

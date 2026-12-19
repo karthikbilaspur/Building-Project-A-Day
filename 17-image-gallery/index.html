@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Image Gallery</title>
+  <meta name="description" content="A responsive image gallery with Load More pagination and a click-to-view lightbox." />
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]" />
+  <link rel="stylesheet" href="../nav.css"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 class="gallery-title">Dynamic Image Gallery</h1>
+  </header>
+
+  <main>
+    <section class="gallery-panel">
+      <h2>Dynamic &amp; Responsive Image Gallery</h2>
+      <p class="count" id="gallery-count"></p>
+
+      <div class="gallery" id="imageGallery"></div>
+
+      <button type="button" class="load-more-button" id="loadMoreBtn">Load More</button>
+      <p id="gallery-message" class="message" role="status"></p>
+    </section>
+
+    <section class="social-media">
+      <h2>Share This Project</h2>
+      <div class="social-media-container">
+        <a id="share-facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
+        <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-label="Image preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> V.Karthik. All Rights Reserved.</p>
+  </footer>
+  <script src="../nav.js" data-project="17-image-gallery"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

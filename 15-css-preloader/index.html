@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Preloader</title>
+  <meta name="description" content="An SVG circle preloader with gradient stroke, dash animation, and a smooth fade-out that reveals the page." />
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]" />
+  <link rel="stylesheet" href="../nav.css"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="preloader" id="preloader" role="status" aria-label="Loading">
+    <div class="loader">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="loaderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3498db" />
+            <stop offset="100%" stop-color="#2ecc71" />
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="40" />
+      </svg>
+      <p>Loading...</p>
+    </div>
+  </div>
+
+  <header>
+    <h1 class="preloader-title">CSS Preloader</h1>
+  </header>
+
+  <main>
+    <section class="content-panel">
+      <h2>Page Loaded</h2>
+      <p>The preloader faded out and scrolling is enabled again. Click below to replay it.</p>
+      <div class="preloader-actions">
+        <button type="button" id="replay-button">Replay Preloader</button>
+      </div>
+      <p id="preloader-message" class="message" role="status"></p>
+    </section>
+
+    <section class="social-media">
+      <h2>Share This Project</h2>
+      <div class="social-media-container">
+        <a id="share-facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
+        <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> V.Karthik. All Rights Reserved.</p>
+  </footer>
+  <script src="../nav.js" data-project="15-css-preloader"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

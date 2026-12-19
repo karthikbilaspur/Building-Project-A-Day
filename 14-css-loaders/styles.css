@@ -1,0 +1,67 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: Arial, sans-serif; line-height: 1.6; background: #f4f4f4; color: #222; }
+header { background: #333; color: #fff; padding: 1.5em 1em; text-align: center; }
+main { max-width: 960px; margin: 0 auto; padding: 2em 1em; display: flex; flex-direction: column; gap: 1.5em; }
+section { background: #fff; border-radius: 12px; padding: 1.5em; box-shadow: 0 4px 16px rgba(0,0,0,.08); text-align: center; }
+h2 { margin-bottom: 1em; }
+
+.row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1em; margin-bottom: 1em; }
+.col { min-height: 150px; border: 1px solid #eee; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25em; padding: 1em; }
+.col p { color: #555; font-size: .9rem; }
+.loader { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+body.paused .loader, body.paused .loader span { animation-play-state: paused !important; }
+
+/* 1: Spinner */
+#loader-1 { border: 6px solid #e5e5e5; border-top-color: #333; border-radius: 50%; animation: spin 1s linear infinite; }
+
+/* 2: Bouncing Dots */
+#loader-2 span { width: 14px; height: 14px; background: #333; border-radius: 50%; animation: bounce .6s ease-in-out infinite alternate; }
+#loader-2 span:nth-child(2) { animation-delay: .2s; }
+#loader-2 span:nth-child(3) { animation-delay: .4s; }
+
+/* 3: Dual Ring */
+#loader-3 { border: 6px solid #333; border-top-color: transparent; border-bottom-color: transparent; border-radius: 50%; animation: spin 1.2s linear infinite; }
+
+/* 4: Pulsing Dots */
+#loader-4 span { width: 14px; height: 14px; background: #333; border-radius: 50%; animation: pulse .8s ease-in-out infinite; }
+#loader-4 span:nth-child(2) { animation-delay: .2s; }
+#loader-4 span:nth-child(3) { animation-delay: .4s; }
+
+/* 5: Bars */
+#loader-5 span { width: 8px; height: 40px; background: #333; animation: bars .8s ease-in-out infinite; }
+#loader-5 span:nth-child(2) { animation-delay: .15s; }
+#loader-5 span:nth-child(3) { animation-delay: .3s; }
+#loader-5 span:nth-child(4) { animation-delay: .45s; }
+
+/* 6: Wave Bars */
+#loader-6 span { width: 8px; height: 40px; background: #333; border-radius: 4px; animation: wave 1s ease-in-out infinite; }
+#loader-6 span:nth-child(2) { animation-delay: .1s; }
+#loader-6 span:nth-child(3) { animation-delay: .2s; }
+#loader-6 span:nth-child(4) { animation-delay: .3s; }
+
+/* 7: Pulse Ring */
+#loader-7 { border: 6px solid #333; border-radius: 50%; animation: ring 1s ease-out infinite; }
+
+/* 8: Square Flip */
+#loader-8 { width: 42px; height: 42px; background: #333; animation: flip 1.2s ease-in-out infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-18px); } }
+@keyframes pulse { 0%, 100% { transform: scale(.6); opacity: .4; } 50% { transform: scale(1.2); opacity: 1; } }
+@keyframes bars { 0%, 100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
+@keyframes wave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes ring { 0% { transform: scale(.5); opacity: 1; } 100% { transform: scale(1.15); opacity: 0; } }
+@keyframes flip { 0% { transform: perspective(120px) rotateX(0) rotateY(0); } 50% { transform: perspective(120px) rotateX(-180deg) rotateY(0); } 100% { transform: perspective(120px) rotateX(-180deg) rotateY(-180deg); } }
+
+.loader-actions { margin-top: 1em; }
+button { padding: .7em 1.4em; border: 0; border-radius: 8px; background: #333; color: #fff; cursor: pointer; font-size: 1rem; }
+button:hover { opacity: .85; }
+.message { min-height: 1.5em; margin-top: .75em; color: #555; }
+
+.social-media-container { display: flex; gap: .75em; justify-content: center; flex-wrap: wrap; }
+.social-media-container a { color: #333; text-decoration: none; border: 1px solid #ddd; padding: .5em 1em; border-radius: 999px; }
+.footer { background: #333; color: #fff; padding: 1em; text-align: center; }
+
+@media (max-width: 768px) { .row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px) { .row { grid-template-columns: 1fr; } }

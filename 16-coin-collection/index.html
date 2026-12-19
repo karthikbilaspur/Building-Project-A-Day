@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coin Collection</title>
+  <meta name="description" content="Move with arrow keys or WASD, collect coins, avoid the obstacle, and beat your high score in 60 seconds." />
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]" />
+  <link rel="stylesheet" href="../nav.css"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 class="game-title">Coin Collection</h1>
+  </header>
+
+  <main>
+    <section class="game-panel">
+      <div class="hud">
+        <span>Score: <strong id="score">0</strong></span>
+        <span>Time: <strong id="time">60</strong>s</span>
+        <span>High Score: <strong id="high-score">0</strong></span>
+      </div>
+
+      <div class="container" id="arena">
+        <div class="character" id="character">🧍</div>
+        <div class="coin" id="coin">🪙</div>
+        <div class="obstacle" id="obstacle">🧱</div>
+        <div class="overlay" id="overlay">
+          <p id="overlay-text">Collect coins. Avoid the brick (-5).</p>
+          <button type="button" id="start-button">Start Game</button>
+        </div>
+      </div>
+
+      <p class="hint">Move: Arrow Keys or WASD</p>
+      <p id="game-message" class="message" role="status"></p>
+
+      <div class="mobile-controls">
+        <button type="button" data-dir="up">⬆️</button>
+        <div>
+          <button type="button" data-dir="left">⬅️</button>
+          <button type="button" data-dir="down">⬇️</button>
+          <button type="button" data-dir="right">➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="social-media">
+      <h2>Share This Project</h2>
+      <div class="social-media-container">
+        <a id="share-facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
+        <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> V.Karthik. All Rights Reserved.</p>
+  </footer>
+  <script src="../nav.js" data-project="16-coin-collection"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

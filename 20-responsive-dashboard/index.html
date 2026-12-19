@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Dashboard</title>
+  <meta name="description" content="Responsive dashboard with dark mode, stats, and accordion." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../nav.css"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><h1>Responsive Dashboard</h1><button type="button" id="toggle-button">Toggle Dark Mode</button></header>
+<main><div class="dashboard">
+<aside class="sidebar"><h2>Menu</h2><nav><a href="#">Overview</a><a href="#">Projects</a><a href="#">Settings</a></nav>
+<button type="button" class="accordion-toggle" id="accordion-toggle">More Options</button>
+<div class="accordion-content hidden" id="accordion-content"><p>Accordion merged from Float Layout.</p></div>
+<button type="button" id="font-size-btn">Increase Font Size</button></aside>
+<div class="content">
+<section class="hero"><h2>Welcome to Our Website</h2><p>Your project dashboard at a glance.</p></section>
+<div class="stats">
+<section class="stat"><h3 id="stat-projects">17</h3><p>Projects Done</p></section>
+<section class="stat"><h3>83</h3><p>Projects Left</p></section>
+<section class="stat"><h3>100</h3><p>Day Goal</p></section></div>
+<section class="features"><h2>Features</h2><ul><li>Dark mode saved in localStorage</li><li>Responsive grid layout</li><li>Accordion and font-size toggle</li></ul></section>
+</div></div><section class="social-media"><h2>Share This Project</h2><div class="social-media-container">
+<a id="share-facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+<a id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
+<a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></section></main>
+<button type="button" class="back-to-top" id="back-to-top">⬆️</button>
+  <footer class="footer"><p>&copy; <span id="year">2026</span> V.Karthik. All Rights Reserved.</p></footer>
+  <script src="../nav.js" data-project="20-responsive-dashboard"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
