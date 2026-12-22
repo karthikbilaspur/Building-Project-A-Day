@@ -1,15 +1,130 @@
-:root{--container-size:min(82vw,500px);--box-size:calc(var(--container-size)/4);--gap:0px}
-*{box-sizing:border-box}
-body{font-family:'Roboto',sans-serif;background:#fafafa;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100dvh;margin:0;overflow-x:hidden;padding-top:60px}
-.magic-button{background:#f9ca24;color:#fff;font-family:'Poppins',sans-serif;border:0;border-radius:3px;font-size:16px;padding:12px 20px;cursor:pointer;position:fixed;top:64px;left:50%;translate:-50% 0;letter-spacing:1px;box-shadow:0 3px rgba(249,202,36,.5);z-index:100;animation:pulse 1s infinite}
-.magic-button:focus-visible{outline:3px solid #111;outline-offset:3px}
-.magic-button:active{box-shadow:none}
-.boxes{display:flex;flex-wrap:wrap;width:var(--container-size);height:var(--container-size);transition:gap .4s ease}
-.boxes.big{--gap:18px;gap:var(--gap);width:calc(var(--container-size) + var(--gap)*3);height:calc(var(--container-size) + var(--gap)*3);max-width:94vw}
-.box{background-color:#f6e58d;background-image:url('https://media.giphy.com/media/EZqwsBSPlvSda/giphy.gif');background-repeat:no-repeat;background-size:var(--container-size) var(--container-size);position:relative;height:var(--box-size);width:var(--box-size);box-shadow:0 0 10px rgba(0,0,0,.2);animation:float 2s ease-in-out infinite;rotate:0deg;transition:rotate .6s ease}
-.boxes.big .box{rotate:360deg} /* separate 'rotate' property: float animation (transform) no longer overrides it */
-.box::after{content:'';background:#f6e58d;position:absolute;top:8px;right:-15px;height:100%;width:15px;transform:skewY(45deg)}
-.box::before{content:'';background:#f9ca24;position:absolute;bottom:-15px;left:8px;height:15px;width:100%;transform:skewX(45deg)}
-@keyframes pulse{50%{scale:1.1}}
-@keyframes float{50%{transform:translateY(-8px)}}
-@media(prefers-reduced-motion:reduce){.box,.magic-button{animation:none}.boxes,.box{transition:none}}
+:root {
+  --container-size: min(82vw, 500px);
+  --box-size: calc(var(--container-size) / 4);
+  --gap: 0px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: hidden;
+  padding-top: 60px;
+}
+
+.magic-button {
+  background: #f9ca24;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  border: 0;
+  border-radius: 3px;
+  font-size: 16px;
+  padding: 12px 20px;
+  cursor: pointer;
+  position: fixed;
+  top: calc(var(--project-nav-height, 56px) + 16px);
+  left: 50%;
+  translate: -50% 0;
+  letter-spacing: 1px;
+  box-shadow: 0 3px rgba(249, 202, 36, 0.5);
+  z-index: 100;
+  animation: pulse 1s infinite;
+}
+
+.magic-button:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 3px;
+}
+
+.magic-button:active {
+  box-shadow: none;
+}
+
+.boxes {
+  display: flex;
+  flex-wrap: wrap;
+  width: var(--container-size);
+  height: var(--container-size);
+  transition: gap 0.4s ease;
+}
+
+.boxes.big {
+  --gap: 18px;
+  gap: var(--gap);
+  width: calc(var(--container-size) + var(--gap) * 3);
+  height: calc(var(--container-size) + var(--gap) * 3);
+  max-width: 94vw;
+}
+
+.box {
+  background-color: #f6e58d;
+  background-image: url('https://media.giphy.com/media/EZqwsBSPlvSda/giphy.gif');
+  background-repeat: no-repeat;
+  background-size: var(--container-size) var(--container-size);
+  position: relative;
+  height: var(--box-size);
+  width: var(--box-size);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  animation: float 2s ease-in-out infinite;
+  rotate: 0deg;
+  transition: rotate 0.6s ease;
+}
+
+.boxes.big .box {
+  rotate: 360deg; /* separate 'rotate' property: float animation (transform) no longer overrides it */
+}
+
+.box::after {
+  content: '';
+  background: #f6e58d;
+  position: absolute;
+  top: 8px;
+  right: -15px;
+  height: 100%;
+  width: 15px;
+  transform: skewY(45deg);
+}
+
+.box::before {
+  content: '';
+  background: #f9ca24;
+  position: absolute;
+  bottom: -15px;
+  left: 8px;
+  height: 15px;
+  width: 100%;
+  transform: skewX(45deg);
+}
+
+@keyframes pulse {
+  50% {
+    scale: 1.1;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box,
+  .magic-button {
+    animation: none;
+  }
+
+  .boxes,
+  .box {
+    transition: none;
+  }
+}

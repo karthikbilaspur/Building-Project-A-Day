@@ -29,15 +29,15 @@ const PROJECTS = [
   { folder: '28-ecommerce-website', title: 'Ecommerce Website' },
   { folder: '29-event-keycodes', title: 'Event Keycodes' },
   { folder: '30-expanding-cards', title: 'Expanding Cards' },
-  { folder: '31-faq', title: 'FAQ' },
+  { folder: '31-faq-accordian', title: 'FAQ Accordian' },
   { folder: '32-feedback', title: 'Feedback' },
-  { folder: '33-form', title: 'Form' },
+  { folder: '33-html-form', title: 'Html Form' },
   { folder: '34-form-validation', title: 'Form Validation' },
   { folder: '35-form-wave', title: 'Form Wave' },
-  // 36-github skipped - not a project, move it back to .github
-  { folder: '37-gradient-generator', title: 'Gradient Generator' },
+  { folder: '36-expense-tracker', title: 'Expense Tracker'},
+  { folder: '37-gradiant-generator', title: 'Gradiant Generator' },
   { folder: '38-guess-the-number', title: 'Guess The Number' },
-  { folder: '39-hidden-search', title: 'Hidden Search' },
+  { folder: '39-searching-hidden-search', title: 'Hidden Search' },
   { folder: '40-hoverboard', title: 'Hoverboard' },
   { folder: '41-image-gallery', title: 'Image Gallery' },
   { folder: '42-incrementing-counter', title: 'Incrementing Counter' },
@@ -90,31 +90,92 @@ const PROJECTS = [
 ];
 
 (function () {
-  let current =
-    document.currentScript?.dataset.project ||
-    document.body?.dataset.project;
+  const script = document.currentScript;
+  const author = script?.dataset.author || 'KarthikCodingSolutions';
+
+  let current = script?.dataset.project || document.body?.dataset.project;
 
   if (!current) {
     const parts = location.pathname.split('/').filter(Boolean);
     current = decodeURIComponent(parts[parts.length - 2] || '');
   }
 
-  const i = PROJECTS.findIndex(p => p.folder === current);
+  // --- Top Nav: Previous / All Projects / Next ---
+  const i = PROJECTS.findIndex((p) => p.folder === current);
+
   if (i === -1) {
     console.warn('[nav.js] Not found:', current);
-    return;
+  } else if (!document.querySelector('.project-nav')) {
+    const prev = PROJECTS[i - 1];
+    const next = PROJECTS[i + 1];
+
+    const nav = document.createElement('nav');
+    nav.className = 'project-nav';
+    nav.innerHTML = `
+      ${prev ? `<a class="nav-btn" href="../${prev.folder}/index.html">← ${prev.title}</a>` : '<span class="nav-btn disabled">← Previous</span>'}
+      <a class="nav-btn" href="../index.html">All Projects</a>
+      ${next ? `<a class="nav-btn" href="../${next.folder}/index.html">${next.title} →</a>` : '<span class="nav-btn disabled">Next →</span>'}
+    `;
+
+    document.body.prepend(nav);
   }
 
-  const prev = PROJECTS[i - 1];
-  const next = PROJECTS[i + 1];
+  // --- Auto Footer: All rights reserved + Sharing ---
+  if (document.querySelector('.proj-footer')) return;
 
-  const nav = document.createElement('nav');
-  nav.className = 'project-nav';
-  nav.innerHTML = `
-    ${prev ? `<a class="nav-btn" href="../${prev.folder}/index.html">← ${prev.title}</a>` : '<span class="nav-btn disabled">← Previous</span>'}
-    <a class="nav-btn" href="../index.html">All Projects</a>
-    ${next ? `<a class="nav-btn" href="../${next.folder}/index.html">${next.title} →</a>` : '<span class="nav-btn disabled">Next →</span>'}
+  const footer = document.createElement('footer');
+  footer.className = 'proj-footer';
+  footer.innerHTML = `
+    <p>© ${new Date().getFullYear()} ${author}. All rights reserved.</p>
+    <div class="proj-share-box">
+      <span>Share:</span>
+      <button type="button" class="proj-share-btn" data-share="native">Share</button>
+      <a class="proj-share-btn" data-share="x" target="_blank" rel="noopener noreferrer">X</a>
+      <a class="proj-share-btn" data-share="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="proj-share-btn" data-share="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a class="proj-share-btn" data-share="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <button type="button" class="proj-share-btn" data-share="copy">Copy Link</button>
+    </div>
   `;
 
-  document.body.prepend(nav);
+  document.body.appendChild(footer);
+  document.body.classList.add('has-proj-footer');
+
+  const shareTitle = document.title;
+  const shareText = `Check out this project: ${shareTitle}`;
+  const shareUrl = window.location.href;
+  const encodedUrl = encodeURIComponent(shareUrl);
+  const encodedText = encodeURIComponent(shareText);
+
+  const shareLinks = {
+    x: `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+    whatsapp: `https://wa.me/?text=${encodedText}%20${encodedUrl}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+  };
+
+  footer.querySelectorAll('[data-share]').forEach((el) => {
+    const type = el.dataset.share;
+    if (shareLinks[type]) el.href = shareLinks[type];
+
+    el.addEventListener('click', async () => {
+      if (type === 'native') {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+          } catch {}
+        } else {
+          await navigator.clipboard.writeText(shareUrl);
+          el.textContent = 'Link Copied!';
+          setTimeout(() => (el.textContent = 'Share'), 2000);
+        }
+      }
+
+      if (type === 'copy') {
+        await navigator.clipboard.writeText(shareUrl);
+        el.textContent = 'Copied!';
+        setTimeout(() => (el.textContent = 'Copy Link'), 2000);
+      }
+    });
+  });
 })();

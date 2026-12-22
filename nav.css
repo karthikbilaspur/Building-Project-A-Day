@@ -1,7 +1,8 @@
-/* nav.css - fixed version */
+/* nav.css - fixed version + auto footer */
 
 :root {
   --project-nav-height: 56px;
+  --project-footer-height: 57px;
 }
 
 .project-nav {
@@ -33,8 +34,8 @@ body > header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 1 1 0;          /* allow shrinking */
-  min-width: 0;         /* was 110px - caused overflow */
+  flex: 1 1 0;
+  min-width: 0;
   padding: 8px 16px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 999px;
@@ -50,7 +51,6 @@ body > header {
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-/* middle "All Projects" button - don't let it stretch */
 .project-nav .nav-btn:nth-child(2) {
   flex: 0 0 auto;
   background: #2563eb;
@@ -78,13 +78,99 @@ body > header {
   pointer-events: none;
 }
 
+/* --- Auto Footer: All rights reserved + Sharing --- */
+body.has-proj-footer {
+  padding-bottom: calc(var(--project-footer-height) + 16px);
+}
+
+.proj-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  min-height: var(--project-footer-height);
+  padding: 10px 16px;
+  background: rgba(17, 24, 39, 0.96);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+
+.proj-footer p {
+  margin: 0;
+}
+
+.proj-share-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.proj-share-btn {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.proj-share-btn:hover,
+.proj-share-btn:focus-visible {
+  background: #ffffff;
+  color: #111827;
+  transform: translateY(-1px);
+  outline: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .project-nav .nav-btn { transition: none; }
-  .project-nav a.nav-btn:hover { transform: none; }
+  .project-nav .nav-btn,
+  .proj-share-btn {
+    transition: none;
+  }
+
+  .project-nav a.nav-btn:hover,
+  .proj-share-btn:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --project-footer-height: 96px;
+  }
+
+  .proj-footer {
+    justify-content: center;
+    text-align: center;
+    padding: 10px 8px;
+  }
+
+  .proj-share-box {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 520px) {
-  :root { --project-nav-height: 53px; }
+  :root {
+    --project-nav-height: 53px;
+  }
 
   .project-nav {
     padding: 8px;
@@ -93,6 +179,11 @@ body > header {
 
   .project-nav .nav-btn {
     padding: 8px 6px;
+    font-size: 12px;
+  }
+
+  .proj-share-btn {
+    padding: 6px 9px;
     font-size: 12px;
   }
 }
