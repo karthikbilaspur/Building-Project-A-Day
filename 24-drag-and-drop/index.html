@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drag N Drop</title>
+  <meta name="description" content="Drag and drop the image between zones">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-project="24-drag-n-drop">
+  <header>
+    <button id="menuBtn" aria-label="Menu">☰</button>
+    <h1>🧲 Drag N Drop</h1>
+    <div>
+      <button id="fontBtn">A+</button>
+      <button id="themeBtn">🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar">
+      <a href="#demo">Demo</a>
+      <a href="#stats">Stats</a>
+      <a href="#how">How</a>
+      <a href="#share">Share</a>
+    </aside>
+
+    <main>
+      <section class="card" id="demo">
+        <h2>Drag the image to another box</h2>
+        <p class="muted">Mouse, touch, or focus the image and use ← → arrow keys</p>
+
+        <div class="container" id="board" role="main">
+          <div class="empty" data-zone="1" aria-label="Drop zone 1"></div>
+          <div class="empty" data-zone="2" aria-label="Drop zone 2"></div>
+          <div class="empty" data-zone="3" aria-label="Drop zone 3"></div>
+          <div class="empty" data-zone="4" aria-label="Drop zone 4"></div>
+          <div class="empty" data-zone="5" aria-label="Drop zone 5"></div>
+        </div>
+
+        <div class="row">
+          <button id="resetBtn">↺ Reset</button>
+          <button id="imageBtn">🖼 Change Image</button>
+          <button id="colorBtn">🎨 Change Color</button>
+        </div>
+      </section>
+
+      <section class="stats" id="stats">
+        <div><b id="sMoves">0</b><span>Moves</span></div>
+        <div><b id="sZone">1 / 5</b><span>Current zone</span></div>
+        <div><b id="sBest">-</b><span>Zones visited</span></div>
+      </section>
+
+      <section class="card" id="how">
+        <button class="acc" aria-expanded="false">How it works ▾</button>
+        <div class="panel" hidden>
+          Desktop uses native HTML5 drag events. Touch uses Pointer Events
+          with a floating clone and <code>elementFromPoint</code> to find the
+          drop zone, since HTML5 drag does not work on mobile. Arrow keys
+          move the image for keyboard users. Moves and visited zones are
+          saved in localStorage.
+        </div>
+      </section>
+
+      <section class="card" id="share">
+        <h2>Share</h2>
+        <div class="row" id="shareRow"></div>
+      </section>
+
+      <footer>© <span id="year"></span> KarthikCoding</footer>
+    </main>
+  </div>
+
+  <button id="topBtn">↑</button>
+  <div id="toast"></div>
+
+  <script src="../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

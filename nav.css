@@ -1,26 +1,40 @@
+/* nav.css - fixed version */
+
+:root {
+  --project-nav-height: 56px;
+}
+
 .project-nav {
   position: sticky;
   top: 0;
-  z-index: 9999;
+  z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  height: var(--project-nav-height);
   padding: 10px 16px;
-  background: rgba(17, 24, 39, 0.92);
+  background: rgba(17, 24, 39, 0.96);
   backdrop-filter: blur(8px);
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
   width: 100%;
-  flex-shrink: 0;          /* ← ye add karo */
-  box-sizing: border-box;  /* ← ye bhi add karo */
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* KEY FIX: your project header was also top:0 and covering this nav */
+body > header {
+  top: var(--project-nav-height) !important;
+  z-index: 9998 !important;
 }
 
 .project-nav .nav-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 110px;
+  flex: 1 1 0;          /* allow shrinking */
+  min-width: 0;         /* was 110px - caused overflow */
   padding: 8px 16px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 999px;
@@ -30,7 +44,17 @@
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* middle "All Projects" button - don't let it stretch */
+.project-nav .nav-btn:nth-child(2) {
+  flex: 0 0 auto;
+  background: #2563eb;
+  border-color: #2563eb;
 }
 
 .project-nav a.nav-btn:hover {
@@ -39,19 +63,13 @@
   transform: translateY(-1px);
 }
 
+.project-nav .nav-btn:nth-child(2):hover {
+  background: #1d4ed8;
+}
+
 .project-nav a.nav-btn:focus-visible {
   outline: 3px solid #60a5fa;
   outline-offset: 2px;
-}
-
-.project-nav .nav-home {
-  background: #2563eb;
-  border-color: #2563eb;
-}
-
-.project-nav a.nav-home:hover {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
 }
 
 .project-nav .nav-btn.disabled {
@@ -61,25 +79,20 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-nav .nav-btn {
-    transition: none;
-  }
-
-  .project-nav a.nav-btn:hover {
-    transform: none;
-  }
+  .project-nav .nav-btn { transition: none; }
+  .project-nav a.nav-btn:hover { transform: none; }
 }
 
 @media (max-width: 520px) {
+  :root { --project-nav-height: 53px; }
+
   .project-nav {
     padding: 8px;
     gap: 8px;
   }
 
   .project-nav .nav-btn {
-    min-width: 0;
-    flex: 1;
     padding: 8px 6px;
-    font-size: 13px;
+    font-size: 12px;
   }
 }

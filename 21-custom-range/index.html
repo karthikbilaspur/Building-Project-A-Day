@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Range</title>
+  <meta name="description" content="Custom range slider with gradient fill, presets, dark mode and accessibility." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎚%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../nav.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Custom Range </h1>
+    <button type="button" id="toggle-button" aria-pressed="false">Toggle Dark Mode</button>
+  </header>
+
+  <main>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <h2>Menu</h2>
+        <nav>
+          <a href="#slider-section">Slider</a>
+          <a href="#features">Features</a>
+          <a href="#share">Share</a>
+        </nav>
+
+        <button type="button" id="accordion-toggle" aria-expanded="false" aria-controls="accordion-content">
+          More Options
+        </button>
+        <div class="accordion-content hidden" id="accordion-content">
+          <p>Use ← → arrow keys, Home / End, or the preset buttons. Value is saved in localStorage.</p>
+        </div>
+
+        <button type="button" id="font-size-btn">Increase Font Size</button>
+      </aside>
+
+      <div class="content">
+        <section class="hero" id="slider-section">
+          <h2>Drag the Slider</h2>
+          <p>Gradient fill updates live. Current zone: <strong id="zone">Warm</strong></p>
+
+          <div class="controls">
+            <button type="button" id="minus" aria-label="Decrease">−</button>
+
+            <div class="range-slider-container">
+              <input type="range" id="range-slider" min="0" max="100" value="50" step="1" aria-label="Custom Range Slider" />
+              <div class="range-slider-track">
+                <div class="range-slider-fill" id="fill"></div>
+              </div>
+              <div class="range-slider-thumb" id="thumb"></div>
+              <div class="range-slider-label" id="label">50</div>
+            </div>
+
+            <button type="button" id="plus" aria-label="Increase">+</button>
+          </div>
+
+          <div class="ticks">
+            <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+          </div>
+
+          <div class="presets" role="group" aria-label="Presets">
+            <button data-value="0">0</button>
+            <button data-value="25">25</button>
+            <button data-value="50">50</button>
+            <button data-value="75">75</button>
+            <button data-value="100">100</button>
+            <button type="button" id="copy-btn">Copy Value</button>
+          </div>
+          <p id="copy-msg" aria-live="polite"></p>
+        </section>
+
+        <div class="stats">
+          <section class="stat"><h3 id="stat-value">50</h3><p>Current Value</p></section>
+          <section class="stat"><h3 id="stat-percent">50%</h3><p>Filled</p></section>
+          <section class="stat"><h3>100</h3><p>Max Value</p></section>
+        </div>
+
+        <section class="features" id="features">
+          <h2>Features</h2>
+          <ul>
+            <li>Dark mode + value saved in localStorage</li>
+            <li>Responsive, keyboard accessible, touch friendly</li>
+            <li>Gradient fill, presets, copy, accordion and font-size toggle</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="social-media" id="share">
+      <h2>Share This Project</h2>
+      <div class="social-media-container">
+        <a id="share-facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
+        <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">⬆</button>
+
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> V.Karthik. All Rights Reserved.</p>
+  </footer>
+
+  <script src="../nav.js" data-project="21-custom-range"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

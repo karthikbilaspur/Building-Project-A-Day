@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drawing App</title>
+  <meta name="description" content="Draw on canvas with brush, eraser, undo and download">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-project="25-drawing-app">
+  <header>
+    <button id="menuBtn" aria-label="Menu">☰</button>
+    <h1>🎨 Drawing App</h1>
+    <div>
+      <button id="fontBtn">A+</button>
+      <button id="themeBtn">🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar">
+      <a href="#demo">Demo</a>
+      <a href="#stats">Stats</a>
+      <a href="#how">How</a>
+      <a href="#share">Share</a>
+    </aside>
+
+    <main>
+      <section class="card" id="demo">
+        <div class="board">
+          <canvas id="canvas" aria-label="Drawing canvas"></canvas>
+
+          <div class="toolbox">
+            <button id="decrease" aria-label="Decrease brush size">-</button>
+            <span id="size" aria-label="Brush size">10</span>
+            <button id="increase" aria-label="Increase brush size">+</button>
+
+            <input type="range" id="sizeRange" min="1" max="50" value="10" aria-label="Brush size slider">
+            <input type="color" id="color" value="#000000" aria-label="Brush color">
+
+            <button id="brushBtn" class="tool active" aria-label="Brush">
+              <i class="fa-solid fa-paintbrush"></i>
+            </button>
+            <button id="eraserBtn" class="tool" aria-label="Eraser">
+              <i class="fa-solid fa-eraser"></i>
+            </button>
+            <button id="undoBtn" aria-label="Undo">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+            <button id="redoBtn" aria-label="Redo">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            <button id="clear" aria-label="Clear canvas">X</button>
+            <button id="save" aria-label="Download drawing">Save</button>
+          </div>
+        </div>
+
+        <div class="row" id="swatches"></div>
+        <p class="muted">Shortcuts: <b>B</b> brush · <b>E</b> eraser · <b>[ ]</b> size · <b>Ctrl+Z</b> undo</p>
+      </section>
+
+      <section class="stats" id="stats">
+        <div><b id="sStrokes">0</b><span>Strokes</span></div>
+        <div><b id="sSize">10</b><span>Brush size</span></div>
+        <div><b id="sTool">Brush</b><span>Tool</span></div>
+      </section>
+
+      <section class="card" id="how">
+        <button class="acc" aria-expanded="false">How it works ▾</button>
+        <div class="panel" hidden>
+          Pointer Events handle mouse, touch, and pen in one code path.
+          Coordinates are scaled by the canvas bounding rect, so drawing
+          stays accurate when the canvas shrinks on mobile. The canvas is
+          scaled by <code>devicePixelRatio</code> for crisp lines, strokes
+          are stored as point lists for undo/redo, and the drawing is
+          restored from localStorage on reload.
+        </div>
+      </section>
+
+      <section class="card" id="share">
+        <h2>Share</h2>
+        <div class="row" id="shareRow"></div>
+      </section>
+
+      <footer>© <span id="year"></span> KarthikCoding</footer>
+    </main>
+  </div>
+
+  <button id="topBtn">↑</button>
+  <div id="toast"></div>
+
+  <script src="../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

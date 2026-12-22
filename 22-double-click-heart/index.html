@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Double Click Heart</title>
+  <meta name="description" content="Double click or double tap to like">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-project="22-double-click-heart">
+  <header>
+    <button id="menuBtn" aria-label="Menu">☰</button>
+    <h1>❤ Double Click Heart</h1>
+    <div>
+      <button id="fontBtn">A+</button>
+      <button id="themeBtn">🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar">
+      <a href="#demo">Demo</a>
+      <a href="#stats">Stats</a>
+      <a href="#how">How it works</a>
+      <a href="#share">Share</a>
+    </aside>
+
+    <main>
+      <section class="card" id="demo">
+        <h2>
+          Double click / double tap the image to
+          <i class="fa-solid fa-heart red"></i> it
+        </h2>
+        <p>You liked it <b id="times">0</b> times</p>
+
+        <article class="post">
+          <div class="phead">
+            <img src="https://i.pravatar.cc/80?img=68" alt="Profile">
+            <b>ExploreNature</b>
+            <span>• Original audio</span>
+          </div>
+
+          <div
+            class="loveMe"
+            id="loveMe"
+            tabindex="0"
+            role="button"
+            aria-label="Double click to like"
+          >
+            <img
+              id="postImg"
+              draggable="false"
+              src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=900&q=80"
+              alt="Mountain sunset"
+            >
+            <i class="fa-solid fa-heart liked-feedback" id="feedback"></i>
+          </div>
+
+          <div class="actions">
+            <button id="likeBtn" aria-pressed="false" aria-label="Like">
+              <i class="fa-regular fa-heart" id="actionHeart"></i>
+            </button>
+            <button id="commentBtn" aria-label="Comment">
+              <i class="fa-regular fa-comment"></i>
+            </button>
+            <button id="shareBtn" aria-label="Share">
+              <i class="fa-regular fa-share-from-square"></i>
+            </button>
+            <button
+              id="saveBtn"
+              aria-pressed="false"
+              aria-label="Save"
+              style="margin-left: auto"
+            >
+              <i class="fa-regular fa-bookmark" id="saveIcon"></i>
+            </button>
+          </div>
+
+          <p><b id="likeCount">1,248 likes</b></p>
+          <p>
+            <b>ExploreNature</b>
+            Soaking in this breathtaking sunset ✨ #Nature #Sunset #Mountains
+          </p>
+          <p class="muted" id="commentText">View all 86 comments</p>
+        </article>
+
+        <div class="row">
+          <button data-img="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=900&q=80">
+            🏔 Mountain
+          </button>
+          <button data-img="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80">
+            🏖 Beach
+          </button>
+          <button data-img="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80">
+            🌲 Forest
+          </button>
+          <button id="resetBtn">Reset</button>
+        </div>
+      </section>
+
+      <section class="stats" id="stats">
+        <div><b id="sTimes">0</b><span>Double clicks</span></div>
+        <div><b id="sLiked">No</b><span>Liked</span></div>
+        <div><b id="sLikes">1248</b><span>Total likes</span></div>
+      </section>
+
+      <section class="card" id="how">
+        <button class="acc" aria-expanded="false">How it works ▾</button>
+        <div class="panel" hidden>
+          Manual double-tap detection (300ms) works on mobile where dblclick
+          fails. Position uses the container rect, not e.target. Action heart
+          toggles like/unlike; double-click only likes, like 【entity-Instagram¦canonical_name=Instagram】.
+        </div>
+      </section>
+
+      <section class="card" id="share">
+        <h2>Share</h2>
+        <div class="row" id="shareRow"></div>
+      </section>
+
+      <footer>© <span id="year"></span> Double Click Heart</footer>
+    </main>
+  </div>
+
+  <button id="topBtn">↑</button>
+  <div id="toast"></div>
+
+  <!-- FIXED: added data-project -->
+  <script src="../nav.js" data-project="22-double-click-heart"></script>
+  <script src="script.js"></script>
+</body>
+</html>
