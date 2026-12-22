@@ -5,11 +5,19 @@ const empties = $$(".empty");
 const colors = ["#4682b4", "#FF69B4", "#33CC33", "#6666CC", "#CC6633", "#0ea5e9"];
 
 let moves = +localStorage.dndMoves || 0;
-let zone = +localStorage.dndZone || 0;
-let visited = new Set(JSON.parse(localStorage.dndVisited || "[0]"));
-let seed = Math.floor(Math.random() * 1000);
+let zone = Math.min(empties.length - 1, Math.max(0, +localStorage.dndZone || 0));
 
-// Create the draggable fill inside its saved zone
+let visited;
+try {
+  visited = new Set(JSON.parse(localStorage.dndVisited || "[0]"));
+} catch {
+  visited = new Set([0]);
+}
+visited.add(zone);
+
+let seed = Math.floor(Math.random() * 1000);
+let toastTimer;
+
 const fill = document.createElement("div");
 fill.className = "fill";
 fill.draggable = true;
@@ -22,14 +30,14 @@ function toast(message) {
   const t = $("#toast");
   t.textContent = message;
   t.style.opacity = 1;
-  setTimeout(() => (t.style.opacity = 0), 1800);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (t.style.opacity = 0), 1800);
 }
 
 function render() {
   $("#sMoves").textContent = moves;
   $("#sZone").textContent = zone + 1 + " / " + empties.length;
   $("#sBest").textContent = visited.size + " / " + empties.length;
-
   empties.forEach((e, i) => e.classList.toggle("active", i === zone));
 
   localStorage.dndMoves = moves;
@@ -41,10 +49,14 @@ function moveTo(index) {
   index = (index + empties.length) % empties.length;
   if (index === zone) return;
 
+  const hadFocus = document.activeElement === fill;
+
   zone = index;
   visited.add(zone);
   moves++;
   empties[zone].append(fill);
+
+  if (hadFocus) fill.focus();
   render();
 
   if (visited.size === empties.length) toast("🎉 All 5 zones visited!");
@@ -69,7 +81,9 @@ empties.forEach((empty, i) => {
     empty.classList.add("hovered");
   });
 
-  empty.addEventListener("dragleave", () => empty.classList.remove("hovered"));
+  empty.addEventListener("dragleave", (e) => {
+    if (!empty.contains(e.relatedTarget)) empty.classList.remove("hovered");
+  });
 
   empty.addEventListener("drop", () => {
     empty.classList.remove("hovered");
@@ -80,12 +94,28 @@ empties.forEach((empty, i) => {
 /* ---------- Touch / pen: Pointer Events ---------- */
 let clone = null;
 
+function endPointer(e, shouldDrop) {
+  if (!clone) return;
+
+  const target = shouldDrop
+    ? document.elementFromPoint(e.clientX, e.clientY)?.closest(".empty")
+    : null;
+
+  clone.remove();
+  clone = null;
+  fill.classList.remove("invisible");
+  empties.forEach((el) => el.classList.remove("hovered"));
+
+  if (target) moveTo(empties.indexOf(target));
+}
+
 fill.addEventListener("pointerdown", (e) => {
-  if (e.pointerType === "mouse") return; // mouse uses native drag
+  if (e.pointerType === "mouse") return;
 
   const rect = fill.getBoundingClientRect();
   clone = fill.cloneNode();
   clone.classList.add("clone");
+  clone.classList.remove("invisible", "hold");
   clone.style.width = rect.width + "px";
   clone.style.height = rect.height + "px";
   clone.style.left = rect.left + "px";
@@ -103,22 +133,13 @@ addEventListener("pointermove", (e) => {
   empties.forEach((el) => el.classList.toggle("hovered", el === target));
 });
 
-addEventListener("pointerup", (e) => {
-  if (!clone) return;
-
-  const target = document.elementFromPoint(e.clientX, e.clientY)?.closest(".empty");
-  clone.remove();
-  clone = null;
-  fill.classList.remove("invisible");
-  empties.forEach((el) => el.classList.remove("hovered"));
-
-  if (target) moveTo(empties.indexOf(target));
-});
+addEventListener("pointerup", (e) => endPointer(e, true));
+addEventListener("pointercancel", (e) => endPointer(e, false));
 
 /* ---------- Keyboard ---------- */
 fill.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight") moveTo(zone + 1);
-  if (e.key === "ArrowLeft") moveTo(zone - 1);
+  if (e.key === "ArrowRight") { e.preventDefault(); moveTo(zone + 1); }
+  if (e.key === "ArrowLeft")  { e.preventDefault(); moveTo(zone - 1); }
 });
 
 /* ---------- Buttons ---------- */
@@ -143,7 +164,7 @@ $("#colorBtn").onclick = () => {
   toast("Color changed");
 };
 
-/* ---------- Theme / layout (same as previous projects) ---------- */
+/* ---------- Theme / layout ---------- */
 let dark = localStorage.theme === "dark";
 document.body.classList.toggle("dark", dark);
 $("#themeBtn").textContent = dark ? "☀" : "🌙";
@@ -177,18 +198,13 @@ $("#shareRow").innerHTML = [
   ["LinkedIn", "https://linkedin.com/sharing/share-offsite/?url=" + url],
   ["WhatsApp", "https://wa.me/?text=" + title + "%20" + url],
 ]
-  .map(
-    ([name, href]) =>
-      `<a href="${href}" target="_blank" rel="noopener"><button>${name}</button></a>`
-  )
+  .map(([name, href]) => `<a href="${href}" target="_blank" rel="noopener">${name}</a>`)
   .join("");
 
-// Back to top
-onscroll = () => {
+addEventListener("scroll", () => {
   $("#topBtn").style.display = scrollY > 300 ? "block" : "none";
-};
+});
 
 $("#topBtn").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
-
 $("#year").textContent = new Date().getFullYear();
 render();

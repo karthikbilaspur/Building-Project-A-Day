@@ -1,249 +1,215 @@
-const keyContainer = document.getElementById('key-container');
-const clearKeysButton = document.getElementById('clear-keys-button');
-const copyKeysButton = document.getElementById('copy-keys-button');
-const filterInput = document.getElementById('filter-input');
-const sortNameButton = document.getElementById('sort-name-button');
-const sortCodeButton = document.getElementById('sort-code-button');
-const sortKeyCodeButton = document.getElementById('sort-key-code-button');
-const keyStatistics = document.getElementById('key-statistics');
+// Event KeyCodes - upgraded
+const keyContainer = document.getElementById("key-container");
+const filterInput = document.getElementById("filter-input");
+const keyStatistics = document.getElementById("key-statistics");
 
-let allKeys = []; // Store all key data for sorting, filtering, and stats
-let lastKeyPressedTimestamp = 0;
-const THROTTLE_DELAY = 50; // milliseconds to prevent rapid duplicate key events
-
-let sortState = {
-    name: 'none', // 'none', 'asc', 'desc'
-    code: 'none',
-    keyCode: 'none'
+const sortButtons = {
+  key: document.getElementById("sort-name-button"),
+  code: document.getElementById("sort-code-button"),
+  keyCode: document.getElementById("sort-key-code-button")
 };
+const sortLabels = { key: "Name", code: "Code", keyCode: "Key Code" };
 
-// Function to update sort button texts and state
-function updateSortButtonText(button, key) {
-    let newText;
-    switch (sortState[key]) {
-        case 'none':
-            newText = `Sort by ${key.replace('keyCode', 'Key Code')} (Asc)`;
-            break;
-        case 'asc':
-            newText = `Sort by ${key.replace('keyCode', 'Key Code')} (Desc)`;
-            break;
-        case 'desc':
-            newText = `Sort by ${key.replace('keyCode', 'Key Code')} (Default)`;
-            break;
-    }
-    button.textContent = newText;
+let allKeys = [];
+let nextId = 1;
+let activeSort = { field: null, order: "none" }; // none -> asc -> desc -> none
+
+/* Theme: saved + system preference, dark by default like the original */
+const savedTheme = localStorage.getItem("event-keycodes-theme");
+if (savedTheme === "dark" || (!savedTheme && matchMedia("(prefers-color-scheme: dark)").matches)) {
+  document.body.classList.add("dark-theme");
+}
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const isDark = document.body.classList.toggle("dark-theme");
+  localStorage.setItem("event-keycodes-theme", isDark ? "dark" : "light");
+});
+
+let toastTimer;
+function toast(message) {
+  const element = document.getElementById("toast");
+  element.textContent = message;
+  element.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => element.classList.remove("show"), 2200);
 }
 
-function createKeyElement(eventData) {
-    const keyElement = document.createElement('div');
-    keyElement.classList.add('key');
-    keyElement.setAttribute('data-key-name', eventData.key);
-    keyElement.setAttribute('data-key-code', eventData.code);
-    keyElement.setAttribute('data-key-keycode-value', eventData.keyCode);
+function locationName(location) {
+  return ["Standard", "Left", "Right", "Numpad"][location] || "Standard";
+}
 
-    const keyNameElement = document.createElement('div');
-    keyNameElement.classList.add('key-name');
-    keyNameElement.textContent = eventData.key === ' '? 'Space' : eventData.key;
-    keyNameElement.innerHTML = `Key: <span>${keyNameElement.textContent}</span>`;
+function modifiers(event) {
+  const list = [];
+  if (event.ctrlKey) list.push("Ctrl");
+  if (event.altKey) list.push("Alt");
+  if (event.shiftKey) list.push("Shift");
+  if (event.metaKey) list.push("Meta");
+  return list.join(" + ");
+}
 
-    const keyCodeElement = document.createElement('div');
-    keyCodeElement.classList.add('key-code');
-    keyCodeElement.textContent = eventData.code;
-    keyCodeElement.innerHTML = `Code: <span>${keyCodeElement.textContent}</span>`;
+function createKeyElement(data) {
+  const card = document.createElement("article");
+  card.className = "key";
 
-    const keyValueElement = document.createElement('div');
-    keyValueElement.classList.add('key-value'); // Added class for consistency
-    keyValueElement.textContent = eventData.keyCode;
-    keyValueElement.innerHTML = `Key Code: <span>${keyValueElement.textContent}</span>`;
+  const remove = document.createElement("button");
+  remove.className = "remove";
+  remove.type = "button";
+  remove.textContent = "×";
+  remove.setAttribute("aria-label", "Remove " + data.key);
+  remove.addEventListener("click", () => {
+    allKeys = allKeys.filter((item) => item.id !== data.id);
+    render();
+  });
 
-    keyElement.appendChild(keyNameElement);
-    keyElement.appendChild(keyCodeElement);
-    keyElement.appendChild(keyValueElement);
+  card.append(remove);
+  [
+    ["key-name", "Key", data.key],
+    ["key-code", "Code", data.code],
+    ["key-value", "Key Code", String(data.keyCode)]
+  ].forEach(([className, label, value]) => {
+    const row = document.createElement("div");
+    row.className = className;
+    row.append(label + ":");
+    const span = document.createElement("span");
+    span.textContent = value;
+    row.append(span);
+    card.append(row);
+  });
 
-    keyElement.addEventListener('click', (e) => {
-        if (e.target.tagName!== 'SPAN') { // Prevent removing if clicking on the span content for copy
-            removeKey(eventData.id);
-        }
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent = data.location + (data.modifiers ? " · " + data.modifiers : "");
+  card.append(meta);
+  return card;
+}
+
+function visibleKeys() {
+  const query = filterInput.value.trim().toLowerCase();
+  let list = query
+    ? allKeys.filter((item) =>
+        item.key.toLowerCase().includes(query) ||
+        item.code.toLowerCase().includes(query) ||
+        String(item.keyCode).includes(query))
+    : [...allKeys];
+
+  if (activeSort.field && activeSort.order !== "none") {
+    const direction = activeSort.order === "asc" ? 1 : -1;
+    list.sort((a, b) => {
+      if (activeSort.field === "keyCode") return (a.keyCode - b.keyCode) * direction;
+      return a[activeSort.field].toLowerCase()
+        .localeCompare(b[activeSort.field].toLowerCase()) * direction;
     });
-
-    return keyElement;
+  }
+  return list;
 }
 
-function renderKeys(keysToRender = allKeys) {
-    keyContainer.innerHTML = ''; // Clear current display
-    if (keysToRender.length === 0) {
-        keyContainer.innerHTML = '<div class="initial-message">Press any key to see its key code information!</div>';
+function render() {
+  const list = visibleKeys();
+  keyContainer.replaceChildren();
+
+  if (list.length === 0) {
+    const message = document.createElement("div");
+    message.className = "initial-message";
+    message.textContent = allKeys.length
+      ? "No keys match your filter."
+      : "Press any key to see its key code information!";
+    keyContainer.append(message);
+  } else {
+    list.forEach((data) => keyContainer.append(createKeyElement(data)));
+  }
+  updateStatistics(list.length);
+}
+
+function updateStatistics(shownCount) {
+  if (allKeys.length === 0) {
+    keyStatistics.textContent = "No keys pressed yet.";
+    return;
+  }
+  const unique = new Set(allKeys.map((item) => item.code)).size;
+  const counts = {};
+  allKeys.forEach((item) => {
+    counts[item.key] = (counts[item.key] || 0) + 1;
+  });
+  const [mostFrequent, maxCount] = Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])[0];
+
+  keyStatistics.textContent =
+    "Total: " + allKeys.length +
+    " | Showing: " + shownCount +
+    " | Unique codes: " + unique +
+    " | Most frequent: " + mostFrequent + " (" + maxCount + "x)";
+}
+
+function updateSortButtons() {
+  Object.entries(sortButtons).forEach(([field, button]) => {
+    const arrow = activeSort.field === field
+      ? (activeSort.order === "asc" ? " ↑" : activeSort.order === "desc" ? " ↓" : "")
+      : "";
+    button.textContent = "Sort by " + sortLabels[field] + arrow;
+  });
+}
+
+Object.entries(sortButtons).forEach(([field, button]) => {
+  button.addEventListener("click", () => {
+    if (activeSort.field !== field) {
+      activeSort = { field, order: "asc" };
+    } else if (activeSort.order === "asc") {
+      activeSort.order = "desc";
     } else {
-        keysToRender.forEach(eventData => {
-            keyContainer.appendChild(createKeyElement(eventData));
-        });
+      activeSort = { field: null, order: "none" };
     }
-    updateStatistics();
-}
+    updateSortButtons();
+    render();
+  });
+});
 
-function handleKeydown(event) {
-    // Throttle repeated keydown events for the same key to avoid duplicates when holding a key
-    if (event.timeStamp - lastKeyPressedTimestamp < THROTTLE_DELAY && allKeys.some(k => k.key === event.key && k.code === event.code)) {
-        return;
-    }
-    lastKeyPressedTimestamp = event.timeStamp;
+window.addEventListener("keydown", (event) => {
+  // Typing in the filter must not record keys (old bug)
+  if (event.target === filterInput) return;
+  // Holding a key down fires repeat events; ignore them (replaces 50ms throttle)
+  if (event.repeat) return;
+  // Stop Space / arrows / Tab scrolling or moving focus while testing keys.
+  // Browser shortcuts like Ctrl+R, Ctrl+T are left alone.
+  if (!event.ctrlKey && !event.metaKey &&
+      [" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Tab"].includes(event.key)) {
+    event.preventDefault();
+  }
 
-    const newKeyData = {
-        id: Date.now() + Math.random(), // Unique ID for removal
-        key: event.key === ' '? 'Space' : event.key,
-        code: event.code,
-        keyCode: event.keyCode || event.which // event.which for older browsers
-    };
+  allKeys.unshift({
+    id: nextId++,
+    key: event.key === " " ? "Space" : event.key,
+    code: event.code || "(no code)",
+    keyCode: event.keyCode || event.which || 0,
+    location: locationName(event.location),
+    modifiers: modifiers(event)
+  });
+  render();
+});
 
-    allKeys.unshift(newKeyData); // Add to the beginning for "newest first" default
-    filterAndRenderKeys();
-}
+filterInput.addEventListener("input", render);
 
-function removeKey(idToRemove) {
-    allKeys = allKeys.filter(key => key.id!== idToRemove);
-    filterAndRenderKeys();
-}
+document.getElementById("clear-keys-button").addEventListener("click", () => {
+  allKeys = [];
+  render();
+  toast("Cleared");
+});
 
-function clearKeys() {
-    allKeys = [];
-    renderKeys();
-}
+document.getElementById("copy-keys-button").addEventListener("click", async () => {
+  const list = visibleKeys();
+  if (list.length === 0) {
+    toast("Nothing to copy");
+    return;
+  }
+  const text = list.map((item) =>
+    "Key: " + item.key + "\nCode: " + item.code + "\nKey Code: " + item.keyCode
+  ).join("\n\n");
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("Copied " + list.length + " key(s)");
+  } catch {
+    toast("Copy failed - clipboard needs HTTPS or localhost");
+  }
+});
 
-function copyKeys() {
-    const keysText = allKeys.map(key => {
-        return `Key: ${key.key}\nCode: ${key.code}\nKey Code: ${key.keyCode}`;
-    }).join('\n\n');
-
-    navigator.clipboard.writeText(keysText).then(() => {
-        alert('All key data copied to clipboard!');
-    }).catch(error => {
-        console.error('Error copying keys:', error);
-        alert('Failed to copy keys. Please try again.');
-    });
-}
-
-function filterAndRenderKeys() {
-    const filterText = filterInput.value.toLowerCase().trim();
-    let filteredKeys = allKeys;
-
-    if (filterText) {
-        filteredKeys = allKeys.filter(key =>
-            key.key.toLowerCase().includes(filterText) ||
-            key.code.toLowerCase().includes(filterText) ||
-            String(key.keyCode).includes(filterText)
-        );
-    }
-    
-    // Re-apply sorting to filtered keys if a sort order is active
-    let currentSortKey = Object.keys(sortState).find(key => sortState[key]!== 'none');
-    if (currentSortKey) {
-        performSort(filteredKeys, currentSortKey, sortState[currentSortKey]);
-    } else {
-        renderKeys(filteredKeys); // Render with only filtering
-    }
-}
-
-function performSort(keysArray, sortBy, order) {
-    keysArray.sort((a, b) => {
-        let valA, valB;
-
-        // Special handling for keyCode as it's numeric
-        if (sortBy === 'keyCode') {
-            valA = a[sortBy];
-            valB = b[sortBy];
-            if (order === 'asc') return valA - valB;
-            if (order === 'desc') return valB - valA;
-        } else {
-            valA = a[sortBy].toLowerCase();
-            valB = b[sortBy].toLowerCase();
-            if (order === 'asc') return valA.localeCompare(valB);
-            if (order === 'desc') return valB.localeCompare(valA);
-        }
-        return 0; // Should not happen if 'none' is handled
-    });
-    renderKeys(keysArray);
-}
-
-function handleSortClick(sortBy) {
-    // Reset other sort states
-    for (const key in sortState) {
-        if (key!== sortBy) {
-            sortState[key] = 'none';
-        }
-    }
-
-    // Cycle through 'none', 'asc', 'desc'
-    switch (sortState[sortBy]) {
-        case 'none':
-            sortState[sortBy] = 'asc';
-            break;
-        case 'asc':
-            sortState[sortBy] = 'desc';
-            break;
-        case 'desc':
-            sortState[sortBy] = 'none'; // Back to default (newest first)
-            break;
-    }
-
-    // Update all button texts
-    updateSortButtonText(sortNameButton, 'name');
-    updateSortButtonText(sortCodeButton, 'code');
-    updateSortButtonText(sortKeyCodeButton, 'keyCode');
-
-    if (sortState[sortBy] === 'none') {
-        filterAndRenderKeys(); // Re-render in default (newest first) order
-    } else {
-        const keysToSort = [...allKeys]; // Create a copy to sort
-        performSort(keysToSort, sortBy, sortState[sortBy]);
-    }
-}
-
-function updateStatistics() {
-    if (allKeys.length === 0) {
-        keyStatistics.textContent = 'No keys pressed yet.';
-        return;
-    }
-
-    const totalKeys = allKeys.length;
-
-    const uniqueKeys = new Set(allKeys.map(k => `${k.key}-${k.code}-${k.keyCode}`));
-    const totalUniqueKeys = uniqueKeys.size;
-
-    const keyCounts = {};
-    allKeys.forEach(k => {
-        const keyIdentifier = `${k.key}`; // Simpler identifier for frequency
-        keyCounts[keyIdentifier] = (keyCounts[keyIdentifier] || 0) + 1;
-    });
-
-    let mostFrequentKey = 'N/A';
-    let maxCount = 0;
-    for (const key in keyCounts) {
-        if (keyCounts[key] > maxCount) {
-            maxCount = keyCounts[key];
-            mostFrequentKey = key;
-        }
-    }
-
-    keyStatistics.innerHTML = `
-        Total Keys Pressed: <strong>${totalKeys}</strong> |
-        Unique Key Combinations: <strong>${totalUniqueKeys}</strong> |
-        Most Frequent Key: <strong>${mostFrequentKey}</strong> (${maxCount} times)
-    `;
-}
-
-// Event Listeners
-window.addEventListener('keydown', handleKeydown);
-clearKeysButton.addEventListener('click', clearKeys);
-copyKeysButton.addEventListener('click', copyKeys);
-filterInput.addEventListener('input', filterAndRenderKeys);
-sortNameButton.addEventListener('click', () => handleSortClick('key'));
-sortCodeButton.addEventListener('click', () => handleSortClick('code'));
-sortKeyCodeButton.addEventListener('click', () => handleSortClick('keyCode'));
-
-// Initialize sort button texts
-updateSortButtonText(sortNameButton, 'key');
-updateSortButtonText(sortCodeButton, 'code');
-updateSortButtonText(sortKeyCodeButton, 'keyCode');
-
-// Initial render for statistics
-updateStatistics();
+document.getElementById("year").textContent = new Date().getFullYear();
+updateSortButtons();
+render();

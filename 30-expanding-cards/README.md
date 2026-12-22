@@ -1,83 +1,68 @@
-# Dynamic Expanding Cards with Filter and View Modes
+# 30 - Expanding Cards
 
-This project showcases a responsive web component featuring dynamic expanding cards with filtering, search, and switchable grid/list view modes. Built purely with HTML, CSS, and vanilla JavaScript, it's designed to be lightweight, interactive, and accessible without relying on external frameworks or libraries.
+Dynamic expanding cards (Nature / City) with category filter, live search,
+grid/list view, saved theme/view/category, and direct card links.
+Vanilla HTML, CSS, JavaScript. No external images or fonts.
 
- ✨ Features
+## Structure
 
-   Dynamic Card Generation: Cards are generated from a JavaScript data structure.
-   Category Filtering: Filter cards by predefined categories ("Nature", "City").
-   Text Search: Live search functionality to filter cards by keywords in their title, excerpt, or details.
-   Grid and List View Modes: Toggle between a visually rich grid layout and a compact list layout.
-   Expanding Card Details: Click or press Enter/Space on a card to reveal more detailed information, with smooth transitions.
-   Responsive Design: Adapts seamlessly to various screen sizes, from mobile to desktop.
-   Accessibility (A11y) Focused:
-       Keyboard navigability for all interactive elements.
-       ARIA attributes for improved screen reader experience.
-       Live region announcements for search results.
-       Focus management after card expansion/closure.
-   URL Integration:
-       Preselect a category using a URL parameter (e.g., `index.html?category=nature`).
-       Directly link to and automatically expand a specific card using a URL hash (e.g., `index.htmlnature1`).
+```text
+30-expanding-cards/
+  index.html
+  styles.css
+  script.js
+  README.md
+  project-images/
+    hero.jpg
+    nature-1.jpg  Mountain Serenity
+    nature-2.jpg  Enchanted Forest
+    nature-3.jpg  Desert Dunes
+    nature-4.jpg  Coastal Wonders
+    city-1.jpg    Urban Pulse
+    city-2.jpg    Old Town Charm
+    city-3.jpg    Metropolitan Horizon
+    city-4.jpg    Market Bustle
+  output-images/   (empty - for your screenshots/output)
+```
 
- 🚀 How to Run
+Images were fetched from the web and saved locally as JPG (800x600),
+so the project works offline and alt text matches the actual image.
+Check the original sources before using them commercially.
 
-1. Save the files:
-       `index.html` (HTML structure)
-       `style.css` (CSS styling)
-       `script.js` (JavaScript functionality)
-    ...into the same folder on your computer.
-2. Open `index.html`: Simply drag and drop the `index.html` file into your web browser, or rightclick and choose "Open with..." your preferred browser.
+Image source pages:
 
-That's it! The page will load, and you can start interacting with the cards.
+- nature-1 / hero: [freepik medium wallpapers](https://freepik.site/medium-wallpapers/)
+- nature-2: [Kaya Platt](https://kayaplatt.com/anxiety/)
+- nature-3: [Vecteezy](https://www.vecteezy.com/free-png/sahara)
+- nature-4: [Fine Art America](https://fineartamerica.com/featured/waves-hitting-the-rocks-rick-strobaugh.html)
+- city-1: [WallpaperWeb](https://wallpaperweb.org/dark-city)
+- city-2: [My Global Viewpoint](https://www.myglobalviewpoint.com/most-beautiful-cities-in-europe/)
+- city-3: [Midelman](https://www.midelman.com/assets/midelman-hk-CrlBCJbm.jpg)
+- city-4: [Holiday Weather](https://www.holiday-weather.com/hong_kong)
 
- 🛠️ Usage
-  Filtering and Searching
-   Category Filter: Use the dropdown menu in the topright to select "All Categories", "Nature", or "City".
-   Search Input: Type into the "Search cards..." input field to instantly filter cards based on their content.
+## Project navigation
 
- View Modes
+- `<link rel="stylesheet" href="../nav.css">`
+- `<body data-project="30-expanding-cards">`
+- `<script src="../nav.js"></script>` before `script.js`
 
-   Grid View: Click the grid icon (🗩) to arrange cards in a multicolumn layout.
-   List View: Click the list icon (☰) to stack cards vertically, each taking up more horizontal space.
+Make sure `30-expanding-cards` exists in nav.js PROJECTS with that exact folder name.
 
- Interacting with Cards
+## Links
 
-   Expand Card: Click anywhere on a card (except the action button) or press `Enter` / `Space` when a card is focused to expand it and reveal more details.
-   Close Card: Click the `X` button in the topright corner of an expanded card, or press `Enter` / `Space` when the `X` button is focused. When a card closes, keyboard focus returns to the card itself.
-   Action Button: Each expanded card has an "Action Button" (e.g., "Learn More", "Explore Trails"). Clicking this button will trigger a simple JavaScript `alert()` in this demo.
+- Category: `index.html?category=nature` or `?category=city`
+- Specific card: `index.html#card=nature-1` (opens expanded, sets its category)
+- Sections still work normally: `#home`, `#features-section`, etc.
 
- Direct Linking
+## Upgrades over the original
 
-   You can share direct links to the page with a specific category preselected:
-       `yourfolder/index.html?category=nature`
-       `yourfolder/index.html?category=city`
-   You can also link directly to an expanded card:
-       `yourfolder/index.htmlnature1` (This will load the page, filter to the "nature" category, and expand the "Mountain Serenity" card).
-
- 📂 Project Structure
-. ├── index.html ├── style.css └── script.js
-
- 🎨 Customization
-
- Adding/Editing Card Data
-
-Edit the `cardData` object within `script.js`. Each card entry has:
-   `id`: Unique identifier (used for direct linking via URL hash).
-   `imageSrc`: URL for the card's image (currently using `picsum.photos`).
-   `imageAlt`: Alt text for the image.
-   `title`: Main title of the card.
-   `excerpt`: Short description visible in collapsed state.
-   `details`: Longer description visible when expanded.
-   `features`: An array of bullet points for the expanded details.
-   `buttonText`: Text for the action button.
-   `category`: The category the card belongs to (e.g., `'nature'`, `'city'`).
-
- Styling
-
-Modify `style.css` to change colors, fonts, spacing, and the layout of cards in both grid and list views. CSS variables are used for easy theme adjustments.
-
- JavaScript Logic
-
-The `script.js` file contains all the logic for rendering, filtering, searching, and managing card interactions. Feel free to extend or modify it for more complex behaviors.
-
-This project serves as a solid foundation for building dynamic content displays on a single page using only native web technologies.
+- style.css renamed to styles.css; broken @import-after-:root removed
+- Picsum random images replaced with local project-images/ that match titles
+- Placeholder SEO (yourwebsite.com, @YourTwitterHandle) removed
+- Card hash no longer clashes with section hashes; no history.replaceState(' ')
+- One delegated click listener; title is a real button with aria-expanded;
+  collapsed details are not in the DOM, so no focusable aria-hidden content
+- No focus stealing / scrollIntoView on every toggle; no alert() (toast instead)
+- Contact form handled without page reload; Reset button added
+- Theme, view mode and category saved in localStorage; search debounced
+- Active sidebar link highlighting; result count; lazy-loaded images

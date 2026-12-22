@@ -1,24 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="styles.css" />
-    <title>Event KeyCodes</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event KeyCodes</title>
+  <meta name="description" content="Press any key to see its key, code, keyCode, location and modifiers">
+  <link rel="stylesheet" href="../nav.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    <div class="controls">
-        <input id="filter-input" type="text" placeholder="Filter keys (by name, code, or key code)">
-        <button id="sort-name-button">Sort by Name</button>
-        <button id="sort-code-button">Sort by Code</button>
-        <button id="sort-key-code-button">Sort by Key Code</button>
-        <button id="clear-keys-button">Clear Keys</button>
-        <button id="copy-keys-button">Copy Keys</button>
-    </div>
-    <div id="key-statistics" class="key-statistics" role="status" aria-live="polite"></div>
-    <div id="key-container" class="key-container" role="log" aria-live="polite">
-        <div class="initial-message">Press any key to see its key code information!</div>
-    </div>
-    <script src="script.js"></script>
+<body data-project="29-event-keycodes">
+  <header>
+    <h1>⌨️ Event KeyCodes</h1>
+    <p>Press any key. Click a card's × to remove it.</p>
+    <button id="themeBtn" type="button">🌙 Theme</button>
+  </header>
+
+  <div class="controls">
+    <input id="filter-input" type="search" placeholder="Filter keys (by name, code, or key code)" aria-label="Filter keys">
+    <button id="sort-name-button" type="button">Sort by Name</button>
+    <button id="sort-code-button" type="button">Sort by Code</button>
+    <button id="sort-key-code-button" type="button">Sort by Key Code</button>
+    <button id="clear-keys-button" type="button">Clear Keys</button>
+    <button id="copy-keys-button" type="button">Copy Keys</button>
+  </div>
+
+  <div id="key-statistics" class="key-statistics" role="status" aria-live="polite"></div>
+
+  <main id="key-container" class="key-container" aria-live="polite">
+    <div class="initial-message">Press any key to see its key code information!</div>
+  </main>
+
+  <footer>© <span id="year"></span> KarthikCoding</footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../nav.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

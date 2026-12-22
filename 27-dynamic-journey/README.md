@@ -1,3 +1,62 @@
-# Dynamic Journey
+# 🗺️ Dynamic Journey: The Explorer's Quest
 
-The Explorer's Quest" is an engaging and interactive web-based game combining classic arcade mechanics with modern web development features. Players guide an explorer through a vibrant, dynamically changing environment, collecting gems, dodging obstacles and enemies, and strategically using power-ups. Built with HTML, CSS, and JavaScript, the game showcases responsive design, seamless preloading, dynamic background transitions, sprite animations, an intuitive UI, and integrated sound effects, all wrapped in a polished, state-managed experience.
+Project **27** from my 100 Days 100 Websites challenge.
+
+A small arcade game. Move the explorer, collect gems,
+dodge rocks and the chasing slime, and use power-ups
+to stay alive as long as you can.
+
+## How to Play
+
+| Action | Control |
+
+|---|---|
+| Move | Arrow keys, WASD, or on-screen touch buttons |
+| Activate power-up | `P` key or the Activate Power-up button |
+| Pause / resume | `Esc` key or the Pause button |
+
+| Item | Effect |
+
+|---|---|
+| 💎 Gem | +10 score |
+| 🔵 Power-up orb | +1 power-up in inventory |
+| ⚡ Active power-up | Invincible for 10 seconds |
+| 🪨 Rock | -5 health |
+| 🟣 Slime | -10 health, chases you |
+
+Game ends when health reaches 0.
+
+## Features
+
+- Start, pause, and game over overlay
+- Slime enemy that chases the explorer every frame
+- Random placement that avoids overlapping other items
+- 6 switchable environment gradients
+- Health bar that changes color: green, orange, red
+- Score, gems, and high score stats cards
+- High score saved in `localStorage`
+- Sound effects generated with WebAudio, no audio files
+- Sound on/off toggle
+- Dark mode and larger font toggle
+- Touch controls for mobile
+- Share links for Facebook, X, LinkedIn, and WhatsApp
+- Previous / Next project navigation via shared `nav.js` and `nav.css`
+- Responsive layout with collapsible sidebar on mobile
+
+## How It Works
+
+Positions are kept in JavaScript variables as percentages
+and written to the DOM each frame. They are never read back
+from `style`, so a missing value can never become `NaN`.
+
+The game loop uses `requestAnimationFrame` with delta time,
+so movement speed stays consistent on 60Hz and 120Hz screens.
+
+Collision is distance based:
+
+```js
+function distance(a, b) {
+  const dx = a.x - b.x;
+  const dy = (a.y - b.y) * 1.6;
+  return Math.hypot(dx, dy);
+}
