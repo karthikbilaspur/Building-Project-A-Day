@@ -1,165 +1,158 @@
-// Get all gallery images
-const galleryImages = document.querySelectorAll('.gallery-item img');
-const body = document.body; // Reference to the body for overflow control
+(() => {
+  "use strict";
 
-let currentImageIndex = -1; // To keep track of the currently viewed image
-let overlay = null; // Reference to the overlay element
+  const grid = document.getElementById("galleryGrid");
+  const cards = [...grid.querySelectorAll(".gallery-card")];
+  const filters = [...document.querySelectorAll(".filter-button")];
+  const searchInput = document.getElementById("gallerySearch");
+  const resultCount = document.getElementById("resultCount");
+  const emptyState = document.getElementById("emptyState");
+  const themeToggle = document.getElementById("themeToggle");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const imageLoading = document.getElementById("imageLoading");
+  const title = document.getElementById("lightboxTitle");
+  const description = document.getElementById("lightboxDescription");
+  const category = document.getElementById("lightboxCategory");
+  const counter = document.getElementById("lightboxCounter");
+  const closeButton = document.getElementById("closeLightbox");
+  const previousButton = document.getElementById("previousImage");
+  const nextButton = document.getElementById("nextImage");
 
-// --- Utility Functions ---
+  let activeFilter = "all";
+  let visibleCards = [...cards];
+  let currentIndex = 0;
+  let previousFocus = null;
+  let touchStartX = 0;
+  let closeTimer = null;
 
-function createAndAppendElement(parent, tagName, classes = [], textContent = '', attributes = {}) {
-    const element = document.createElement(tagName);
-    if (classes.length > 0) {
-        element.classList.add(...classes);
-    }
-    if (textContent) {
-        element.textContent = textContent;
-    }
-    for (const key in attributes) {
-        element.setAttribute(key, attributes[key]);
-    }
-    parent.appendChild(element);
-    return element;
-}
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-// --- Overlay Control ---
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    themeToggle.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    try { localStorage.setItem("frame-theme", theme); } catch (_) { /* Storage may be disabled. */ }
+  }
+  let savedTheme = "dark";
+  try { savedTheme = localStorage.getItem("frame-theme") || "dark"; } catch (_) {}
+  applyTheme(savedTheme);
+  themeToggle.addEventListener("click", () => {
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
 
-function closeOverlay() {
-    if (overlay) {
-        overlay.classList.remove('active'); // Trigger fade-out animation
-        // Allow time for fade-out transition before removing from DOM
-        setTimeout(() => {
-            if (overlay && overlay.parentNode) { // Check if it still exists
-                overlay.remove();
-            }
-            overlay = null; // Clear reference
-            currentImageIndex = -1; // Reset index
-            body.style.overflow = ''; // Restore body scroll
-            document.removeEventListener('keydown', handleKeyPress); // Remove key listener
-        }, 300); // Match CSS transition duration
-    }
-}
-
-function handleKeyPress(e) {
-    if (!overlay) return; // Only respond if overlay is active
-    if (e.key === 'Escape') {
-        closeOverlay();
-    } else if (e.key === 'ArrowLeft') {
-        showImage(currentImageIndex - 1);
-    } else if (e.key === 'ArrowRight') {
-        showImage(currentImageIndex + 1);
-    }
-}
-
-function showImage(index) {
-    // Ensure index wraps around for continuous navigation
-    if (index < 0) {
-        index = galleryImages.length - 1;
-    } else if (index >= galleryImages.length) {
-        index = 0;
-    }
-    currentImageIndex = index;
-
-    const imageElement = galleryImages[currentImageIndex];
-    const imageSrc = imageElement.src;
-    const imageAlt = imageElement.alt;
-    const imageTitle = imageElement.getAttribute('data-title') || ''; // Get data-title
-    const imageDescription = imageElement.getAttribute('data-description') || '';
-
-    if (!overlay) {
-        // Create full-screen overlay if it doesn't exist
-        overlay = createAndAppendElement(body, 'div', ['overlay']);
-        overlay.classList.add('active'); // Trigger fade-in animation
-        body.style.overflow = 'hidden'; // Prevent body scroll when overlay is open
-
-        // Add initial event listener to close the overlay
-        overlay.addEventListener('click', (e) => {
-            // Close if clicked on overlay background or close button
-            if (e.target === overlay || e.target.classList.contains('close-button')) {
-                closeOverlay();
-            }
-        });
-        document.addEventListener('keydown', handleKeyPress); // Add key listener for keyboard navigation
-    } else {
-        // If overlay already exists, clear its previous content
-        overlay.innerHTML = '';
-    }
-
-    // Add loading indicator
-    const loadingIndicator = createAndAppendElement(overlay, 'div', ['loading-indicator'], 'Loading...');
-
-    // Create a new image object to handle loading
-    const tempImage = new Image();
-    tempImage.src = imageSrc;
-
-    tempImage.onload = () => {
-        loadingIndicator.remove(); // Remove loading indicator once image is loaded
-
-        const fullScreenImage = createAndAppendElement(overlay, 'img', ['full-screen-image'], '', {
-            src: imageSrc,
-            alt: imageAlt
-        });
-        fullScreenImage.classList.add('loaded'); // Add 'loaded' class to trigger image animation
-
-        // Add image title (if available)
-        if (imageTitle) {
-            createAndAppendElement(overlay, 'p', ['full-screen-image-title'], imageTitle);
-        }
-
-        // Add image description
-        createAndAppendElement(overlay, 'p', ['full-screen-image-description'], imageDescription);
-
-        // Add close button
-        createAndAppendElement(overlay, 'span', ['close-button'], '×');
-
-        // Add navigation buttons
-        const prevButton = createAndAppendElement(overlay, 'span', ['nav-button', 'prev-button'], '❮');
-        prevButton.addEventListener('click', (e) => {
-            e.stopPropagation(); // Prevent overlay from closing
-            showImage(currentImageIndex - 1);
-        });
-
-        const nextButton = createAndAppendElement(overlay, 'span', ['nav-button', 'next-button'], '❯');
-        nextButton.addEventListener('click', (e) => {
-            e.stopPropagation(); // Prevent overlay from closing
-            showImage(currentImageIndex + 1);
-        });
-    };
-
-    tempImage.onerror = () => {
-        loadingIndicator.textContent = 'Failed to load image.';
-        // Optionally, add a retry button or close the overlay
-    };
-}
-
-// --- Initialize Gallery Clicks ---
-
-galleryImages.forEach((image, index) => {
-    image.addEventListener('click', () => {
-        showImage(index);
+  function filterGallery() {
+    const query = searchInput.value.trim().toLocaleLowerCase();
+    visibleCards = cards.filter(card => {
+      const matchesCategory = activeFilter === "all" || card.dataset.category === activeFilter;
+      const searchable = `${card.dataset.title} ${card.dataset.description} ${card.dataset.category}`.toLocaleLowerCase();
+      return matchesCategory && searchable.includes(query);
     });
-});
+    cards.forEach(card => { card.hidden = !visibleCards.includes(card); });
+    resultCount.textContent = `${visibleCards.length} ${visibleCards.length === 1 ? "photograph" : "photographs"}`;
+    emptyState.hidden = visibleCards.length !== 0;
+  }
 
-// --- Smooth Scrolling for Navigation Links ---
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-
-        const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
-
-        if (targetElement) {
-            // Get the header height for accurate scroll position
-            const headerHeight = document.querySelector('.main-header').offsetHeight;
-
-            // Calculate position to scroll to
-            const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
-            const offsetPosition = elementPosition - headerHeight - 20; // -20 for a little extra padding
-
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: "smooth"
-            });
-        }
+  filters.forEach(button => button.addEventListener("click", () => {
+    activeFilter = button.dataset.filter;
+    filters.forEach(filter => {
+      const selected = filter === button;
+      filter.classList.toggle("active", selected);
+      filter.setAttribute("aria-pressed", String(selected));
     });
-});
+    filterGallery();
+  }));
+  searchInput.addEventListener("input", filterGallery);
+
+  function setImage(index) {
+    if (!visibleCards.length) return;
+    currentIndex = (index + visibleCards.length) % visibleCards.length;
+    const card = visibleCards[currentIndex];
+    const imagePath = card.dataset.image;
+    const imageAlt = card.querySelector("img").alt;
+
+    lightboxImage.classList.remove("loaded");
+    imageLoading.classList.remove("done");
+    lightboxImage.alt = imageAlt;
+    title.textContent = card.dataset.title;
+    description.textContent = card.dataset.description;
+    category.textContent = card.dataset.category.replace("-", " & ");
+    counter.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(visibleCards.length).padStart(2, "0")}`;
+
+    const preload = new Image();
+    preload.onload = () => {
+      lightboxImage.src = imagePath;
+      lightboxImage.classList.add("loaded");
+      imageLoading.classList.add("done");
+    };
+    preload.onerror = () => {
+      imageLoading.classList.add("done");
+      description.textContent = "Sorry, this photograph could not be loaded.";
+    };
+    preload.src = imagePath;
+  }
+
+  function openLightbox(card) {
+    const index = visibleCards.indexOf(card);
+    if (index < 0) return;
+    if (closeTimer) window.clearTimeout(closeTimer);
+    previousFocus = document.activeElement;
+    lightbox.hidden = false;
+    document.body.classList.add("modal-open");
+    requestAnimationFrame(() => lightbox.classList.add("open"));
+    setImage(index);
+    closeButton.focus();
+  }
+
+  function closeLightbox() {
+    if (lightbox.hidden) return;
+    lightbox.classList.remove("open");
+    document.body.classList.remove("modal-open");
+    closeTimer = window.setTimeout(() => {
+      lightbox.hidden = true;
+      lightboxImage.removeAttribute("src");
+      if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+    }, 230);
+  }
+
+  cards.forEach(card => card.addEventListener("click", () => openLightbox(card)));
+  closeButton.addEventListener("click", closeLightbox);
+  previousButton.addEventListener("click", () => setImage(currentIndex - 1));
+  nextButton.addEventListener("click", () => setImage(currentIndex + 1));
+  lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (lightbox.hidden) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeLightbox();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      setImage(currentIndex - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      setImage(currentIndex + 1);
+    } else if (event.key === "Tab") {
+      const controls = [closeButton, previousButton, nextButton];
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    }
+  });
+
+  lightbox.addEventListener("touchstart", event => {
+    touchStartX = event.changedTouches[0].clientX;
+  }, { passive: true });
+  lightbox.addEventListener("touchend", event => {
+    const delta = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(delta) < 55) return;
+    setImage(currentIndex + (delta < 0 ? 1 : -1));
+  }, { passive: true });
+
+  filterGallery();
+})();

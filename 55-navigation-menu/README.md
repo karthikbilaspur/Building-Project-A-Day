@@ -1,40 +1,14 @@
-# Navigation Menu Project
+# Navigation Menu
 
-A responsive and accessible navigation menu built with HTML, CSS, and JavaScript.
-Features
+A responsive navigation menu with dropdown links.
 
-Responsive design that adapts to different screen sizes
-Accessible navigation menu with ARIA attributes and keyboard navigation support
-Animated submenu with fadein effect
-Improved CSS styles for a modern look and feel
-Requirements
+## Run
+Open `index.html` in a modern browser. If the project uses browser APIs or fetch requests, serve this folder with a local static server (for example, `python -m http.server 8000`) and visit `http://localhost:8000`.
 
-A modern web browser (e.g., Google Chrome, Mozilla Firefox, Safari)
-A basic understanding of HTML, CSS, and JavaScript
-Installation
+## Files
+- `index.html` — page structure
+- `script.js` — application logic
+- `styles.css` — styling
+- `README.md` — project notes
 
-Clone the repository or download the code zip file.
-Open the index.html file in a web browser to view the navigation menu.
-Usage
 
-Use the navigation menu asis, or customize the HTML, CSS, and JavaScript code to fit your needs.
-Access the submenu by hovering over or clicking on the "Services" menu item.
-Accessibility Features
-
-ARIA attributes for screen reader support
-Keyboard navigation support using the Tab and Enter keys
-Browser Support
-
-Google Chrome (latest version)
-Mozilla Firefox (latest version)
-Safari (latest version)
-License
-
-This project is released under the MIT License. You are free to use, modify, and distribute the code as you see fit.
-Contributing
-
-If you'd like to contribute to this project, please fork the repository and submit a pull request with your changes. All contributions are welcome!
-Acknowledgments
-
-Font Awesome icons used in the navigation menu
-Inspiration from various online resources and tutorials

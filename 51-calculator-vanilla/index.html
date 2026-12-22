@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A five-in-one calculator suite built with HTML, CSS and Vanilla JavaScript.">
+  <title>Calculator Suite</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> EVERYDAY TOOLS</div>
+      <h1>Calculator <span>Suite</span></h1>
+      <p class="hero-copy">Five useful calculators. One simple workspace.</p>
+    </header>
+
+    <nav class="calculator-nav" aria-label="Choose a calculator" role="tablist">
+      <button class="nav-tab active" id="tab-basic" role="tab" aria-selected="true" aria-controls="panel-basic" data-calculator="basic"><span>＋</span> Basic</button>
+      <button class="nav-tab" id="tab-scientific" role="tab" aria-selected="false" aria-controls="panel-scientific" data-calculator="scientific"><span>ƒ</span> Scientific</button>
+      <button class="nav-tab" id="tab-unit" role="tab" aria-selected="false" aria-controls="panel-unit" data-calculator="unit"><span>⇄</span> Converter</button>
+      <button class="nav-tab" id="tab-tip" role="tab" aria-selected="false" aria-controls="panel-tip" data-calculator="tip"><span>％</span> Tip</button>
+      <button class="nav-tab" id="tab-bmi" role="tab" aria-selected="false" aria-controls="panel-bmi" data-calculator="bmi"><span>◈</span> BMI</button>
+    </nav>
+
+    <section class="workspace">
+      <section class="calculator-panel" id="panel-basic" role="tabpanel" aria-labelledby="tab-basic">
+        <div class="panel-heading"><div><p class="panel-kicker">QUICK MATH</p><h2>Basic calculator</h2></div><span class="panel-icon">＋</span></div>
+        <div class="display" aria-live="polite">
+          <div class="display-expression" id="basic-expression">Ready for a calculation</div>
+          <output class="display-result" id="basic-result">0</output>
+        </div>
+        <div class="keypad basic-keypad" id="basic-keypad">
+          <button class="key key-muted" data-value="C">AC</button><button class="key key-muted" data-value="DEL">⌫</button><button class="key key-muted" data-value="(">(</button><button class="key key-operator" data-value="/">÷</button>
+          <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key key-operator" data-value="*">×</button>
+          <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key key-operator" data-value="-">−</button>
+          <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key key-operator" data-value="+">+</button>
+          <button class="key key-muted" data-value=")">)</button><button class="key" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key key-equals" data-value="=">=</button>
+        </div>
+        <p class="keyboard-hint">Keyboard supported · Enter to calculate · Esc to clear</p>
+      </section>
+
+      <section class="calculator-panel" id="panel-scientific" role="tabpanel" aria-labelledby="tab-scientific" hidden>
+        <div class="panel-heading"><div><p class="panel-kicker">ADVANCED MATH</p><h2>Scientific calculator</h2></div><span class="panel-icon">ƒ</span></div>
+        <div class="angle-row"><span>Trigonometry mode</span><div class="segmented" role="group" aria-label="Angle mode"><button class="segment active" data-angle="DEG" aria-pressed="true">DEG</button><button class="segment" data-angle="RAD" aria-pressed="false">RAD</button></div></div>
+        <div class="display" aria-live="polite">
+          <div class="display-expression" id="scientific-expression">Try sin(30) or sqrt(25)</div>
+          <output class="display-result" id="scientific-result">0</output>
+        </div>
+        <div class="keypad scientific-keypad" id="scientific-keypad">
+          <button class="key key-muted" data-value="C">AC</button><button class="key key-muted" data-value="DEL">⌫</button><button class="key key-muted" data-value="(">(</button><button class="key key-muted" data-value=")">)</button>
+          <button class="key key-function" data-value="sin(">sin</button><button class="key key-function" data-value="cos(">cos</button><button class="key key-function" data-value="tan(">tan</button><button class="key key-operator" data-value="/">÷</button>
+          <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key key-operator" data-value="*">×</button>
+          <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key key-operator" data-value="-">−</button>
+          <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key key-operator" data-value="+">+</button>
+          <button class="key key-function" data-value="ln(">ln</button><button class="key key-function" data-value="log(">log</button><button class="key key-function" data-value="sqrt(">√</button><button class="key key-operator" data-value="^">xʸ</button>
+          <button class="key key-function" data-value="pi">π</button><button class="key key-function" data-value="e">e</button><button class="key" data-value="0">0</button><button class="key" data-value=".">.</button>
+          <button class="key key-muted" data-value="Ans">Ans</button><button class="key key-equals scientific-equals" data-value="=">=</button>
+        </div>
+        <p class="keyboard-hint">Functions: sin, cos, tan, ln, log, sqrt · Use parentheses for function arguments</p>
+      </section>
+
+      <section class="calculator-panel" id="panel-unit" role="tabpanel" aria-labelledby="tab-unit" hidden>
+        <div class="panel-heading"><div><p class="panel-kicker">MEASUREMENTS</p><h2>Unit converter</h2></div><span class="panel-icon">⇄</span></div>
+        <div class="form-stack">
+          <label class="field-label" for="unit-category">Category</label>
+          <select class="field-control" id="unit-category"><option value="length">Length</option><option value="weight">Weight</option><option value="temperature">Temperature</option></select>
+          <label class="field-label" for="unit-value">Value</label>
+          <input class="field-control" id="unit-value" type="number" inputmode="decimal" placeholder="Enter a value">
+          <div class="unit-pair">
+            <div><label class="field-label" for="unit-from">From</label><select class="field-control" id="unit-from"></select></div>
+            <button class="swap-button" id="unit-swap" type="button" aria-label="Swap units">⇄</button>
+            <div><label class="field-label" for="unit-to">To</label><select class="field-control" id="unit-to"></select></div>
+          </div>
+          <button class="primary-button" id="unit-convert" type="button">Convert units <span>→</span></button>
+          <div class="answer-card" id="unit-answer" aria-live="polite"><span class="answer-label">CONVERTED VALUE</span><strong id="unit-output">—</strong><span id="unit-detail">Your result will appear here.</span></div>
+        </div>
+      </section>
+
+      <section class="calculator-panel" id="panel-tip" role="tabpanel" aria-labelledby="tab-tip" hidden>
+        <div class="panel-heading"><div><p class="panel-kicker">SPLIT THE BILL</p><h2>Tip calculator</h2></div><span class="panel-icon">％</span></div>
+        <div class="form-stack">
+          <label class="field-label" for="bill-amount">Bill amount ($)</label><div class="input-with-prefix"><span>$</span><input class="field-control" id="bill-amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+          <div class="range-heading"><label class="field-label" for="tip-percent">Tip percentage</label><output id="tip-percent-label">15%</output></div>
+          <input class="range-control" id="tip-percent" type="range" min="0" max="30" value="15">
+          <div class="range-scale"><span>0%</span><span>15%</span><span>30%</span></div>
+          <label class="field-label" for="people-count">Number of people</label><input class="field-control" id="people-count" type="number" min="1" step="1" value="1">
+          <div class="answer-card tip-answer" aria-live="polite">
+            <div class="answer-label">EACH PERSON PAYS</div><strong id="per-person">$0.00</strong>
+            <div class="answer-breakdown"><span>Tip amount <b id="tip-amount">$0.00</b></span><span>Total bill <b id="total-bill">$0.00</b></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="calculator-panel" id="panel-bmi" role="tabpanel" aria-labelledby="tab-bmi" hidden>
+        <div class="panel-heading"><div><p class="panel-kicker">BODY METRICS</p><h2>BMI calculator</h2></div><span class="panel-icon">◈</span></div>
+        <div class="form-stack">
+          <div class="unit-pair bmi-fields"><div><label class="field-label" for="height-cm">Height (cm)</label><input class="field-control" id="height-cm" type="number" min="1" step="0.1" placeholder="e.g. 175"></div><div><label class="field-label" for="weight-kg">Weight (kg)</label><input class="field-control" id="weight-kg" type="number" min="1" step="0.1" placeholder="e.g. 70"></div></div>
+          <div class="answer-card bmi-answer" id="bmi-answer" aria-live="polite"><span class="answer-label">YOUR BMI</span><strong id="bmi-value">—</strong><span id="bmi-category">Enter your height and weight.</span><div class="bmi-scale"><span>Underweight</span><span>Healthy</span><span>Overweight</span><span>Obesity</span></div></div>
+          <p class="disclaimer">BMI is a screening measure, not a diagnosis. It does not account for every factor affecting health.</p>
+        </div>
+      </section>
+    </section>
+    <footer class="footer"><span>CALCULATOR SUITE</span><span>Built with HTML · CSS · Vanilla JavaScript</span></footer>
+  </main>
+</body>
+</html>

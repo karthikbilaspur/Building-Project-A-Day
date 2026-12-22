@@ -1,112 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A simple and interactive image gallery showcasing various images, built with HTML, CSS, and JavaScript.">
-    <meta name="keywords" content="image gallery, photos, interactive, responsive, web development, HTML, CSS, JavaScript">
-    <meta name="author" content="Meta AI">
-    <title>Stunning & Interactive Image Gallery by Meta AI</title>
-    
-    <!-- Favicon (replace with your own) -->
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-    
-    <!-- Link to Google Fonts for better typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome for social media icons (ensure you have this for the icons to show!) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="A thoughtfully curated, responsive photography gallery. Explore images, filter collections and view photographs in an accessible lightbox.">
+  <title>Frame — Photo Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <header class="main-header">
-        <div class="header-content">
-            <a href="/" class="logo">
-                <!-- Replace with your logo image if you have one -->
-                <i class="fa-solid fa-camera-retro"></i> Gallery
-            </a>
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="#gallery-section">Gallery</a></li>
-                    <li><a href="#about-section">About</a></li>
-                    <li><a href="#contact-section">Contact</a></li>
-                </ul>
-            </nav>
+  <a class="skip-link" href="#gallery">Skip to gallery</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Frame home"><span class="brand-mark" aria-hidden="true">F.</span> frame<span class="brand-period">.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#gallery">Gallery</a>
+      <a class="nav-link" href="#about">About</a>
+    </nav>
+    <button class="theme-toggle icon-button" id="themeToggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+      <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> A little inspiration, collected</p>
+      <h1 id="hero-title">The art of<br><em>seeing more.</em></h1>
+      <p class="hero-copy">A curated collection of moments, places and patterns worth pausing for.</p>
+      <a class="text-link" href="#gallery">Explore the collection <span aria-hidden="true">↓</span></a>
+      <span class="hero-index" aria-hidden="true">01 / 06</span>
+    </section>
+
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Selected photographs</p>
+          <h2 id="gallery-title">Visual stories<span class="accent-dot">.</span></h2>
         </div>
-    </header>
+        <p class="result-count" id="resultCount" aria-live="polite">6 photographs</p>
+      </div>
 
-    <main>
-        <section id="gallery-section" class="gallery-container">
-            <h2 class="section-title">Our Visual Showcase</h2>
-            <p class="section-subtitle">A curated selection of images to inspire and captivate.</p>
-            <div class="gallery">
-                <div class="gallery-item">
-                    <img src="image1.jpeg" alt="Vibrant cityscape at sunset" 
-                         data-title="Cityscape Glow" 
-                         data-description="Experience the magic of a bustling metropolis as the sun dips below the horizon, casting a warm, golden hue across the modern architecture and busy streets. A moment of urban serenity.">
-                </div>
-                <div class="gallery-item">
-                    <img src="image2.jpeg" alt="Majestic mountain landscape" 
-                         data-title="Alpine Majesty" 
-                         data-description="Witness the breathtaking grandeur of snow-capped peaks, their jagged silhouettes piercing the sky, while a tranquil lake below perfectly mirrors the dramatic scene above.">
-                </div>
-                <div class="gallery-item">
-                    <img src="image3.jpeg" alt="Lush green forest path" 
-                         data-title="Enchanted Forest Trail" 
-                         data-description="Step into a world of green as dappled sunlight filters through the dense canopy, illuminating a winding path that invites quiet contemplation and discovery within nature's embrace.">
-                </div>
-                <div class="gallery-item">
-                    <img src="image4.jpeg" alt="Serene beach at sunrise" 
-                         data-title="Coastal Awakening" 
-                         data-description="Feel the calm of dawn on a secluded beach. The sky blazes with soft pastels, meeting the gentle rhythm of waves kissing golden sands, promising a fresh start.">
-                </div>
-                <div class="gallery-item">
-                    <img src="image5.jpeg" alt="Abstract geometric pattern" 
-                         data-title="Geometric Harmony" 
-                         data-description="An intricate dance of shapes and colors, this abstract pattern explores symmetry and contrast, creating a visually stimulating piece that draws the eye into its depths.">
-                </div>
-                <div class="gallery-item">
-                    <img src="image6.jpeg" alt="Cozy reading nook" 
-                         data-title="Perfect Escape" 
-                         data-description="Imagine curling up in this inviting reading nook, bathed in the soft glow of a lamp, surrounded by books, a warm blanket, and a steaming cup of tea – the ultimate personal sanctuary.">
-                </div>
-            </div>
-        </section>
-
-        <!-- Placeholder for additional sections -->
-        <section id="about-section" class="info-section">
-            <h2 class="section-title">About This Gallery</h2>
-            <p>This image gallery is a demonstration of responsive web design and interactive JavaScript features. It allows users to browse a collection of images, view them in full-screen mode, navigate with intuitive controls, and enjoy descriptive captions.</p>
-            <p>Developed with a focus on user experience and modern web standards.</p>
-        </section>
-
-        <section id="contact-section" class="info-section">
-            <h2 class="section-title">Get in Touch</h2>
-            <p>Have questions or feedback? We'd love to hear from you!</p>
-            <address>
-                Email: <a href="mailto:info@metaai.com">info@metaai.com</a><br>
-                Address: Virtual Plaza, AI City<br>
-                Phone: +1 800-META-AI
-            </address>
-        </section>
-    </main>
-
-    <footer class="main-footer">
-        <div class="footer-content">
-            <div class="social-links">
-                <a href="https://facebook.com/meta" target="_blank" aria-label="Meta AI on Facebook"><i class="fab fa-facebook-f" rel="noopener noreferrer"></i></a>
-                <a href="https://twitter.com/meta" target="_blank" aria-label="Meta AI on Twitter"><i class="fab fa-twitter" rel="noopener noreferrer"></i></a>
-                <a href="https://instagram.com/meta" target="_blank" aria-label="Meta AI on Instagram"><i class="fab fa-instagram" rel="noopener noreferrer"></i></a>
-                <a href="https://linkedin.com/company/meta" target="_blank" aria-label="Meta AI on LinkedIn"><i class="fab fa-linkedin-in" rel="noopener noreferrer"></i></a>
-            </div>
-            <p class="copyright">&copy; 2026 Meta AI. All rights reserved.</p>
-            <p class="disclaimer">Disclaimer: All images presented in this gallery are Meta-generated and are for demonstration purposes only.</p>
+      <div class="toolbar">
+        <div class="filter-list" role="group" aria-label="Filter photographs">
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All work</button>
+          <button class="filter-button" type="button" data-filter="nature" aria-pressed="false">Nature</button>
+          <button class="filter-button" type="button" data-filter="urban" aria-pressed="false">Urban</button>
+          <button class="filter-button" type="button" data-filter="art" aria-pressed="false">Art &amp; spaces</button>
         </div>
-    </footer>
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+          <span class="visually-hidden">Search photographs</span>
+          <input id="gallerySearch" type="search" placeholder="Search images…" autocomplete="off">
+        </label>
+      </div>
 
-    <script src="script.js"></script>
+      <div class="gallery-grid" id="galleryGrid">
+        <button class="gallery-card card-tall" type="button" data-category="urban" data-title="Cityscape Glow" data-description="A warm evening settles over the city, turning glass towers and busy streets into a study of light and movement." data-image="image1.jpeg" aria-label="View Cityscape Glow">
+          <img src="image1.jpeg" alt="Cityscape at sunset" loading="lazy" decoding="async">
+          <span class="card-overlay"><span class="card-category">Urban</span><span class="card-title">Cityscape Glow</span><span class="card-open" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="gallery-card" type="button" data-category="nature" data-title="Alpine Majesty" data-description="Snow-capped peaks rise above a tranquil lake, where the landscape is reflected in still water." data-image="image2.jpeg" aria-label="View Alpine Majesty">
+          <img src="image2.jpeg" alt="Mountain landscape reflected in a lake" loading="lazy" decoding="async">
+          <span class="card-overlay"><span class="card-category">Nature</span><span class="card-title">Alpine Majesty</span><span class="card-open" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="gallery-card" type="button" data-category="nature" data-title="Enchanted Forest" data-description="A quiet path winds through a green canopy as soft daylight filters between the trees." data-image="image3.jpeg" aria-label="View Enchanted Forest">
+          <img src="image3.jpeg" alt="Sunlit path through a green forest" loading="lazy" decoding="async">
+          <span class="card-overlay"><span class="card-category">Nature</span><span class="card-title">Enchanted Forest</span><span class="card-open" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="gallery-card card-wide" type="button" data-category="nature" data-title="Coastal Awakening" data-description="Pastel sunrise colors meet the shoreline as gentle waves reach the sand." data-image="image4.jpeg" aria-label="View Coastal Awakening">
+          <img src="image4.jpeg" alt="Quiet beach at sunrise" loading="lazy" decoding="async">
+          <span class="card-overlay"><span class="card-category">Nature</span><span class="card-title">Coastal Awakening</span><span class="card-open" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="gallery-card" type="button" data-category="art" data-title="Geometric Harmony" data-description="An abstract arrangement of shapes explores balance, repetition and contrast." data-image="image5.jpeg" aria-label="View Geometric Harmony">
+          <img src="image5.jpeg" alt="Abstract geometric artwork" loading="lazy" decoding="async">
+          <span class="card-overlay"><span class="card-category">Art &amp; spaces</span><span class="card-title">Geometric Harmony</span><span class="card-open" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="gallery-card card-tall" type="button" data-category="art" data-title="Perfect Escape" data-description="A warm, inviting reading corner offers a peaceful place to slow down with a good book." data-image="image6.jpeg" aria-label="View Perfect Escape">
+          <img src="image6.jpeg" alt="Cozy reading nook with books and a lamp" loading="lazy" decoding="async">
+          <span class="card-overlay"><span class="card-category">Art &amp; spaces</span><span class="card-title">Perfect Escape</span><span class="card-open" aria-hidden="true">↗</span></span>
+        </button>
+      </div>
+      <p class="empty-state" id="emptyState" hidden>No photographs match your search. Try another word or filter.</p>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <p class="eyebrow">Behind the frames</p>
+      <h2 id="about-title">A gallery for the<br><em>details that stay.</em></h2>
+      <p>Frame is a small, responsive photo gallery built to make browsing feel simple and considered. Select any photograph to view it larger, explore the collection with filters, or use your keyboard to navigate.</p>
+      <a class="text-link" href="#gallery">Back to the gallery <span aria-hidden="true">↑</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#" aria-label="Frame home"><span class="brand-mark" aria-hidden="true">F.</span> frame<span class="brand-period">.</span></a>
+    <p>Made for the love of looking closer.</p>
+    <span>© <span id="year"></span> Frame Gallery</span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-describedby="lightboxDescription" hidden>
+    <button class="lightbox-close icon-button" id="closeLightbox" type="button" aria-label="Close image viewer">×</button>
+    <button class="lightbox-nav previous icon-button" id="previousImage" type="button" aria-label="Previous image">‹</button>
+    <figure class="lightbox-figure">
+      <div class="lightbox-image-wrap">
+        <span class="image-loading" id="imageLoading" aria-hidden="true"></span>
+        <img class="lightbox-image" id="lightboxImage" alt="">
+      </div>
+      <figcaption class="lightbox-caption">
+        <div><p class="lightbox-category" id="lightboxCategory"></p><h2 id="lightboxTitle"></h2><p id="lightboxDescription"></p></div>
+        <span class="lightbox-counter" id="lightboxCounter"></span>
+      </figcaption>
+    </figure>
+    <button class="lightbox-nav next icon-button" id="nextImage" type="button" aria-label="Next image">›</button>
+    <p class="keyboard-hint">Use ← → to navigate · Esc to close</p>
+  </div>
 </body>
 </html>
