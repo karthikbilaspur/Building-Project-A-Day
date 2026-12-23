@@ -1,1 +1,63 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catch the Insect — Arcade</title><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head><body><main class="shell"><header class="topline"><a class="brand">bug<b>catch.</b></a><span class="pill">ARCADE GAME</span></header><section class="intro"><p class="eyebrow">Quick reflexes, tiny targets</p><h1>Catch the<br>little troublemakers.</h1><p class="lead">Choose a bug, pick your difficulty and catch as many as you can before time runs out. Miss too many and the round ends.</p></section><section class="panel setup" id="setup"><h2>Choose your challenge</h2><div class="difficulty"><button class="choice selected" data-level="easy">Easy <small>45 sec · relaxed</small></button><button class="choice" data-level="normal">Normal <small>30 sec · quicker</small></button><button class="choice" data-level="hard">Hard <small>20 sec · speedy</small></button></div><h3>Pick your insect</h3><div class="bugs"><button class="bug-choice selected" data-bug="🪰" aria-pressed="true">🪰<span>Fly</span></button><button class="bug-choice" data-bug="🦟" aria-pressed="false">🦟<span>Mosquito</span></button><button class="bug-choice" data-bug="🕷️" aria-pressed="false">🕷️<span>Spider</span></button><button class="bug-choice" data-bug="🪳" aria-pressed="false">🪳<span>Beetle</span></button></div><button class="btn" id="start">Start catching ↗</button></section><section class="game panel" id="game" hidden><div class="hud"><div><span class="muted">TIME</span><b id="time">30</b></div><div><span class="muted">SCORE</span><b id="score">0</b></div><div><span class="muted">BEST</span><b id="best">0</b></div><div><span class="muted">LIVES</span><b id="lives">♥ ♥ ♥</b></div></div><div class="playfield" id="playfield" aria-label="Game area. Click or tap insects to catch them."><p class="game-hint">Tap the insect before it escapes!</p></div><div class="actions"><button class="btn secondary" id="pause">Pause</button><button class="btn ghost" id="quit">End round</button></div></section><section class="panel result" id="result" hidden><p class="eyebrow">Round complete</p><h2 id="resultTitle">Nice catching!</h2><p class="score-final" id="finalScore">0</p><p class="muted" id="resultText"></p><div class="actions"><button class="btn" id="again">Play again</button><button class="btn secondary" id="menu">Back to setup</button></div></section><p class="status" id="status" aria-live="polite"></p><footer class="muted foot">Bug Catch · Built for quick breaks</footer></main></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Catch the Insect — Arcade</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../nav.css">
+    <script defer src="script.js"></script>
+    <script defer src="../nav.js"></script>
+</head>
+
+<body>
+    <main class="shell">
+        <header class="topline"><a class="brand">bug<b>catch.</b></a><span class="pill">ARCADE GAME</span></header>
+        <section class="intro">
+            <p class="eyebrow">Quick reflexes, tiny targets</p>
+            <h1>Catch the<br>little troublemakers.</h1>
+            <p class="lead">Choose a bug, pick your difficulty and catch as many as you can before time runs out. Miss
+                too many and the round ends.</p>
+        </section>
+        <section class="panel setup" id="setup">
+            <h2>Choose your challenge</h2>
+            <div class="difficulty"><button class="choice selected" data-level="easy">Easy <small>45 sec ·
+                        relaxed</small></button><button class="choice" data-level="normal">Normal <small>30 sec ·
+                        quicker</small></button><button class="choice" data-level="hard">Hard <small>20 sec ·
+                        speedy</small></button></div>
+            <h3>Pick your insect</h3>
+            <div class="bugs"><button class="bug-choice selected" data-bug="🪰"
+                    aria-pressed="true">🪰<span>Fly</span></button><button class="bug-choice" data-bug="🦟"
+                    aria-pressed="false">🦟<span>Mosquito</span></button><button class="bug-choice" data-bug="🕷️"
+                    aria-pressed="false">🕷️<span>Spider</span></button><button class="bug-choice" data-bug="🪳"
+                    aria-pressed="false">🪳<span>Beetle</span></button></div><button class="btn" id="start">Start
+                catching ↗</button>
+        </section>
+        <section class="game panel" id="game" hidden>
+            <div class="hud">
+                <div><span class="muted">TIME</span><b id="time">30</b></div>
+                <div><span class="muted">SCORE</span><b id="score">0</b></div>
+                <div><span class="muted">BEST</span><b id="best">0</b></div>
+                <div><span class="muted">LIVES</span><b id="lives">♥ ♥ ♥</b></div>
+            </div>
+            <div class="playfield" id="playfield" aria-label="Game area. Click or tap insects to catch them.">
+                <p class="game-hint">Tap the insect before it escapes!</p>
+            </div>
+            <div class="actions"><button class="btn secondary" id="pause">Pause</button><button class="btn ghost"
+                    id="quit">End round</button></div>
+        </section>
+        <section class="panel result" id="result" hidden>
+            <p class="eyebrow">Round complete</p>
+            <h2 id="resultTitle">Nice catching!</h2>
+            <p class="score-final" id="finalScore">0</p>
+            <p class="muted" id="resultText"></p>
+            <div class="actions"><button class="btn" id="again">Play again</button><button class="btn secondary"
+                    id="menu">Back to setup</button></div>
+        </section>
+        <p class="status" id="status" aria-live="polite"></p>
+        <footer class="muted foot">Bug Catch · Built for quick breaks</footer>
+    </main>
+</body>
+
+</html>
