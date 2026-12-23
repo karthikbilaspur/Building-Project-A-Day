@@ -1,0 +1,392 @@
+[
+  {
+    "id": "java-1",
+    "difficulty": "easy",
+    "question": "Which keyword defines a class?",
+    "options": [
+      "class",
+      "Class",
+      "define",
+      "object"
+    ],
+    "answer": "class",
+    "hint": "Lowercase."
+  },
+  {
+    "id": "java-2",
+    "difficulty": "easy",
+    "question": "Which method is program entry point?",
+    "options": [
+      "main",
+      "start",
+      "run",
+      "init"
+    ],
+    "answer": "main",
+    "hint": "public static void main."
+  },
+  {
+    "id": "java-3",
+    "difficulty": "easy",
+    "question": "Which type stores whole numbers?",
+    "options": [
+      "int",
+      "float",
+      "boolean",
+      "char"
+    ],
+    "answer": "int",
+    "hint": "Integer shortened."
+  },
+  {
+    "id": "java-4",
+    "difficulty": "easy",
+    "question": "Which type stores true/false?",
+    "options": [
+      "boolean",
+      "bool",
+      "bit",
+      "logical"
+    ],
+    "answer": "boolean",
+    "hint": "Full word."
+  },
+  {
+    "id": "java-5",
+    "difficulty": "easy",
+    "question": "How do you print a line?",
+    "options": [
+      "System.out.println()",
+      "print()",
+      "console.log()",
+      "echo()"
+    ],
+    "answer": "System.out.println()",
+    "hint": "System out."
+  },
+  {
+    "id": "java-6",
+    "difficulty": "easy",
+    "question": "Which symbol ends a statement?",
+    "options": [
+      ";",
+      ":",
+      ".",
+      ","
+    ],
+    "answer": ";",
+    "hint": "Semicolon."
+  },
+  {
+    "id": "java-7",
+    "difficulty": "easy",
+    "question": "Which keyword creates an object?",
+    "options": [
+      "new",
+      "create",
+      "make",
+      "object"
+    ],
+    "answer": "new",
+    "hint": "New."
+  },
+  {
+    "id": "java-8",
+    "difficulty": "easy",
+    "question": "Which type stores a single character?",
+    "options": [
+      "char",
+      "character",
+      "string",
+      "letter"
+    ],
+    "answer": "char",
+    "hint": "Char."
+  },
+  {
+    "id": "java-9",
+    "difficulty": "easy",
+    "question": "Which keyword makes constant variable?",
+    "options": [
+      "final",
+      "const",
+      "static only",
+      "fixed"
+    ],
+    "answer": "final",
+    "hint": "Final."
+  },
+  {
+    "id": "java-10",
+    "difficulty": "easy",
+    "question": "Which brackets declare an array?",
+    "options": [
+      "[]",
+      "{}",
+      "()",
+      "<>"
+    ],
+    "answer": "[]",
+    "hint": "Square."
+  },
+  {
+    "id": "java-11",
+    "difficulty": "medium",
+    "question": "Which class is immutable text?",
+    "options": [
+      "String",
+      "string",
+      "Text",
+      "CharArray"
+    ],
+    "answer": "String",
+    "hint": "Capital S."
+  },
+  {
+    "id": "java-12",
+    "difficulty": "medium",
+    "question": "Which keyword inherits a class?",
+    "options": [
+      "extends",
+      "inherits",
+      "implements",
+      "super"
+    ],
+    "answer": "extends",
+    "hint": "Extends."
+  },
+  {
+    "id": "java-13",
+    "difficulty": "medium",
+    "question": "Which keyword implements an interface?",
+    "options": [
+      "implements",
+      "extends",
+      "uses",
+      "interface-impl"
+    ],
+    "answer": "implements",
+    "hint": "Implements."
+  },
+  {
+    "id": "java-14",
+    "difficulty": "medium",
+    "question": "Which access modifier is most restrictive?",
+    "options": [
+      "private",
+      "protected",
+      "public",
+      "default"
+    ],
+    "answer": "private",
+    "hint": "Private."
+  },
+  {
+    "id": "java-15",
+    "difficulty": "medium",
+    "question": "Which collection allows duplicates and order?",
+    "options": [
+      "ArrayList",
+      "HashSet",
+      "HashMap",
+      "TreeSet"
+    ],
+    "answer": "ArrayList",
+    "hint": "List."
+  },
+  {
+    "id": "java-16",
+    "difficulty": "medium",
+    "question": "Which collection stores key-value pairs?",
+    "options": [
+      "HashMap",
+      "ArrayList",
+      "HashSet",
+      "Queue"
+    ],
+    "answer": "HashMap",
+    "hint": "Map."
+  },
+  {
+    "id": "java-17",
+    "difficulty": "medium",
+    "question": "Which keyword handles exceptions block?",
+    "options": [
+      "catch",
+      "except",
+      "handle",
+      "rescue"
+    ],
+    "answer": "catch",
+    "hint": "Try/catch."
+  },
+  {
+    "id": "java-18",
+    "difficulty": "medium",
+    "question": "What is default value of int field?",
+    "options": [
+      "0",
+      "null",
+      "undefined",
+      "1"
+    ],
+    "answer": "0",
+    "hint": "Zero."
+  },
+  {
+    "id": "java-19",
+    "difficulty": "medium",
+    "question": "Which operator compares object references?",
+    "options": [
+      "==",
+      "equals()",
+      "===",
+      "same"
+    ],
+    "answer": "==",
+    "hint": "Equals method for content."
+  },
+  {
+    "id": "java-20",
+    "difficulty": "medium",
+    "question": "Which loop checks condition after body?",
+    "options": [
+      "do-while",
+      "while",
+      "for",
+      "foreach"
+    ],
+    "answer": "do-while",
+    "hint": "Runs once."
+  },
+  {
+    "id": "java-21",
+    "difficulty": "hard",
+    "question": "Which keyword prevents method overriding?",
+    "options": [
+      "final",
+      "static",
+      "private only",
+      "sealed only"
+    ],
+    "answer": "final",
+    "hint": "Final method."
+  },
+  {
+    "id": "java-22",
+    "difficulty": "hard",
+    "question": "What does static mean?",
+    "options": [
+      "Belongs to class",
+      "Cannot change",
+      "Private",
+      "Abstract"
+    ],
+    "answer": "Belongs to class",
+    "hint": "Class-level."
+  },
+  {
+    "id": "java-23",
+    "difficulty": "hard",
+    "question": "Which interface must class implement for sorting natural order?",
+    "options": [
+      "Comparable",
+      "Comparator only",
+      "Sortable",
+      "Ordered"
+    ],
+    "answer": "Comparable",
+    "hint": "compareTo."
+  },
+  {
+    "id": "java-24",
+    "difficulty": "hard",
+    "question": "Which method must override with equals()?",
+    "options": [
+      "hashCode()",
+      "toString()",
+      "clone()",
+      "finalize()"
+    ],
+    "answer": "hashCode()",
+    "hint": "Contract."
+  },
+  {
+    "id": "java-25",
+    "difficulty": "hard",
+    "question": "What exception is unchecked?",
+    "options": [
+      "NullPointerException",
+      "IOException",
+      "SQLException",
+      "ClassNotFoundException"
+    ],
+    "answer": "NullPointerException",
+    "hint": "Runtime."
+  },
+  {
+    "id": "java-26",
+    "difficulty": "hard",
+    "question": "Which keyword refers to parent class?",
+    "options": [
+      "super",
+      "parent",
+      "base",
+      "this-parent"
+    ],
+    "answer": "super",
+    "hint": "Super."
+  },
+  {
+    "id": "java-27",
+    "difficulty": "hard",
+    "question": "Which creates thread-safe synchronized block keyword?",
+    "options": [
+      "synchronized",
+      "locked",
+      "atomic",
+      "mutex"
+    ],
+    "answer": "synchronized",
+    "hint": "Synchronized."
+  },
+  {
+    "id": "java-28",
+    "difficulty": "hard",
+    "question": "What is autoboxing?",
+    "options": [
+      "Primitive to wrapper conversion",
+      "Array boxing",
+      "Class loading",
+      "Casting down"
+    ],
+    "answer": "Primitive to wrapper conversion",
+    "hint": "int to Integer."
+  },
+  {
+    "id": "java-29",
+    "difficulty": "hard",
+    "question": "Which stream method filters elements?",
+    "options": [
+      "filter()",
+      "where()",
+      "select()",
+      "match()"
+    ],
+    "answer": "filter()",
+    "hint": "Predicate."
+  },
+  {
+    "id": "java-30",
+    "difficulty": "hard",
+    "question": "Which annotation marks overridden method?",
+    "options": [
+      "@Override",
+      "@Overload",
+      "@Inherited",
+      "@Virtual"
+    ],
+    "answer": "@Override",
+    "hint": "Override."
+  }
+]

@@ -1,35 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>News Website</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KarthikCoding News - searchable, filterable newsfeed with bookmarks and dark mode.">
+<title>News Website</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../nav.css">
+<script src="script.js" defer></script>
+<script src="../nav.js" defer></script>
 </head>
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="news.html">News</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="sitemap.html">Sitemap</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section class="hero">
-            <h1>Welcome to our News Website</h1>
-            <p>Get the latest news and updates here!</p>
-            <button>Read More</button>
-        </section>
-        <section class="news-section" id="news-section">
-            <!-- News articles will be displayed here -->
-        </section>
-    </main>
-    <footer>
-        <p>&copy; KarthikCoding 2025 All rights reserved</p>
-    </footer>
-    <script src="script.js"></script>
+<header class="header">
+  <a class="logo" href="#">📰 Karthik<span>Coding</span> News</a>
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#news-section">News</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#sitemap">Sitemap</a></li>
+    </ul>
+  </nav>
+  <button id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+  <button id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+</header>
+
+<div class="ticker" aria-label="Breaking news"><strong>🔴 LIVE</strong><div class="ticker-track" id="tickerTrack"></div></div>
+
+<main>
+  <section class="hero">
+    <p class="date" id="today"></p>
+    <h1>Welcome to our News Website</h1>
+    <p>Get the latest news and updates here!</p>
+    <a class="btn" href="#news-section">Read More ↓</a>
+    <div class="stats"><span><b id="statTotal">0</b> Articles</span><span><b id="statSaved">0</b> Bookmarked</span><span><b id="statCats">0</b> Categories</span></div>
+  </section>
+
+  <section class="toolbar" aria-label="News controls">
+    <input id="search" type="search" placeholder="🔍 Search news, tags..." aria-label="Search news">
+    <div class="cats" id="cats"></div>
+    <select id="sort" aria-label="Sort news">
+      <option value="new">Newest first</option>
+      <option value="old">Oldest first</option>
+      <option value="read">Most read</option>
+    </select>
+    <label class="check"><input type="checkbox" id="savedOnly"> ★ Saved only</label>
+  </section>
+
+  <section class="news-section" id="news-section">
+    <h2 id="resultTitle">Latest News</h2>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No articles found. Try another search or category.</p>
+    <button class="btn center" id="loadMore">Load More</button>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <form id="contact-form" novalidate>
+      <input name="name" placeholder="Your name" required minlength="2">
+      <input name="email" type="email" placeholder="Your email" required>
+      <textarea name="message" placeholder="Your message" required minlength="10" rows="4"></textarea>
+      <button class="btn" type="submit">Send Message</button>
+      <p id="form-status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer id="sitemap">
+  <p>Home · News · Contact · Sitemap</p>
+  <p>&copy; <span id="year"></span> KarthikCoding. All rights reserved.</p>
+</footer>
+
+<dialog id="reader">
+  <button id="closeReader" aria-label="Close article">✕</button>
+  <span class="badge" id="rCat"></span>
+  <h2 id="rTitle"></h2>
+  <p class="meta" id="rMeta"></p>
+  <img id="rImg" alt="">
+  <p id="rBody"></p>
+</dialog>
+<button id="topBtn" aria-label="Back to top">↑</button>
 </body>
 </html>

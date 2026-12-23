@@ -19,15 +19,14 @@
             </div>
             <button id="theme" type="button">Toggle theme</button>
         </header>
-
         <section id="start" class="card">
             <h2>Choose your topic</h2>
             <div id="topics" class="topics"></div>
             <p>30 questions · Easy, medium and hard</p>
             <p class="best" id="best"></p>
+            <p class="load-error" id="load-error" role="alert"></p>
             <button id="start-btn" type="button" disabled>Start quiz</button>
         </section>
-
         <section id="game" class="card" hidden>
             <div class="meta">
                 <span id="progress"></span>
@@ -43,7 +42,6 @@
                 <button id="next-btn" type="button">Next</button>
             </div>
         </section>
-
         <section id="result" class="card" hidden>
             <h2>Quiz complete!</h2>
             <p id="final-score"></p>

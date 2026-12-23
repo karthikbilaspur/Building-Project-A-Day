@@ -1,1 +1,189 @@
-*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#202332;background:#f5f6fa}nav{height:70px;background:#171a2b;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);position:sticky;top:0;z-index:5}.brand{font-weight:900;font-size:1.4rem;color:white;text-decoration:none}#links{display:flex;gap:25px}#links a{color:#ddd;text-decoration:none}#links a.active,#links a:hover{color:#fff;text-decoration:underline}#menu{display:none}#progress{position:absolute;bottom:0;left:0;height:3px;background:#8c7aff;width:0}section{padding:90px max(8vw,24px);min-height:300px}.hero{min-height:620px;background:linear-gradient(120deg,#171a2b,#363b68);color:white;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.hero h1{font-size:clamp(3rem,8vw,6rem);line-height:1.03;margin:12px 0}.hero em{color:#a99cff}.eyebrow{letter-spacing:.2em;color:#b8adff}.cta,button{display:inline-block;border:0;border-radius:8px;padding:12px 20px;background:#6555d9;color:white;text-decoration:none;cursor:pointer;font-weight:700}h2{font-size:2.3rem}#about,#testimonials,#contact{background:white}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.grid article,.split article{background:white;padding:25px;border-radius:14px;box-shadow:0 8px 25px #1112}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#e9eaf2}.split article{background:#252943;color:white}blockquote{font-size:1.7rem;max-width:700px}.actions{display:flex;gap:12px}footer{text-align:center;padding:25px;background:#171a2b;color:white}@media(max-width:700px){#menu{display:block}#links{display:none;position:absolute;top:70px;left:0;right:0;background:#171a2b;padding:20px;flex-direction:column}#links.open{display:flex}.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}section{padding:65px 22px}}
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.65 system-ui, sans-serif;
+  color: #202332;
+  background: #f5f6fa;
+}
+
+nav {
+  height: 70px;
+  background: #171a2b;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(5vw, 20px);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand {
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: white;
+  text-decoration: none;
+}
+
+#links {
+  display: flex;
+  gap: 25px;
+}
+
+#links a {
+  color: #ddd;
+  text-decoration: none;
+}
+
+#links a.active,
+#links a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+#menu {
+  display: none;
+}
+
+#progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: #8c7aff;
+  width: 0;
+}
+
+section {
+  padding: 90px max(8vw, 24px);
+  min-height: 300px;
+}
+
+.hero {
+  min-height: 620px;
+  background: linear-gradient(120deg, #171a2b, #363b68);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1.03;
+  margin: 12px 0;
+}
+
+.hero em {
+  color: #a99cff;
+}
+
+.eyebrow {
+  letter-spacing: .2em;
+  color: #b8adff;
+}
+
+.cta,
+button {
+  display: inline-block;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  background: #6555d9;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2.3rem;
+}
+
+#about,
+#testimonials,
+#contact {
+  background: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.grid article,
+.split article {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px #1112;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  background: #e9eaf2;
+}
+
+.split article {
+  background: #252943;
+  color: white;
+}
+
+blockquote {
+  font-size: 1.7rem;
+  max-width: 700px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #171a2b;
+  color: white;
+}
+
+@media (max-width: 700px) {
+  #menu {
+    display: block;
+  }
+
+  #links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: #171a2b;
+    padding: 20px;
+    flex-direction: column;
+  }
+
+  #links.open {
+    display: flex;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 65px 22px;
+  }
+}

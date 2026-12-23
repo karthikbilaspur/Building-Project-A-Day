@@ -1,28 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Navigation Menu</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Responsive navigation menu with accessible dropdown, keyboard support, and mobile hamburger toggle.">
+  <title>Navigation Menu</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <nav class="navigation-menu" role="navigation" aria-label="Main navigation">
-        <ul>
-            <li><a href="#" class="nav-link">Home</a></li>
-            <li><a href="#" class="nav-link">About</a></li>
-            <li class="dropdown">
-                <a href="#" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">Services</a>
-                <ul class="submenu" aria-label="Services submenu">
-                    <li><a href="#" class="nav-link">Service 1</a></li>
-                    <li><a href="#" class="nav-link">Service 2</a></li>
-                    <li><a href="#" class="nav-link">Service 3</a></li>
-                </ul>
-            </li>
-            <li><a href="#" class="nav-link">Contact</a></li>
-        </ul>
-    </nav>
+  <header class="site-header">
+    <nav class="navigation-menu" aria-label="Main navigation">
+      <a class="brand" href="#">MySite</a>
 
-    <script src="script.js"></script>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navList">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-list" id="navList">
+        <li><a href="#" class="nav-link active" aria-current="page">Home</a></li>
+        <li><a href="#" class="nav-link">About</a></li>
+        <li class="dropdown">
+          <button class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="servicesSubmenu">
+            Services <span class="arrow" aria-hidden="true">▾</span>
+          </button>
+          <ul class="submenu" id="servicesSubmenu" aria-label="Services submenu">
+            <li><a href="#" class="nav-link">Service 1</a></li>
+            <li><a href="#" class="nav-link">Service 2</a></li>
+            <li><a href="#" class="nav-link">Service 3</a></li>
+          </ul>
+        </li>
+        <li><a href="#" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content">
+    <h1>Navigation Menu</h1>
+    <p>Resize the window below 768px to test the hamburger menu. Tab through the links, press Enter / Space on Services, and Escape to close it.</p>
+  </main>
 </body>
 </html>

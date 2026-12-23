@@ -1,48 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pokedex</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pokédex powered by PokéAPI: search, filter by type and generation, view stats, abilities, weaknesses and evolutions.">
+<title>Pokédex</title>
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../nav.css">
+<script src="script.js" defer></script>
+<script src="../nav.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Pokedex</h1>
-    </header>
-    <main>
-        <section class="pokedex">
-            <div class="pokedex-screen">
-                <div class="pokemon-info">
-                    <h2 id="pokemon-name"></h2>
-                    <p id="pokemon-description"></p>
-                    <p id="pokemon-types"></p>
-                    <p id="pokemon-strengths"></p>
-                    <p id="pokemon-weaknesses"></p>
-                </div>
-                <img id="pokemon-image" src="" alt="Pokemon Image">
-            </div>
-            <div class="pokedex-controls">
-                <button id="previous-button">Previous</button>
-                <button id="next-button">Next</button>
-                <button id="random-button">Random</button>
-            </div>
-            <div class="pokedex-filter">
-                <select id="pokemon-filter">
-                    <option value="all">All</option>
-                    <option value="fire">Fire</option>
-                    <option value="water">Water</option>
-                    <option value="grass">Grass</option>
-                    <!-- Add more types here -->
-                </select>
-            </div>
-            <div class="search-bar">
-                <input type="text" id="search-input" placeholder="Search for a Pokémon...">
-                <button id="search-button">Search</button>
-            </div>
-        </section>
-        <div class="poke-container" id="poke-container"></div>
-    </main>
-    <script src="script.js"></script>
+<header>
+  <h1>🔴 Pokédex</h1>
+  <p id="count">Loading…</p>
+  <button id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+</header>
+
+<main>
+  <section class="controls" aria-label="Pokédex controls">
+    <input id="search" type="search" placeholder="🔍 Search name or #id…  ( / )" aria-label="Search Pokémon">
+    <select id="gen" aria-label="Generation">
+      <option value="1">Gen I · Kanto (1–151)</option>
+      <option value="2">Gen II · Johto (152–251)</option>
+      <option value="3">Gen III · Hoenn (252–386)</option>
+      <option value="4">Gen IV · Sinnoh (387–493)</option>
+      <option value="5">Gen V · Unova (494–649)</option>
+      <option value="6">Gen VI · Kalos (650–721)</option>
+      <option value="7">Gen VII · Alola (722–809)</option>
+      <option value="8">Gen VIII · Galar (810–905)</option>
+      <option value="9">Gen IX · Paldea (906–1025)</option>
+      <option value="all">All Generations (1–1025)</option>
+    </select>
+    <select id="typeFilter" aria-label="Filter by type"><option value="all">All Types</option></select>
+    <select id="sort" aria-label="Sort">
+      <option value="id">Sort: # ID</option>
+      <option value="name">Sort: Name A–Z</option>
+      <option value="total">Sort: Strongest</option>
+      <option value="hp">Sort: HP</option>
+      <option value="speed">Sort: Speed</option>
+    </select>
+    <button id="favBtn" aria-pressed="false">⭐ Favorites</button>
+    <button id="randomBtn">🎲 Random</button>
+  </section>
+
+  <section class="detail" id="detail" aria-live="polite">
+    <button class="nav-arrow" id="prevBtn" aria-label="Previous Pokémon">◀</button>
+    <div class="detail-main">
+      <div class="detail-art" id="detailArt">
+        <span class="detail-id" id="dId">#001</span>
+        <img id="dImage" alt="">
+        <div class="detail-actions">
+          <button id="shinyBtn" aria-pressed="false">✨ Shiny</button>
+          <button id="cryBtn">🔊 Cry</button>
+          <button id="favToggle" aria-pressed="false">☆ Favorite</button>
+        </div>
+      </div>
+      <div class="detail-info">
+        <h2 id="dName">Loading…</h2>
+        <p class="genus" id="dGenus"></p>
+        <div class="badges" id="dTypes"></div>
+        <p id="dDesc"></p>
+        <div class="facts">
+          <span>📏 <b id="dHeight">–</b></span>
+          <span>⚖️ <b id="dWeight">–</b></span>
+          <span>🎯 Catch rate <b id="dCatch">–</b></span>
+        </div>
+        <p><b>Abilities:</b> <span id="dAbilities">–</span></p>
+        <p><b>Weak to:</b> <span id="dWeak">–</span></p>
+        <p><b>Resists:</b> <span id="dResist">–</span></p>
+        <div id="dStats"></div>
+        <p class="evo-label"><b>Evolution:</b></p>
+        <div class="evo" id="dEvo">–</div>
+      </div>
+    </div>
+    <button class="nav-arrow" id="nextBtn" aria-label="Next Pokémon">▶</button>
+  </section>
+
+  <p class="status" id="status"></p>
+  <div class="grid" id="grid"></div>
+  <button id="moreBtn" class="more" hidden>Load More</button>
+</main>
+
+<footer><p>Data from <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a> · Fan project, Pokémon © Nintendo / Game Freak</p></footer>
 </body>
 </html>

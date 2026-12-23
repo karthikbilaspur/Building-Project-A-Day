@@ -4,6 +4,7 @@ const $ = id => document.getElementById(id);
 const TOPICS = ["html", "css", "javascript", "python", "java", "php"];
 const TIME = { easy: 20, medium: 40, hard: 60 };
 const POINTS = { easy: 2, medium: 3, hard: 5 };
+const cache = new Map(); // topic -> questions, so replays don't refetch
 
 let topic = "";
 let questions = [];
@@ -13,8 +14,8 @@ let hintedIds = new Set();
 let hints = 5;
 let seconds = 0;
 let tick = null;
+let loading = false;
 
-// Fisher-Yates, not sort(() => Math.random() - .5) which is biased
 function shuffle(arr) {
     const a = [...arr];
     for (let i = a.length - 1; i > 0; i--) {
@@ -24,7 +25,16 @@ function shuffle(arr) {
     return a;
 }
 
-// Topic buttons
+async function loadTopic(name) {
+    if (cache.has(name)) return cache.get(name);
+    const res = await fetch(`json/${name}.json`);
+    if (!res.ok) throw new Error(`Could not load json/${name}.json (${res.status})`);
+    const data = await res.json();
+    if (!Array.isArray(data) || !data.length) throw new Error(`json/${name}.json is empty`);
+    cache.set(name, data);
+    return data;
+}
+
 TOPICS.forEach(name => {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -37,7 +47,7 @@ TOPICS.forEach(name => {
 
 $("topics").addEventListener("click", e => {
     const btn = e.target.closest("[data-topic]");
-    if (!btn) return;
+    if (!btn || loading) return;
     topic = btn.dataset.topic;
     document.querySelectorAll(".topic").forEach(x => {
         const on = x === btn;
@@ -45,6 +55,7 @@ $("topics").addEventListener("click", e => {
         x.setAttribute("aria-pressed", String(on));
     });
     $("start-btn").disabled = false;
+    $("load-error").textContent = "";
     showBest();
 });
 
@@ -54,11 +65,28 @@ function showBest() {
     $("best").textContent = best ? `Best score on ${topic.toUpperCase()}: ${best} points` : "";
 }
 
-function begin() {
-    questions = shuffle(BANK[topic]).slice(0, 30).map(q => ({
-        ...q,
-        options: shuffle(q.options) // options were always in bank order
-    }));
+async function begin() {
+    if (loading || !topic) return;
+    loading = true;
+    const startBtn = $("start-btn");
+    startBtn.disabled = true;
+    startBtn.textContent = "Loading questions…";
+    $("load-error").textContent = "";
+    try {
+        const bank = await loadTopic(topic);
+        questions = shuffle(bank).slice(0, 30).map(q => ({
+            ...q,
+            options: shuffle(q.options)
+        }));
+    } catch (err) {
+        $("load-error").textContent =
+            `${err.message}. If you opened index.html as a file, run a local server instead (fetch is blocked on file://).`;
+        return;
+    } finally {
+        loading = false;
+        startBtn.disabled = false;
+        startBtn.textContent = "Start quiz";
+    }
     index = 0;
     answers = {};
     hintedIds = new Set();
@@ -73,15 +101,12 @@ function show() {
     clearInterval(tick);
     const q = questions[index];
     seconds = TIME[q.difficulty] ?? 30;
-
     $("progress").textContent =
         `Question ${index + 1}/${questions.length} · ${q.difficulty} · ${POINTS[q.difficulty]} pts`;
     $("bar-fill").style.width = `${(index / questions.length) * 100}%`;
     $("question").textContent = q.question;
     $("hint").textContent = "";
     updateHints();
-
-    // Build with textContent so "<h1>" shows as text, not a heading
     const box = $("answers");
     box.replaceChildren();
     q.options.forEach(option => {
@@ -92,7 +117,6 @@ function show() {
         btn.addEventListener("click", () => choose(q, option, btn));
         box.append(btn);
     });
-
     $("next-btn").textContent = index === questions.length - 1 ? "Finish" : "Next";
     clock();
     tick = setInterval(() => {
@@ -105,14 +129,14 @@ function show() {
 function choose(q, option, btn) {
     if (q.id in answers) return;
     answers[q.id] = option;
-    clearInterval(tick); // stop timer once answered
-
+    clearInterval(tick);
     document.querySelectorAll(".answer").forEach(b => {
         b.disabled = true;
         if (b.textContent === q.answer) b.classList.add("correct");
     });
     if (option !== q.answer) btn.classList.add("wrong");
     btn.classList.add("chosen");
+    updateHints();
 }
 
 function clock() {
@@ -128,35 +152,26 @@ function updateHints() {
 }
 
 function next() {
-    if (index < questions.length - 1) {
-        index++;
-        show();
-    } else {
-        finish();
-    }
+    if (index < questions.length - 1) { index++; show(); }
+    else finish();
 }
 
 function finish() {
     clearInterval(tick);
     $("bar-fill").style.width = "100%";
-
     const correct = questions.filter(q => answers[q.id] === q.answer);
     const score = correct.reduce((s, q) => s + (POINTS[q.difficulty] ?? 0), 0);
     const max = questions.reduce((s, q) => s + (POINTS[q.difficulty] ?? 0), 0);
-
     let best = 0;
     try {
         best = Number(localStorage.getItem(`quiz-best-${topic}`)) || 0;
         if (score > best) localStorage.setItem(`quiz-best-${topic}`, String(score));
     } catch { }
-
     $("game").hidden = true;
     $("result").hidden = false;
     $("final-score").textContent =
         `You scored ${score} / ${max} points. Correct: ${correct.length} / ${questions.length}.` +
         (score > best ? " New best!" : "");
-
-    // Review of missed / skipped questions
     const review = $("review");
     review.replaceChildren();
     const missed = questions.filter(q => answers[q.id] !== q.answer);
@@ -182,7 +197,7 @@ $("start-btn").addEventListener("click", begin);
 $("next-btn").addEventListener("click", next);
 $("hint-btn").addEventListener("click", () => {
     const q = questions[index];
-    if (!hints || hintedIds.has(q.id)) return; // one hint per question
+    if (!hints || hintedIds.has(q.id) || q.id in answers) return;
     hints--;
     hintedIds.add(q.id);
     $("hint").textContent = q.hint || "No hint available.";
@@ -194,7 +209,6 @@ $("again").addEventListener("click", () => {
     showBest();
 });
 
-// Theme: persisted, defaults to system preference
 function applyTheme(dark) {
     document.body.classList.toggle("dark", dark);
     try { localStorage.setItem("quiz-theme", dark ? "dark" : "light"); } catch { }

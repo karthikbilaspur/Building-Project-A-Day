@@ -52,7 +52,7 @@ const PROJECTS = [
   { folder: '51-calculator-vanilla', title: 'Calculator Vanilla' },
   { folder: '52-password-generator', title: 'Password Generator' },
   { folder: '53-quiz-app', title: 'Quiz App' },
-  { folder: '54-my-react-app', title: 'My React App' },
+  { folder: '54-react-app', title: 'React App' },
   { folder: '55-navigation-menu', title: 'Navigation Menu' },
   { folder: '56-newsfeed', title: 'NewsFeed' },
   { folder: '57-notesapp', title: 'Notes App' },

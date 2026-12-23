@@ -1,456 +1,262 @@
-// --- DOM Element References ---
-const resultEl = document.getElementById('result');
-const lengthEl = document.getElementById('length');
-const uppercaseEl = document.getElementById('uppercase');
-const lowercaseEl = document.getElementById('lowercase');
-const numbersEl = document.getElementById('numbers');
-const symbolsEl = document.getElementById('symbols');
-const excludeSimilarEl = document.getElementById('exclude-similar');
-const generateEl = document.getElementById('generate');
-const clipboardEl = document.getElementById('clipboard');
-const templateEl = document.getElementById('template');
-const hashAlgorithmEl = document.getElementById('hash-algorithm');
-const storedPasswordsEl = document.getElementById('stored-passwords');
-const lengthErrorEl = document.getElementById('length-error');
-const passwordStrengthTextEl = document.getElementById('password-strength-text');
-const passwordStrengthMeterEl = document.getElementById('password-strength-meter');
-const clearStorageEl = document.getElementById('clear-storage');
+(() => {
+    "use strict";
+    const $ = id => document.getElementById(id);
+    const els = Object.fromEntries(
+        ["result", "length", "lengthRange", "lengthVal", "uppercase", "lowercase", "numbers", "symbols",
+            "excludeSimilar", "excludeAmbiguous", "customSymbols", "template", "wordCount", "separator",
+            "capitalize", "addNumber", "addSymbol", "bulkCount", "autoClear", "error", "generate", "copyBtn",
+            "showBtn", "regenBtn", "tooltip", "strengthText", "entropyText", "crackText", "meter", "meterWrap",
+            "bulkWrap", "bulkList", "downloadBtn", "hashAlgo", "history", "clearHistory", "themeBtn", "menuBtn",
+            "menu", "year", "passwordOptions", "phraseOptions"].map(id => [id, $(id)]));
 
-// --- Character Sets ---
-const lowerCaseChars = 'abcdefghijklmnopqrstuvwxyz';
-const upperCaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const numberChars = '0123456789';
-const symbolChars = '!@#$%^&*(){}[]=<>/,.`~+-?_`"\'\\|;:'; // Added more for robustness
+    const SETS = {
+        lower: "abcdefghijklmnopqrstuvwxyz",
+        upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        number: "0123456789",
+        symbol: "!@#$%^&*(){}[]=<>/,.`~+-?_\"'\\|;:"
+    };
+    const SIMILAR = "il1oO0";
+    const AMBIGUOUS = "{}[]()/\\'\"`~,;:.<>";
+    const WORDS = `adventure apple banana brave canyon cherry clever crystal daring diamond eagle elephant emerald fierce forest galaxy gentle grape harmony happy horizon island jolly journey kiwi lemon lively mango melody moonlight mountain noble ocean orange paradise peaceful penguin phoenix planet quick radiant rainbow rhythm river serene silence sparkle sunshine tranquil treasure umbrella unicorn vanilla velvet vivid volcano whisper wildflower wonder xylophone yellow youthful zealous zigzag zodiac`.split(" ");
 
-// Characters to exclude when "exclude similar" is checked (visually similar characters)
-const similarLowerCase = 'il';
-const similarUpperCase = 'IO';
-const similarNumber = '01';
-
-// Pre-filtered character sets for efficiency
-const excludedLowerCaseChars = lowerCaseChars.split('').filter(char =>!similarLowerCase.includes(char)).join('');
-const excludedUpperCaseChars = upperCaseChars.split('').filter(char =>!similarUpperCase.includes(char)).join('');
-const excludedNumberChars = numberChars.split('').filter(char =>!similarNumber.includes(char)).join('');
-
-// Word list for passphrase (expanded further)
-const passphraseWords = [
-    'adventure', 'apple', 'banana', 'brave', 'canyon', 'cherry', 'clever', 'crystal', 'daring',
-    'date', 'diamond', 'eagle', 'elderberry', 'elephant', 'emerald', 'fierce', 'fig', 'forest',
-    'galaxy', 'gentle', 'grape', 'harmony', 'happy', 'honeydew', 'horizon', 'ideal', 'island',
-    'jolly', 'journey', 'keen', 'kiwi', 'labyrinth', 'lemon', 'lively', 'mango', 'melody',
-    'merry', 'moonlight', 'mountain', 'nectarine', 'noble', 'ocean', 'optimist', 'orange',
-    'paradise', 'peaceful', 'pear', 'penguin', 'phoenix', 'planet', 'quince', 'quick', 'radiant',
-    'rainbow', 'raspberry', 'rhythm', 'river', 'serene', 'silence', 'sparkle', 'strawberry',
-    'sunshine', 'tangerine', 'tranquil', 'treasure', 'ugli', 'umbrella', 'upbeat', 'unicorn',
-    'vanilla', 'velvet', 'vivid', 'volcano', 'watermelon', 'whisper', 'wildflower', 'wise',
-    'wonder', 'xigua', 'xylophone', 'yam', 'yellow', 'youthful', 'zany', 'zealous', 'zigzag', 'zodiac', 'zucchini'
-];
-
-// --- Helper Functions ---
-
-/**
- * Gets a random character from a given character set string.
- * @param {string} charSet - The string containing characters to choose from.
- * @returns {string} A single random character from the set, or an empty string if set is empty.
- */
-function getRandomChar(charSet) {
-    if (charSet.length === 0) return '';
-    const randomIndex = Math.floor(crypto.getRandomValues(new Uint32Array(1))[0] / (0xFFFFFFFF + 1) * charSet.length);
-    return charSet[randomIndex];
-}
-
-/**
- * Maps character type names to functions that return a random character of that type.
- * Each function considers the 'excludeSimilar' setting.
- */
-const randomFunc = {
-    lower: (exclude) => getRandomChar(exclude? excludedLowerCaseChars : lowerCaseChars),
-    upper: (exclude) => getRandomChar(exclude? excludedUpperCaseChars : upperCaseChars),
-    number: (exclude) => getRandomChar(exclude? excludedNumberChars : numberChars),
-    symbol: () => getRandomChar(symbolChars) // Symbols generally distinct
-};
-
-/**
- * Updates the password strength display (text and meter).
- * @param {string} password - The generated password.
- * @param {string} template - The current password template.
- */
-function updatePasswordStrengthDisplay(password, template) {
-    let strength = 'none'; // Default state if no password
-    if (password && template!== 'phrase') {
-        strength = getPasswordStrength(password);
-    } else if (template === 'phrase' && password.length > 0) {
-        // Passphrases are inherently strong due to length/multiple words
-        strength = 'strong';
+    /* Secure random integer in [0, max) using rejection sampling (no modulo bias) */
+    function randInt(max) {
+        if (max <= 1) return 0;
+        const limit = Math.floor(0x100000000 / max) * max;
+        const buf = new Uint32Array(1);
+        let x;
+        do { crypto.getRandomValues(buf); x = buf[0]; } while (x >= limit);
+        return x % max;
     }
-
-    if (passwordStrengthTextEl) {
-        passwordStrengthTextEl.innerText = `Password Strength: ${strength.charAt(0).toUpperCase() + strength.slice(1)}`;
-        // Update ARIA value for screen readers (using rough percentages)
-        if (strength === 'weak') passwordStrengthMeterEl.setAttribute('aria-valuenow', '33');
-        else if (strength === 'medium') passwordStrengthMeterEl.setAttribute('aria-valuenow', '66');
-        else if (strength === 'strong') passwordStrengthMeterEl.setAttribute('aria-valuenow', '100');
-        else passwordStrengthMeterEl.setAttribute('aria-valuenow', '0');
-    }
-    if (passwordStrengthMeterEl) {
-        passwordStrengthMeterEl.className = `password-strength-meter ${strength}`;
-    }
-}
-
-/**
- * Generates a password based on selected criteria.
- * @param {boolean} lower - Include lowercase letters.
- * @param {boolean} upper - Include uppercase letters.
- * @param {boolean} number - Include numbers.
- * @param {boolean} symbol - Include symbols.
- * @param {number} length - Desired password length.
- * @param {string} template - Password template ('default', 'pin', 'phrase').
- * @param {boolean} excludeSimilar - Exclude visually similar characters.
- * @returns {string} The generated password.
- */
-function generatePassword(lower, upper, number, symbol, length, template, excludeSimilar) {
-    let generatedPassword = '';
-
-    if (template === 'pin') {
-        for (let i = 0; i < length; i++) {
-            generatedPassword += getRandomChar(numberChars);
+    const pick = pool => pool[randInt(pool.length)];
+    function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = randInt(i + 1);
+            [arr[i], arr[j]] = [arr[j], arr[i]];
         }
-        return generatedPassword;
-    } else if (template === 'phrase') {
-        // Generate a random number of words, e.g., 3 to 6
-        const numWords = Math.floor(crypto.getRandomValues(new Uint32Array(1))[0] / (0xFFFFFFFF + 1) * 4) + 3; // 3 to 6 words
-        const separators = ['-', '_', '', ' ']; // Separator options
+        return arr;
+    }
+    const strip = (s, chars) => [...s].filter(c => !chars.includes(c)).join("");
 
-        for (let i = 0; i < numWords; i++) {
-            if (i > 0) generatedPassword += getRandomChar(separators);
-            generatedPassword += getRandomChar(passphraseWords); // Pick a random word from the list
+    function activeSets() {
+        const sets = [];
+        if (els.lowercase.checked) sets.push(SETS.lower);
+        if (els.uppercase.checked) sets.push(SETS.upper);
+        if (els.numbers.checked) sets.push(SETS.number);
+        if (els.symbols.checked) sets.push(els.customSymbols.value.trim() || SETS.symbol);
+        return sets.map(s => {
+            if (els.excludeSimilar.checked) s = strip(s, SIMILAR);
+            if (els.excludeAmbiguous.checked) s = strip(s, AMBIGUOUS);
+            return [...new Set(s)].join("");
+        }).filter(Boolean);
+    }
+
+    function generateOne() {
+        const template = els.template.value;
+        const length = Math.min(128, Math.max(4, parseInt(els.length.value, 10) || 16));
+
+        if (template === "pin") {
+            const pool = els.excludeSimilar.checked ? strip(SETS.number, SIMILAR) : SETS.number;
+            return { password: Array.from({ length }, () => pick(pool)).join(""), poolSize: pool.length };
         }
-        return generatedPassword;
-    }
 
-    const typesArr = [];
-    if (lower) typesArr.push('lower');
-    if (upper) typesArr.push('upper');
-    if (number) typesArr.push('number');
-    if (symbol) typesArr.push('symbol');
-
-    if (typesArr.length === 0) {
-        return '';
-    }
-
-    const guaranteedChars = [];
-    for (const type of typesArr) {
-        const char = randomFunc[type](excludeSimilar);
-        if (char) {
-            guaranteedChars.push(char);
+        if (template === "phrase") {
+            const count = Math.min(10, Math.max(3, parseInt(els.wordCount.value, 10) || 5));
+            let words = Array.from({ length: count }, () => pick(WORDS));
+            if (els.capitalize.checked) words = words.map(w => w[0].toUpperCase() + w.slice(1));
+            let password = words.join(els.separator.value);
+            if (els.addNumber.checked) password += pick(SETS.number) + pick(SETS.number);
+            if (els.addSymbol.checked) password += pick("!@#$%&*?");
+            // Entropy from word choices (+ number/symbol if added)
+            const bits = count * Math.log2(WORDS.length)
+                + (els.addNumber.checked ? Math.log2(100) : 0)
+                + (els.addSymbol.checked ? Math.log2(8) : 0);
+            return { password, entropy: bits };
         }
+
+        const sets = activeSets();
+        if (!sets.length) return null;
+        const pool = sets.join("");
+        // One guaranteed char per selected type, rest from full pool, then shuffle
+        const chars = sets.slice(0, length).map(pick);
+        while (chars.length < length) chars.push(pick(pool));
+        return { password: shuffle(chars).join(""), poolSize: pool.length };
     }
 
-    let allCharsPool = '';
-    if (lower) allCharsPool += (excludeSimilar? excludedLowerCaseChars : lowerCaseChars);
-    if (upper) allCharsPool += (excludeSimilar? excludedUpperCaseChars : upperCaseChars);
-    if (number) allCharsPool += (excludeSimilar? excludedNumberChars : numberChars);
-    if (symbol) allCharsPool += symbolChars;
-
-    if (allCharsPool.length === 0) return '';
-
-    // Fill the rest of the password length randomly from the combined pool
-    for (let i = guaranteedChars.length; i < length; i++) {
-        generatedPassword += getRandomChar(allCharsPool);
+    function strengthOf(password, entropy) {
+        let score = entropy;
+        if (/(.)\1{2,}/.test(password)) score -= 12;                       // aaa
+        if (/abc|bcd|cde|123|234|345|456|567|678|789|qwerty|asdf|zxcv/i.test(password)) score -= 12;
+        if (/password|secret|admin|letmein/i.test(password)) score -= 25;
+        if (score < 40) return ["Weak", "#dc2626", 25];
+        if (score < 65) return ["Medium", "#f59e0b", 50];
+        if (score < 90) return ["Strong", "#22c55e", 78];
+        return ["Excellent", "#16a34a", 100];
+    }
+    function crackTime(entropy) {
+        const seconds = Math.pow(2, entropy - 1) / 1e10; // avg guesses @ 10B/sec offline
+        const units = [[31557600 * 100, "centuries"], [31557600, "years"], [86400, "days"], [3600, "hours"], [60, "minutes"], [1, "seconds"]];
+        for (const [size, name] of units)
+            if (seconds >= size) return `≈ ${(seconds / size).toLocaleString("en-IN", { maximumFractionDigits: 1 })} ${name} to crack offline`;
+        return "Cracked almost instantly offline";
     }
 
-    generatedPassword = guaranteedChars.join('') + generatedPassword;
-
-    // Use crypto.getRandomValues for a more secure shuffle (Fisher-Yates)
-    const randomBuffer = new Uint32Array(charArray.length);
-    crypto.getRandomValues(randomBuffer);
-
-    let charArray = generatedPassword.split('');
-    for (let i = charArray.length - 1; i > 0; i--) {
-        const j = Math.floor(randomBuffer[i] / (0xFFFFFFFF + 1) * (i + 1)); // Use cryptographically secure random
-        [charArray[i], charArray[j]] = [charArray[j], charArray[i]];
-    }
-    generatedPassword = charArray.join('');
-
-    return generatedPassword.slice(0, length);
-}
-
-/**
- * Hashes a password using the specified algorithm.
- * @param {string} password - The password string to hash.
- * @param {string} algorithm - The hashing algorithm (e.g., 'SHA-256', 'SHA-512').
- * @returns {Promise<string>} A promise that resolves to the hexadecimal hash string.
- */
-async function hashPassword(password, algorithm) {
-    const cryptoInstance = window.crypto || window.msCrypto;
-    if (!cryptoInstance ||!cryptoInstance.subtle) {
-        console.warn("Web Crypto API not available. Cannot hash password.");
-        return Promise.resolve('[Hashing Not Available]');
-    }
-
-    const encoder = new TextEncoder();
-    const data = encoder.encode(password);
-    try {
-        const hashBuffer = await cryptoInstance.subtle.digest(algorithm, data);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-        return hashHex;
-    } catch (e) {
-        console.error("Error hashing password:", e);
-        return Promise.resolve('[Hashing Error]');
-    }
-}
-
-/**
- * Stores a hashed password in localStorage and updates the display.
- * @param {string} hashedPassword - The hashed password string.
- */
-function storePassword(hashedPassword) {
-    const storedPasswords = JSON.parse(localStorage.getItem('storedPasswords')) || [];
-    // Limit stored hashes to prevent localStorage bloat, e.g., last 10
-    if (storedPasswords.length >= 10) {
-        storedPasswords.shift(); // Remove oldest
-    }
-    storedPasswords.push(hashedPassword);
-    localStorage.setItem('storedPasswords', JSON.stringify(storedPasswords));
-    displayStoredPasswords();
-}
-
-/**
- * Displays all stored hashed passwords from localStorage.
- */
-function displayStoredPasswords() {
-    const storedPasswords = JSON.parse(localStorage.getItem('storedPasswords')) || [];
-    if (!storedPasswordsEl) return;
-
-    if (storedPasswords.length === 0) {
-        storedPasswordsEl.innerHTML = '<li class="no-hashes-message">No hashes stored yet.</li>';
-        clearStorageEl.style.display = 'none';
-    } else {
-        const storedPasswordsHtml = storedPasswords.map(password => `<li>${password}</li>`).join('');
-        storedPasswordsEl.innerHTML = storedPasswordsHtml;
-        clearStorageEl.style.display = 'block';
-    }
-}
-
-/**
- * Calculates a score-based password strength.
- * @param {string} password - The password to evaluate.
- * @returns {string} 'weak', 'medium', or 'strong'.
- */
-function getPasswordStrength(password) {
-    let score = 0;
-
-    // --- Length ---
-    // Logarithmic scoring for length
-    if (password.length >= 8) score += 1;
-    if (password.length >= 12) score += 1;
-    if (password.length >= 16) score += 1;
-    if (password.length >= 20) score += 2; // Increased bonus for very long passwords
-    if (password.length >= 25) score += 2; // Even more for ultra-long
-
-    // --- Character Types ---
-    const hasLower = /[a-z]/.test(password);
-    const hasUpper = /[A-Z]/.test(password);
-    const hasNumber = /[0-9]/.test(password);
-    const hasSymbol = /[!@#$%^&*(){}[\]=<>/\,.`~+\-?_`"'\\|;:]/.test(password);
-
-    if (hasLower) score += 1;
-    if (hasUpper) score += 1;
-    if (hasNumber) score += 1;
-    if (hasSymbol) score += 1;
-
-    // --- Balance/Mix of character types ---
-    let typeCount = 0;
-    if (hasLower) typeCount++;
-    if (hasUpper) typeCount++;
-    if (hasNumber) typeCount++;
-    if (hasSymbol) typeCount++;
-    if (typeCount >= 3) score += 1;
-    if (typeCount === 4) score += 2; // Increased bonus for all 4 types
-
-    // --- Penalties for patterns ---
-    if (/(.)\1{2,}/.test(password)) score -= 3; // Increased penalty for 3+ identical consecutive chars
-    const sequentialRegex = /(abc|bcd|cde|def|efg|fgh|ghi|hij|ijk|jkl|klm|lmn|mno|nop|opq|pqr|qrs|rst|stu|tuv|uvw|vwx|wxy|xyz|012|123|234|345|456|567|678|789|987|876|765|654|543|432|321|210|qwerty|asdfgh|zxcvbn)/i; // Added common keyboard sequences
-    if (sequentialRegex.test(password)) score -= 3;
-    if (/(password|123456|abcdef|secret|qwerty)/i.test(password)) score -= 5; // Penalty for common weak words
-
-    // --- Entropy-based adjustment ---
-    let effectiveCharsetSize = 0;
-    if (hasLower) effectiveCharsetSize += lowerCaseChars.length;
-    if (hasUpper) effectiveCharsetSize += upperCaseChars.length;
-    if (hasNumber) effectiveCharsetSize += numberChars.length;
-    if (hasSymbol) effectiveCharsetSize += symbolChars.length;
-
-    if (effectiveCharsetSize > 0 && password.length > 0) {
-        const entropy = password.length * Math.log2(effectiveCharsetSize);
-        if (entropy > 60) score += 1;
-        if (entropy > 80) score += 2; // Higher bonus
-        if (entropy > 100) score += 2; // Even higher
-    }
-
-    // --- Map score to strength categories (adjusted thresholds) ---
-    if (score < 5) {
-        return 'weak';
-    } else if (score < 10) {
-        return 'medium';
-    } else {
-        return 'strong';
-    }
-}
-
-// --- Event Listeners ---
-
-clipboardEl.addEventListener('click', () => {
-    const password = resultEl.innerText;
-    if (!password) {
-        clipboardEl.classList.add('no-password-feedback');
-        setTimeout(() => clipboardEl.classList.remove('no-password-feedback'), 700);
-        return;
-    }
-    navigator.clipboard.writeText(password)
-      .then(() => {
-            const tooltip = clipboardEl.querySelector('.tooltip');
-            if (tooltip) {
-                tooltip.classList.add('show');
-                setTimeout(() => tooltip.classList.remove('show'), 1500);
-            }
-        })
-      .catch(err => {
-            console.error('Failed to copy text: ', err);
-            // Fallback for older browsers or permission issues
-            alert('Failed to copy password. Please copy manually.');
-        });
-});
-
-generateEl.addEventListener('click', async () => {
-    const length = parseInt(lengthEl.value, 10);
-    const minLength = parseInt(lengthEl.min, 10);
-    const maxLength = parseInt(lengthEl.max, 10);
-
-    const hasLower = lowercaseEl.checked;
-    const hasUpper = uppercaseEl.checked;
-    const hasNumber = numbersEl.checked;
-    const hasSymbol = symbolsEl.checked;
-    const template = templateEl.value;
-    const hashAlgorithm = hashAlgorithmEl.value;
-    const excludeSimilar = excludeSimilarEl.checked;
-
-    // --- Input Validation ---
-    let validationMessages = [];
-    if (isNaN(length) || length < minLength || length > maxLength) {
-        validationMessages.push(`Password length must be between ${minLength} and ${maxLength} characters.`);
-    }
-
-    if (template === 'default' &&!hasLower &&!hasUpper &&!hasNumber &&!hasSymbol) {
-        validationMessages.push('Please select at least one character type for default template.');
-    }
-
-    if (validationMessages.length > 0) {
-        lengthErrorEl.innerText = validationMessages.join('\n'); // Display all error messages
-        resultEl.innerText = '';
-        updatePasswordStrengthDisplay('', template);
-        return;
-    } else {
-        lengthErrorEl.innerText = ''; // Clear error message
-    }
-
-    // Temporarily disable generate button and show loading state
-    generateEl.disabled = true;
-    generateEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
-
-    const password = generatePassword(hasLower, hasUpper, hasNumber, hasSymbol, length, template, excludeSimilar);
-    resultEl.innerText = password;
-    resultEl.focus(); // Focus on the result for accessibility
-
-    updatePasswordStrengthDisplay(password, template);
-
-    if (password && template!== 'phrase') {
-        const hashedPassword = await hashPassword(password, hashAlgorithm);
-        storePassword(hashedPassword);
-    } else if (password && template === 'phrase') {
-        console.log("Passphrase generated. Not hashing for local storage due to potential length/usability concerns.");
-    }
-
-    // Restore generate button state
-    generateEl.disabled = false;
-    generateEl.innerHTML = 'Generate Password';
-});
-
-// Event listeners for character type checkboxes (only enable/disable if template is default)
-document.querySelectorAll('#uppercase, #lowercase, #numbers, #symbols').forEach(checkbox => {
-    checkbox.addEventListener('change', () => {
-        if (templateEl.value === 'default') {
-            generateEl.click();
+    let current = "", shown = true, bulk = [];
+    async function generate() {
+        els.error.textContent = "";
+        if (els.template.value === "default" && !activeSets().length) {
+            els.error.textContent = "Select at least one character type.";
+            return;
         }
+        const count = parseInt(els.bulkCount.value, 10);
+        bulk = Array.from({ length: count }, generateOne).filter(Boolean);
+        if (!bulk.length) return;
+
+        const first = bulk[0];
+        current = first.password;
+        const entropy = first.entropy ?? current.length * Math.log2(first.poolSize);
+        shown = true; syncVisibility();
+
+        const [label, color, pct] = strengthOf(current, entropy);
+        els.strengthText.textContent = `Strength: ${label}`;
+        els.entropyText.textContent = `${entropy.toFixed(1)} bits entropy`;
+        els.crackText.textContent = crackTime(entropy);
+        els.meter.style.width = pct + "%";
+        els.meter.style.background = color;
+        els.meterWrap.setAttribute("aria-valuenow", pct);
+
+        els.bulkWrap.hidden = count === 1;
+        els.bulkList.innerHTML = bulk.map((b, i) =>
+            `<li><span>${escapeHtml(b.password)}</span><button data-copy="${i}" aria-label="Copy password ${i + 1}">📋</button></li>`).join("");
+
+        addHistory(current);
+    }
+    const escapeHtml = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    function syncVisibility() {
+        els.result.textContent = shown ? current : "•".repeat(Math.min(current.length, 32));
+        els.showBtn.innerHTML = `<i class="fas fa-eye${shown ? "" : "-slash"}"></i>`;
+    }
+
+    /* History: masked + hash only, never the password itself */
+    async function addHistory(password) {
+        try {
+            const buf = await crypto.subtle.digest(els.hashAlgo.value, new TextEncoder().encode(password));
+            const hash = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+            const items = JSON.parse(localStorage.getItem("pwd-history") || "[]");
+            items.unshift({
+                mask: password.slice(0, 2) + "••••" + password.slice(-2),
+                len: password.length, algo: els.hashAlgo.value, hash: hash.slice(0, 24) + "…",
+                time: new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })
+            });
+            localStorage.setItem("pwd-history", JSON.stringify(items.slice(0, 10)));
+        } catch { /* hashing unavailable (non-secure context) */ }
+        renderHistory();
+    }
+    function renderHistory() {
+        const items = JSON.parse(localStorage.getItem("pwd-history") || "[]");
+        els.history.innerHTML = items.length
+            ? items.map(i => `<li><span>${escapeHtml(i.mask)} · ${i.len} chars · ${i.time}</span><span title="${i.algo}">${i.hash}</span></li>`).join("")
+            : `<li>No history yet.</li>`;
+        els.clearHistory.style.display = items.length ? "" : "none";
+    }
+
+    /* Copy with optional auto-clear */
+    let clearTimer;
+    async function copyText(text) {
+        if (!text) return;
+        try {
+            await navigator.clipboard.writeText(text);
+            els.tooltip.classList.add("show");
+            setTimeout(() => els.tooltip.classList.remove("show"), 1500);
+            clearTimeout(clearTimer);
+            if (els.autoClear.checked) clearTimer = setTimeout(async () => {
+                try { if (await navigator.clipboard.readText() === text) await navigator.clipboard.writeText(""); }
+                catch { /* clipboard read not permitted */ }
+            }, 30000);
+        } catch { els.error.textContent = "Copy failed, select the password and copy manually."; }
+    }
+
+    /* Presets */
+    const PRESETS = {
+        strong: { template: "default", length: 16, upper: 1, lower: 1, num: 1, sym: 1, similar: 0, ambiguous: 0 },
+        max: { template: "default", length: 32, upper: 1, lower: 1, num: 1, sym: 1, similar: 0, ambiguous: 0 },
+        pin: { template: "pin", length: 6 },
+        phrase: { template: "phrase" },
+        easy: { template: "default", length: 14, upper: 1, lower: 1, num: 1, sym: 0, similar: 1, ambiguous: 1 }
+    };
+    document.querySelector(".presets").addEventListener("click", e => {
+        const p = PRESETS[e.target.dataset.preset]; if (!p) return;
+        els.template.value = p.template;
+        if (p.length) { els.length.value = els.lengthRange.value = p.length; }
+        if ("upper" in p) {
+            els.uppercase.checked = !!p.upper; els.lowercase.checked = !!p.lower;
+            els.numbers.checked = !!p.num; els.symbols.checked = !!p.sym;
+            els.excludeSimilar.checked = !!p.similar; els.excludeAmbiguous.checked = !!p.ambiguous;
+        }
+        syncTemplate(); generate();
     });
-});
 
-// Event listener for exclude similar characters
-excludeSimilarEl.addEventListener('change', () => {
-    generateEl.click();
-});
+    function syncTemplate() {
+        const isPhrase = els.template.value === "phrase";
+        els.phraseOptions.hidden = !isPhrase;
+        els.passwordOptions.hidden = isPhrase;
+        const isPin = els.template.value === "pin";
+        [els.uppercase, els.lowercase, els.numbers, els.symbols, els.excludeAmbiguous, els.customSymbols]
+            .forEach(el => el.disabled = isPin);
+        els.lengthVal.textContent = els.length.value;
+    }
 
-// Event listener for template change
-templateEl.addEventListener('change', () => {
-    const isDefaultTemplate = templateEl.value === 'default';
-    // Enable/disable character type checkboxes based on template
-    document.querySelectorAll('#uppercase, #lowercase, #numbers, #symbols, #exclude-similar').forEach(checkbox => {
-        checkbox.disabled =!isDefaultTemplate;
-        if (!isDefaultTemplate) checkbox.checked = false; // Uncheck if not default
+    /* Events: regenerate live on any option change */
+    els.generate.addEventListener("click", generate);
+    els.regenBtn.addEventListener("click", generate);
+    els.copyBtn.addEventListener("click", () => copyText(current));
+    els.showBtn.addEventListener("click", () => { shown = !shown; syncVisibility(); });
+    els.bulkList.addEventListener("click", e => {
+        const i = e.target.closest("[data-copy]")?.dataset.copy;
+        if (i !== undefined) copyText(bulk[i].password);
     });
-    // For PIN, only numbers is relevant, others off
-    if (templateEl.value === 'pin') {
-        numbersEl.checked = true;
-        uppercaseEl.checked = lowercaseEl.checked = symbolsEl.checked = false;
-    } else if (templateEl.value === 'phrase') {
-        uppercaseEl.checked = lowercaseEl.checked = numbersEl.checked = symbolsEl.checked = true; // Phrase can use all (for entropy)
-    }
-
-    // Always regenerate on template change
-    generateEl.click();
-});
-
-// Event listener for hash algorithm change
-hashAlgorithmEl.addEventListener('change', () => {
-    // No direct password regeneration, but important for displayStoredPasswords if it re-hashes
-    // For now, just ensure display is updated
-    displayStoredPasswords();
-});
-
-// Real-time password length feedback and re-generation
-lengthEl.addEventListener('input', () => {
-    const length = parseInt(lengthEl.value, 10);
-    const minLength = parseInt(lengthEl.min, 10);
-    const maxLength = parseInt(lengthEl.max, 10);
-
-    let currentError = '';
-    if (isNaN(length) || length < minLength || length > maxLength) {
-        currentError = `Password length must be between ${minLength} and ${maxLength} characters`;
-    }
-    lengthErrorEl.innerText = currentError;
-
-    // Only regenerate if length is valid and not a phrase template
-    if (currentError === '' && resultEl.innerText && templateEl.value!== 'phrase') {
-        generateEl.click();
-    }
-});
-
-clearStorageEl.addEventListener('click', () => {
-    if (confirm('Are you sure you want to clear all stored password hashes? This action cannot be undone.')) {
-        localStorage.removeItem('storedPasswords');
-        displayStoredPasswords();
-    }
-});
-
-// Initial setup on page load
-document.addEventListener('DOMContentLoaded', () => {
-    displayStoredPasswords();
-    // Simulate a click on generate to populate an initial password and strength
-    generateEl.click();
-    // Ensure checkboxes are correctly enabled/disabled based on initial template selection
-    const isDefaultTemplate = templateEl.value === 'default';
-    document.querySelectorAll('#uppercase, #lowercase, #numbers, #symbols, #exclude-similar').forEach(checkbox => {
-        checkbox.disabled =!isDefaultTemplate;
+    els.downloadBtn.addEventListener("click", () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([bulk.map(b => b.password).join("\n")], { type: "text/plain" }));
+        a.download = "passwords.txt"; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });
-});
+    els.lengthRange.addEventListener("input", () => { els.length.value = els.lengthRange.value; syncTemplate(); generate(); });
+    els.length.addEventListener("input", () => {
+        const v = parseInt(els.length.value, 10);
+        els.error.textContent = (v >= 4 && v <= 128) ? "" : "Length must be between 4 and 128.";
+        if (!els.error.textContent) { els.lengthRange.value = v; syncTemplate(); generate(); }
+    });
+    [els.uppercase, els.lowercase, els.numbers, els.symbols, els.excludeSimilar, els.excludeAmbiguous,
+    els.customSymbols, els.wordCount, els.separator, els.capitalize, els.addNumber, els.addSymbol]
+        .forEach(el => el.addEventListener("input", generate));
+    els.template.addEventListener("change", () => { syncTemplate(); generate(); });
+    els.clearHistory.addEventListener("click", () => {
+        if (confirm("Clear stored history?")) { localStorage.removeItem("pwd-history"); renderHistory(); }
+    });
+    document.addEventListener("keydown", e => {
+        if (e.target.matches("input, select, textarea") || e.ctrlKey || e.metaKey) return;
+        if (e.key === " " || e.key.toLowerCase() === "g") { e.preventDefault(); generate(); }
+        if (e.key.toLowerCase() === "c") copyText(current);
+    });
+
+    /* Theme + menu + year (merged from your inline script) */
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark" || (!savedTheme && matchMedia("(prefers-color-scheme: dark)").matches))
+        document.body.classList.add("dark");
+    const syncTheme = () => els.themeBtn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    syncTheme();
+    els.themeBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+        syncTheme();
+    });
+    els.menuBtn.addEventListener("click", () => {
+        const open = els.menu.classList.toggle("active");
+        els.menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    els.menu.addEventListener("click", () => { els.menu.classList.remove("active"); els.menuBtn.setAttribute("aria-expanded", "false"); });
+    els.year.textContent = new Date().getFullYear();
+
+    syncTemplate(); renderHistory(); generate();
+})();

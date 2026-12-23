@@ -1,0 +1,392 @@
+[
+  {
+    "id": "css-1",
+    "difficulty": "easy",
+    "question": "What does CSS stand for?",
+    "options": [
+      "Cascading Style Sheets",
+      "Computer Style Sheets",
+      "Creative Style System",
+      "Colorful Style Sheets"
+    ],
+    "answer": "Cascading Style Sheets",
+    "hint": "Cascading."
+  },
+  {
+    "id": "css-2",
+    "difficulty": "easy",
+    "question": "Which property changes text color?",
+    "options": [
+      "color",
+      "font-color",
+      "text-color",
+      "foreground"
+    ],
+    "answer": "color",
+    "hint": "Just color."
+  },
+  {
+    "id": "css-3",
+    "difficulty": "easy",
+    "question": "Which property sets background color?",
+    "options": [
+      "background-color",
+      "bgcolor",
+      "background-style",
+      "color-bg"
+    ],
+    "answer": "background-color",
+    "hint": "Long name."
+  },
+  {
+    "id": "css-4",
+    "difficulty": "easy",
+    "question": "Which symbol selects an id?",
+    "options": [
+      "#",
+      ".",
+      "*",
+      "@"
+    ],
+    "answer": "#",
+    "hint": "Hash for id."
+  },
+  {
+    "id": "css-5",
+    "difficulty": "easy",
+    "question": "Which symbol selects a class?",
+    "options": [
+      ".",
+      "#",
+      "*",
+      ":"
+    ],
+    "answer": ".",
+    "hint": "Dot for class."
+  },
+  {
+    "id": "css-6",
+    "difficulty": "easy",
+    "question": "Which property sets font size?",
+    "options": [
+      "font-size",
+      "text-size",
+      "size",
+      "font-height"
+    ],
+    "answer": "font-size",
+    "hint": "Font prefix."
+  },
+  {
+    "id": "css-7",
+    "difficulty": "easy",
+    "question": "Which value makes text bold?",
+    "options": [
+      "bold",
+      "strong",
+      "thick",
+      "heavy"
+    ],
+    "answer": "bold",
+    "hint": "font-weight value."
+  },
+  {
+    "id": "css-8",
+    "difficulty": "easy",
+    "question": "Which property adds space inside border?",
+    "options": [
+      "padding",
+      "margin",
+      "spacing",
+      "gap"
+    ],
+    "answer": "padding",
+    "hint": "Inside = padding."
+  },
+  {
+    "id": "css-9",
+    "difficulty": "easy",
+    "question": "Which property adds space outside border?",
+    "options": [
+      "margin",
+      "padding",
+      "outline",
+      "gap"
+    ],
+    "answer": "margin",
+    "hint": "Outside = margin."
+  },
+  {
+    "id": "css-10",
+    "difficulty": "easy",
+    "question": "Which display makes element block-level?",
+    "options": [
+      "block",
+      "inline",
+      "flex-row",
+      "visible"
+    ],
+    "answer": "block",
+    "hint": "Full width."
+  },
+  {
+    "id": "css-11",
+    "difficulty": "medium",
+    "question": "Which property creates flex container?",
+    "options": [
+      "display: flex",
+      "flex: on",
+      "display: flexbox",
+      "position: flex"
+    ],
+    "answer": "display: flex",
+    "hint": "Display value."
+  },
+  {
+    "id": "css-12",
+    "difficulty": "medium",
+    "question": "Which property aligns flex items on main axis?",
+    "options": [
+      "justify-content",
+      "align-items",
+      "align-content",
+      "flex-align"
+    ],
+    "answer": "justify-content",
+    "hint": "Justify = main."
+  },
+  {
+    "id": "css-13",
+    "difficulty": "medium",
+    "question": "Which property aligns flex items on cross axis?",
+    "options": [
+      "align-items",
+      "justify-content",
+      "vertical-align",
+      "flex-cross"
+    ],
+    "answer": "align-items",
+    "hint": "Align = cross."
+  },
+  {
+    "id": "css-14",
+    "difficulty": "medium",
+    "question": "Which unit is relative to root font size?",
+    "options": [
+      "rem",
+      "em",
+      "px",
+      "vh"
+    ],
+    "answer": "rem",
+    "hint": "Root em."
+  },
+  {
+    "id": "css-15",
+    "difficulty": "medium",
+    "question": "Which unit is relative to viewport width?",
+    "options": [
+      "vw",
+      "vh",
+      "%",
+      "vmin"
+    ],
+    "answer": "vw",
+    "hint": "Viewport width."
+  },
+  {
+    "id": "css-16",
+    "difficulty": "medium",
+    "question": "Which position is relative to viewport?",
+    "options": [
+      "fixed",
+      "absolute",
+      "relative",
+      "sticky"
+    ],
+    "answer": "fixed",
+    "hint": "Stays while scrolling."
+  },
+  {
+    "id": "css-17",
+    "difficulty": "medium",
+    "question": "Which pseudo-class styles hover state?",
+    "options": [
+      ":hover",
+      "::hover",
+      ".hover",
+      "@hover"
+    ],
+    "answer": ":hover",
+    "hint": "Single colon."
+  },
+  {
+    "id": "css-18",
+    "difficulty": "medium",
+    "question": "Which property rounds corners?",
+    "options": [
+      "border-radius",
+      "corner-radius",
+      "border-round",
+      "radius"
+    ],
+    "answer": "border-radius",
+    "hint": "Border prefix."
+  },
+  {
+    "id": "css-19",
+    "difficulty": "medium",
+    "question": "Which property controls stacking order?",
+    "options": [
+      "z-index",
+      "stack",
+      "layer",
+      "order-index"
+    ],
+    "answer": "z-index",
+    "hint": "Needs positioning."
+  },
+  {
+    "id": "css-20",
+    "difficulty": "medium",
+    "question": "Which value hides element but keeps space?",
+    "options": [
+      "visibility: hidden",
+      "display: none",
+      "opacity: 0 only",
+      "hidden: true"
+    ],
+    "answer": "visibility: hidden",
+    "hint": "Space remains."
+  },
+  {
+    "id": "css-21",
+    "difficulty": "hard",
+    "question": "Which selector targets direct children?",
+    "options": [
+      ">",
+      "+",
+      "~",
+      "space"
+    ],
+    "answer": ">",
+    "hint": "Child combinator."
+  },
+  {
+    "id": "css-22",
+    "difficulty": "hard",
+    "question": "Which selector targets adjacent sibling?",
+    "options": [
+      "+",
+      ">",
+      "~",
+      "*"
+    ],
+    "answer": "+",
+    "hint": "Plus sign."
+  },
+  {
+    "id": "css-23",
+    "difficulty": "hard",
+    "question": "Which function creates CSS variable usage?",
+    "options": [
+      "var()",
+      "variable()",
+      "get()",
+      "custom()"
+    ],
+    "answer": "var()",
+    "hint": "var(--name)."
+  },
+  {
+    "id": "css-24",
+    "difficulty": "hard",
+    "question": "Which at-rule defines media queries?",
+    "options": [
+      "@media",
+      "@query",
+      "@responsive",
+      "@screen"
+    ],
+    "answer": "@media",
+    "hint": "Media."
+  },
+  {
+    "id": "css-25",
+    "difficulty": "hard",
+    "question": "Which property defines grid columns?",
+    "options": [
+      "grid-template-columns",
+      "grid-columns",
+      "columns-template",
+      "grid-col"
+    ],
+    "answer": "grid-template-columns",
+    "hint": "Template."
+  },
+  {
+    "id": "css-26",
+    "difficulty": "hard",
+    "question": "Which value centers grid items both axes shorthand?",
+    "options": [
+      "place-items: center",
+      "align: center",
+      "center-items",
+      "grid-center"
+    ],
+    "answer": "place-items: center",
+    "hint": "Place shorthand."
+  },
+  {
+    "id": "css-27",
+    "difficulty": "hard",
+    "question": "Which pseudo-element inserts content before?",
+    "options": [
+      "::before",
+      ":before-content",
+      "::first",
+      "::prepend"
+    ],
+    "answer": "::before",
+    "hint": "Double colon."
+  },
+  {
+    "id": "css-28",
+    "difficulty": "hard",
+    "question": "What is specificity order highest?",
+    "options": [
+      "Inline style",
+      "ID",
+      "Class",
+      "Element"
+    ],
+    "answer": "Inline style",
+    "hint": "Inline wins normally."
+  },
+  {
+    "id": "css-29",
+    "difficulty": "hard",
+    "question": "Which property animates property changes?",
+    "options": [
+      "transition",
+      "animation-change",
+      "transform",
+      "motion"
+    ],
+    "answer": "transition",
+    "hint": "Smooth change."
+  },
+  {
+    "id": "css-30",
+    "difficulty": "hard",
+    "question": "Which function repeats grid tracks?",
+    "options": [
+      "repeat()",
+      "loop()",
+      "times()",
+      "grid-repeat()"
+    ],
+    "answer": "repeat()",
+    "hint": "repeat(3, 1fr)."
+  }
+]

@@ -1,0 +1,392 @@
+[
+  {
+    "id": "javascript-1",
+    "difficulty": "easy",
+    "question": "Which keyword declares a constant?",
+    "options": [
+      "const",
+      "let-var",
+      "constant",
+      "fixed"
+    ],
+    "answer": "const",
+    "hint": "Cannot reassign."
+  },
+  {
+    "id": "javascript-2",
+    "difficulty": "easy",
+    "question": "Which keyword declares block-scoped variable?",
+    "options": [
+      "let",
+      "var-global",
+      "dim",
+      "local"
+    ],
+    "answer": "let",
+    "hint": "Modern choice."
+  },
+  {
+    "id": "javascript-3",
+    "difficulty": "easy",
+    "question": "Which symbol is strict equality?",
+    "options": [
+      "===",
+      "==",
+      "=",
+      "!=="
+    ],
+    "answer": "===",
+    "hint": "Three equals."
+  },
+  {
+    "id": "javascript-4",
+    "difficulty": "easy",
+    "question": "Which method logs to console?",
+    "options": [
+      "console.log()",
+      "print()",
+      "log.console()",
+      "echo()"
+    ],
+    "answer": "console.log()",
+    "hint": "Console object."
+  },
+  {
+    "id": "javascript-5",
+    "difficulty": "easy",
+    "question": "What type is \"hello\"?",
+    "options": [
+      "string",
+      "text",
+      "char",
+      "str"
+    ],
+    "answer": "string",
+    "hint": "Quotes."
+  },
+  {
+    "id": "javascript-6",
+    "difficulty": "easy",
+    "question": "Which brackets create an array?",
+    "options": [
+      "[]",
+      "{}",
+      "()",
+      "<>"
+    ],
+    "answer": "[]",
+    "hint": "Square brackets."
+  },
+  {
+    "id": "javascript-7",
+    "difficulty": "easy",
+    "question": "Which brackets create an object?",
+    "options": [
+      "{}",
+      "[]",
+      "()",
+      "<>"
+    ],
+    "answer": "{}",
+    "hint": "Curly braces."
+  },
+  {
+    "id": "javascript-8",
+    "difficulty": "easy",
+    "question": "How do you write a single-line comment?",
+    "options": [
+      "// comment",
+      "# comment",
+      "<!-- comment -->",
+      "/* only"
+    ],
+    "answer": "// comment",
+    "hint": "Double slash."
+  },
+  {
+    "id": "javascript-9",
+    "difficulty": "easy",
+    "question": "Which operator adds numbers?",
+    "options": [
+      "+",
+      "&",
+      "add",
+      "++ only"
+    ],
+    "answer": "+",
+    "hint": "Plus."
+  },
+  {
+    "id": "javascript-10",
+    "difficulty": "easy",
+    "question": "What does DOM stand for?",
+    "options": [
+      "Document Object Model",
+      "Data Object Model",
+      "Document Oriented Mode",
+      "Digital Object Model"
+    ],
+    "answer": "Document Object Model",
+    "hint": "Document."
+  },
+  {
+    "id": "javascript-11",
+    "difficulty": "medium",
+    "question": "Which method adds item to array end?",
+    "options": [
+      "push()",
+      "append()",
+      "add()",
+      "insertEnd()"
+    ],
+    "answer": "push()",
+    "hint": "Push."
+  },
+  {
+    "id": "javascript-12",
+    "difficulty": "medium",
+    "question": "Which method removes last array item?",
+    "options": [
+      "pop()",
+      "removeLast()",
+      "shift()",
+      "delete()"
+    ],
+    "answer": "pop()",
+    "hint": "Pop."
+  },
+  {
+    "id": "javascript-13",
+    "difficulty": "medium",
+    "question": "Which method transforms each array item?",
+    "options": [
+      "map()",
+      "each()",
+      "transform()",
+      "apply()"
+    ],
+    "answer": "map()",
+    "hint": "Returns new array."
+  },
+  {
+    "id": "javascript-14",
+    "difficulty": "medium",
+    "question": "Which method filters array items?",
+    "options": [
+      "filter()",
+      "select()",
+      "where()",
+      "findAll()"
+    ],
+    "answer": "filter()",
+    "hint": "Returns matches."
+  },
+  {
+    "id": "javascript-15",
+    "difficulty": "medium",
+    "question": "What does typeof null return?",
+    "options": [
+      "object",
+      "null",
+      "undefined",
+      "boolean"
+    ],
+    "answer": "object",
+    "hint": "Famous bug."
+  },
+  {
+    "id": "javascript-16",
+    "difficulty": "medium",
+    "question": "Which function parses JSON string?",
+    "options": [
+      "JSON.parse()",
+      "JSON.decode()",
+      "parseJSON()",
+      "JSON.read()"
+    ],
+    "answer": "JSON.parse()",
+    "hint": "Parse."
+  },
+  {
+    "id": "javascript-17",
+    "difficulty": "medium",
+    "question": "Which method selects element by id?",
+    "options": [
+      "document.getElementById()",
+      "document.queryId()",
+      "document.selectId()",
+      "getElement()"
+    ],
+    "answer": "document.getElementById()",
+    "hint": "Document method."
+  },
+  {
+    "id": "javascript-18",
+    "difficulty": "medium",
+    "question": "Which event fires on button click?",
+    "options": [
+      "click",
+      "onclick-event",
+      "pressed",
+      "tap only"
+    ],
+    "answer": "click",
+    "hint": "addEventListener name."
+  },
+  {
+    "id": "javascript-19",
+    "difficulty": "medium",
+    "question": "What is result of 2 + \"2\"?",
+    "options": [
+      "\"22\"",
+      "4",
+      "NaN",
+      "undefined"
+    ],
+    "answer": "\"22\"",
+    "hint": "String concatenation."
+  },
+  {
+    "id": "javascript-20",
+    "difficulty": "medium",
+    "question": "Which keyword defines a function?",
+    "options": [
+      "function",
+      "def",
+      "func",
+      "method"
+    ],
+    "answer": "function",
+    "hint": "Full word."
+  },
+  {
+    "id": "javascript-21",
+    "difficulty": "hard",
+    "question": "What does === check that == does not?",
+    "options": [
+      "Type without coercion",
+      "Value only",
+      "Reference only",
+      "Length"
+    ],
+    "answer": "Type without coercion",
+    "hint": "Strict."
+  },
+  {
+    "id": "javascript-22",
+    "difficulty": "hard",
+    "question": "Which creates a Promise that resolves after delay pattern?",
+    "options": [
+      "new Promise()",
+      "Promise.delay()",
+      "async wait()",
+      "setTimeout promise"
+    ],
+    "answer": "new Promise()",
+    "hint": "Constructor."
+  },
+  {
+    "id": "javascript-23",
+    "difficulty": "hard",
+    "question": "Which keyword waits for a Promise in async function?",
+    "options": [
+      "await",
+      "wait",
+      "pause",
+      "yield-promise"
+    ],
+    "answer": "await",
+    "hint": "Await."
+  },
+  {
+    "id": "javascript-24",
+    "difficulty": "hard",
+    "question": "What is a closure?",
+    "options": [
+      "Function remembering outer scope",
+      "Closed bracket",
+      "Private class",
+      "Loop ending"
+    ],
+    "answer": "Function remembering outer scope",
+    "hint": "Scope memory."
+  },
+  {
+    "id": "javascript-25",
+    "difficulty": "hard",
+    "question": "Which method prevents event default action?",
+    "options": [
+      "preventDefault()",
+      "stopDefault()",
+      "cancelEvent()",
+      "block()"
+    ],
+    "answer": "preventDefault()",
+    "hint": "On event object."
+  },
+  {
+    "id": "javascript-26",
+    "difficulty": "hard",
+    "question": "Which operator spreads array elements?",
+    "options": [
+      "...",
+      "..",
+      "*",
+      "expand"
+    ],
+    "answer": "...",
+    "hint": "Three dots."
+  },
+  {
+    "id": "javascript-27",
+    "difficulty": "hard",
+    "question": "What does Array.isArray([]) return?",
+    "options": [
+      "true",
+      "false",
+      "object",
+      "array"
+    ],
+    "answer": "true",
+    "hint": "Boolean."
+  },
+  {
+    "id": "javascript-28",
+    "difficulty": "hard",
+    "question": "Which loop iterates object keys?",
+    "options": [
+      "for...in",
+      "for...of",
+      "foreach-in",
+      "loop keys"
+    ],
+    "answer": "for...in",
+    "hint": "In = keys."
+  },
+  {
+    "id": "javascript-29",
+    "difficulty": "hard",
+    "question": "Which loop iterates iterable values?",
+    "options": [
+      "for...of",
+      "for...in",
+      "for values",
+      "each of"
+    ],
+    "answer": "for...of",
+    "hint": "Of = values."
+  },
+  {
+    "id": "javascript-30",
+    "difficulty": "hard",
+    "question": "What is NaN === NaN?",
+    "options": [
+      "false",
+      "true",
+      "undefined",
+      "error"
+    ],
+    "answer": "false",
+    "hint": "NaN equals nothing."
+  }
+]
