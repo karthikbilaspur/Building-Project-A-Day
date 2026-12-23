@@ -1,1 +1,117 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Discover popular movies and TV shows, search titles and save a watchlist."><title>Reel — Movie Discovery</title><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head><body><header class="header"><a class="brand" href="#top">reel<span>.</span></a><nav><a href="#movies">Movies</a><a href="#shows">TV shows</a><a href="#search">Search</a><a href="#watchlist">Watchlist <b id="watchCount">0</b></a></nav><button class="settings-btn" id="settingsToggle" type="button">API settings</button></header><main id="top"><section class="hero"><div class="hero-copy"><p class="eyebrow">Your next favourite is waiting</p><h1>Stories worth<br><em>staying in for.</em></h1><p>Explore what's popular, find a new favourite and keep your watchlist close.</p><a class="hero-link" href="#movies">Explore titles ↓</a></div><div class="hero-art" aria-hidden="true"><span>REEL</span><i>✦</i></div></section><section class="api-panel" id="apiPanel" hidden><div><p class="eyebrow">Connect to TMDB</p><h2>Bring the catalogue to life.</h2><p>Paste your TMDB API Read Access Token (Bearer token). It is kept in this browser session only. Do not use a private server secret here.</p></div><form id="tokenForm"><label for="apiToken">TMDB Read Access Token</label><input id="apiToken" type="password" autocomplete="off" placeholder="Paste token…" required><div class="actions"><button class="btn" type="submit">Connect</button><button class="btn ghost" id="disconnect" type="button">Disconnect</button></div><p class="status" id="apiStatus" aria-live="polite"></p></form></section><section class="section" id="movies"><div class="section-head"><div><p class="eyebrow">Popular right now</p><h2>Trending movies</h2></div><span class="muted" id="movieState">Connect TMDB to load titles</span></div><div class="movie-grid" id="movieGrid"><div class="empty">Add your TMDB token in API settings to browse movies.</div></div></section><section class="section" id="shows"><div class="section-head"><div><p class="eyebrow">Worth a few episodes</p><h2>Popular TV shows</h2></div><span class="muted" id="showState"></span></div><div class="movie-grid" id="showGrid"><div class="empty">TV recommendations will appear here.</div></div></section><section class="section search-section" id="search"><div class="section-head"><div><p class="eyebrow">Find something specific</p><h2>Search the catalogue</h2></div></div><form class="search-form" id="searchForm"><input id="query" type="search" placeholder="Search movies and TV shows…" aria-label="Search movies and TV shows"><button class="btn" type="submit">Search ↗</button></form><div class="movie-grid" id="searchGrid"></div><p class="status" id="searchStatus" aria-live="polite"></p></section><section class="section" id="watchlist"><div class="section-head"><div><p class="eyebrow">Save it for later</p><h2>Your watchlist</h2></div><span class="muted">Saved on this device</span></div><div class="movie-grid" id="watchGrid"><div class="empty">Your watchlist is empty. Add titles from the catalogue.</div></div></section></main><footer class="footer">Movie data and images provided by TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer><dialog id="details"><button class="dialog-close" id="closeDetails" aria-label="Close details">×</button><div id="detailContent"></div></dialog></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Discover popular movies and TV shows, search titles and save a watchlist.">
+    <title>Reel — Movie Discovery</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../nav.css">
+    <script defer src="script.js"></script>
+    <script defer src="../nav.js"></script>
+</head>
+<body>
+    <header class="header">
+        <a class="brand" href="#top">reel<span>.</span></a>
+        <nav>
+            <a href="#movies">Movies</a>
+            <a href="#shows">TV shows</a>
+            <a href="#search">Search</a>
+            <a href="#watchlist">Watchlist <b id="watchCount">0</b></a>
+        </nav>
+        <button class="settings-btn" id="settingsToggle" type="button">API settings</button>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Your next favourite is waiting</p>
+                <h1>Stories worth<br><em>staying in for.</em></h1>
+                <p>Explore what's popular, find a new favourite and keep your watchlist close.</p>
+                <a class="hero-link" href="#movies">Explore titles ↓</a>
+            </div>
+            <div class="hero-art" aria-hidden="true"><span>REEL</span><i>✦</i></div>
+        </section>
+
+        <section class="api-panel" id="apiPanel" hidden>
+            <div>
+                <p class="eyebrow">Connect to TMDB</p>
+                <h2>Bring the catalogue to life.</h2>
+                <p>Paste your TMDB API Read Access Token (Bearer token). It is kept in this browser session only. Do not use a private server secret here.</p>
+            </div>
+            <form id="tokenForm">
+                <label for="apiToken">TMDB Read Access Token</label>
+                <input id="apiToken" type="password" autocomplete="off" placeholder="Paste token…" required>
+                <div class="actions">
+                    <button class="btn" type="submit">Connect</button>
+                    <button class="btn ghost" id="disconnect" type="button">Disconnect</button>
+                </div>
+                <p class="status" id="apiStatus" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="section" id="movies">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Popular right now</p>
+                    <h2>Trending movies</h2>
+                </div>
+                <span class="muted" id="movieState">Connect TMDB to load titles</span>
+            </div>
+            <div class="movie-grid" id="movieGrid">
+                <div class="empty">Add your TMDB token in API settings to browse movies.</div>
+            </div>
+        </section>
+
+        <section class="section" id="shows">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Worth a few episodes</p>
+                    <h2>Popular TV shows</h2>
+                </div>
+                <span class="muted" id="showState"></span>
+            </div>
+            <div class="movie-grid" id="showGrid">
+                <div class="empty">TV recommendations will appear here.</div>
+            </div>
+        </section>
+
+        <section class="section search-section" id="search">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Find something specific</p>
+                    <h2>Search the catalogue</h2>
+                </div>
+            </div>
+            <form class="search-form" id="searchForm">
+                <input id="query" type="search" placeholder="Search movies and TV shows…" aria-label="Search movies and TV shows">
+                <button class="btn" type="submit">Search ↗</button>
+            </form>
+            <div class="movie-grid" id="searchGrid"></div>
+            <p class="status" id="searchStatus" aria-live="polite"></p>
+        </section>
+
+        <section class="section" id="watchlist">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Save it for later</p>
+                    <h2>Your watchlist</h2>
+                </div>
+                <span class="muted">Saved on this device</span>
+            </div>
+            <div class="movie-grid" id="watchGrid">
+                <div class="empty">Your watchlist is empty. Add titles from the catalogue.</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        Movie data and images provided by TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.
+    </footer>
+
+    <dialog id="details">
+        <button class="dialog-close" id="closeDetails" aria-label="Close details">×</button>
+        <div id="detailContent"></div>
+    </dialog>
+</body>
+</html>

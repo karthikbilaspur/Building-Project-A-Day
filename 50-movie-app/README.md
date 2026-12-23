@@ -1,22 +1,89 @@
 # Reel — Movie Discovery
 
-A responsive movie and TV discovery app using The Movie Database (TMDB) API.
+A movie and TV discovery app built with vanilla HTML, CSS, and JavaScript. Browse trending movies and popular TV shows, search the TMDB catalogue, view details, and save titles to a personal watchlist.
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![TMDB API](https://img.shields.io/badge/TMDB-API-01B4E4?style=flat)
 
 ## Features
-- Popular movies and TV shows.
-- Multi-search across movies and TV shows.
-- Detail dialog with overview, release year and rating.
-- Local watchlist saved in browser storage.
-- Responsive poster cards, loading and error states.
-- Safe DOM text rendering (no API content inserted as HTML).
 
-## TMDB setup
-1. Create or sign in to a TMDB account and request API access.
-2. Copy your **API Read Access Token** (Bearer token), not your account password.
-3. Open the app and select **API settings**.
-4. Paste the token and connect. The token is kept in `sessionStorage` for this browser tab session only.
+- **Trending Movies** — Loads popular movies from TMDB
+- **Popular TV Shows** — Loads popular TV shows from TMDB
+- **Search** — Search movies and TV shows together using TMDB multi-search
+- **Details Dialog** — View poster, release year, rating, and overview in a modal
+- **Watchlist** — Add or remove titles, saved in `localStorage`
+- **Watchlist Counter** — Live count badge in the header
+- **API Settings** — Connect or disconnect your TMDB token from the UI
+- **Responsive Layout** — 5-column grid on desktop, down to 2 columns on mobile
+- **Accessible** — Semantic landmarks, `aria-live` status messages, visible focus states, and reduced-motion support
 
-A token used in a browser is visible to that browser's user. For a public production deployment, route API requests through your own backend rather than embedding a private credential. TMDB data and images are subject to TMDB terms. This product uses the TMDB API but is not endorsed or certified by TMDB.
+## Tech Stack
 
-## Run
-Open `index.html` in a modern browser with internet access. No build step is required.
+- HTML5
+- CSS3 — custom properties, Grid, Flexbox, sticky header, `backdrop-filter`
+- Vanilla JavaScript — Fetch API, DOM creation, `sessionStorage`, `localStorage`, `<dialog>`
+- [TMDB API](https://developer.themoviedb.org/) for movie/TV data and posters
+- Google Fonts — DM Sans and Space Grotesk
+
+No frameworks, no build step, no dependencies.
+
+## Getting a TMDB Token
+
+This project needs a free TMDB API Read Access Token.
+
+1. Create an account at [themoviedb.org](https://www.themoviedb.org/signup)
+2. Go to **Settings → API**
+3. Request an API key and copy the **API Read Access Token** (the long Bearer token, not the short API key)
+4. Open the app, click **API settings**, paste the token, and click **Connect**
+
+> The token is stored in `sessionStorage` only, so it is cleared when the tab is closed. It is never sent anywhere except TMDB. Do not paste a private server secret into this app.
+
+## How to Run
+
+Clone the repository and open the project folder:
+
+```bash
+git clone https://github.com/your-username/Building-Projects-A-Day.git
+cd Building-Projects-A-Day/50-movie-app 
+
+
+reel-movie-discovery/
+├── index.html   # Page structure: header, hero, API panel, grids, dialog
+├── style.css    # Shared dark theme + Reel gold accent and movie grid
+├── script.js    # TMDB fetch, card rendering, search, watchlist logic
+└── README.md
+
+<link rel="stylesheet" href="../nav.css">
+<script defer src="../nav.js"></script>
+
+How It Works
+Part
+Implementation
+Popular titles
+GET /movie/popular and GET /tv/popular loaded in parallel with Promise.all
+
+Search
+GET /search/multi, filtered to movie and tv results only
+
+Posters
+https://image.tmdb.org/t/p/w500 + poster_path, with a placeholder fallback
+
+Watchlist
+Array saved to localStorage under reel-watchlist
+
+Token
+Saved to sessionStorage under reel-token, verified via GET /configuration
+
+Details
+Native <dialog> with showModal(), closes on backdrop click
+
+XSS safety
+All API text is inserted with textContent, never innerHTML
+
+Attribution
+Movie data and images provided by TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+License
+This project is open source and available under the MIT License

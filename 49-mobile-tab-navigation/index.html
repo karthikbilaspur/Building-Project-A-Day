@@ -1,1 +1,96 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tabs — Responsive Navigation</title><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head><body><main class="shell"><header class="topline"><a class="brand">hello<b>there.</b></a><span class="pill">TAB NAVIGATION</span></header><p class="eyebrow">A small app shell</p><h1>Everything in<br>its right place.</h1><p class="lead">A responsive tab interface with accessible keyboard navigation and a working, locally validated contact form.</p><section class="app panel"><nav class="tabbar" role="tablist" aria-label="Main sections"><button class="tab active" id="home-tab" role="tab" aria-selected="true" aria-controls="home" tabindex="0" data-panel="home"><span>⌂</span> Home</button><button class="tab" id="about-tab" role="tab" aria-selected="false" aria-controls="about" tabindex="-1" data-panel="about"><span>◈</span> About</button><button class="tab" id="contact-tab" role="tab" aria-selected="false" aria-controls="contact" tabindex="-1" data-panel="contact"><span>✉</span> Contact</button></nav><section class="tab-panel" id="home" role="tabpanel" aria-labelledby="home-tab"><p class="eyebrow">Welcome in</p><h2>A calmer way to move around.</h2><p class="muted">This compact interface keeps the important sections close without sending you to a new page. Try the tabs above or use your keyboard's arrow keys.</p><div class="feature-row"><div class="feature"><b>01</b><span>Clear navigation</span></div><div class="feature"><b>02</b><span>Responsive layout</span></div><div class="feature"><b>03</b><span>Accessible controls</span></div></div><button class="btn" data-go="about">Learn about this demo ↗</button></section><section class="tab-panel" id="about" role="tabpanel" aria-labelledby="about-tab" hidden><p class="eyebrow">The idea</p><h2>Less clutter. More clarity.</h2><p class="muted">Tabs are useful when a few related views belong together. This example uses semantic tab roles, selected states, managed keyboard focus and responsive styling.</p><ul class="about-list"><li>Use the tab buttons to switch views.</li><li>Press Left or Right to move between tabs.</li><li>Press Home or End to jump to the first or last tab.</li><li>On small screens, the navigation becomes a compact bottom bar.</li></ul><button class="btn" data-go="contact">Get in touch ↗</button></section><section class="tab-panel" id="contact" role="tabpanel" aria-labelledby="contact-tab" hidden><p class="eyebrow">Say hello</p><h2>Send a message.</h2><form id="contactForm"><div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="70" placeholder="Name"></div><div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="you@example.com"></div><div class="field"><label for="message">Message</label><textarea id="message" name="message" required maxlength="1200" placeholder="What would you like to say?"></textarea></div><button class="btn" type="submit">Validate message ↗</button><p class="status" id="formStatus" aria-live="polite">This demo validates locally; it does not send email.</p></form></section></section><footer class="muted foot">Hello There · A responsive tab navigation demo</footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A responsive tab interface with accessible keyboard navigation and a locally validated contact form.">
+    <title>Tabs — Responsive Navigation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../nav.css">
+    <script defer src="script.js"></script>
+    <script defer src="../nav.js"></script>
+</head>
+<body>
+    <main class="shell">
+        <header class="topline">
+            <a class="brand">hello<b>there.</b></a>
+            <span class="pill">TAB NAVIGATION</span>
+        </header>
+
+        <p class="eyebrow">A small app shell</p>
+        <h1>Everything in<br>its right place.</h1>
+        <p class="lead">A responsive tab interface with accessible keyboard navigation and a working, locally validated contact form.</p>
+
+        <section class="app panel">
+            <nav class="tabbar" role="tablist" aria-label="Main sections">
+                <button class="tab active" id="home-tab" role="tab" aria-selected="true"
+                    aria-controls="home" tabindex="0" data-panel="home">
+                    <span>⌂</span> Home
+                </button>
+                <button class="tab" id="about-tab" role="tab" aria-selected="false"
+                    aria-controls="about" tabindex="-1" data-panel="about">
+                    <span>◈</span> About
+                </button>
+                <button class="tab" id="contact-tab" role="tab" aria-selected="false"
+                    aria-controls="contact" tabindex="-1" data-panel="contact">
+                    <span>✉</span> Contact
+                </button>
+            </nav>
+
+            <section class="tab-panel" id="home" role="tabpanel" aria-labelledby="home-tab">
+                <p class="eyebrow">Welcome in</p>
+                <h2>A calmer way to move around.</h2>
+                <p class="muted">This compact interface keeps the important sections close without sending you to a new page. Try the tabs above or use your keyboard's arrow keys.</p>
+
+                <div class="feature-row">
+                    <div class="feature"><b>01</b><span>Clear navigation</span></div>
+                    <div class="feature"><b>02</b><span>Responsive layout</span></div>
+                    <div class="feature"><b>03</b><span>Accessible controls</span></div>
+                </div>
+
+                <button class="btn" data-go="about">Learn about this demo ↗</button>
+            </section>
+
+            <section class="tab-panel" id="about" role="tabpanel" aria-labelledby="about-tab" hidden>
+                <p class="eyebrow">The idea</p>
+                <h2>Less clutter. More clarity.</h2>
+                <p class="muted">Tabs are useful when a few related views belong together. This example uses semantic tab roles, selected states, managed keyboard focus and responsive styling.</p>
+
+                <ul class="about-list">
+                    <li>Use the tab buttons to switch views.</li>
+                    <li>Press Left or Right to move between tabs.</li>
+                    <li>Press Home or End to jump to the first or last tab.</li>
+                    <li>On small screens, the navigation becomes a compact bottom bar.</li>
+                </ul>
+
+                <button class="btn" data-go="contact">Get in touch ↗</button>
+            </section>
+
+            <section class="tab-panel" id="contact" role="tabpanel" aria-labelledby="contact-tab" hidden>
+                <p class="eyebrow">Say hello</p>
+                <h2>Send a message.</h2>
+
+                <form id="contactForm" novalidate>
+                    <div class="field">
+                        <label for="name">Your name</label>
+                        <input id="name" name="name" autocomplete="name" required maxlength="70" placeholder="Name">
+                    </div>
+                    <div class="field">
+                        <label for="email">Email address</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="you@example.com">
+                    </div>
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required maxlength="1200" placeholder="What would you like to say?"></textarea>
+                    </div>
+
+                    <button class="btn" type="submit">Validate message ↗</button>
+                    <p class="status" id="formStatus" aria-live="polite">This demo validates locally; it does not send email.</p>
+                </form>
+            </section>
+        </section>
+
+        <footer class="muted foot">Hello There · A responsive tab navigation demo</footer>
+    </main>
+</body>
+</html>

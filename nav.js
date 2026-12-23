@@ -34,7 +34,7 @@ const PROJECTS = [
   { folder: '33-html-form', title: 'Html Form' },
   { folder: '34-form-validation', title: 'Form Validation' },
   { folder: '35-form-wave', title: 'Form Wave' },
-  { folder: '36-expense-tracker', title: 'Expense Tracker'},
+  { folder: '36-expense-tracker', title: 'Expense Tracker' },
   { folder: '37-gradient-generator', title: 'Gradient Generator' },
   { folder: '38-guess-the-number', title: 'Guess The Number' },
   { folder: '39-hidden-search', title: 'Hidden Search' },
@@ -49,9 +49,9 @@ const PROJECTS = [
   { folder: '48-memory-game', title: 'Memory Game' },
   { folder: '49-mobile-tab-navigation', title: 'Mobile Tab Navigation' },
   { folder: '50-movie-app', title: 'Movie App' },
-  { folder: '51-my-calculator-app', title: 'My Calculator App' },
-  { folder: '52-my-password-generator', title: 'My Password Generator' },
-  { folder: '53-my-qui-app', title: 'My Quiz App' },
+  { folder: '51-calculator-vanilla', title: 'Calculator Vanilla' },
+  { folder: '52-password-generator', title: 'Password Generator' },
+  { folder: '53-quiz-app', title: 'Quiz App' },
   { folder: '54-my-react-app', title: 'My React App' },
   { folder: '55-navigation-menu', title: 'Navigation Menu' },
   { folder: '56-newsfeed', title: 'NewsFeed' },
@@ -163,7 +163,7 @@ const PROJECTS = [
         if (navigator.share) {
           try {
             await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
-          } catch {}
+          } catch { }
         } else {
           await navigator.clipboard.writeText(shareUrl);
           el.textContent = 'Link Copied!';

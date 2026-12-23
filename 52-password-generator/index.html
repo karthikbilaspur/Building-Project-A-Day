@@ -1,8 +1,62 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Password Generator</title><link rel="stylesheet" href="styles.css"></head>
-<body><main class="app"><header><div><p class="eyebrow">SECURITY TOOL</p><h1>Password Generator</h1><p>Create a strong password tailored to your needs.</p></div><button id="theme" class="secondary">Toggle theme</button></header>
-<section class="panel"><label for="password">Generated password</label><div class="output"><input id="password" readonly placeholder="Your password appears here"><button id="copy">Copy</button></div>
-<div class="field"><label for="length">Length: <strong id="length-value">16</strong></label><input id="length" type="range" min="8" max="64" value="16"></div>
-<div class="options"><label><input id="upper" type="checkbox" checked> Uppercase</label><label><input id="lower" type="checkbox" checked> Lowercase</label><label><input id="numbers" type="checkbox" checked> Numbers</label><label><input id="symbols" type="checkbox" checked> Symbols</label><label><input id="similar" type="checkbox"> Exclude similar characters</label><label><input id="unique" type="checkbox"> No repeated characters</label></div>
-<div class="strength"><span id="strength">Strength: —</span><div><i id="meter"></i></div></div><button id="generate" class="primary">Generate password</button></section>
-<section class="panel"><h2>Recent passwords</h2><ul id="history"></ul><button id="clear" class="secondary">Clear history</button></section></main><script src="script.js"></script></body></html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Generate strong, configurable passwords in your browser.">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../nav.css">
+    <script src="script.js" defer></script>
+    <script src="../nav.js" defer></script>
+</head>
+<body>
+    <main class="app">
+        <header>
+            <div>
+                <p class="eyebrow">SECURITY TOOL</p>
+                <h1>Password Generator</h1>
+                <p>Create a strong password tailored to your needs.</p>
+            </div>
+            <button id="theme" class="secondary" type="button">Toggle theme</button>
+        </header>
+
+        <section class="panel">
+            <label for="password">Generated password</label>
+            <div class="output">
+                <input id="password" readonly placeholder="Your password appears here">
+                <button id="copy" type="button">Copy</button>
+            </div>
+
+            <div class="field">
+                <label for="length">Length: <strong id="length-value">16</strong></label>
+                <input id="length" type="range" min="8" max="64" value="16">
+            </div>
+
+            <div class="options">
+                <label><input id="upper" type="checkbox" checked> Uppercase</label>
+                <label><input id="lower" type="checkbox" checked> Lowercase</label>
+                <label><input id="numbers" type="checkbox" checked> Numbers</label>
+                <label><input id="symbols" type="checkbox" checked> Symbols</label>
+                <label><input id="similar" type="checkbox"> Exclude similar characters</label>
+                <label><input id="unique" type="checkbox"> No repeated characters</label>
+            </div>
+
+            <div class="strength">
+                <span id="strength" aria-live="polite">Strength: —</span>
+                <div><i id="meter"></i></div>
+            </div>
+
+            <button id="generate" class="primary" type="button">Generate password</button>
+            <p class="status" id="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Recent passwords</h2>
+            <ul id="history"></ul>
+            <button id="clear" class="secondary" type="button">Clear history</button>
+            <p class="notice">History is kept for this tab only and is never saved to disk.</p>
+        </section>
+    </main>
+</body>
+</html>

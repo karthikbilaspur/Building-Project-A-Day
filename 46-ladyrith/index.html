@@ -1,1 +1,87 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Labyrinth — Find the Exit</title><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head><body><main class="shell"><header class="topline"><a class="brand">labyrinth<b>.</b></a><span class="pill">MAZE RUNNER</span></header><p class="eyebrow">Find your way out</p><h1>One maze.<br>One way home.</h1><p class="lead">Explore the corridors, keep an eye on the mini-map and reach the golden exit before the clock runs out.</p><section class="game-layout"><div class="panel board-panel"><div class="hud"><div><span>TIME</span><b id="time">90</b></div><div><span>MOVES</span><b id="moves">0</b></div><div><span>LEVEL</span><b id="level">Easy</b></div></div><canvas id="maze" width="420" height="420" aria-label="Maze game board. Use arrow keys or WASD to move."></canvas><div class="touch-controls" aria-label="Touch movement controls"><button data-move="up" aria-label="Move up">↑</button><div><button data-move="left" aria-label="Move left">←</button><button data-move="down" aria-label="Move down">↓</button><button data-move="right" aria-label="Move right">→</button></div></div><p class="status" id="status" aria-live="polite">Choose a level and start.</p></div><aside class="panel side"><p class="eyebrow">Your map</p><canvas id="minimap" width="200" height="200" aria-label="Full maze mini-map"></canvas><div class="field"><label for="difficulty">Maze difficulty</label><select id="difficulty"><option value="11">Easy · 11 × 11</option><option value="17" selected>Medium · 17 × 17</option><option value="23">Hard · 23 × 23</option></select></div><div class="actions"><button class="btn" id="start">New maze</button><button class="btn secondary" id="restart">Restart level</button></div><p class="notice">Move with arrow keys or W A S D. The map reveals the full maze; the main view follows your position.</p></aside></section><footer class="muted foot">Labyrinth · Take the scenic route, but mind the clock.</footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Labyrinth — explore the maze, use hints wisely, and reach the green exit before time runs out.">
+    <title>Labyrinth — Find the Exit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../nav.css">
+    <script defer src="script.js"></script>
+    <script defer src="../nav.js"></script>
+</head>
+<body>
+    <main class="shell">
+        <header class="topline">
+            <a class="brand">labyrinth<b>.</b></a>
+            <span class="pill">MAZE RUNNER</span>
+        </header>
+
+        <p class="eyebrow">Find your way out</p>
+        <h1>One maze.<br>One way home.</h1>
+        <p class="lead">Explore the corridors, keep an eye on the mini-map and reach the green exit before the clock runs out.</p>
+
+        <section class="game-layout">
+            <div class="panel board-panel">
+                <div class="hud">
+                    <div><span>TIME</span><b id="time">110</b></div>
+                    <div><span>MOVES</span><b id="moves">0</b></div>
+                    <div><span>LEVEL</span><b id="level">Medium</b></div>
+                    <div><span>BEST</span><b id="best">—</b></div>
+                </div>
+
+                <canvas id="maze" width="420" height="420" tabindex="0"
+                    aria-label="Maze game board. Use arrow keys or WASD to move. Press P to pause, H for hint, R to restart."></canvas>
+
+                <div class="touch-controls" aria-label="Touch movement controls">
+                    <button data-move="up" aria-label="Move up">↑</button>
+                    <div>
+                        <button data-move="left" aria-label="Move left">←</button>
+                        <button data-move="down" aria-label="Move down">↓</button>
+                        <button data-move="right" aria-label="Move right">→</button>
+                    </div>
+                </div>
+
+                <p class="status" id="status" aria-live="polite">Press New maze to begin.</p>
+            </div>
+
+            <aside class="panel side">
+                <p class="eyebrow">Your map</p>
+                <canvas id="minimap" width="200" height="200"
+                    aria-label="Explored area mini-map"></canvas>
+
+                <div class="field">
+                    <label for="difficulty">Maze difficulty</label>
+                    <select id="difficulty">
+                        <option value="11">Easy · 11 × 11 · 75s</option>
+                        <option value="17" selected>Medium · 17 × 17 · 110s</option>
+                        <option value="23">Hard · 23 × 23 · 150s</option>
+                    </select>
+                </div>
+
+                <div class="actions">
+                    <button class="btn" id="start">New maze</button>
+                    <button class="btn secondary" id="restart">Restart</button>
+                    <button class="btn secondary" id="pause">Pause</button>
+                    <button class="btn ghost" id="hint">Hint +5</button>
+                </div>
+
+                <p class="notice">
+                    Move with arrow keys, W A S D, swipe, or touch controls.
+                    <kbd>P</kbd> pause · <kbd>H</kbd> hint · <kbd>R</kbd> restart.
+                    The mini-map only reveals explored corridors. The exit appears when you are close.
+                </p>
+
+                <div class="legend">
+                    <span><i class="dot player"></i> You</span>
+                    <span><i class="dot exit"></i> Exit</span>
+                    <span><i class="dot trail"></i> Trail</span>
+                    <span><i class="dot hint"></i> Hint</span>
+                </div>
+            </aside>
+        </section>
+
+        <footer class="muted foot">Labyrinth · Take the scenic route, but mind the clock.</footer>
+    </main>
+</body>
+</html>
