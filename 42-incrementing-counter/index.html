@@ -1,1 +1,65 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Animated achievement counters dashboard"><title>Milestone — Counter Studio</title><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head><body><a class="skip" href="#metrics">Skip to metrics</a><main class="shell"><header class="topline"><a class="brand" href="#">milestone<b>.</b></a><span class="pill">COUNTER STUDIO · 01</span></header><p class="eyebrow">Numbers with momentum</p><h1>Small wins.<br>Big momentum.</h1><p class="lead">A live snapshot of the milestones that matter. Add your own metrics and watch every number come to life.</p><section id="metrics" class="metric-grid" aria-label="Achievement counters"></section><section class="panel builder"><div><p class="eyebrow">Make it yours</p><h2>Add a milestone</h2><p class="muted">Create a custom counter. Your metrics stay in this browser.</p></div><form id="counterForm" class="form-grid"><div class="field"><label for="metricLabel">Metric name</label><input id="metricLabel" maxlength="32" placeholder="e.g. Happy customers" required></div><div class="field"><label for="metricValue">Target number</label><input id="metricValue" type="number" min="0" max="999999999" placeholder="2500" required></div><div class="field"><label for="metricIcon">Icon (emoji)</label><input id="metricIcon" maxlength="4" value="✨" aria-label="Metric emoji"></div><button class="btn" type="submit">＋ Add counter</button></form><p id="status" class="status" aria-live="polite"></p></section><footer class="foot muted">Milestone · A tiny dashboard for meaningful progress</footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Animated achievement counters dashboard">
+  <title>Milestone — Counter Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script defer src="script.js"></script>
+  <script defer src="../nav.js"></script>
+</head>
+<body>
+  <a class="skip" href="#metrics">Skip to metrics</a>
+
+  <main class="shell">
+    <header class="topline">
+      <a class="brand" href="#">milestone<b>.</b></a>
+      <span class="pill">COUNTER STUDIO · 01</span>
+    </header>
+
+    <p class="eyebrow">Numbers with momentum</p>
+    <h1>Small wins.<br>Big momentum.</h1>
+    <p class="lead">
+      A live snapshot of the milestones that matter.
+      Add your own metrics and watch every number come to life.
+    </p>
+
+    <section id="metrics" class="metric-grid" aria-label="Achievement counters"></section>
+
+    <section class="panel builder">
+      <div>
+        <p class="eyebrow">Make it yours</p>
+        <h2>Add a milestone</h2>
+        <p class="muted">Create a custom counter. Your metrics stay in this browser.</p>
+      </div>
+
+      <form id="counterForm" class="form-grid">
+        <div class="field">
+          <label for="metricLabel">Metric name</label>
+          <input id="metricLabel" maxlength="32" placeholder="e.g. Happy customers" required>
+        </div>
+
+        <div class="field">
+          <label for="metricValue">Target number</label>
+          <input id="metricValue" type="number" min="0" max="999999999" placeholder="2500" required>
+        </div>
+
+        <div class="field">
+          <label for="metricIcon">Icon (emoji)</label>
+          <input id="metricIcon" maxlength="4" value="✨" aria-label="Metric emoji">
+        </div>
+
+        <button class="btn" type="submit">＋ Add counter</button>
+      </form>
+
+      <p id="status" class="status" aria-live="polite"></p>
+    </section>
+
+    <footer class="foot muted">
+      Milestone · A tiny dashboard for meaningful progress
+    </footer>
+  </main>
+</body>
+</html>

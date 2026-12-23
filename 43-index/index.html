@@ -1,5 +1,81 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workbench — Mini Tools</title><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head><body><main class="shell"><header class="topline"><a class="brand">workbench<b>.</b></a><span class="pill">INTERACTIVE TOOLKIT</span></header><p class="eyebrow">One page. Useful little things.</p><h1>Make room for<br>better work.</h1><p class="lead">A compact collection of everyday tools: create a strong password, count down to a moment, focus with a timer, or keep a quick note.</p><nav class="tabs" role="tablist" aria-label="Workbench tools"><button class="tab active" role="tab" aria-selected="true" aria-controls="password" id="tab-password" data-tab="password">Password</button><button class="tab" role="tab" aria-selected="false" aria-controls="countdown" id="tab-countdown" data-tab="countdown">Countdown</button><button class="tab" role="tab" aria-selected="false" aria-controls="focus" id="tab-focus" data-tab="focus">Focus timer</button><button class="tab" role="tab" aria-selected="false" aria-controls="notes" id="tab-notes" data-tab="notes">Quick notes</button></nav>
-<section class="tool panel" id="password" role="tabpanel" aria-labelledby="tab-password"><p class="eyebrow">01 / Security</p><h2>Password generator</h2><p class="muted">Generate a random password locally with the browser's cryptographic random number generator.</p><div class="password-output"><output id="passwordOut" aria-live="polite">Choose your settings</output><button class="btn secondary" id="copyPassword" type="button">Copy</button></div><div class="settings"><label>Length <strong id="lengthValue">18</strong><input id="length" type="range" min="8" max="64" value="18"></label><label><input type="checkbox" id="upper" checked> Uppercase</label><label><input type="checkbox" id="lower" checked> Lowercase</label><label><input type="checkbox" id="numbers" checked> Numbers</label><label><input type="checkbox" id="symbols" checked> Symbols</label></div><button class="btn" id="generate" type="button">Generate password ↗</button><p id="passwordStatus" class="status" aria-live="polite"></p></section>
-<section class="tool panel" id="countdown" role="tabpanel" aria-labelledby="tab-countdown" hidden><p class="eyebrow">02 / Time</p><h2>Countdown to a moment</h2><div class="field"><label for="targetDate">Choose a date and time</label><input id="targetDate" type="datetime-local"></div><div class="countdown" id="countdownDisplay" aria-live="polite"><div><b>—</b><span>Days</span></div><div><b>—</b><span>Hours</span></div><div><b>—</b><span>Minutes</span></div><div><b>—</b><span>Seconds</span></div></div><p id="countdownStatus" class="status"></p></section>
-<section class="tool panel" id="focus" role="tabpanel" aria-labelledby="tab-focus" hidden><p class="eyebrow">03 / Attention</p><h2>Focus timer</h2><p class="muted">A simple Pomodoro-style session. Stay with one task at a time.</p><div class="timer" id="focusClock" aria-live="off">25:00</div><div class="field"><label for="focusMinutes">Session length (minutes)</label><input id="focusMinutes" type="number" min="1" max="120" value="25"></div><div class="actions"><button class="btn" id="focusStart">Start</button><button class="btn secondary" id="focusPause">Pause</button><button class="btn ghost" id="focusReset">Reset</button></div><p id="focusStatus" class="status" aria-live="polite"></p></section>
-<section class="tool panel" id="notes" role="tabpanel" aria-labelledby="tab-notes" hidden><p class="eyebrow">04 / Capture</p><h2>Quick notes</h2><div class="field"><label for="noteText">Your note</label><textarea id="noteText" maxlength="2000" placeholder="Write down the thought before it disappears…"></textarea></div><div class="actions"><button class="btn" id="saveNote">Save note</button><button class="btn secondary" id="clearNote">Clear</button></div><p id="noteStatus" class="status" aria-live="polite"></p></section><footer class="muted foot">Workbench · Private, local-first mini tools</footer></main></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Workbench — Mini Tools</title>
+   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script defer src="script.js"></script>
+  <script defer src="../nav.js"></script>
+</head>
+
+<body>
+    <main class="shell">
+        <header class="topline"><a class="brand">workbench<b>.</b></a><span class="pill">INTERACTIVE TOOLKIT</span>
+        </header>
+        <p class="eyebrow">One page. Useful little things.</p>
+        <h1>Make room for<br>better work.</h1>
+        <p class="lead">A compact collection of everyday tools: create a strong password, count down to a moment, focus
+            with a timer, or keep a quick note.</p>
+        <nav class="tabs" role="tablist" aria-label="Workbench tools"><button class="tab active" role="tab"
+                aria-selected="true" aria-controls="password" id="tab-password"
+                data-tab="password">Password</button><button class="tab" role="tab" aria-selected="false"
+                aria-controls="countdown" id="tab-countdown" data-tab="countdown">Countdown</button><button class="tab"
+                role="tab" aria-selected="false" aria-controls="focus" id="tab-focus" data-tab="focus">Focus
+                timer</button><button class="tab" role="tab" aria-selected="false" aria-controls="notes" id="tab-notes"
+                data-tab="notes">Quick notes</button></nav>
+        <section class="tool panel" id="password" role="tabpanel" aria-labelledby="tab-password">
+            <p class="eyebrow">01 / Security</p>
+            <h2>Password generator</h2>
+            <p class="muted">Generate a random password locally with the browser's cryptographic random number
+                generator.</p>
+            <div class="password-output"><output id="passwordOut" aria-live="polite">Choose your
+                    settings</output><button class="btn secondary" id="copyPassword" type="button">Copy</button></div>
+            <div class="settings"><label>Length <strong id="lengthValue">18</strong><input id="length" type="range"
+                        min="8" max="64" value="18"></label><label><input type="checkbox" id="upper" checked>
+                    Uppercase</label><label><input type="checkbox" id="lower" checked> Lowercase</label><label><input
+                        type="checkbox" id="numbers" checked> Numbers</label><label><input type="checkbox" id="symbols"
+                        checked> Symbols</label></div><button class="btn" id="generate" type="button">Generate password
+                ↗</button>
+            <p id="passwordStatus" class="status" aria-live="polite"></p>
+        </section>
+        <section class="tool panel" id="countdown" role="tabpanel" aria-labelledby="tab-countdown" hidden>
+            <p class="eyebrow">02 / Time</p>
+            <h2>Countdown to a moment</h2>
+            <div class="field"><label for="targetDate">Choose a date and time</label><input id="targetDate"
+                    type="datetime-local"></div>
+            <div class="countdown" id="countdownDisplay" aria-live="polite">
+                <div><b>—</b><span>Days</span></div>
+                <div><b>—</b><span>Hours</span></div>
+                <div><b>—</b><span>Minutes</span></div>
+                <div><b>—</b><span>Seconds</span></div>
+            </div>
+            <p id="countdownStatus" class="status"></p>
+        </section>
+        <section class="tool panel" id="focus" role="tabpanel" aria-labelledby="tab-focus" hidden>
+            <p class="eyebrow">03 / Attention</p>
+            <h2>Focus timer</h2>
+            <p class="muted">A simple Pomodoro-style session. Stay with one task at a time.</p>
+            <div class="timer" id="focusClock" aria-live="off">25:00</div>
+            <div class="field"><label for="focusMinutes">Session length (minutes)</label><input id="focusMinutes"
+                    type="number" min="1" max="120" value="25"></div>
+            <div class="actions"><button class="btn" id="focusStart">Start</button><button class="btn secondary"
+                    id="focusPause">Pause</button><button class="btn ghost" id="focusReset">Reset</button></div>
+            <p id="focusStatus" class="status" aria-live="polite"></p>
+        </section>
+        <section class="tool panel" id="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+            <p class="eyebrow">04 / Capture</p>
+            <h2>Quick notes</h2>
+            <div class="field"><label for="noteText">Your note</label><textarea id="noteText" maxlength="2000"
+                    placeholder="Write down the thought before it disappears…"></textarea></div>
+            <div class="actions"><button class="btn" id="saveNote">Save note</button><button class="btn secondary"
+                    id="clearNote">Clear</button></div>
+            <p id="noteStatus" class="status" aria-live="polite"></p>
+        </section>
+        <footer class="muted foot">Workbench · Private, local-first mini tools</footer>
+    </main>
+</body>
+
+</html>
