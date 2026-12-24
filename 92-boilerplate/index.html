@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurant Name</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Name</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
     <!-- Header Section -->
@@ -33,7 +37,6 @@
     <section id="menu">
         <h2>Our Menu</h2>
         <div class="menu-items">
-            <!-- Menu item 1 -->
             <div class="menu-item">
                 <h3>Item Name</h3>
                 <p>Description</p>
@@ -49,7 +52,6 @@
         <h2>About Us</h2>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
         <div class="team-members">
-            <!-- Team member 1 -->
             <div class="team-member">
                 <h3>John Doe</h3>
                 <p>Head Chef</p>
@@ -78,9 +80,9 @@
     <section id="reservation">
         <h2>Make a Reservation</h2>
         <form id="reservation-form">
-            <input type="date" placeholder="Date" required>
-            <input type="time" placeholder="Time" required>
-            <input type="number" placeholder="Number of Guests" required>
+            <input type="date" required>
+            <input type="time" required>
+            <input type="number" placeholder="Number of Guests" min="1" required>
             <button type="submit">Make Reservation</button>
         </form>
     </section>
@@ -99,6 +101,7 @@
             <input type="email" placeholder="Email" required>
             <input type="password" placeholder="Password" required>
             <button type="submit">Register</button>
+            <button type="button" id="login-btn">Back to Login</button>
         </form>
     </section>
 
@@ -111,7 +114,5 @@
             <a href="#"><i class="fa-brands fa-instagram"></i></a>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

@@ -1,21 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Collaborative Drawing</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Cursors | KarthikCodingSolutions</title>
+  <meta name="description" content="Multiplayer cursor presence like 【entity-Figma¦canonical_name=Figma】, over WebSockets.">
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <h1>Collaborative Drawing</h1>
-    <canvas id="drawing-canvas" width="800" height="600"></canvas>
+  <main class="page-wrap">
+    <header class="app-header">
+      <h1>🖱️ Live Cursors <span class="brand">by KarthikCodingSolutions</span></h1>
+      <span class="status" id="status"><span class="dot"></span><span id="status-text">Connecting…</span></span>
+    </header>
+
     <div class="toolbar">
-        <button id="clear-button" placeholder= "Clear Canvas">Clear</button>
-        <input type="color" id="color-picker" value="#000000">
-        <input type="range" id="brush-size-slider" min="1" max="100" value="10" title="Brush Size">
-        <span id="brush-size-display">Brush Size: 10</span>
+      <span>You are <strong id="my-badge">…</strong></span>
+      <span id="peer-count">0 peers</span>
+      <button class="btn-small" id="add-bot-btn">🤖 Add bot</button>
+      <button class="btn-small" id="clear-btn">🧹 Clear trails</button>
     </div>
 
-    <script src="script.js"></script>
+    <div class="stage" id="stage">
+      <p class="stage-hint">Move your mouse / finger here 👆</p>
+    </div>
+
+    <footer class="site-footer">© <span id="year"></span> <strong>KarthikCodingSolutions</strong></footer>
+  </main>
 </body>
 </html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Filter Studio | KarthikCodingSolutions</title>
+  <meta name="description" content="Apply image filters in a Web Worker without freezing the page.">
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
+</head>
+<body>
+  <main class="page-wrap">
+    <header class="app-header">
+      <h1>🖼️ Image Filter Studio
+        <span class="brand">by KarthikCodingSolutions</span>
+      </h1>
+      <div class="heartbeat-box">
+        <div class="spinner"></div>
+        <span>Heartbeat <strong id="heartbeat">0</strong></span>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="toolbar">
+        <label class="btn btn-upload">
+          📁 Upload Image
+          <input type="file" id="file-input" accept="image/*" hidden>
+        </label>
+        <button class="btn-small" id="sample-btn">🎨 Use Sample Image</button>
+        <span class="image-info" id="image-info">No image loaded</span>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="none">Original</button>
+        <button class="chip" data-filter="grayscale">⬛ Grayscale</button>
+        <button class="chip" data-filter="sepia">🟤 Sepia</button>
+        <button class="chip" data-filter="invert">🔄 Invert</button>
+        <button class="chip" data-filter="warm">🔥 Warm</button>
+        <button class="chip" data-filter="cool">❄️ Cool</button>
+        <button class="chip" data-filter="posterize">🎭 Posterize</button>
+        <button class="chip" data-filter="blur">🌫️ Blur</button>
+        <button class="chip" data-filter="edges">✏️ Edge Detect</button>
+      </div>
+
+      <label class="slider-label" for="intensity-slider">
+        Intensity <strong id="intensity-value">100%</strong>
+      </label>
+      <input type="range" id="intensity-slider" min="0" max="100" value="100">
+
+      <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+      <p class="status" id="status">Load an image, then pick a filter.</p>
+    </section>
+
+    <section class="panel canvas-panel">
+      <canvas id="canvas"></canvas>
+      <p class="canvas-empty" id="canvas-empty">Your image will appear here</p>
+      <div class="canvas-actions">
+        <button class="btn btn-download" id="download-btn" disabled>⬇ Download PNG</button>
+        <button class="btn-small" id="reset-btn" disabled>↩ Reset</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      © <span id="year"></span> <strong>KarthikCodingSolutions</strong>. All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>

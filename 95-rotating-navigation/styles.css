@@ -1,9 +1,11 @@
-/* Global Styles */
-
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -13,18 +15,26 @@ body {
     background-color: #f9f9f9;
 }
 
-/* Rotating Navigation Styles */
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 0.5em 1em;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
+/* Rotating Navigation */
 .rotating-nav ul {
     list-style: none;
-    margin: 0;
-    padding: 0;
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
 }
 
 .rotating-nav li {
-    margin: 20px;
+    margin: 14px 20px;
     transition: transform 0.5s ease;
 }
 
@@ -34,42 +44,74 @@ body {
 
 .rotating-nav a {
     text-decoration: none;
-    color: #333;
+    color: #fff;
 }
 
 .rotating-nav a:hover {
-    color: #666;
+    color: #ffb347;
 }
 
-/* Header Styles */
-
-header {
-    background-color: #333;
-    color: #fff;
-    padding: 1em;
+section {
+    padding: 2em;
+    max-width: 1100px;
+    margin: 0 auto;
     text-align: center;
 }
 
-/* Hero Styles */
+h2 {
+    color: #333;
+    margin-bottom: 16px;
+}
 
+/* Hero */
 #home {
     background-image: linear-gradient(to bottom, #333, #555);
-    background-size: 100% 300px;
-    background-position: 0% 100%;
-    height: 100vh;
+    min-height: 70vh;
+    max-width: none;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 14px;
     color: #fff;
 }
 
-/* Menu Styles */
-
-#menu {
-    padding: 2em;
+#home h1 {
+    font-size: 2.5rem;
 }
 
-.menu-items {
+.explore-menu-btn,
+.add-to-cart,
+.view-more,
+.add-to-cart-modal,
+.checkout {
+    background-color: #333;
+    color: #fff;
+    padding: 10px 18px;
+    margin: 12px 4px 0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#home .explore-menu-btn {
+    background-color: #ffb347;
+    color: #333;
+    font-weight: bold;
+}
+
+.explore-menu-btn:hover,
+.add-to-cart:hover,
+.view-more:hover,
+.add-to-cart-modal:hover,
+.checkout:hover {
+    background-color: #666;
+    color: #fff;
+}
+
+/* Menu */
+.menu-items,
+.cart-items {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -77,67 +119,104 @@ header {
 
 .menu-item {
     margin: 20px;
-    width: calc(33.33% - 20px);
+    width: calc(33.33% - 40px);
 }
 
 .card {
     width: 100%;
+    height: 100%;
+    background: #fff;
     border: 1px solid #ddd;
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
 }
 
 .card-header {
     background-color: #333;
     color: #fff;
-    padding: 10px;
-    border-radius: 10px 10px 0 0;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
 }
 
 .card-content {
-    padding: 10px;
-    display: none; /* Hide content initially */
+    padding: 16px;
 }
 
-.card:hover .card-content {
-    display: block; /* Show content on hover */
+.price {
+    font-weight: bold;
+    color: #ffb347;
 }
 
-/* Progress Steps Styles */
+.favorite {
+    background: transparent;
+    border: none;
+    padding: 6px;
+    cursor: pointer;
+    font-size: 18px;
+}
 
+.favorite i {
+    color: #fff;
+    transition: color 0.3s ease;
+}
+
+.favorited i {
+    color: #ff2d55;
+}
+
+/* Progress Steps */
 .progress-steps-container {
     display: flex;
     justify-content: space-between;
-    position: relative; /* Add this line */
+    gap: 16px;
+    flex-wrap: wrap;
 }
 
 .progress-step {
-    background-color: #f9f9f9;
-    padding: 20px;
+    position: relative;
+    background-color: #fff;
+    padding: 24px 16px;
     border: 1px solid #ddd;
-    width: calc(25% - 20px);
+    border-radius: 10px;
+    width: calc(25% - 12px);
     text-align: center;
-    transition: all 0.5s ease; /* Add this line */
+    opacity: 0.55;
+    transition: all 0.5s ease;
 }
 
 .progress-step.active {
     background-color: #333;
     color: #fff;
-    transform: scale(1.1); /* Add this line */
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.progress-step.done {
+    background-color: #2e7d32;
+    color: #fff;
+    opacity: 1;
 }
 
 .progress-step h3 {
     margin-bottom: 10px;
+    font-size: 16px;
 }
-
-/* Add this CSS rule for animation */
 
 .progress-step::before {
     content: "";
     position: absolute;
-    top: 50%;
+    top: 10px;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translateX(-50%);
     width: 10px;
     height: 10px;
     background-color: #333;
@@ -145,92 +224,144 @@ header {
     transition: all 0.5s ease;
 }
 
-.progress-step.active::before {
-    width: 20px;
-    height: 20px;
-    background-color: #fff;
+.progress-step.active::before,
+.progress-step.done::before {
+    width: 16px;
+    height: 16px;
+    background-color: #ffb347;
 }
 
-/* Cart styles */
-
-.cart-items {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
+/* Cart */
 .cart-item {
-    margin: 20px;
-    width: calc(33.33% - 20px);
+    margin: 12px;
+    width: calc(33.33% - 24px);
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-.cart-item h3 {
-    margin-bottom: 10px;
+.cart-item .price {
+    color: #333;
+    display: block;
+    margin: 6px 0;
 }
 
-.checkout {
-    background-color: #333;
+.remove-from-cart {
+    background: #c0392b;
     color: #fff;
-    padding: 10px 20px;
     border: none;
+    padding: 8px 14px;
     border-radius: 5px;
     cursor: pointer;
-}
-
-.checkout:hover {
-    background-color: #666;
 }
 
 .cart-total {
     font-size: 24px;
     font-weight: bold;
-    margin-bottom: 20px;
+    margin: 20px 0 8px;
 }
 
-/* Favorite button styles */
+.empty-cart {
+    color: #777;
+    margin: 16px 0;
+}
 
-.favorite {
-    background-color: #fff;
-    border: none;
-    padding: 10px;
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 12% auto;
+    padding: 24px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.modal-content p {
+    margin-bottom: 10px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
     cursor: pointer;
 }
 
-.favorite i {
+.social-media {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 16px;
+}
+
+.social-media a {
+    font-size: 24px;
     color: #333;
 }
 
-.favorited i {
-    color: #ff0000;
+footer {
+    background-color: #333;
+    color: #fff;
+    padding: 1em;
+    text-align: center;
 }
 
-/* Media Queries */
-
 @media only screen and (max-width: 768px) {
-    /* For mobile devices */
-    .menu-item {
-        width: 100%;
-        margin: 20px 0;
+
+    .menu-item,
+    .cart-item {
+        width: calc(50% - 24px);
+        margin: 12px;
     }
 
-    .cart-item {
-        width: 100%;
-        margin: 20px 0;
+    .progress-step {
+        width: calc(50% - 8px);
     }
 
     .checkout {
         width: 100%;
-        text-align: center;
+    }
+
+    #home h1 {
+        font-size: 1.8rem;
     }
 }
 
 @media only screen and (max-width: 480px) {
-    /* For smaller mobile devices */
-    .card {
-        margin: 20px 0;
+
+    .menu-item,
+    .cart-item,
+    .progress-step {
+        width: 100%;
+        margin: 12px 0;
     }
 
     .modal-content {
         width: 90%;
+        margin: 25% auto;
+    }
+
+    .rotating-nav li {
+        margin: 10px 12px;
     }
 }

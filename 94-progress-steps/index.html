@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurant Website</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Steps</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <!-- Header Section -->
     <header>
         <nav>
             <ul>
@@ -16,31 +19,59 @@
                 <li><a href="#menu">Menu</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li><a href="#cart">Cart <span id="cart-count">(0)</span></a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Hero Section -->
     <section id="home">
         <h1>Welcome to Restaurant Name</h1>
         <p>Discover the flavors of our restaurant</p>
-        <button>Explore Menu</button>
+        <button class="explore-menu-btn">Explore Menu</button>
     </section>
 
-    <!-- Menu Section -->
     <section id="menu">
         <h2>Our Menu</h2>
         <div class="menu-items">
-            <!-- Menu item 1 -->
-            <div class="menu-item">
+            <div class="menu-item" data-ingredients="Ingredients: Tomato, Cheese, Basil, Olive Oil">
                 <div class="card">
                     <div class="card-header">
-                        <h3>Item Name</h3>
+                        <h3>Margherita Pizza</h3>
                         <span class="price">$9.99</span>
-                        <button class="favorite"><i class="fa fa-heart"></i></button>
+                        <button class="favorite" aria-label="Favorite"><i class="fa fa-heart"></i></button>
                     </div>
                     <div class="card-content">
-                        <p>Description</p>
+                        <p>Classic pizza with fresh tomato sauce, mozzarella and basil.</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                        <button class="view-more">View More</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-ingredients="Ingredients: Pasta, Cream, Garlic, Parmesan">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Creamy Pasta</h3>
+                        <span class="price">$12.99</span>
+                        <button class="favorite" aria-label="Favorite"><i class="fa fa-heart"></i></button>
+                    </div>
+                    <div class="card-content">
+                        <p>Rich creamy pasta tossed with garlic and parmesan cheese.</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                        <button class="view-more">View More</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-ingredients="Ingredients: Beef, Lettuce, Tomato, Cheese, Bun">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Classic Burger</h3>
+                        <span class="price">$8.99</span>
+                        <button class="favorite" aria-label="Favorite"><i class="fa fa-heart"></i></button>
+                    </div>
+                    <div class="card-content">
+                        <p>Juicy grilled burger with cheese, lettuce and tomato.</p>
                         <button class="add-to-cart">Add to Cart</button>
                         <button class="view-more">View More</button>
                     </div>
@@ -50,27 +81,17 @@
         </div>
     </section>
 
-    <!-- Modal for viewing more details -->
     <div class="modal" id="menu-item-modal">
         <div class="modal-content">
             <span class="close">&times;</span>
-            <h2>Menu Item Details</h2>
+            <h2 id="modal-title">Menu Item Details</h2>
             <p id="modal-description"></p>
+            <p id="modal-ingredients"></p>
             <p id="modal-price"></p>
             <button class="add-to-cart-modal">Add to Cart</button>
         </div>
     </div>
 
-    <!-- Cart section -->
-    <section id="cart">
-        <h2>Cart</h2>
-        <div class="cart-items">
-        </div>
-        <p class="cart-total">Total: $0.00</p>
-        <button class="checkout">Checkout</button>
-    </section>
-
-    <!-- Progress Steps Section -->
     <section id="progress-steps">
         <h2>Ordering Process</h2>
         <div class="progress-steps-container">
@@ -93,6 +114,32 @@
         </div>
     </section>
 
-    <script src="script.js"></script>
+    <section id="cart">
+        <h2>Cart</h2>
+        <div class="cart-items">
+            <p class="empty-cart">Your cart is empty.</p>
+        </div>
+        <p class="cart-total">Total: $0.00</p>
+        <button class="checkout">Checkout</button>
+    </section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>We serve fresh, flavorful dishes made with quality ingredients every day.</p>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>Email: hello@restaurant.com | Phone: +91 98XXX XXXXX</p>
+        <div class="social-media">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Restaurant Name</p>
+    </footer>
 </body>
 </html>

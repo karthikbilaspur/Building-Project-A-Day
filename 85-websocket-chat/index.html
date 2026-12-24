@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebSocket Chat | KarthikCodingSolutions</title>
+  <meta name="description" content="Real-time chat over WebSockets with typing indicator and presence.">
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
+</head>
+<body>
+  <main class="page-wrap">
+    <header class="app-header">
+      <h1>💬 WebSocket Chat <span class="brand">by KarthikCodingSolutions</span></h1>
+      <span class="status" id="status"><span class="dot"></span><span id="status-text">Offline</span></span>
+    </header>
+
+    <section class="panel join-panel" id="join-panel">
+      <h2>Join the room</h2>
+      <div class="row">
+        <input id="name-input" maxlength="20" placeholder="Your name" autocomplete="off">
+        <button class="btn" id="join-btn">Join Chat</button>
+      </div>
+      <p class="hint">Demo uses a public echo server, so your messages bounce back as the reply. Point <code>WS_URL</code> in script.js at your own server for real multi-user chat.</p>
+    </section>
+
+    <section class="panel chat-panel" id="chat-panel" hidden>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <p class="typing" id="typing" hidden>Someone is typing…</p>
+      <form class="row" id="send-form">
+        <input id="message-input" maxlength="500" placeholder="Type a message…" autocomplete="off">
+        <button class="btn" type="submit">Send ➤</button>
+      </form>
+    </section>
+
+    <footer class="site-footer">© <span id="year"></span> <strong>KarthikCodingSolutions</strong></footer>
+  </main>
+</body>
+</html>

@@ -1,42 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laptop Comparison</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laptop Comparison</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
     <header>
         <nav>
             <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Laptops</a></li>
-                <li><a href="#">Compare</a></li>
+                <li><a href="#compare">💻 Laptop Comparison</a></li>
+                <li><a href="#compare">Compare</a></li>
+                <li><a href="#recommendations">Laptops</a></li>
             </ul>
         </nav>
     </header>
+
     <main>
-        <section class="laptop-comparison">
-            <div class="laptop1">
-                <h2>Dell XPS 13</h2>
-                <p>Intel Core i7, 16GB RAM, 512GB SSD</p>
-                <button class="learn-more-btn">Learn More</button>
+        <section class="laptop-comparison" id="compare">
+            <h1>Compare Laptops</h1>
+            <div class="selectors">
+                <select id="select-a" aria-label="First laptop"></select>
+                <span class="vs">VS</span>
+                <select id="select-b" aria-label="Second laptop"></select>
             </div>
-            <div class="laptop2">
-                <h2>MacBook Air</h2>
-                <p>Apple M1 Chip, 8GB RAM, 256GB SSD</p>
-                <button class="learn-more-btn">Learn More</button>
+
+            <div class="versus">
+                <div class="laptop-card laptop1" id="card-a"></div>
+                <div class="laptop-card laptop2" id="card-b"></div>
             </div>
+
+            <div class="table-wrap">
+                <table id="spec-table"></table>
+            </div>
+            <p id="verdict"></p>
         </section>
-        <section class="product-recommendations">
+
+        <section class="product-recommendations" id="recommendations">
             <h2>Recommended Laptops</h2>
-            <div class="product-grid">
-                <!-- Products will be displayed here -->
-            </div>
+            <div class="product-grid"></div>
         </section>
     </main>
-    <script src="script.js"></script>
+
+    <footer>
+        <p>&copy; 2026 Laptop Comparison — specs are sample data for learning.</p>
+    </footer>
 </body>
 </html>

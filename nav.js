@@ -83,10 +83,23 @@ const PROJECTS = [
   { folder: '82-timer', title: 'Timer' },
   { folder: '83-verification-page', title: 'Verification Page' },
   { folder: '84-websocket', title: 'WebSocket' },
-  { folder: '85-websockets', title: 'WebSockets' },
-  { folder: '86-web-storage', title: 'Web Storage' },
-  { folder: '87-web-worker', title: 'Web Worker' },
-  { folder: '88-zenith-projects', title: 'Zenith Projects' },
+  { folder: '85-websocket-chat', title: 'WebSocket Chat' },
+  { folder: '86-web-workers', title: 'Web Workers' },
+  { folder: '87-image-filter', title: 'Image-filter' },
+  { folder: '88-websocket-crypto-ticker', title: 'Websocket Crypto Ticker' },
+  { folder: '89-websocket-live-cursors', title: 'Websocket Live Cursors' },
+  { folder: '90-worker-pool-advance', title: 'Worker Pool Advance' },
+  { folder: '91-worker-pool', title: 'Workpool Pool' },
+  { folder: '92-boilerplate', title: 'Boilerplate' },
+  { folder: '93-expanding-cards', title: 'Expanding Cards' },
+  { folder: '94-progress-steps', title: 'Progress Steps' },
+  { folder: '95-rotating-navigation', title: 'Rotating Naigation ' },
+  { folder: '96-search-bar', title: 'Search Bar' },
+  { folder: '97-blurr-landing', title: 'Blurr Landing' },
+  { folder: '98-infinite-scrolling', title: 'Infinite Scrolling' },
+  { folder: '99-product-landing-page', tite: 'Product Landing Page' },
+  { folder: '100-formwave', title: 'formwave' },
+  { folder: '101-soundbound', title: 'SoundBound' }
 ];
 
 (function () {

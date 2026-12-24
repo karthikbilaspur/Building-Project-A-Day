@@ -1,29 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Llama 5 Launch</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soko — AI Launch</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <div class="background">
-        <img src="llama5-background.jpg" alt="Llama 5 Background">
-    </div>
+    <div class="background"></div>
+    <div class="darken"></div>
+
     <div class="overlay">
+        <div class="logo">🦙</div>
         <h1>Soko</h1>
         <p>Revolutionizing the way you experience AI</p>
         <button class="learn-more-btn">Learn More</button>
         <div class="social-links">
-            <a href="#" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="#" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank" title="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
         </div>
     </div>
-    <div class="footer">
-        <p>2025 Soko. All rights reserved.</p>
+
+    <!-- Learn More Modal -->
+    <div class="modal" id="learn-modal">
+        <div class="modal-box">
+            <span class="close">&times;</span>
+            <h2>Meet Soko 🦙</h2>
+            <p class="modal-sub">A next-generation AI experience, built to be fast, friendly, and useful.</p>
+            <div class="features">
+                <div class="feature">
+                    <span>⚡</span>
+                    <h3>Lightning Fast</h3>
+                    <p>Instant answers with low-latency responses.</p>
+                </div>
+                <div class="feature">
+                    <span>🧠</span>
+                    <h3>Smarter Reasoning</h3>
+                    <p>Better at code, math, and multi-step problems.</p>
+                </div>
+                <div class="feature">
+                    <span>🎨</span>
+                    <h3>Creative Partner</h3>
+                    <p>Write, design, and build ideas together.</p>
+                </div>
+                <div class="feature">
+                    <span>🌍</span>
+                    <h3>Multilingual</h3>
+                    <p>Chat naturally in many languages.</p>
+                </div>
+            </div>
+            <form id="notify-form">
+                <input type="email" id="notify-email" placeholder="Enter your email for launch updates" required>
+                <button type="submit">Notify Me</button>
+            </form>
+            <p id="notify-msg"></p>
+        </div>
     </div>
-    <script src="script.js"></script>
+
+    <div class="footer">
+        <p>&copy; 2026 Soko. All rights reserved.</p>
+    </div>
 </body>
 </html>

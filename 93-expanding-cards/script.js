@@ -1,85 +1,92 @@
-// Get all menu items
-const menuItems = document.querySelectorAll('.menu-item');
+const modal = document.getElementById('menu-item-modal');
+let currentItem = null; // { name, price }
 
-// Add event listener to each menu item
-menuItems.forEach((menuItem) => {
-    const viewMoreButton = menuItem.querySelector('.view-more');
-    viewMoreButton.addEventListener('click', () => {
-        // Get menu item details
-        const menuItemName = menuItem.querySelector('.card-header h3').textContent;
-        const menuItemPrice = menuItem.querySelector('.card-header .price').textContent;
-        const menuItemDescription = menuItem.querySelector('.card-content p').textContent;
+// Explore Menu
+document.querySelector('.explore-menu-btn').addEventListener('click', () => {
+    document.querySelector('#menu').scrollIntoView({ behavior: 'smooth' });
+});
 
-        // Show modal
-        const modal = document.getElementById('menu-item-modal');
+function addToCart(name, priceText) {
+    const price = parseFloat(priceText.replace('$', ''));
+    document.querySelector('.empty-cart')?.remove();
+
+    const cartItem = document.createElement('div');
+    cartItem.classList.add('cart-item');
+    cartItem.dataset.price = price;
+    cartItem.innerHTML = `
+        <h3>${name}</h3>
+        <span class="price">$${price.toFixed(2)}</span>
+        <button class="remove-from-cart">Remove</button>
+    `;
+    document.querySelector('.cart-items').appendChild(cartItem);
+    updateCart();
+}
+
+function updateCart() {
+    const items = document.querySelectorAll('.cart-item');
+    let total = 0;
+    items.forEach(item => total += parseFloat(item.dataset.price));
+    document.querySelector('.cart-total').textContent = `Total: $${total.toFixed(2)}`;
+    document.getElementById('cart-count').textContent = `(${items.length})`;
+
+    if (items.length === 0) {
+        document.querySelector('.cart-items').innerHTML = '<p class="empty-cart">Your cart is empty.</p>';
+    }
+}
+
+// Menu items: View More, Add to Cart, Favorite
+document.querySelectorAll('.menu-item').forEach((menuItem) => {
+    const name = menuItem.querySelector('.card-header h3').textContent;
+    const price = menuItem.querySelector('.card-header .price').textContent;
+    const description = menuItem.querySelector('.card-content p').textContent;
+    const ingredients = menuItem.dataset.ingredients || '';
+
+    menuItem.querySelector('.view-more').addEventListener('click', () => {
+        currentItem = { name, price };
+        document.getElementById('modal-title').textContent = name;
+        document.getElementById('modal-description').textContent = description;
+        document.getElementById('modal-ingredients').textContent = ingredients;
+        document.getElementById('modal-price').textContent = `Price: ${price}`;
         modal.style.display = 'block';
+    });
 
-        // Update modal content
-        const modalContent = modal.querySelector('.modal-content');
-        modalContent.querySelector('h2').textContent = menuItemName;
-        modalContent.querySelector('#modal-description').textContent = menuItemDescription;
-        modalContent.querySelector('#modal-price').textContent = `Price: ${menuItemPrice}`;
+    menuItem.querySelector('.add-to-cart').addEventListener('click', () => {
+        addToCart(name, price);
+    });
 
-        // Add event listener to add to cart button
-        const addToCartButton = modalContent.querySelector('.add-to-cart-modal');
-        addToCartButton.addEventListener('click', () => {
-            // Add item to cart
-            const cartItem = document.createElement('div');
-            cartItem.classList.add('cart-item');
-            cartItem.innerHTML = `
-                <h3>${menuItemName}</h3>
-                <span class="price">${menuItemPrice}</span>
-                <button class="remove-from-cart">Remove</button>
-            `;
-            document.querySelector('.cart-items').appendChild(cartItem);
-
-            // Update cart total
-            const cartTotal = document.querySelector('.cart-total');
-            const currentTotal = parseFloat(cartTotal.textContent.replace('Total: $', ''));
-            const newItemPrice = parseFloat(menuItemPrice.replace('$', ''));
-            cartTotal.textContent = `Total: $${(currentTotal + newItemPrice).toFixed(2)}`;
-
-            // Hide modal
-            modal.style.display = 'none';
-        });
+    menuItem.querySelector('.favorite').addEventListener('click', (e) => {
+        e.currentTarget.classList.toggle('favorited');
     });
 });
 
-// Add event listener to close modal
-const closeButton = document.querySelector('.close');
-closeButton.addEventListener('click', () => {
-    // Hide modal
-    const modal = document.getElementById('menu-item-modal');
+// Modal Add to Cart - registered ONCE (fixes duplicate adds)
+document.querySelector('.add-to-cart-modal').addEventListener('click', () => {
+    if (!currentItem) return;
+    addToCart(currentItem.name, currentItem.price);
     modal.style.display = 'none';
 });
 
-// Add event listener to checkout button
-const checkoutButton = document.querySelector('.checkout');
-checkoutButton.addEventListener('click', () => {
-    // Process payment and complete order
-    alert('Thank you for your order!');
+// Close modal: X button + click outside
+document.querySelector('.close').addEventListener('click', () => modal.style.display = 'none');
+window.addEventListener('click', (e) => {
+    if (e.target === modal) modal.style.display = 'none';
 });
 
-// Add event listener to favorite button
-const favoriteButtons = document.querySelectorAll('.favorite');
-favoriteButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-        // Toggle favorite icon
-        button.classList.toggle('favorited');
-    });
-});
-
-// Add event listener to remove from cart button
+// Remove from cart (event delegation)
 document.addEventListener('click', (event) => {
     if (event.target.classList.contains('remove-from-cart')) {
-        // Remove item from cart
-        const cartItem = event.target.parentNode;
-        cartItem.remove();
-
-        // Update cart total
-        const cartTotal = document.querySelector('.cart-total');
-        const currentTotal = parseFloat(cartTotal.textContent.replace('Total: $', ''));
-        const removedItemPrice = parseFloat(cartItem.querySelector('.price').textContent.replace('$', ''));
-        cartTotal.textContent = `Total: $${(currentTotal - removedItemPrice).toFixed(2)}`;
+        event.target.closest('.cart-item').remove();
+        updateCart();
     }
+});
+
+// Checkout
+document.querySelector('.checkout').addEventListener('click', () => {
+    if (document.querySelectorAll('.cart-item').length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+    alert('Thank you for your order!');
+    document.querySelector('.cart-items').innerHTML = '';
+    updateCart();
 });

@@ -1,16 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Image Processing</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worker Pool Basics | KarthikCodingSolutions</title>
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <h1>Image Processing</h1>
-    <input type="file" id="image-input" accept="image/*">
-    <button id="process-button">Process</button>
-    <div id="output-container"></div>
+  <main class="page-wrap">
+    <h1>🏊 Worker Pool Basics <span class="brand">by KarthikCodingSolutions</span></h1>
 
-    <script src="script.js"></script>
+    <section class="panel">
+      <div class="controls">
+        <button class="btn" id="add-one-btn">➕ Add 1 Task</button>
+        <button class="btn btn-green" id="add-ten-btn">➕ Add 10 Tasks</button>
+        <button class="btn-small" id="clear-btn">🧹 Clear Log</button>
+      </div>
+      <p class="hint">Pool size: <strong id="pool-size"></strong> workers ·
+      Queue: <strong id="queue-size">0</strong> waiting ·
+      Done: <strong id="done-count">0</strong></p>
+      <div class="workers" id="workers"></div>
+    </section>
+
+    <section class="panel">
+      <h2>📜 Task Log</h2>
+      <div class="log" id="log"><p class="empty">Add tasks and watch workers pick them up.</p></div>
+    </section>
+
+    <footer class="site-footer">© <span id="year"></span> <strong>KarthikCodingSolutions</strong></footer>
+  </main>
 </body>
 </html>

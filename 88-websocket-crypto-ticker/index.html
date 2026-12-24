@@ -1,21 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WebSocket Chat</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Crypto Ticker | KarthikCodingSolutions</title>
+  <meta name="description" content="Live BTC, ETH, SOL and DOGE prices streamed over WebSocket.">
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <h1>WebSocket Chat</h1>
-    <div class="chat-container">
-        <div class="chat-log">
-            <ul id="chat-log-list"></ul>
-        </div>
-        <input type="text" id="chat-input" placeholder="Type a message...">
-        <button id="send-button">Send</button>
-    </div>
+  <main class="page-wrap">
+    <header class="app-header">
+      <h1>📈 Live Crypto Ticker <span class="brand">by KarthikCodingSolutions</span></h1>
+      <span class="status" id="status"><span class="dot"></span><span id="status-text">Connecting…</span></span>
+    </header>
 
-    <script src="script.js"></script>
+    <div class="grid" id="grid"></div>
+
+    <section class="panel">
+      <h2>BTC / USDT — last 60 trades</h2>
+      <canvas id="chart" height="180"></canvas>
+      <p class="hint" id="chart-hint">Waiting for trades…</p>
+    </section>
+
+    <footer class="site-footer">© <span id="year"></span> <strong>KarthikCodingSolutions</strong> · Data: Binance public stream</footer>
+  </main>
 </body>
 </html>

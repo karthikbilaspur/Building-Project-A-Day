@@ -1,26 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enhanced WebSocket Chat</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Worker Pool | KarthikCodingSolutions</title>
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <h1>Enhanced WebSocket Chat</h1>
-    <div class="chat-container">
-        <div class="chat-log">
-            <ul id="chat-log-list"></ul>
-        </div>
-        <input type="text" id="chat-input" placeholder="Type a message...">
-        <button id="send-button">Send</button>
-        <button id="clear-button">Clear Chat</button>
-    </div>
-    <div class="user-list">
-        <h2>Connected Users:</h2>
-        <ul id="user-list"></ul>
-    </div>
+  <main class="page-wrap">
+    <h1>🚀 Advanced Worker Pool <span class="brand">by KarthikCodingSolutions</span></h1>
 
-    <script src="script.js"></script>
+    <section class="panel">
+      <div class="controls-grid">
+        <label>Primes up to
+          <select id="limit-select">
+            <option value="1000000">1,000,000</option>
+            <option value="3000000" selected>3,000,000</option>
+            <option value="5000000">5,000,000</option>
+            <option value="10000000">10,000,000</option>
+          </select>
+        </label>
+        <label>Pool size
+          <select id="pool-select">
+            <option value="1">1 worker</option>
+            <option value="2">2 workers</option>
+            <option value="4" selected>4 workers</option>
+            <option value="8">8 workers</option>
+          </select>
+        </label>
+        <label>Chunks
+          <select id="chunk-select">
+            <option value="8">8 chunks</option>
+            <option value="40" selected>40 chunks</option>
+            <option value="120">120 chunks</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-green" id="run-btn">▶ Run Benchmark</button>
+        <button class="btn btn-red" id="cancel-btn" hidden>⏹ Cancel</button>
+      </div>
+
+      <div class="progress-track"><div class="progress-bar" id="overall-bar"></div></div>
+      <p class="status" id="status">Your CPU reports <strong id="cores"></strong> cores.
+      Try 1 worker, then 4, and compare times.</p>
+
+      <div class="workers" id="workers"></div>
+    </section>
+
+    <section class="panel">
+      <h2>🏆 Benchmark History</h2>
+      <div id="history"><p class="empty">No runs yet.</p></div>
+    </section>
+
+    <footer class="site-footer">© <span id="year"></span> <strong>KarthikCodingSolutions</strong></footer>
+  </main>
 </body>
 </html>

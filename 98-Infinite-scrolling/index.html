@@ -1,31 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amazon Clone</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【entity-Amazon¦canonical_name=Amazon】 Clone</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
     <header>
+        <div class="top-bar">
+            <a class="logo" href="#">【entity-amazon¦canonical_name=Amazon】<span>.clone</span></a>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search products...">
+                <button id="search-btn" aria-label="Search"><i class="fa fa-search"></i></button>
+            </div>
+            <div class="cart-box">
+                <i class="fa fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
         <nav>
             <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Deals</a></li>
-                <li><a href="#">Electronics</a></li>
-                <li><a href="#">Books</a></li>
+                <li><a href="#" class="nav-link active" data-category="all">Home</a></li>
+                <li><a href="#" class="nav-link" data-category="deals">Deals</a></li>
+                <li><a href="#" class="nav-link" data-category="electronics">Electronics</a></li>
+                <li><a href="#" class="nav-link" data-category="books">Books</a></li>
+                <li><a href="#" class="nav-link" data-category="home">Home & Kitchen</a></li>
             </ul>
         </nav>
     </header>
+
     <main>
-        <section class="products">
-            <!-- Products will be displayed here -->
-        </section>
+        <h1 id="page-title">All Products</h1>
+        <p id="result-info"></p>
+        <section class="products"></section>
+        <p class="no-results" style="display:none;">No products found.</p>
+
         <div class="loading-indicator">
             <div class="spinner"></div>
+            <p>Loading products...</p>
         </div>
+
         <button class="load-more-btn">Load More</button>
+        <p class="end-msg" style="display:none;">You've seen all products 🎉</p>
     </main>
-    <script src="script.js"></script>
+
+    <footer>
+        <p>&copy; 2026 【entity-Amazon¦canonical_name=Amazon】 Clone — built for learning, not affiliated with 【entity-Amazon¦canonical_name=Amazon】.</p>
+    </footer>
 </body>
 </html>

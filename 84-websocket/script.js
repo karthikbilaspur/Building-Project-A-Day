@@ -1,310 +1,397 @@
 // ============================================================
-// WebSocket Tester — script.js
+// Ultimate Verification — script.js
+// Simulated backend: swap the two API functions for real fetch()
 // ============================================================
 
 const $ = (id) => document.getElementById(id);
 
-const store = {
-    get(key, fallback) {
-        try {
-            const value = localStorage.getItem(key);
-            return value === null ? fallback : JSON.parse(value);
-        } catch { return fallback; }
-    },
-    set(key, value) {
-        try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
-    },
+const CONFIG = {
+    codeLength: 6,
+    expirySeconds: 120,
+    maxAttempts: 5,
+    // Resend cooldown grows each time: 15s, 30s, 60s, 60s...
+    cooldowns: [15, 30, 60],
 };
 
 // ---------- State ----------
-let socket = null;
-let manuallyClosed = false;
-let reconnectAttempts = 0;
-let reconnectTimer = null;
-let connectedAt = 0;
-let uptimeTimer = null;
-let sentCount = 0;
-let receivedCount = 0;
-let pingSentAt = 0;
-const PING_TOKEN = '__latency_ping__';
-const MAX_LOG_ENTRIES = 300;
+let serverCode = '';        // in production this NEVER reaches the client
+let expiresAt = 0;
+let resendAvailableAt = 0;
+let attemptsLeft = CONFIG.maxAttempts;
+let resendCount = 0;
+let verifying = false;
+let locked = false;
+let destinationIsPhone = false;
+let timerId = null;
 
-// ============================================================
-// Logging
-// ============================================================
-
-function log(type, body) {
-    if ($('pause-log').checked && type === 'received') return;
-    $('log-empty')?.remove();
-
-    const arrows = { sent: '➤', received: '⬅', system: '•', error: '✕' };
-    const entry = document.createElement('div');
-    entry.className = `log-entry ${type}`;
-
-    const time = document.createElement('span');
-    time.className = 'log-time';
-    time.textContent = new Date().toLocaleTimeString('en-GB');
-
-    const arrow = document.createElement('span');
-    arrow.className = 'log-arrow';
-    arrow.textContent = arrows[type];
-
-    const content = document.createElement('span');
-    content.className = 'log-body';
-    content.textContent = prettyPrint(body); // textContent: no XSS from server
-
-    entry.append(time, arrow, content);
-    const logEl = $('log');
-    logEl.appendChild(entry);
-
-    // Cap the DOM so live streams (Binance) don't melt the page
-    while (logEl.children.length > MAX_LOG_ENTRIES) {
-        logEl.removeChild(logEl.firstChild);
+// ---------- Build digit inputs ----------
+const inputs = [];
+(function buildInputs() {
+    const group = $('code-group');
+    for (let i = 0; i < CONFIG.codeLength; i++) {
+        if (i === CONFIG.codeLength / 2) {
+            const separator = document.createElement('span');
+            separator.className = 'code-separator';
+            group.appendChild(separator);
+        }
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'code-digit-input';
+        input.inputMode = 'numeric';
+        input.maxLength = 1;
+        input.setAttribute('aria-label', `Digit ${i + 1} of ${CONFIG.codeLength}`);
+        // First box gets one-time-code so SMS autofill lands here
+        input.autocomplete = i === 0 ? 'one-time-code' : 'off';
+        group.appendChild(input);
+        inputs.push(input);
     }
-    logEl.scrollTop = logEl.scrollHeight;
+})();
+
+const enteredCode = () => inputs.map((input) => input.value).join('');
+
+// ============================================================
+// Simulated backend
+// ============================================================
+
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function apiGenerateCode() {
+    await delay(600 + Math.random() * 500);
+    // crypto-grade randomness, leading zeros allowed
+    const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000)
+        .padStart(CONFIG.codeLength, '0');
+    return { code };
 }
 
-/** Pretty-print JSON payloads, leave plain text alone. */
-function prettyPrint(text) {
-    if (typeof text !== 'string') return String(text);
-    const trimmed = text.trim();
-    if ((trimmed.startsWith('{') && trimmed.endsWith('}')) ||
-        (trimmed.startsWith('[') && trimmed.endsWith(']'))) {
-        try {
-            const parsed = JSON.parse(trimmed);
-            const pretty = JSON.stringify(parsed, null, 2);
-            return pretty.length <= 600 ? pretty : trimmed;
-        } catch { return text; }
-    }
-    return text;
+async function apiVerifyCode(userCode) {
+    await delay(500 + Math.random() * 500);
+    return userCode === serverCode;
 }
 
 // ============================================================
-// Connection lifecycle
+// Send / resend
 // ============================================================
 
-function setStatus(state, text) {
-    $('status-pill').className = `status-pill ${state}`;
-    $('status-text').textContent = text;
-    const connected = state === 'connected';
-    $('connect-btn').textContent = connected || state === 'connecting'
-        ? 'Disconnect' : 'Connect';
-    $('connect-btn').classList.toggle('disconnect', connected || state === 'connecting');
-    $('send-btn').disabled = !connected;
-    $('url-input').disabled = connected || state === 'connecting';
-    $('preset-select').disabled = connected || state === 'connecting';
-    $('send-hint').textContent = connected
-        ? 'Connected. Ctrl + Enter to send.'
-        : 'Connect first, then send.';
-}
-
-function connect() {
-    const url = $('url-input').value.trim();
-    if (!/^wss?:\/\/.+/i.test(url)) {
-        log('error', `Invalid URL: "${url}". It must start with ws:// or wss://`);
-        return;
-    }
-    store.set('wsTesterUrl', url);
-    manuallyClosed = false;
-    setStatus('connecting', 'Connecting…');
-    log('system', `Connecting to ${url}`);
-
+async function sendCode(isResend) {
+    setLoading('resend', true);
+    hideMessage();
     try {
-        socket = new WebSocket(url);
-    } catch (error) {
-        setStatus('', 'Disconnected');
-        log('error', `Could not create socket: ${error.message}`);
-        return;
+        const { code } = await apiGenerateCode();
+        serverCode = code;
+        attemptsLeft = CONFIG.maxAttempts;
+        locked = false;
+        expiresAt = Date.now() + CONFIG.expirySeconds * 1000;
+
+        const cooldown = CONFIG.cooldowns[Math.min(resendCount, CONFIG.cooldowns.length - 1)];
+        resendAvailableAt = Date.now() + cooldown * 1000;
+        if (isResend) resendCount++;
+
+        // Show the simulated message
+        $('inbox').hidden = false;
+        $('inbox-code').textContent =
+            `${code.slice(0, 3)} ${code.slice(3)}`;
+        $('inbox-time').textContent = 'just now';
+        $('inbox').style.animation = 'none';
+        void $('inbox').offsetWidth; // restart slide-in
+        $('inbox').style.animation = '';
+
+        clearInputs();
+        inputs.forEach((input) => { input.disabled = false; });
+        renderAttempts();
+        showMessage(
+            isResend ? 'A new code has been sent. The old code no longer works.'
+                : 'A verification code has been sent.',
+            'info');
+        inputs[0].focus();
+    } catch {
+        showMessage('Failed to send the code. Please try again.', 'error');
+    } finally {
+        setLoading('resend', false);
+        startTicker();
+    }
+}
+
+$('resend-btn').addEventListener('click', () => {
+    if (Date.now() >= resendAvailableAt) sendCode(true);
+});
+
+$('copy-code-btn').addEventListener('click', async () => {
+    try {
+        await navigator.clipboard.writeText(serverCode);
+        $('copy-code-btn').textContent = '✓ Copied!';
+        setTimeout(() => { $('copy-code-btn').textContent = '📋 Copy code'; }, 1800);
+    } catch {
+        showMessage('Copy failed. Type the code manually.', 'error');
+    }
+});
+
+$('change-destination').addEventListener('click', (event) => {
+    event.preventDefault();
+    destinationIsPhone = !destinationIsPhone;
+    $('destination').textContent = destinationIsPhone
+        ? 'your phone ••• ••• 4321' : 'your email';
+    event.target.textContent = destinationIsPhone
+        ? 'Use email instead' : 'Use phone instead';
+    resendAvailableAt = 0; // allow immediate send to the new destination
+    sendCode(true);
+});
+
+// ============================================================
+// Countdown ticker (expiry + cooldown in one loop)
+// ============================================================
+
+function startTicker() {
+    clearInterval(timerId);
+    tick();
+    timerId = setInterval(tick, 250);
+}
+
+function tick() {
+    const now = Date.now();
+    const expiryLeft = Math.max(0, Math.ceil((expiresAt - now) / 1000));
+    const cooldownLeft = Math.max(0, Math.ceil((resendAvailableAt - now) / 1000));
+
+    const minutes = Math.floor(expiryLeft / 60);
+    const seconds = expiryLeft % 60;
+    $('timer-value').textContent =
+        `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+    const fraction = expiryLeft / CONFIG.expirySeconds;
+    const bar = $('expiry-bar');
+    bar.style.width = `${fraction * 100}%`;
+    bar.classList.toggle('warning', fraction <= 0.5 && fraction > 0.2);
+    bar.classList.toggle('danger', fraction <= 0.2);
+
+    if (expiryLeft <= 0 && serverCode && !locked) {
+        serverCode = ''; // invalidate
+        $('countdown-timer').classList.add('expired');
+        $('countdown-timer').innerHTML = '⏰ Code expired. Request a new one.';
+        inputs.forEach((input) => { input.disabled = true; });
+        showMessage('Your code expired. Resend a new code to continue.', 'error');
     }
 
-    socket.addEventListener('open', () => {
-        reconnectAttempts = 0;
-        connectedAt = Date.now();
-        setStatus('connected', 'Connected');
-        log('system', `✅ Connected to ${url}`);
-        startUptime();
+    $('resend-btn').disabled = cooldownLeft > 0;
+    $('resend-cooldown').hidden = cooldownLeft === 0;
+    if (cooldownLeft > 0) {
+        $('resend-cooldown').textContent =
+            `You can resend in ${cooldownLeft}s`;
+        $('resend-text').textContent = `Resend Code (${cooldownLeft}s)`;
+    } else {
+        $('resend-text').textContent = 'Resend Code';
+    }
+    updateVerifyButton();
+}
+
+// ============================================================
+// Input handling
+// ============================================================
+
+function clearInputs() {
+    inputs.forEach((input) => {
+        input.value = '';
+        input.classList.remove('filled', 'input-error');
     });
+}
 
-    socket.addEventListener('message', (event) => {
-        receivedCount++;
-        $('stat-received').textContent = receivedCount;
+function fillFrom(startIndex, text) {
+    const digits = text.replace(/\D/g, '').slice(0, CONFIG.codeLength - startIndex);
+    digits.split('').forEach((digit, offset) => {
+        inputs[startIndex + offset].value = digit;
+    });
+    const nextIndex = Math.min(startIndex + digits.length, CONFIG.codeLength - 1);
+    inputs[nextIndex].focus();
+    inputs[nextIndex].select();
+    syncInputStyles();
+    maybeAutoSubmit();
+}
 
-        if (event.data === PING_TOKEN && pingSentAt) {
-            const latency = Math.round(performance.now() - pingSentAt);
-            $('stat-latency').textContent = `${latency}ms`;
-            log('system', `⚡ Latency: ${latency}ms (echo round-trip)`);
-            pingSentAt = 0;
+function syncInputStyles() {
+    inputs.forEach((input) => {
+        input.classList.toggle('filled', input.value !== '');
+        input.classList.remove('input-error');
+    });
+    updateVerifyButton();
+}
+
+function updateVerifyButton() {
+    $('verify-btn').disabled =
+        verifying || locked || !serverCode ||
+        enteredCode().length !== CONFIG.codeLength;
+}
+
+inputs.forEach((input, index) => {
+    input.addEventListener('input', () => {
+        const digits = input.value.replace(/\D/g, '');
+        if (digits.length > 1) {
+            // Autofill / fast typing delivered several digits at once
+            input.value = '';
+            fillFrom(index, digits);
             return;
         }
-        log('received', event.data);
+        input.value = digits;
+        hideMessage();
+        syncInputStyles();
+        if (digits && index < CONFIG.codeLength - 1) inputs[index + 1].focus();
+        maybeAutoSubmit();
     });
 
-    socket.addEventListener('error', () => {
-        log('error', 'Connection error. Check the URL, and note browsers block ws:// from https:// pages (use wss://).');
-    });
-
-    socket.addEventListener('close', (event) => {
-        stopUptime();
-        setStatus('', 'Disconnected');
-        log('system',
-            `🔌 Closed (code ${event.code}${event.reason ? `, "${event.reason}"` : ''}` +
-            `${event.wasClean ? ', clean' : ', unclean'})`);
-        socket = null;
-
-        if (!manuallyClosed && $('auto-reconnect').checked) {
-            reconnectAttempts++;
-            const waitSeconds = Math.min(2 ** reconnectAttempts, 30);
-            log('system', `↻ Reconnecting in ${waitSeconds}s (attempt ${reconnectAttempts})…`);
-            setStatus('connecting', `Reconnecting in ${waitSeconds}s…`);
-            reconnectTimer = setTimeout(connect, waitSeconds * 1000);
+    input.addEventListener('keydown', (event) => {
+        if (event.key === 'Backspace' && !input.value && index > 0) {
+            event.preventDefault();
+            inputs[index - 1].value = '';
+            inputs[index - 1].focus();
+            syncInputStyles();
+        } else if (event.key === 'ArrowLeft' && index > 0) {
+            event.preventDefault();
+            inputs[index - 1].focus();
+        } else if (event.key === 'ArrowRight' && index < CONFIG.codeLength - 1) {
+            event.preventDefault();
+            inputs[index + 1].focus();
+        } else if (event.key === 'Delete') {
+            input.value = '';
+            syncInputStyles();
         }
     });
-}
 
-function disconnect() {
-    manuallyClosed = true;
-    clearTimeout(reconnectTimer);
-    if (socket) socket.close(1000, 'Closed by user');
-    else setStatus('', 'Disconnected');
-}
-
-$('connect-btn').addEventListener('click', () => {
-    if (socket || reconnectTimer) {
-        clearTimeout(reconnectTimer);
-        reconnectTimer = null;
-        disconnect();
-    } else {
-        connect();
-    }
-});
-
-// Uptime ticker
-function startUptime() {
-    stopUptime();
-    uptimeTimer = setInterval(() => {
-        const seconds = Math.floor((Date.now() - connectedAt) / 1000);
-        const pad = (n) => String(n).padStart(2, '0');
-        $('stat-uptime').textContent =
-            `${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
-    }, 1000);
-}
-function stopUptime() {
-    clearInterval(uptimeTimer);
-    $('stat-uptime').textContent = '00:00';
-}
-
-// ============================================================
-// Sending
-// ============================================================
-
-function sendMessage(text) {
-    if (!socket || socket.readyState !== WebSocket.OPEN) {
-        log('error', 'Not connected. Connect to a server first.');
-        return false;
-    }
-    // Stamp JSON pings with the real time
-    let payload = text;
-    try {
-        const parsed = JSON.parse(text);
-        if (parsed && parsed.type === 'ping') {
-            parsed.ts = Date.now();
-            payload = JSON.stringify(parsed);
-        }
-    } catch { /* plain text, send as-is */ }
-
-    socket.send(payload);
-    sentCount++;
-    $('stat-sent').textContent = sentCount;
-    log('sent', payload);
-    return true;
-}
-
-$('send-btn').addEventListener('click', () => {
-    const text = $('message-input').value;
-    if (text.trim() && sendMessage(text)) {
-        $('message-input').select();
-    }
-});
-
-$('message-input').addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+    // Paste anywhere fills from that box onward
+    input.addEventListener('paste', (event) => {
         event.preventDefault();
-        $('send-btn').click();
-    }
-});
-
-document.querySelectorAll('.chip[data-message]').forEach((chip) => {
-    chip.addEventListener('click', () => {
-        $('message-input').value = chip.dataset.message;
-        if (socket && socket.readyState === WebSocket.OPEN) {
-            sendMessage(chip.dataset.message);
-        }
+        const text = (event.clipboardData || window.clipboardData).getData('text');
+        fillFrom(index, text);
     });
+
+    input.addEventListener('focus', () => input.select());
 });
 
-// Latency: echo servers bounce the token straight back
-$('ping-btn').addEventListener('click', () => {
-    if (!socket || socket.readyState !== WebSocket.OPEN) {
-        log('error', 'Connect to an echo server first to measure latency.');
+function maybeAutoSubmit() {
+    if (enteredCode().length === CONFIG.codeLength && serverCode && !verifying) {
+        setTimeout(() => $('verification-form').requestSubmit(), 150);
+    }
+}
+
+// ============================================================
+// Verify
+// ============================================================
+
+function renderAttempts() {
+    $('attempts').innerHTML =
+        Array.from({ length: CONFIG.maxAttempts }, (_, i) =>
+            `<span class="attempt-dot${i < CONFIG.maxAttempts - attemptsLeft ? ' used' : ''}"></span>`
+        ).join('') +
+        `<span>${attemptsLeft} attempt${attemptsLeft === 1 ? '' : 's'} left</span>`;
+}
+
+$('verification-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (verifying || locked) return;
+
+    if (!serverCode) {
+        showMessage('This code has expired. Resend a new code.', 'error');
         return;
     }
-    pingSentAt = performance.now();
-    socket.send(PING_TOKEN);
-    sentCount++;
-    $('stat-sent').textContent = sentCount;
-    setTimeout(() => {
-        if (pingSentAt) {
-            pingSentAt = 0;
-            $('stat-latency').textContent = 'n/a';
-            log('system', '⚡ No echo received. This server does not echo messages back.');
-        }
-    }, 4000);
-});
+    if (enteredCode().length !== CONFIG.codeLength) {
+        showMessage(`Please enter all ${CONFIG.codeLength} digits.`, 'error');
+        return;
+    }
 
-// ============================================================
-// Presets / log actions / init
-// ============================================================
+    verifying = true;
+    setLoading('verify', true);
+    hideMessage();
 
-$('preset-select').addEventListener('change', (event) => {
-    if (event.target.value !== 'custom') {
-        $('url-input').value = event.target.value;
+    const success = await apiVerifyCode(enteredCode());
+    verifying = false;
+    setLoading('verify', false);
+
+    if (success) {
+        serverCode = '';
+        clearInterval(timerId);
+        showSuccess();
+        return;
+    }
+
+    attemptsLeft--;
+    renderAttempts();
+    inputs.forEach((input) => input.classList.add('input-error'));
+    const group = $('code-group');
+    group.classList.remove('shake');
+    void group.offsetWidth;
+    group.classList.add('shake');
+    if (navigator.vibrate) navigator.vibrate(120);
+
+    if (attemptsLeft <= 0) {
+        locked = true;
+        serverCode = '';
+        inputs.forEach((input) => { input.disabled = true; });
+        resendAvailableAt = 0; // let them request a fresh code now
+        showMessage('Too many incorrect attempts. This code is locked. Resend a new code.', 'error');
     } else {
-        $('url-input').value = 'ws://localhost:8080';
-        $('url-input').focus();
-        $('url-input').select();
+        showMessage(
+            `Incorrect code. ${attemptsLeft} attempt${attemptsLeft === 1 ? '' : 's'} remaining.`,
+            'error');
+        clearInputs();
+        inputs[0].focus();
     }
+    updateVerifyButton();
 });
 
-$('clear-log-btn').addEventListener('click', () => {
-    $('log').innerHTML =
-        '<p class="log-empty" id="log-empty">Log cleared.</p>';
-    sentCount = 0;
-    receivedCount = 0;
-    $('stat-sent').textContent = '0';
-    $('stat-received').textContent = '0';
-});
-
-$('copy-log-btn').addEventListener('click', async () => {
-    const text = [...document.querySelectorAll('.log-entry')]
-        .map((entry) => entry.innerText.replace(/\n/g, ' '))
-        .join('\n');
-    try {
-        await navigator.clipboard.writeText(text || 'Log is empty.');
-        $('copy-log-btn').textContent = '✓ Copied!';
-        setTimeout(() => { $('copy-log-btn').textContent = '📋 Copy'; }, 1800);
-    } catch {
-        log('error', 'Copy failed. Your browser blocked clipboard access.');
-    }
-});
-
-// Restore last URL
-const savedUrl = store.get('wsTesterUrl', null);
-if (savedUrl) {
-    $('url-input').value = savedUrl;
-    const matchingPreset = [...$('preset-select').options]
-        .find((option) => option.value === savedUrl);
-    $('preset-select').value = matchingPreset ? savedUrl : 'custom';
+function showSuccess() {
+    $('verification-form').hidden = true;
+    $('inbox').hidden = true;
+    document.querySelector('.resend-section').hidden = true;
+    document.querySelector('.additional-options').hidden = true;
+    document.querySelector('.instruction-text').hidden = true;
+    $('shield-icon').textContent = '✅';
+    $('success-state').hidden = false;
+    hideMessage();
+    $('success-detail').textContent =
+        `Verified via ${destinationIsPhone ? 'phone' : 'email'} just now. Redirecting to your dashboard…`;
 }
 
-setStatus('', 'Disconnected');
+$('restart-btn').addEventListener('click', () => {
+    $('success-state').hidden = true;
+    $('verification-form').hidden = false;
+    document.querySelector('.resend-section').hidden = false;
+    document.querySelector('.additional-options').hidden = false;
+    document.querySelector('.instruction-text').hidden = false;
+    $('shield-icon').textContent = '🛡️';
+    $('countdown-timer').classList.remove('expired');
+    $('countdown-timer').innerHTML =
+        'Code expires in <span id="timer-value">02:00</span>';
+    resendCount = 0;
+    resendAvailableAt = 0;
+    sendCode(false);
+});
+
+// ============================================================
+// UI helpers + init
+// ============================================================
+
+function setLoading(which, loading) {
+    if (which === 'verify') {
+        $('verify-spinner').hidden = !loading;
+        $('verify-text').textContent = loading ? 'Verifying…' : 'Verify Account';
+    } else {
+        $('resend-spinner').hidden = !loading;
+        if (loading) $('resend-btn').disabled = true;
+    }
+    updateVerifyButton();
+}
+
+let messageTimer = null;
+function showMessage(text, type) {
+    const message = $('message');
+    message.textContent = text;
+    message.className = `message ${type}`;
+    message.hidden = false;
+    clearTimeout(messageTimer);
+    if (type === 'info') {
+        messageTimer = setTimeout(hideMessage, 4500);
+    }
+}
+function hideMessage() {
+    $('message').hidden = true;
+}
+
+renderAttempts();
+sendCode(false); // actually sends: no disabled-button guard blocking it
 $('current-year').textContent = new Date().getFullYear();

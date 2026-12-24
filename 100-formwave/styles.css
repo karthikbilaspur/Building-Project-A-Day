@@ -1,175 +1,238 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Montserrat', sans-serif;
     margin: 0;
     padding: 0;
+    background: #071426;
+    color: #eaf6ff;
 }
 
 header {
-    background-color: #333;
-    color: #fff;
-    padding: 20px;
-    text-align: center;
+    background: rgba(7, 20, 38, 0.92);
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
 }
 
 nav ul {
     list-style: none;
     margin: 0;
     padding: 0;
-}
-
-nav ul li {
-    display: inline-block;
-    margin-right: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
 }
 
 nav a {
-    color: #fff;
+    color: #eaf6ff;
     text-decoration: none;
+    font-weight: 700;
+}
+
+nav a:hover {
+    color: #00b4d8;
+}
+
+nav .logo {
+    font-size: 22px;
 }
 
 main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
     padding: 20px;
 }
 
-section {
-    background-color: #f7f7f7;
-    padding: 20px;
-    margin-bottom: 20px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+.hero {
+    text-align: center;
+    padding: 26px 0 10px;
 }
 
-h1 {
-    margin-top: 0;
+.hero h1 {
+    font-size: clamp(40px, 8vw, 68px);
+    margin: 0;
 }
 
-formwave-form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.hero p {
+    color: #9fd8ef;
+    font-size: clamp(15px, 3vw, 19px);
 }
 
-formwave-text, formwave-email, formwave-textarea, formwave-select {
+.canvas-wrap {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 180, 216, 0.25);
+}
+
+#wave-canvas {
+    display: block;
     width: 100%;
-    padding: 10px;
-    margin-bottom: 20px;
-    border: 1px solid #ccc;
+    height: 420px;
+    cursor: crosshair;
 }
 
-formwave-submit {
-    background-color: #4CAF50;
-    color: #fff;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+.hint {
+    position: absolute;
+    bottom: 8px;
+    right: 14px;
+    margin: 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+    pointer-events: none;
 }
 
-formwave-submit:hover {
-    background-color: #3e8e41;
-}
-
-#menu-items {
+.controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 22px;
     margin-top: 20px;
 }
 
-.menu-item {
-    background-color: #fff;
-    padding: 20px;
-    border: 1px solid #ddd;
-    margin-bottom: 20px;
-}
-
-.menu-item img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 5px 5px 0 0;
-}
-
-.menu-item h2 {
-    margin-top: 0;
-}
-
-.menu-item p {
-    margin-bottom: 20px;
-}
-
-/* Add responsive design to the website */
-
-/* Add responsive design to the website */
-
-@media only screen and (max-width: 768px) {
-    /* For mobile devices */
-    main {
-        flex-direction: column;
-        align-items: center;
-    }
-    section {
-        margin-bottom: 20px;
-    }
-}
-
-@media only screen and (max-width: 480px) {
-    /* For smaller mobile devices */
-    main {
-        padding: 10px;
-    }
-    section {
-        padding: 10px;
-    }
-}
-
-/* Style the image gallery */
-
-.gallery-container {
+.control label {
     display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.control label span {
+    color: #00b4d8;
+}
+
+.control input[type="range"] {
+    width: 100%;
+    accent-color: #00b4d8;
+    cursor: pointer;
+}
+
+.control input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.buttons {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
     flex-wrap: wrap;
     justify-content: center;
 }
 
-.gallery-container img {
-    width: 30%;
-    margin: 10px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+.buttons button,
+.preset {
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 24px;
+    background: #00b4d8;
+    color: #04263b;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease;
 }
 
-/* Style the customer testimonials */
+.buttons button:hover,
+.preset:hover {
+    background: #48cae4;
+    transform: translateY(-3px);
+}
 
-.testimonial-container {
+#download-btn {
+    background: #ffd166;
+}
+
+#download-btn:hover {
+    background: #ffe29a;
+}
+
+.presets,
+.about {
+    text-align: center;
+    padding: 36px 0 10px;
+}
+
+.preset-grid {
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
 }
 
-blockquote {
-    background-color: #f7f7f7;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+.preset {
+    background: rgba(255, 255, 255, 0.1);
+    color: #eaf6ff;
 }
 
-cite {
-    font-size: 16px;
-    color: #666;
+.preset:hover {
+    background: rgba(0, 180, 216, 0.35);
 }
 
-/* Style the social media integration */
-
-.social-media-container {
-    display: flex;
-    justify-content: space-between;
+.about p {
+    color: #b8d9ea;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
 }
 
-.social-media-container a {
-    margin: 10px;
+.about code {
+    background: rgba(255, 255, 255, 0.12);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.social-links {
+    margin-top: 20px;
+}
+
+.social-links a {
+    margin: 0 12px;
     font-size: 24px;
-    color: #333;
+    color: #eaf6ff;
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
 }
 
-.social-media-container a:hover {
-    color: #666;
+.social-links a:hover {
+    color: #00b4d8;
+    transform: translateY(-4px);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #7fa8c4;
+    font-size: 14px;
+}
+
+@media only screen and (max-width: 640px) {
+    #wave-canvas {
+        height: 300px;
+    }
+
+    nav ul {
+        gap: 16px;
+    }
 }

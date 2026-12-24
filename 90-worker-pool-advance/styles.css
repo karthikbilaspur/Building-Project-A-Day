@@ -1,74 +1,220 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    text-align: center;
+    font-family: system-ui, sans-serif;
+    background: #1a202c;
+    color: #e2e8f0;
+    margin: 0;
+    padding: 25px 16px;
+    display: block;
+    overflow-x: hidden;
 }
 
-.chat-container {
-    width: 500px;
-    margin: 40px auto;
-    padding: 20px;
-    background-color: #f0f0f0;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+.page-wrap {
+    max-width: 900px;
+    margin: 0 auto;
 }
 
-.chat-log {
+h1 {
+    color: #90cdf4;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    margin: 0 0 22px;
+}
+
+.brand {
+    display: block;
+    font-size: .85rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: #a0aec0;
+    margin-top: 5px;
+}
+
+.panel {
+    background: linear-gradient(145deg, #2d3748, #1a202c);
+    border: 1px solid #4a5568;
+    border-radius: 16px;
+    padding: clamp(20px, 3.5vw, 30px);
+    margin-bottom: 22px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .4);
+}
+
+.panel h2 {
+    color: #90cdf4;
+    margin-top: 0;
+    font-size: 1.15rem;
+}
+
+.controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
     margin-bottom: 20px;
 }
 
-#chat-log-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.controls-grid label {
+    color: #a0aec0;
+    font-size: .92rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-#chat-input {
-    width: 70%;
-    height: 30px;
-    padding: 10px;
-    font-size: 16px;
-    border: 1px solid #ccc;
-}
-
-#send-button {
-    width: 20%;
-    height: 30px;
-    padding: 10px;
-    font-size: 16px;
-    background-color: #4CAF50;
-    color: #fff;
-    border: none;
-    border-radius: 5px;
+select {
+    font: inherit;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #4a5568;
+    background: #1a202c;
+    color: #e2e8f0;
     cursor: pointer;
 }
 
-#send-button:hover {
-    background-color: #3e8e41;
+select:focus {
+    outline: none;
+    border-color: #63b3ed;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, .4);
 }
 
-#clear-button {
-    width: 100%;
-    height: 30px;
-    padding: 10px;
-    font-size: 16px;
-    background-color: #e74c3c;
+.controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    font: inherit;
+    font-weight: 700;
     color: #fff;
     border: none;
-    border-radius: 5px;
+    border-radius: 10px;
+    padding: 14px 28px;
     cursor: pointer;
+    transition: filter .2s, transform .15s;
 }
 
-#clear-button:hover {
-    background-color: #c0392b;
+.btn:hover:not(:disabled) {
+    filter: brightness(1.14);
+    transform: translateY(-2px);
 }
 
-.user-list {
-    margin-top: 40px;
+.btn:disabled {
+    background: #4a5568;
+    cursor: not-allowed;
+    opacity: .7;
 }
 
-#user-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.btn-green {
+    background: #48bb78;
+}
+
+.btn-red {
+    background: #e53e3e;
+}
+
+.progress-track {
+    height: 12px;
+    border-radius: 99px;
+    background: rgba(160, 174, 192, .2);
+    overflow: hidden;
+    margin-top: 22px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #4299e1, #66ff66);
+    transition: width .15s linear;
+}
+
+.status {
+    color: #a0aec0;
+    line-height: 1.6;
+}
+
+.status strong {
+    color: #66ff66;
+    font-family: ui-monospace, monospace;
+}
+
+.workers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.worker-card {
+    border: 1px solid #4a5568;
+    border-radius: 12px;
+    padding: 16px;
+    background: rgba(26, 32, 44, .55);
+}
+
+.worker-card .name {
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+}
+
+.worker-card .chunks {
+    color: #ecc94b;
+    font-family: ui-monospace, monospace;
+    font-size: .88rem;
+}
+
+.worker-card .range {
+    color: #a0aec0;
+    font-family: ui-monospace, monospace;
+    font-size: .8rem;
+    margin: 8px 0;
+    min-height: 1.2em;
+    word-break: break-all;
+}
+
+.mini-track {
+    height: 7px;
+    border-radius: 99px;
+    background: rgba(160, 174, 192, .2);
+    overflow: hidden;
+}
+
+.mini-bar {
+    height: 100%;
+    width: 0%;
+    background: #ecc94b;
+    transition: width .15s linear;
+}
+
+.empty {
+    color: #718096;
+}
+
+.history-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 13px 16px;
+    border: 1px solid #4a5568;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-family: ui-monospace, monospace;
+    font-size: .92rem;
+    background: rgba(26, 32, 44, .55);
+}
+
+.history-row .speedup {
+    color: #66ff66;
+    font-weight: 700;
+}
+
+.site-footer {
+    text-align: center;
+    color: #a0aec0;
+    padding-top: 20px;
+    border-top: 1px solid #4a5568;
 }
