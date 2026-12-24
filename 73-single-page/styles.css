@@ -1,98 +1,117 @@
-/* General Styling */
+/* ============================================================
+   Secure Auth Portal — styles.css
+   ============================================================ */
+
 :root {
-    --primary-color: #4CAF50; /* Green */
+    --primary: #4caf50;
     --primary-dark: #3e8e41;
-    --secondary-color: #007bff; /* Blue */
-    --background-color: #f0f2f5;
-    --card-background: #ffffff;
-    --text-color-dark: #333;
-    --text-color-light: #666;
-    --border-color: #e0e0e0;
-    --error-color: #dc3545; /* Red */
-    --success-color: #28a745; /* Darker green */
-    --warning-color: #ffc107;
-    --info-color: #17a2b8;
-
-    --font-family: 'Poppins', sans-serif;
-    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    --border-radius: 8px;
-
-    /* Password strength colors */
+    --secondary: #007bff;
+    --bg: #f0f2f5;
+    --card: #ffffff;
+    --text: #333333;
+    --muted: #666666;
+    --border: #e0e0e0;
+    --input-bg: #ffffff;
+    --error: #dc3545;
+    --success: #28a745;
     --strength-weak: #dc3545;
     --strength-medium: #ffc107;
     --strength-strong: #28a745;
     --strength-very-strong: #007bff;
+    font-family: 'Poppins', sans-serif;
+}
+
+body.dark-mode {
+    --bg: #14181f;
+    --card: #1f2530;
+    --text: #eef1f6;
+    --muted: #9aa4b5;
+    --border: #333c4d;
+    --input-bg: #262e3d;
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
-    font-family: var(--font-family);
-    background-color: var(--background-color);
     margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    padding: 20px;
+    background: var(--bg);
+    color: var(--text);
     min-height: 100vh;
-    color: var(--text-color-dark);
+    /* NOT flex: nav.js injects elements into body */
+    display: block;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 .auth-wrapper {
-    width: 100%;
-    max-width: 450px;
-    padding: 20px;
-    box-sizing: border-box;
+    width: min(460px, 100%);
+    margin: 30px auto;
     text-align: center;
+    position: relative;
+}
+
+#theme-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 1.2em;
+    cursor: pointer;
 }
 
 .portal-title {
-    color: var(--text-color-dark);
+    font-size: 2.1em;
     font-weight: 700;
-    font-size: 2.2em;
-    margin-bottom: 30px;
+    margin: 10px 0 26px;
 }
 
-.auth-card,.dashboard-card {
-    background-color: var(--card-background);
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow);
+.auth-card,
+.dashboard-card {
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
     padding: 30px;
     text-align: left;
-    transition: all 0.3s ease-in-out;
+    transition: background 0.3s ease;
 }
 
-/* Auth Header (Tabs) */
+/* ---------- Tabs ---------- */
 .auth-header {
     display: flex;
-    margin-bottom: 25px;
-    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
 }
 
 .auth-tab {
     flex: 1;
-    padding: 12px 15px;
+    padding: 12px;
     border: none;
-    background-color: transparent;
-    font-size: 1.1em;
+    background: transparent;
+    font: inherit;
+    font-size: 1.08em;
     font-weight: 600;
-    color: var(--text-color-light);
+    color: var(--muted);
     cursor: pointer;
     border-bottom: 3px solid transparent;
-    transition: all 0.3s ease;
-    outline: none;
-}
-
-.auth-tab:hover:not(.active) {
-    color: var(--text-color-dark);
+    transition: color 0.25s ease, border-color 0.25s ease;
 }
 
 .auth-tab.active {
-    color: var(--primary-color);
-    border-bottom-color: var(--primary-color);
+    color: var(--primary);
+    border-bottom-color: var(--primary);
 }
 
-/* Auth Form */
+/* ---------- Forms ---------- */
 .auth-form {
-    display: none; /* Hidden by default */
-    animation: fadeIn 0.5s ease-out;
+    display: none;
+    animation: fadeIn 0.4s ease-out;
 }
 
 .auth-form.active {
@@ -100,51 +119,89 @@ body {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 .auth-form h2 {
-    font-size: 1.8em;
-    margin-top: 0;
-    margin-bottom: 25px;
-    color: var(--text-color-dark);
+    font-size: 1.65em;
+    margin: 0 0 20px;
     text-align: center;
 }
 
-.form-group {
+.form-info {
+    color: var(--muted);
+    text-align: center;
     margin-bottom: 20px;
-    position: relative; /* For password toggle */
+    font-size: 0.95em;
+}
+
+.demo-hint {
+    background: rgba(0, 123, 255, 0.1);
+    border: 1px dashed var(--secondary);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.88em;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.demo-hint code {
+    font-weight: 700;
+}
+
+.demo-hint button {
+    display: block;
+    margin: 8px auto 0;
+    border: none;
+    background: var(--secondary);
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 99px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    position: relative;
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
     font-weight: 600;
-    color: var(--text-color-dark);
     font-size: 0.95em;
 }
 
-.form-group input[type="text"],
-.form-group input[type="email"],
-.form-group input[type="password"] {
+.form-group input {
     width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
+    padding: 12px 44px 12px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
     font-size: 1em;
-    box-sizing: border-box;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: var(--input-bg);
+    color: var(--text);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .form-group input:focus {
     outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.22);
 }
 
 .form-group input.invalid {
-    border-color: var(--error-color);
+    border-color: var(--error);
 }
 
 .form-group input.invalid:focus {
@@ -152,141 +209,156 @@ body {
 }
 
 .error-message {
-    color: var(--error-color);
+    color: var(--error);
     font-size: 0.85em;
     margin-top: 5px;
-    min-height: 1em; /* Reserve space */
-}
-
-/* Password Toggle */
-.password-group {
-    position: relative;
+    min-height: 1em;
 }
 
 .password-toggle {
     position: absolute;
-    right: 15px;
-    top: 50%;
-    transform: translateY(10px); /* Adjust based on label + input height */
-    cursor: pointer;
-    color: var(--text-color-light);
+    right: 8px;
+    top: 38px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
     font-size: 1em;
+    cursor: pointer;
+    border-radius: 50%;
 }
 
-.password-toggle i {
-    pointer-events: none; /* Prevents icon click from interfering with toggle */
+.password-toggle:hover {
+    color: var(--primary);
 }
 
-/* Password Strength Indicator */
+/* ---------- Strength meter ---------- */
 .password-strength {
     display: flex;
     gap: 4px;
     margin-top: 10px;
-    height: 5px;
-    border-radius: 2px;
-    overflow: hidden;
-    background-color: var(--border-color);
+    height: 6px;
 }
 
 .strength-bar-segment {
     flex: 1;
-    background-color: transparent;
-    transition: background-color 0.3s ease;
+    border-radius: 3px;
+    background: var(--border);
+    transition: background 0.3s ease;
 }
 
 .strength-text {
     font-size: 0.85em;
-    margin-top: 5px;
-    min-height: 1.2em; /* Reserve space */
+    margin: 6px 0 0;
+    min-height: 1.2em;
     font-weight: 600;
 }
 
-/* Checkbox group for Remember Me */
-.checkbox-group {
+.password-rules {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    font-size: 0.83em;
+    color: var(--muted);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 12px;
+}
+
+.password-rules li::before {
+    content: '○ ';
+}
+
+.password-rules li.ok {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.password-rules li.ok::before {
+    content: '✓ ';
+}
+
+/* ---------- Rows / checkboxes / links ---------- */
+.form-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.checkbox-label {
     display: flex;
     align-items: center;
-    margin-top: -10px; /* Adjust spacing */
-    margin-bottom: 25px;
+    gap: 9px;
+    cursor: pointer;
+    font-size: 0.95em;
+    margin: 6px 0 14px;
 }
 
-.checkbox-group input[type="checkbox"] {
-    width: 16px;
-    height: 16px;
-    margin-right: 10px;
-    accent-color: var(--primary-color); /* Style checkbox itself */
+.checkbox-label.center {
+    justify-content: center;
 }
 
-.checkbox-group label {
-    margin-bottom: 0; /* Override default label margin */
-    font-weight: 400; /* Lighter weight for checkbox label */
-    color: var(--text-color-dark);
+.checkbox-label input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
 }
 
-/* Submit Button */
+.auth-link {
+    color: var(--secondary);
+    text-decoration: none;
+    font-size: 0.92em;
+}
+
+.auth-link:hover {
+    color: var(--primary);
+}
+
+.auth-link.center {
+    display: block;
+    text-align: center;
+    margin-top: 14px;
+}
+
+/* ---------- Buttons / messages ---------- */
 .submit-btn {
     width: 100%;
     padding: 14px;
-    background-color: var(--primary-color);
-    color: white;
+    background: var(--primary);
+    color: #fff;
     border: none;
-    border-radius: var(--border-radius);
-    font-size: 1.1em;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 1.08em;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.1s ease;
     margin-top: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
-    position: relative; /* For spinner positioning */
-    overflow: hidden;
+    transition: background 0.25s ease, transform 0.15s ease;
 }
 
 .submit-btn:hover:not(:disabled) {
-    background-color: var(--primary-dark);
+    background: var(--primary-dark);
     transform: translateY(-1px);
 }
 
 .submit-btn:disabled {
-    background-color: var(--border-color);
+    background: var(--border);
+    color: var(--muted);
     cursor: not-allowed;
 }
 
-.submit-btn .spinner {
-    color: white;
-    font-size: 1.1em;
-}
-
-.submit-btn .btn-text.hidden {
-    visibility: hidden;
-    opacity: 0;
-    position: absolute; /* Prevent layout shift */
-}
-
-/* Auth Links */
-.auth-link {
-    display: block;
-    text-align: center;
-    margin-top: 15px;
-    color: var(--secondary-color);
-    text-decoration: none;
-    font-size: 0.9em;
-    transition: color 0.3s ease;
-}
-
-.auth-link:hover {
-    color: var(--primary-color);
-}
-
-/* Auth Message (Success/Error) */
 .auth-message {
-    margin-top: 20px;
+    margin-top: 18px;
     padding: 12px;
-    border-radius: var(--border-radius);
-    font-size: 0.95em;
+    border-radius: 8px;
+    font-size: 0.94em;
     text-align: center;
-    display: none; /* Hidden by default */
+    display: none;
 }
 
 .auth-message.active {
@@ -294,145 +366,153 @@ body {
 }
 
 .auth-message.success {
-    background-color: #d4edda;
-    color: var(--success-color);
-    border: 1px solid #c3e6cb;
+    background: rgba(40, 167, 69, 0.14);
+    color: var(--success);
+    border: 1px solid var(--success);
 }
 
 .auth-message.error {
-    background-color: #f8d7da;
-    color: var(--error-color);
-    border: 1px solid #f5c6cb;
+    background: rgba(220, 53, 69, 0.12);
+    color: var(--error);
+    border: 1px solid var(--error);
 }
 
-/* 2FA Form Specifics */
+/* ---------- 2FA ---------- */
 #twofa-form {
     text-align: center;
 }
-#twofa-form h2 {
-    margin-bottom: 15px;
+
+#twofa-form label {
+    text-align: left;
 }
-.twofa-info {
-    font-size: 0.95em;
-    color: var(--text-color-light);
-    margin-bottom: 25px;
-    line-height: 1.5;
-}
+
 #twofa-code {
-    letter-spacing: 5px; /* Spacing for verification code */
+    letter-spacing: 10px;
     text-align: center;
-    text-transform: uppercase;
+    font-size: 1.5em;
+    font-weight: 700;
+    padding-right: 12px;
 }
-#twofa-code-error {
-    text-align: left; /* Align error under code input */
+
+.demo-code {
+    background: rgba(255, 193, 7, 0.15);
+    border: 1px dashed #ffc107;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 0.95em;
 }
+
+.demo-code strong {
+    font-size: 1.4em;
+    letter-spacing: 4px;
+}
+
 .resend-code-btn {
     background: none;
     border: none;
-    color: var(--secondary-color);
-    font-size: 0.9em;
+    color: var(--secondary);
+    font: inherit;
+    font-size: 0.92em;
     cursor: pointer;
-    margin-top: 15px;
-    transition: color 0.3s ease;
+    margin-top: 14px;
 }
-.resend-code-btn:hover {
-    color: var(--primary-color);
-}
+
 .resend-code-btn:disabled {
-    color: var(--text-color-light);
+    color: var(--muted);
     cursor: not-allowed;
 }
 
-/* Dashboard Card */
+/* ---------- Dashboard ---------- */
 .dashboard-card {
     text-align: center;
 }
 
-.dashboard-card h2 {
-    color: var(--primary-color);
-    margin-bottom: 15px;
-    font-size: 2em;
+.avatar {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    font-size: 2.4em;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.dashboard-card p {
+.dashboard-card h2 {
+    color: var(--primary);
+    margin: 0 0 6px;
+    font-size: 1.8em;
+}
+
+.dashboard-card>p {
+    color: var(--muted);
+    margin: 0 0 22px;
+}
+
+.dashboard-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 16px 8px;
+    margin-bottom: 18px;
+}
+
+.dashboard-stats div {
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-stats strong {
     font-size: 1.1em;
-    color: var(--text-color-light);
-    margin-bottom: 25px;
+}
+
+.dashboard-stats span {
+    color: var(--muted);
+    font-size: 0.78em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .dashboard-card .submit-btn {
-    max-width: 200px; /* Adjust button width for dashboard */
-    margin-left: auto;
-    margin-right: auto;
+    max-width: 220px;
+    margin: 8px auto 0;
 }
 
-/* Utility Classes */
-.hidden {
-    display: none!important;
-}
-
-/* Responsive */
-@media (max-width: 500px) {
-   .auth-wrapper {
-        padding: 15px;
-    }
-   .auth-card,.dashboard-card {
-        padding: 20px;
-    }
-   .portal-title {
-        font-size: 1.8em;
-    }
-   .auth-form h2 {
-        font-size: 1.5em;
-    }
-   .auth-tab {
-        font-size: 1em;
-        padding: 10px 10px;
-    }
-}
-
-/* ... (previous CSS rules remain unchanged) ... */
-
-/* Footer Styling */
+/* ---------- Footer ---------- */
 .app-footer {
-    margin-top: 40px;
-    padding-top: 25px;
-    border-top: 1px dashed var(--border-color);
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border);
     font-size: 0.85em;
-    color: var(--text-color-light);
-    text-align: center;
+    color: var(--muted);
+    line-height: 1.6;
 }
 
-.app-footer p {
-    margin-bottom: 15px;
+.hidden {
+    display: none !important;
 }
 
-.app-footer a {
-    color: var(--secondary-color);
-    text-decoration: none;
-    font-weight: 600;
-    transition: color 0.3s ease;
-}
+@media (max-width: 500px) {
+    body {
+        padding: 12px;
+    }
 
-.app-footer a:hover {
-    color: var(--primary-color);
-}
+    .auth-card,
+    .dashboard-card {
+        padding: 22px 18px;
+    }
 
-.social-icons {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    margin-top: 15px;
-}
+    .portal-title {
+        font-size: 1.65em;
+    }
 
-.social-icons a {
-    font-size: 1.5em;
-    color: var(--text-color-light);
-    transition: color 0.3s ease, transform 0.2s ease;
+    .password-rules {
+        grid-template-columns: 1fr;
+    }
 }
-
-.social-icons a:hover {
-    color: var(--primary-color);
-    transform: translateY(-2px);
-}
-

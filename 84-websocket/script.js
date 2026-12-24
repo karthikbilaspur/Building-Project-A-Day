@@ -1,302 +1,310 @@
-// DOM Elements
-const canvas = document.getElementById('drawing-canvas');
-const ctx = canvas.getContext('2d');
-const cursorCanvas = document.getElementById('cursor-canvas');
-const cursorCtx = cursorCanvas.getContext('2d');
+// ============================================================
+// WebSocket Tester — script.js
+// ============================================================
 
-const clearCanvasBtn = document.getElementById('clear-canvas-btn');
-const eraserBtn = document.getElementById('eraser-btn');
-const undoBtn = document.getElementById('undo-btn');
-const colorPicker = document.getElementById('color-picker');
-const brushSizeSlider = document.getElementById('brush-size-slider');
-const brushSizeDisplay = document.getElementById('brush-size-display');
+const $ = (id) => document.getElementById(id);
 
-const chatLogList = document.getElementById('chat-log-list');
-const chatInput = document.getElementById('chat-input');
-const sendButton = document.getElementById('send-button');
-const clearChatBtn = document.getElementById('clear-chat-btn');
-const userList = document.getElementById('user-list');
-const userCount = document.getElementById('user-count');
+const store = {
+    get(key, fallback) {
+        try {
+            const value = localStorage.getItem(key);
+            return value === null ? fallback : JSON.parse(value);
+        } catch { return fallback; }
+    },
+    set(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
+    },
+};
 
-const usernameModal = document.getElementById('username-modal');
-const usernameInput = document.getElementById('username-input');
-const joinBtn = document.getElementById('join-btn');
-
-// State
-let socket;
-let username = '';
-let isDrawing = false;
-let lastX = 0, lastY = 0;
-let brushSize = 5;
-let color = '#000000';
-let isEraser = false;
-let userCursors = new Map();
+// ---------- State ----------
+let socket = null;
+let manuallyClosed = false;
 let reconnectAttempts = 0;
+let reconnectTimer = null;
+let connectedAt = 0;
+let uptimeTimer = null;
+let sentCount = 0;
+let receivedCount = 0;
+let pingSentAt = 0;
+const PING_TOKEN = '__latency_ping__';
+const MAX_LOG_ENTRIES = 300;
 
-// Canvas setup
-ctx.lineCap = 'round';
-ctx.lineJoin = 'round';
-ctx.imageSmoothingEnabled = true;
+// ============================================================
+// Logging
+// ============================================================
 
-// Responsive canvas
-function resizeCanvas() {
-    const wrapper = document.querySelector('.canvas-wrapper');
-    const rect = wrapper.getBoundingClientRect();
-    canvas.width = cursorCanvas.width = rect.width;
-    canvas.height = cursorCanvas.height = rect.height;
+function log(type, body) {
+    if ($('pause-log').checked && type === 'received') return;
+    $('log-empty')?.remove();
+
+    const arrows = { sent: '➤', received: '⬅', system: '•', error: '✕' };
+    const entry = document.createElement('div');
+    entry.className = `log-entry ${type}`;
+
+    const time = document.createElement('span');
+    time.className = 'log-time';
+    time.textContent = new Date().toLocaleTimeString('en-GB');
+
+    const arrow = document.createElement('span');
+    arrow.className = 'log-arrow';
+    arrow.textContent = arrows[type];
+
+    const content = document.createElement('span');
+    content.className = 'log-body';
+    content.textContent = prettyPrint(body); // textContent: no XSS from server
+
+    entry.append(time, arrow, content);
+    const logEl = $('log');
+    logEl.appendChild(entry);
+
+    // Cap the DOM so live streams (Binance) don't melt the page
+    while (logEl.children.length > MAX_LOG_ENTRIES) {
+        logEl.removeChild(logEl.firstChild);
+    }
+    logEl.scrollTop = logEl.scrollHeight;
 }
-window.addEventListener('resize', resizeCanvas);
 
-// WebSocket with auto-reconnect
-function connectWS() {
-    const protocol = window.location.protocol === 'https:'? 'wss:' : 'ws:';
-    socket = new WebSocket(`${protocol}//${window.location.hostname}:8080`);
+/** Pretty-print JSON payloads, leave plain text alone. */
+function prettyPrint(text) {
+    if (typeof text !== 'string') return String(text);
+    const trimmed = text.trim();
+    if ((trimmed.startsWith('{') && trimmed.endsWith('}')) ||
+        (trimmed.startsWith('[') && trimmed.endsWith(']'))) {
+        try {
+            const parsed = JSON.parse(trimmed);
+            const pretty = JSON.stringify(parsed, null, 2);
+            return pretty.length <= 600 ? pretty : trimmed;
+        } catch { return text; }
+    }
+    return text;
+}
 
-    socket.onopen = () => {
+// ============================================================
+// Connection lifecycle
+// ============================================================
+
+function setStatus(state, text) {
+    $('status-pill').className = `status-pill ${state}`;
+    $('status-text').textContent = text;
+    const connected = state === 'connected';
+    $('connect-btn').textContent = connected || state === 'connecting'
+        ? 'Disconnect' : 'Connect';
+    $('connect-btn').classList.toggle('disconnect', connected || state === 'connecting');
+    $('send-btn').disabled = !connected;
+    $('url-input').disabled = connected || state === 'connecting';
+    $('preset-select').disabled = connected || state === 'connecting';
+    $('send-hint').textContent = connected
+        ? 'Connected. Ctrl + Enter to send.'
+        : 'Connect first, then send.';
+}
+
+function connect() {
+    const url = $('url-input').value.trim();
+    if (!/^wss?:\/\/.+/i.test(url)) {
+        log('error', `Invalid URL: "${url}". It must start with ws:// or wss://`);
+        return;
+    }
+    store.set('wsTesterUrl', url);
+    manuallyClosed = false;
+    setStatus('connecting', 'Connecting…');
+    log('system', `Connecting to ${url}`);
+
+    try {
+        socket = new WebSocket(url);
+    } catch (error) {
+        setStatus('', 'Disconnected');
+        log('error', `Could not create socket: ${error.message}`);
+        return;
+    }
+
+    socket.addEventListener('open', () => {
         reconnectAttempts = 0;
-        addSystemMessage('Connected');
-        if (username) {
-            socket.send(JSON.stringify({ type: 'setUsername', username }));
+        connectedAt = Date.now();
+        setStatus('connected', 'Connected');
+        log('system', `✅ Connected to ${url}`);
+        startUptime();
+    });
+
+    socket.addEventListener('message', (event) => {
+        receivedCount++;
+        $('stat-received').textContent = receivedCount;
+
+        if (event.data === PING_TOKEN && pingSentAt) {
+            const latency = Math.round(performance.now() - pingSentAt);
+            $('stat-latency').textContent = `${latency}ms`;
+            log('system', `⚡ Latency: ${latency}ms (echo round-trip)`);
+            pingSentAt = 0;
+            return;
         }
-    };
+        log('received', event.data);
+    });
 
-    socket.onmessage = (event) => {
-        const msg = JSON.parse(event.data);
-        switch(msg.type) {
-            case 'init':
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                msg.drawHistory.forEach(cmd => {
-                    if (cmd.type === 'drawLine') {
-                        drawLine(cmd.x1, cmd.y1, cmd.x2, cmd.y2, cmd.size, cmd.color, false);
-                    }
-                });
-                updateUserList(msg.users);
-                break;
-            case 'drawLine':
-                drawLine(msg.x1, msg.y1, msg.x2, msg.y2, msg.size, msg.color, false);
-                break;
-            case 'clearCanvas':
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                addSystemMessage('Canvas cleared');
-                break;
-            case 'undo':
-                redrawFromHistory(msg.drawHistory);
-                break;
-            case 'cursor':
-                if (msg.username!== username) {
-                    userCursors.set(msg.username, { x: msg.x, y: msg.y, color: msg.color });
-                    drawCursors();
-                }
-                break;
-            case 'chatMessage':
-                addChatMessage(msg.username, msg.text);
-                break;
-            case 'userJoined':
-                updateUserList(msg.users);
-                addSystemMessage(`${msg.username} joined`);
-                break;
-            case 'userLeft':
-                updateUserList(msg.users);
-                userCursors.delete(msg.username);
-                drawCursors();
-                addSystemMessage(`${msg.username} left`);
-                break;
-            case 'clearChat':
-                chatLogList.innerHTML = '';
-                addSystemMessage('Chat cleared');
-                break;
-        }
-    };
+    socket.addEventListener('error', () => {
+        log('error', 'Connection error. Check the URL, and note browsers block ws:// from https:// pages (use wss://).');
+    });
 
-    socket.onclose = () => {
-        addSystemMessage('Disconnected. Reconnecting...');
-        if (reconnectAttempts < 5) {
-            setTimeout(() => {
-                reconnectAttempts++;
-                connectWS();
-            }, 2000 * reconnectAttempts);
-        } else {
-            addSystemMessage('Could not reconnect. Refresh the page.');
-        }
-    };
-}
+    socket.addEventListener('close', (event) => {
+        stopUptime();
+        setStatus('', 'Disconnected');
+        log('system',
+            `🔌 Closed (code ${event.code}${event.reason ? `, "${event.reason}"` : ''}` +
+            `${event.wasClean ? ', clean' : ', unclean'})`);
+        socket = null;
 
-// Drawing functions
-function drawLine(x1, y1, x2, y2, size, color, emit = true) {
-    ctx.strokeStyle = color;
-    ctx.lineWidth = size;
-    ctx.globalCompositeOperation = color === 'eraser'? 'destination-out' : 'source-over';
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
-    ctx.globalCompositeOperation = 'source-over';
-    if (emit && socket.readyState === WebSocket.OPEN) {
-        socket.send(JSON.stringify({ type: 'drawLine', x1, y1, x2, y2, size, color }));
-    }
-}
-
-function redrawFromHistory(history) {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    history.forEach(cmd => {
-        if (cmd.type === 'drawLine') {
-            drawLine(cmd.x1, cmd.y1, cmd.x2, cmd.y2, cmd.size, cmd.color, false);
+        if (!manuallyClosed && $('auto-reconnect').checked) {
+            reconnectAttempts++;
+            const waitSeconds = Math.min(2 ** reconnectAttempts, 30);
+            log('system', `↻ Reconnecting in ${waitSeconds}s (attempt ${reconnectAttempts})…`);
+            setStatus('connecting', `Reconnecting in ${waitSeconds}s…`);
+            reconnectTimer = setTimeout(connect, waitSeconds * 1000);
         }
     });
 }
 
-function drawCursors() {
-    cursorCtx.clearRect(0, 0, cursorCanvas.width, cursorCanvas.height);
-    userCursors.forEach((data, user) => {
-        cursorCtx.fillStyle = data.color === 'eraser'? '#fff' : data.color;
-        cursorCtx.beginPath();
-        cursorCtx.arc(data.x, data.y, 8, 0, Math.PI * 2);
-        cursorCtx.fill();
-        cursorCtx.fillStyle = '#000';
-        cursorCtx.strokeStyle = '#fff';
-        cursorCtx.lineWidth = 2;
-        cursorCtx.font = 'bold 12px Arial';
-        cursorCtx.strokeText(user, data.x + 12, data.y + 4);
-        cursorCtx.fillText(user, data.x + 12, data.y + 4);
-    });
+function disconnect() {
+    manuallyClosed = true;
+    clearTimeout(reconnectTimer);
+    if (socket) socket.close(1000, 'Closed by user');
+    else setStatus('', 'Disconnected');
 }
 
-// Mouse + Touch events
-function getPos(e) {
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-    if (e.touches) {
-        return {
-            x: (e.touches[0].clientX - rect.left) * scaleX,
-            y: (e.touches[0].clientY - rect.top) * scaleY
-        };
+$('connect-btn').addEventListener('click', () => {
+    if (socket || reconnectTimer) {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = null;
+        disconnect();
+    } else {
+        connect();
     }
-    return {
-        x: (e.clientX - rect.left) * scaleX,
-        y: (e.clientY - rect.top) * scaleY
-    };
+});
+
+// Uptime ticker
+function startUptime() {
+    stopUptime();
+    uptimeTimer = setInterval(() => {
+        const seconds = Math.floor((Date.now() - connectedAt) / 1000);
+        const pad = (n) => String(n).padStart(2, '0');
+        $('stat-uptime').textContent =
+            `${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
+    }, 1000);
+}
+function stopUptime() {
+    clearInterval(uptimeTimer);
+    $('stat-uptime').textContent = '00:00';
 }
 
-function startDraw(e) {
-    isDrawing = true;
-    const pos = getPos(e);
-    [lastX, lastY] = [pos.x, pos.y];
-}
+// ============================================================
+// Sending
+// ============================================================
 
-function draw(e) {
-    const pos = getPos(e);
-    if (socket.readyState === WebSocket.OPEN) {
-        socket.send(JSON.stringify({
-            type: 'cursor',
-            x: pos.x, y: pos.y, color: isEraser? 'eraser' : color
-        }));
+function sendMessage(text) {
+    if (!socket || socket.readyState !== WebSocket.OPEN) {
+        log('error', 'Not connected. Connect to a server first.');
+        return false;
     }
-    if (!isDrawing) return;
-    e.preventDefault();
-    const currentColor = isEraser? 'eraser' : color;
-    drawLine(lastX, lastY, pos.x, pos.y, brushSize, currentColor);
-    [lastX, lastY] = [pos.x, pos.y];
+    // Stamp JSON pings with the real time
+    let payload = text;
+    try {
+        const parsed = JSON.parse(text);
+        if (parsed && parsed.type === 'ping') {
+            parsed.ts = Date.now();
+            payload = JSON.stringify(parsed);
+        }
+    } catch { /* plain text, send as-is */ }
+
+    socket.send(payload);
+    sentCount++;
+    $('stat-sent').textContent = sentCount;
+    log('sent', payload);
+    return true;
 }
 
-function endDraw() {
-    isDrawing = false;
-}
-
-canvas.addEventListener('mousedown', startDraw);
-canvas.addEventListener('mousemove', draw);
-canvas.addEventListener('mouseup', endDraw);
-canvas.addEventListener('mouseleave', endDraw);
-canvas.addEventListener('touchstart', startDraw);
-canvas.addEventListener('touchmove', draw);
-canvas.addEventListener('touchend', endDraw);
-
-// Toolbar events
-clearCanvasBtn.addEventListener('click', () => {
-    socket.send(JSON.stringify({ type: 'clearCanvas' }));
+$('send-btn').addEventListener('click', () => {
+    const text = $('message-input').value;
+    if (text.trim() && sendMessage(text)) {
+        $('message-input').select();
+    }
 });
 
-colorPicker.addEventListener('input', () => {
-    color = colorPicker.value;
-    isEraser = false;
-    eraserBtn.classList.remove('active');
+$('message-input').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        $('send-btn').click();
+    }
 });
 
-brushSizeSlider.addEventListener('input', () => {
-    brushSize = parseInt(brushSizeSlider.value);
-    brushSizeDisplay.textContent = `Size: ${brushSize}`;
-});
-
-eraserBtn.addEventListener('click', () => {
-    isEraser =!isEraser;
-    eraserBtn.classList.toggle('active', isEraser);
-});
-
-undoBtn.addEventListener('click', () => {
-    socket.send(JSON.stringify({ type: 'undo' }));
-});
-
-// Chat functions
-function addChatMessage(user, text) {
-    const li = document.createElement('li');
-    li.innerHTML = `<span class="username">${escapeHtml(user)}:</span> ${escapeHtml(text)}`;
-    chatLogList.appendChild(li);
-    chatLogList.parentElement.scrollTop = chatLogList.parentElement.scrollHeight;
-}
-
-function addSystemMessage(text) {
-    const li = document.createElement('li');
-    li.className = 'system';
-    li.textContent = text;
-    chatLogList.appendChild(li);
-    chatLogList.parentElement.scrollTop = chatLogList.parentElement.scrollHeight;
-}
-
-function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-}
-
-function sendChat() {
-    const text = chatInput.value.trim();
-    if (!text) return;
-    socket.send(JSON.stringify({ type: 'chatMessage', text }));
-    chatInput.value = '';
-}
-
-sendButton.addEventListener('click', sendChat);
-chatInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') sendChat();
-});
-
-clearChatBtn.addEventListener('click', () => {
-    socket.send(JSON.stringify({ type: 'clearChat' }));
-});
-
-function updateUserList(users) {
-    userList.innerHTML = '';
-    users.forEach(u => {
-        const li = document.createElement('li');
-        li.textContent = u;
-        if (u === username) li.style.color = '#4CAF50';
-        userList.appendChild(li);
+document.querySelectorAll('.chip[data-message]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+        $('message-input').value = chip.dataset.message;
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            sendMessage(chip.dataset.message);
+        }
     });
-    userCount.textContent = users.length;
-}
-
-// Username modal
-function joinChat() {
-    username = usernameInput.value.trim();
-    if (!username) return;
-    usernameModal.classList.add('hidden');
-    resizeCanvas();
-    connectWS();
-}
-
-joinBtn.addEventListener('click', joinChat);
-usernameInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') joinChat();
 });
 
-usernameInput.focus();
+// Latency: echo servers bounce the token straight back
+$('ping-btn').addEventListener('click', () => {
+    if (!socket || socket.readyState !== WebSocket.OPEN) {
+        log('error', 'Connect to an echo server first to measure latency.');
+        return;
+    }
+    pingSentAt = performance.now();
+    socket.send(PING_TOKEN);
+    sentCount++;
+    $('stat-sent').textContent = sentCount;
+    setTimeout(() => {
+        if (pingSentAt) {
+            pingSentAt = 0;
+            $('stat-latency').textContent = 'n/a';
+            log('system', '⚡ No echo received. This server does not echo messages back.');
+        }
+    }, 4000);
+});
+
+// ============================================================
+// Presets / log actions / init
+// ============================================================
+
+$('preset-select').addEventListener('change', (event) => {
+    if (event.target.value !== 'custom') {
+        $('url-input').value = event.target.value;
+    } else {
+        $('url-input').value = 'ws://localhost:8080';
+        $('url-input').focus();
+        $('url-input').select();
+    }
+});
+
+$('clear-log-btn').addEventListener('click', () => {
+    $('log').innerHTML =
+        '<p class="log-empty" id="log-empty">Log cleared.</p>';
+    sentCount = 0;
+    receivedCount = 0;
+    $('stat-sent').textContent = '0';
+    $('stat-received').textContent = '0';
+});
+
+$('copy-log-btn').addEventListener('click', async () => {
+    const text = [...document.querySelectorAll('.log-entry')]
+        .map((entry) => entry.innerText.replace(/\n/g, ' '))
+        .join('\n');
+    try {
+        await navigator.clipboard.writeText(text || 'Log is empty.');
+        $('copy-log-btn').textContent = '✓ Copied!';
+        setTimeout(() => { $('copy-log-btn').textContent = '📋 Copy'; }, 1800);
+    } catch {
+        log('error', 'Copy failed. Your browser blocked clipboard access.');
+    }
+});
+
+// Restore last URL
+const savedUrl = store.get('wsTesterUrl', null);
+if (savedUrl) {
+    $('url-input').value = savedUrl;
+    const matchingPreset = [...$('preset-select').options]
+        .find((option) => option.value === savedUrl);
+    $('preset-select').value = matchingPreset ? savedUrl : 'custom';
+}
+
+setStatus('', 'Disconnected');
+$('current-year').textContent = new Date().getFullYear();

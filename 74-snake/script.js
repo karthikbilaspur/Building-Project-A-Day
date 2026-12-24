@@ -1,590 +1,487 @@
-// --- Constants ---
-const CANVAS_WIDTH = 400;
-const CANVAS_HEIGHT = 400;
-const GRID_SIZE = 20; // Represents both snake segment and food size
-const INITIAL_SNAKE_LENGTH = 3;
-const GAME_SPEED_MULTIPLIER = 0.9; // Each level, speed reduces by this factor
-const INITIAL_GAME_INTERVAL = 150; // Milliseconds per frame at level 1
+// ============================================================
+// Retro Snake Classic — script.js
+// No external assets: canvas-drawn sprites + WebAudio beeps.
+// ============================================================
 
-const POWER_UP_DURATION_FRAMES = 100; // How many frames a power-up lasts
-const POWER_UP_SPAWN_INTERVAL_MS = 15000; // How often power-ups can spawn
-const OBSTACLE_SPAWN_INTERVAL_MS = 10000; // How often obstacles spawn
-const MAX_OBSTACLES = 5; // Max number of obstacles on screen
+const $ = (id) => document.getElementById(id);
+const canvas = $('game-canvas');
+const ctx = canvas.getContext('2d');
 
-// --- Game State Variables ---
-let score = 0;
-let highScore = localStorage.getItem('snakeHighScore')? parseInt(localStorage.getItem('snakeHighScore')) : 0;
-let level = 1;
-let snake = []; // Array of {x, y} objects
-let food = {}; // {x, y}
-let powerUp = null; // {x, y, type, timer}
-let obstacles = []; // Array of {x, y, image}
-let currentDirection = { x: 1, y: 0 }; // Initial direction (right)
-let changingDirection = false; // Flag to prevent rapid direction changes
-let gameIntervalId; // Stores the setInterval ID for the game loop
-let gameRunning = false;
-let gamePaused = false;
-let gameOver = false;
-let muted = false;
-let powerUpTimer = 0; // Counts down frames for active power-up effects
+const GRID = 20;
+const COLS = canvas.width / GRID;   // 20
+const ROWS = canvas.height / GRID;  // 20
+const LEVEL_UP_SCORE = 5;           // foods per level (was undefined!)
+const GOLDEN_CHANCE = 0.18;
+const GOLDEN_TIME = 6000;
+const EFFECT_TIME = 8000;
 
-// --- Game Asset Management ---
-const images = {};
-const sounds = {};
-const assetsToLoad = {
-    // Backgrounds - pre-load them but actual drawing handles dynamic loading
-    // 'bg_sunrise': 'sunrise.jpg', // These would need to be loaded as Image objects
-    // 'bg_sunset': 'sunset.jpg',
-    // 'bg_jungle': 'jungle.jpg',
-    // 'bg_desert': 'desert.jpg',
-    // 'bg_city': 'city.jpg',
-    // 'bg_weather': 'weather.jpg',
-    // 'bg_day': 'day.jpg',
-    // 'bg_night': 'night.jpg',
-    'obstacle_spikes': 'spikes.png', // Example obstacle image
-    // You would add food, power-up images here too, e.g.,
-    'food_apple': 'apple.png',
-    'powerup_speed': 'speed_boost.png',
-    'powerup_shield': 'shield.png',
-    'powerup_score': 'score_boost.png',
+const DIFFICULTY = {
+    easy: { startSpeed: 180, minSpeed: 95, obstacleEvery: 14000 },
+    normal: { startSpeed: 150, minSpeed: 70, obstacleEvery: 10000 },
+    hard: { startSpeed: 115, minSpeed: 50, obstacleEvery: 7000 },
 };
 
-const backgroundImages = [
-    'sunrise.jpg', // Level 1
-    'sunset.jpg', // Level 2
-    'jungle.jpg', // Level 3
-    'desert.jpg', // Level 4
-    'city.jpg', // Level 5
-    'weather.jpg', // Level 6
-    'day.jpg', // Level 7
-    'night.jpg', // Level 8+
+const POWER_UPS = [
+    { type: 'shield', emoji: '🛡️', label: 'Shield' },
+    { type: 'multiplier', emoji: '✖️', label: 'Double Points' },
+    { type: 'slow', emoji: '🐌', label: 'Slow-Mo' },
 ];
 
-const powerUpTypes = {
-    SPEED_BOOST: { score: 0, image: 'powerup_speed', effect: 'speed' },
-    SHIELD: { score: 0, image: 'powerup_shield', effect: 'invincible' },
-    SCORE_MULTIPLIER: { score: 10, image: 'powerup_score', effect: 'multiplier' }
+const store = {
+    get(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+    },
+    set(key, value) {
+        try { localStorage.setItem(key, value); } catch { /* ignore */ }
+    },
 };
 
-const audioFiles = {
-    'eat': 'eat.mp3',
-    'food_spawn': 'food.mp3',
-    'game_over': 'gameover.mp3',
-    'game_start': 'gamestart.mp3',
-    'level_up': 'levelup.mp3',
-    'power_up_collect': 'powerup.mp3',
-    'collision': 'collision.mp3',
-    'background_music': 'bg_music.mp3' // Optional background music
-};
+// ---------- State ----------
+let snake, direction, directionQueue, food, golden, powerUp, obstacles;
+let score, foodsEaten, level, state; // 'ready' | 'running' | 'paused' | 'over'
+let activeEffect = null;             // { type, label, emoji, expiresAt }
+let loopId = null;
+let lastObstacleAt = 0;
+let muted = store.get('snakeMuted') === 'true';
 
-let assetsLoaded = 0;
-let totalAssets = Object.keys(assetsToLoad).length + Object.keys(audioFiles).length + backgroundImages.length;
-
-// --- DOM Elements ---
-const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
-const scoreDisplay = document.getElementById('score');
-const highScoreDisplay = document.getElementById('highScore');
-const levelDisplay = document.getElementById('level');
-const gameOverlay = document.getElementById('gameOverlay');
-const overlayTitle = document.getElementById('overlayTitle');
-const overlayMessage = document.getElementById('overlayMessage');
-const startGameBtn = document.getElementById('startGameBtn');
-const pauseOverlay = document.getElementById('pauseOverlay');
-const resumeGameBtn = document.getElementById('resumeGameBtn');
-const muteBtn = document.getElementById('muteBtn');
-const pauseBtn = document.getElementById('pauseBtn');
-const resetBtn = document.getElementById('resetBtn');
-
-// --- Asset Loading ---
-function loadAssets() {
-    // Load images
-    for (const key in assetsToLoad) {
-        const img = new Image();
-        img.src = `assets/images/${assetsToLoad[key]}`;
-        img.onload = () => {
-            images[key] = img;
-            assetLoaded();
-        };
-        img.onerror = () => {
-            console.error(`Failed to load image: ${assetsToLoad[key]}`);
-            assetLoaded(); // Still call to avoid blocking
-        };
-    }
-
-    // Load background images
-    backgroundImages.forEach((src, index) => {
-        const img = new Image();
-        img.src = `assets/images/${src}`;
-        img.onload = () => {
-            images[`bg_${index + 1}`] = img; // Store as bg_1, bg_2, etc.
-            assetLoaded();
-        };
-        img.onerror = () => {
-            console.error(`Failed to load background image: ${src}`);
-            assetLoaded();
-        };
-    });
-
-    // Load sounds
-    for (const key in audioFiles) {
-        const audio = new Audio(`assets/audio/${audioFiles[key]}`);
-        audio.preload = 'auto';
-        audio.oncanplaythrough = () => assetLoaded(); // Fired when entire media can be played
-        audio.onerror = () => {
-            console.error(`Failed to load audio: ${audioFiles[key]}`);
-            assetLoaded(); // Still call to avoid blocking
-        };
-        sounds[key] = audio;
-    }
+// ---------- Sound ----------
+let audioCtx = null;
+function beep(frequency, duration = 0.1, type = 'square') {
+    if (muted) return;
+    try {
+        audioCtx ??= new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = frequency;
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+    } catch { /* no audio */ }
 }
 
-function assetLoaded() {
-    assetsLoaded++;
-    if (assetsLoaded === totalAssets) {
-        console.log('All assets loaded!');
-        startGameBtn.disabled = false;
-        overlayTitle.textContent = 'Retro Snake Classic';
-        overlayMessage.textContent = 'Assets loaded. Press START to play!';
-        // Set up background music loop if available
-        if (sounds.background_music) {
-            sounds.background_music.loop = true;
-            sounds.background_music.volume = 0.3; // Default lower volume
-            // Autoplay might be blocked by browsers, will play on first user interaction
-        }
-    }
+// ---------- Helpers ----------
+const sameCell = (a, b) => a.x === b.x && a.y === b.y;
+
+function freeCell() {
+    const occupied = [...snake, ...obstacles, food, golden, powerUp].filter(Boolean);
+    let cell;
+    do {
+        cell = {
+            x: Math.floor(Math.random() * COLS),
+            y: Math.floor(Math.random() * ROWS),
+        };
+    } while (occupied.some((o) => sameCell(o, cell)));
+    return cell;
 }
 
-function playSound(key) {
-    if (!muted && sounds[key]) {
-        // Create a new instance to allow multiple plays
-        const sound = new Audio(sounds[key].src);
-        sound.volume = sounds[key].volume || 1; // Use original volume or default
-        sound.play().catch(e => console.warn("Audio playback prevented:", e));
-    }
+function highScoreKey() {
+    return `snakeHighScore_${$('difficulty').value}`;
+}
+function getHighScore() {
+    return Number(store.get(highScoreKey()) || 0);
 }
 
-function updateMuteButton() {
-    muteBtn.innerHTML = muted? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
-    muteBtn.classList.toggle('active', muted);
-    if (sounds.background_music) {
-        sounds.background_music.muted = muted;
-    }
+function currentSpeed() {
+    const settings = DIFFICULTY[$('difficulty').value];
+    let speed = Math.max(
+        settings.startSpeed * Math.pow(0.9, level - 1),
+        settings.minSpeed
+    );
+    if (activeEffect?.type === 'slow') speed *= 1.7;
+    return speed;
 }
 
-// --- Game Logic Functions ---
+function updateInfo() {
+    $('score').textContent = score;
+    $('high-score').textContent = Math.max(getHighScore(), score);
+    $('level').textContent = level;
+    $('length').textContent = snake.length;
+}
+
+function updateEffectBar() {
+    if (!activeEffect) {
+        $('effect-bar').textContent = '';
+        return;
+    }
+    const seconds = Math.max(Math.ceil((activeEffect.expiresAt - Date.now()) / 1000), 0);
+    $('effect-bar').textContent =
+        `${activeEffect.emoji} ${activeEffect.label} active — ${seconds}s`;
+}
+
+// ============================================================
+// Setup / flow
+// ============================================================
 
 function initGame() {
-    clearInterval(gameIntervalId); // Clear any existing game loop
+    clearTimeout(loopId);
     score = 0;
+    foodsEaten = 0;
     level = 1;
-    snake = [];
-    currentDirection = { x: 1, y: 0 }; // Start moving right
-    changingDirection = false;
-    gameOver = false;
-    gameRunning = false;
-    gamePaused = false;
-    powerUp = null;
-    powerUpTimer = 0;
+    snake = [
+        { x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 },
+    ];
+    direction = { x: 1, y: 0 };
+    directionQueue = [];
     obstacles = [];
-
-    // Initial snake body
-    for (let i = 0; i < INITIAL_SNAKE_LENGTH; i++) {
-        snake.push({
-            x: CANVAS_WIDTH / 2 - i * GRID_SIZE,
-            y: CANVAS_HEIGHT / 2
-        });
-    }
-
-    updateScoreDisplay();
-    highScoreDisplay.textContent = highScore;
-    levelDisplay.textContent = level;
-
-    placeFood();
-    spawnObstaclesInterval = setInterval(spawnObstacle, OBSTACLE_SPAWN_INTERVAL_MS);
-    spawnPowerUpInterval = setInterval(spawnPowerUp, POWER_UP_SPAWN_INTERVAL_MS);
-
-    // Initial draw to show snake and food before game starts
-    drawGame();
+    golden = null;
+    powerUp = null;
+    activeEffect = null;
+    lastObstacleAt = Date.now();
+    food = freeCell();
+    state = 'ready';
+    updateInfo();
+    updateEffectBar();
+    draw();
 }
 
 function startGame() {
-    if (!gameRunning) {
-        gameRunning = true;
-        gameOverlay.classList.add('hidden');
-        pauseOverlay.classList.add('hidden');
-        // Resume background music
-        if (sounds.background_music &&!sounds.background_music.muted) {
-             sounds.background_music.play().catch(e => console.warn("Background music autoplay prevented:", e));
-        }
-        playSound('game_start');
-        gameIntervalId = setInterval(gameLoop, INITIAL_GAME_INTERVAL);
-        updatePauseButton(); // Ensure pause button shows pause icon
-    }
+    initGame();
+    state = 'running';
+    $('game-overlay').classList.add('hidden');
+    $('pause-overlay').classList.add('hidden');
+    $('pause-btn').innerHTML = '<i class="fas fa-pause"></i>';
+    beep(523, 0.12);
+    setTimeout(() => beep(784, 0.12), 110);
+    scheduleLoop();
+}
+
+function scheduleLoop() {
+    clearTimeout(loopId);
+    loopId = setTimeout(gameLoop, currentSpeed());
 }
 
 function pauseGame() {
-    if (gameRunning &&!gameOver) {
-        gamePaused = true;
-        gameRunning = false;
-        clearInterval(gameIntervalId);
-        pauseOverlay.classList.remove('hidden');
-        if (sounds.background_music) sounds.background_music.pause();
-        updatePauseButton(); // Ensure pause button shows play icon
-    }
+    if (state !== 'running') return;
+    state = 'paused';
+    clearTimeout(loopId);
+    $('pause-overlay').classList.remove('hidden');
+    $('pause-btn').innerHTML = '<i class="fas fa-play"></i>';
 }
 
 function resumeGame() {
-    if (gamePaused &&!gameOver) {
-        gamePaused = false;
-        gameRunning = true;
-        pauseOverlay.classList.add('hidden');
-        if (sounds.background_music &&!sounds.background_music.muted) sounds.background_music.play();
-        gameIntervalId = setInterval(gameLoop, getGameSpeed());
-        updatePauseButton(); // Ensure pause button shows pause icon
-    }
+    if (state !== 'paused') return;
+    state = 'running';
+    $('pause-overlay').classList.add('hidden');
+    $('pause-btn').innerHTML = '<i class="fas fa-pause"></i>';
+    scheduleLoop();
 }
 
-function endGame() {
-    gameOver = true;
-    gameRunning = false;
-    clearInterval(gameIntervalId);
-    clearInterval(spawnObstaclesInterval);
-    clearInterval(spawnPowerUpInterval);
-    playSound('game_over');
-    if (sounds.background_music) sounds.background_music.pause();
+function endGame(reason) {
+    state = 'over';
+    clearTimeout(loopId);
+    beep(196, 0.35, 'sawtooth');
 
-    // Update high score
-    if (score > highScore) {
-        highScore = score;
-        localStorage.setItem('snakeHighScore', highScore);
-        highScoreDisplay.textContent = highScore;
-    }
+    const isRecord = score > getHighScore();
+    if (isRecord) store.set(highScoreKey(), String(score));
 
-    overlayTitle.textContent = 'GAME OVER!';
-    overlayMessage.innerHTML = `Your Score: ${score}<br>High Score: ${highScore}`;
-    startGameBtn.textContent = 'PLAY AGAIN';
-    gameOverlay.classList.remove('hidden');
+    $('overlay-title').textContent = '💀 GAME OVER';
+    $('overlay-message').innerHTML =
+        `${reason}<br><br>Score: ${score} · Level: ${level} · Length: ${snake.length}` +
+        (isRecord ? '<br>🏆 New high score!' : `<br>Best: ${getHighScore()}`);
+    $('start-btn').textContent = '↻ PLAY AGAIN';
+    $('game-overlay').classList.remove('hidden');
+    updateInfo();
 }
 
-function updateScoreDisplay() {
-    scoreDisplay.textContent = score;
-}
-
-function getGameSpeed() {
-    return INITIAL_GAME_INTERVAL * Math.pow(GAME_SPEED_MULTIPLIER, level - 1);
-}
-
-// Check if a given (x, y) coordinate is free (not occupied by snake, food, power-up, or obstacle)
-function isPositionFree(x, y) {
-    // Check snake body
-    for (let i = 0; i < snake.length; i++) {
-        if (snake[i].x === x && snake[i].y === y) return false;
-    }
-    // Check food
-    if (food.x === x && food.y === y) return false;
-    // Check power-up
-    if (powerUp && powerUp.x === x && powerUp.y === y) return false;
-    // Check obstacles
-    for (let i = 0; i < obstacles.length; i++) {
-        if (obstacles[i].x === x && obstacles[i].y === y) return false;
-    }
-    return true;
-}
-
-function getRandomGridPosition() {
-    let x, y;
-    do {
-        x = Math.floor(Math.random() * (CANVAS_WIDTH / GRID_SIZE)) * GRID_SIZE;
-        y = Math.floor(Math.random() * (CANVAS_HEIGHT / GRID_SIZE)) * GRID_SIZE;
-    } while (!isPositionFree(x, y)); // Keep trying until a free spot is found
-    return { x, y };
-}
-
-function placeFood() {
-    food = getRandomGridPosition();
-    playSound('food_spawn');
-}
-
-let spawnPowerUpInterval;
-function spawnPowerUp() {
-    if (!gameRunning || powerUp || obstacles.length >= MAX_OBSTACLES) return; // Don't spawn if one exists or too many obstacles
-
-    const typeKeys = Object.keys(powerUpTypes);
-    const randomTypeKey = typeKeys[Math.floor(Math.random() * typeKeys.length)];
-    const type = powerUpTypes[randomTypeKey];
-
-    powerUp = {
-       ...getRandomGridPosition(),
-        type: type.effect,
-        image: images[type.image] || null,
-        timer: POWER_UP_DURATION_FRAMES, // frames
-        score: type.score
-    };
-
-    // Remove old power-up if it exists
-    if (powerUpInterval) clearInterval(powerUpInterval);
-    powerUpInterval = setTimeout(() => {
-        if(powerUp) powerUp = null; // Clear power-up if not collected
-    }, POWER_UP_SPAWN_INTERVAL_MS * 0.8); // Disappear before next possible spawn
-}
-
-let spawnObstaclesInterval;
-function spawnObstacle() {
-    if (!gameRunning || obstacles.length >= MAX_OBSTACLES) return;
-
-    // Ensure obstacle spawns on a free spot
-    const { x, y } = getRandomGridPosition();
-
-    obstacles.push({
-        x: x,
-        y: y,
-        image: images.obstacle_spikes // Assuming you have this image loaded
-    });
-
-    // Remove the oldest obstacle after a certain time/count
-    if (obstacles.length > MAX_OBSTACLES) {
-        obstacles.shift();
-    }
-}
-
-function applyPowerUp(type) {
-    playSound('power_up_collect');
-    switch (type) {
-        case 'speed':
-            // Temporarily increase game speed, then revert
-            clearInterval(gameIntervalId);
-            gameIntervalId = setInterval(gameLoop, getGameSpeed() * 0.5); // Double speed
-            powerUpTimer = POWER_UP_DURATION_FRAMES; // Set timer
-            break;
-        case 'invincible':
-            // Temporarily ignore obstacle/wall collisions
-            // Draw snake with a shield effect
-            powerUpTimer = POWER_UP_DURATION_FRAMES;
-            break;
-        case 'multiplier':
-            // Score multiplier for next few foods
-            powerUpTimer = POWER_UP_DURATION_FRAMES;
-            break;
-    }
-}
-
-function checkPowerUpEffect() {
-    if (powerUpTimer > 0) {
-        powerUpTimer--;
-        // Logic for power-up effects while active
-        if (powerUpTimer === 0) {
-            // Revert effects
-            clearInterval(gameIntervalId);
-            gameIntervalId = setInterval(gameLoop, getGameSpeed()); // Revert to normal speed
-            // Clear any visual shield effects etc.
-            console.log("Power-up effect ended.");
-        }
-    }
-}
-
-// --- Game Loop (Update and Draw) ---
+// ============================================================
+// Game loop
+// ============================================================
 
 function gameLoop() {
-    if (gameOver || gamePaused) return;
+    if (state !== 'running') return;
 
-    checkPowerUpEffect();
-    changingDirection = false; // Allow direction change for next frame
+    // Apply one queued turn per tick (prevents 180° suicide)
+    if (directionQueue.length) {
+        const next = directionQueue.shift();
+        if (!(next.x === -direction.x && next.y === -direction.y)) {
+            direction = next;
+        }
+    }
 
-    // Move snake
-    const head = { x: snake[0].x + currentDirection.x * GRID_SIZE, y: snake[0].y + currentDirection.y * GRID_SIZE };
+    let head = {
+        x: snake[0].x + direction.x,
+        y: snake[0].y + direction.y,
+    };
 
-    // Check collisions
-    if (checkCollision(head)) {
-        playSound('collision');
-        endGame();
+    // Walls
+    const wrap = $('wrap-walls').checked;
+    if (wrap) {
+        head.x = (head.x + COLS) % COLS;
+        head.y = (head.y + ROWS) % ROWS;
+    } else if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) {
+        return crash('You hit the wall! 🧱');
+    }
+
+    // Self (tail cell frees up unless growing — check against body minus tail)
+    const willGrow = sameCell(head, food) || (golden && sameCell(head, golden));
+    const bodyToCheck = willGrow ? snake : snake.slice(0, -1);
+    if (bodyToCheck.some((segment) => sameCell(segment, head))) {
+        return crash('You bit yourself! 🌀');
+    }
+
+    // Obstacles
+    if (obstacles.some((o) => sameCell(o, head))) {
+        return crash('You crashed into a spike! 🔺');
+    }
+
+    snake.unshift(head);
+
+    // Food
+    if (sameCell(head, food)) {
+        eat(1);
+        food = freeCell();
+        maybeSpawnGolden();
+        maybeSpawnPowerUp();
+    } else if (golden && sameCell(head, golden)) {
+        eat(5);
+        golden = null;
+        beep(1046, 0.18);
+    } else {
+        snake.pop();
+    }
+
+    // Power-up pickup
+    if (powerUp && sameCell(head, powerUp)) {
+        activeEffect = { ...powerUp, expiresAt: Date.now() + EFFECT_TIME };
+        powerUp = null;
+        beep(880, 0.15);
+        setTimeout(() => beep(1174, 0.15), 100);
+    }
+
+    // Expiries
+    if (golden && Date.now() > golden.expiresAt) golden = null;
+    if (activeEffect && Date.now() > activeEffect.expiresAt) activeEffect = null;
+
+    // Obstacles over time
+    const settings = DIFFICULTY[$('difficulty').value];
+    if ($('obstacles-toggle').checked &&
+        obstacles.length < 5 &&
+        Date.now() - lastObstacleAt > settings.obstacleEvery) {
+        // Never spawn right in front of the snake's head
+        const cell = freeCell();
+        const ahead = { x: head.x + direction.x * 2, y: head.y + direction.y * 2 };
+        if (!sameCell(cell, ahead)) obstacles.push(cell);
+        lastObstacleAt = Date.now();
+    }
+
+    updateInfo();
+    updateEffectBar();
+    draw();
+    scheduleLoop();
+}
+
+function eat(points) {
+    const multiplier = activeEffect?.type === 'multiplier' ? 2 : 1;
+    score += points * multiplier;
+    foodsEaten++;
+    beep(660 + Math.min(foodsEaten, 20) * 15, 0.08);
+
+    const newLevel = Math.floor(foodsEaten / LEVEL_UP_SCORE) + 1;
+    if (newLevel > level) {
+        level = newLevel;
+        beep(784, 0.12);
+        setTimeout(() => beep(1046, 0.16), 110);
+        $('effect-bar').textContent = `⬆️ Level ${level}! Speed up!`;
+    }
+}
+
+function crash(reason) {
+    if (activeEffect?.type === 'shield') {
+        activeEffect = null;
+        beep(440, 0.2, 'triangle');
+        $('effect-bar').textContent = '🛡️ Shield saved you!';
+        // Bounce back: reverse direction so you don't crash again next tick
+        direction = { x: -direction.x, y: -direction.y };
+        directionQueue = [];
+        draw();
+        scheduleLoop();
         return;
     }
-
-    snake.unshift(head); // Add new head
-
-    // Check if food eaten
-    const didEatFood = head.x === food.x && head.y === food.y;
-    if (didEatFood) {
-        score += 1;
-        playSound('eat');
-        if (powerUpTimer > 0 && powerUp && powerUp.type === 'multiplier') {
-            score += powerUp.score; // Add bonus points from multiplier power-up
-        }
-        updateScoreDisplay();
-        placeFood(); // Place new food
-        if (score % LEVEL_UP_SCORE === 0) {
-            levelUp();
-        }
-    } else {
-        snake.pop(); // Remove tail if no food eaten (moves snake)
-    }
-
-    // Check if power-up collected
-    if (powerUp && head.x === powerUp.x && head.y === powerUp.y) {
-        applyPowerUp(powerUp.type);
-        score += powerUp.score; // Add power-up score
-        updateScoreDisplay();
-        powerUp = null; // Power-up collected
-    }
-
-    drawGame();
+    endGame(reason);
 }
 
-function checkCollision(head) {
-    // Wall collision
-    const isInvincible = powerUpTimer > 0 && powerUp && powerUp.type === 'invincible';
-    if (!isInvincible && (head.x < 0 || head.x >= CANVAS_WIDTH || head.y < 0 || head.y >= CANVAS_HEIGHT)) {
-        return true;
+function maybeSpawnGolden() {
+    if (!golden && Math.random() < GOLDEN_CHANCE) {
+        golden = { ...freeCell(), expiresAt: Date.now() + GOLDEN_TIME };
     }
-    // Self-collision
-    for (let i = 1; i < snake.length; i++) {
-        if (head.x === snake[i].x && head.y === snake[i].y) {
-            return true;
-        }
-    }
-    // Obstacle collision
-    if (!isInvincible) {
-        for (let i = 0; i < obstacles.length; i++) {
-            if (head.x === obstacles[i].x && head.y === obstacles[i].y) {
-                return true;
-            }
-        }
-    }
-    return false;
 }
-
-function levelUp() {
-    level++;
-    levelDisplay.textContent = level;
-    playSound('level_up');
-    clearInterval(gameIntervalId);
-    gameIntervalId = setInterval(gameLoop, getGameSpeed());
-    // Optionally add more obstacles or change game dynamics per level
-}
-
-function drawGame() {
-    // Draw background based on level
-    const bgImage = images[`bg_${Math.min(level, backgroundImages.length)}`]; // Cap at available backgrounds
-    if (bgImage) {
-        ctx.drawImage(bgImage, 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-    } else {
-        ctx.fillStyle = 'black'; // Fallback
-        ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-    }
-
-    // Draw food
-    if (images.food_apple) { // Assuming a default food image
-        ctx.drawImage(images.food_apple, food.x, food.y, GRID_SIZE, GRID_SIZE);
-    } else {
-        ctx.fillStyle = 'red';
-        ctx.fillRect(food.x, food.y, GRID_SIZE, GRID_SIZE);
-    }
-
-    // Draw snake
-    const snakeColor = (powerUpTimer > 0 && powerUp && powerUp.type === 'invincible')? 'gold' : 'lime';
-    for (let i = 0; i < snake.length; i++) {
-        ctx.fillStyle = i === 0? 'darkgreen' : snakeColor; // Head is darker green
-        ctx.strokeStyle = 'rgba(0,0,0,0.2)';
-        ctx.fillRect(snake[i].x, snake[i].y, GRID_SIZE, GRID_SIZE);
-        ctx.strokeRect(snake[i].x, snake[i].y, GRID_SIZE, GRID_SIZE);
-    }
-
-    // Draw power-up
-    if (powerUp) {
-        if (powerUp.image) {
-            ctx.drawImage(powerUp.image, powerUp.x, powerUp.y, GRID_SIZE, GRID_SIZE);
-        } else {
-            ctx.fillStyle = 'blue'; // Fallback for power-up
-            ctx.fillRect(powerUp.x, powerUp.y, GRID_SIZE, GRID_SIZE);
-        }
-        // Optionally draw a timer on the power-up
-        if (powerUpTimer > 0) {
-             ctx.fillStyle = 'white';
-             ctx.font = '8px Arial';
-             ctx.textAlign = 'center';
-             ctx.textBaseline = 'middle';
-             ctx.fillText(Math.ceil(powerUpTimer / 10), powerUp.x + GRID_SIZE / 2, powerUp.y + GRID_SIZE / 2);
-        }
-    }
-
-    // Draw obstacles
-    for (let i = 0; i < obstacles.length; i++) {
-        if (obstacles[i].image) {
-            ctx.drawImage(obstacles[i].image, obstacles[i].x, obstacles[i].y, GRID_SIZE, GRID_SIZE);
-        } else {
-            ctx.fillStyle = 'gray'; // Fallback for obstacles
-            ctx.fillRect(obstacles[i].x, obstacles[i].y, GRID_SIZE, GRID_SIZE);
-        }
+function maybeSpawnPowerUp() {
+    if (!powerUp && !activeEffect && Math.random() < 0.22) {
+        const type = POWER_UPS[Math.floor(Math.random() * POWER_UPS.length)];
+        powerUp = { ...freeCell(), ...type };
     }
 }
 
-// --- Event Handlers ---
+// ============================================================
+// Drawing
+// ============================================================
 
-function changeDirection(event) {
-    if (changingDirection ||!gameRunning) return; // Prevent multiple changes per frame
-    changingDirection = true;
-
-    const keyPressed = event.key;
-    const goingUp = currentDirection.y === -1;
-    const goingDown = currentDirection.y === 1;
-    const goingLeft = currentDirection.x === -1;
-    const goingRight = currentDirection.x === 1;
-
-    if (keyPressed === 'ArrowLeft' &&!goingRight) {
-        currentDirection = { x: -1, y: 0 };
-    } else if (keyPressed === 'ArrowUp' &&!goingDown) {
-        currentDirection = { x: 0, y: -1 };
-    } else if (keyPressed === 'ArrowRight' &&!goingLeft) {
-        currentDirection = { x: 1, y: 0 };
-    } else if (keyPressed === 'ArrowDown' &&!goingUp) {
-        currentDirection = { x: 0, y: 1 };
-    } else if (keyPressed === 'p' || keyPressed === 'P') {
-        if (gameRunning) {
-            pauseGame();
-        } else if (gamePaused) {
-            resumeGame();
+function draw() {
+    // Checkerboard grass
+    for (let x = 0; x < COLS; x++) {
+        for (let y = 0; y < ROWS; y++) {
+            ctx.fillStyle = (x + y) % 2 === 0 ? '#12351c' : '#0d2a16';
+            ctx.fillRect(x * GRID, y * GRID, GRID, GRID);
         }
     }
+
+    const emoji = (text, cell, size = 17) => {
+        ctx.font = `${size}px serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, cell.x * GRID + GRID / 2, cell.y * GRID + GRID / 2 + 1);
+    };
+
+    obstacles.forEach((o) => emoji('🔺', o));
+    emoji('🍎', food);
+    if (golden) {
+        const blink = Math.floor(Date.now() / 250) % 2 === 0;
+        if (blink || golden.expiresAt - Date.now() > 2000) emoji('⭐', golden, 19);
+    }
+    if (powerUp) emoji(powerUp.emoji, powerUp, 18);
+
+    // Snake: rounded segments, gradient body, eyes on head
+    snake.forEach((segment, index) => {
+        const isHead = index === 0;
+        const shrink = isHead ? 1 : Math.min(index * 0.25, 4);
+        ctx.fillStyle = activeEffect?.type === 'shield'
+            ? (isHead ? '#b7950b' : '#f1c40f')
+            : (isHead ? '#27ae60' : `hsl(130, 65%, ${42 - Math.min(index, 20)}%)`);
+        ctx.beginPath();
+        ctx.roundRect(
+            segment.x * GRID + shrink / 2,
+            segment.y * GRID + shrink / 2,
+            GRID - shrink,
+            GRID - shrink,
+            isHead ? 7 : 5
+        );
+        ctx.fill();
+    });
+
+    // Eyes look in travel direction
+    const head = snake[0];
+    const cx = head.x * GRID + GRID / 2 + direction.x * 3;
+    const cy = head.y * GRID + GRID / 2 + direction.y * 3;
+    const perpendicular = { x: direction.y, y: direction.x };
+    [-4.5, 4.5].forEach((offset) => {
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(cx + perpendicular.x * offset, cy + perpendicular.y * offset, 3.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#111';
+        ctx.beginPath();
+        ctx.arc(
+            cx + perpendicular.x * offset + direction.x * 1.5,
+            cy + perpendicular.y * offset + direction.y * 1.5,
+            1.8, 0, Math.PI * 2
+        );
+        ctx.fill();
+    });
 }
 
-function updatePauseButton() {
-    pauseBtn.innerHTML = gameRunning? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
+// ============================================================
+// Controls
+// ============================================================
+
+const DIRECTIONS = {
+    up: { x: 0, y: -1 },
+    down: { x: 0, y: 1 },
+    left: { x: -1, y: 0 },
+    right: { x: 1, y: 0 },
+};
+
+function queueDirection(name) {
+    if (state !== 'running') return;
+    const next = DIRECTIONS[name];
+    const last = directionQueue[directionQueue.length - 1] || direction;
+    // Ignore same/opposite of last queued, cap queue at 3
+    if (next.x === last.x && next.y === last.y) return;
+    if (next.x === -last.x && next.y === -last.y) return;
+    if (directionQueue.length < 3) directionQueue.push(next);
 }
 
-// --- Event Listeners ---
-document.addEventListener('keydown', changeDirection);
-startGameBtn.addEventListener('click', startGame);
-resumeGameBtn.addEventListener('click', resumeGame);
-muteBtn.addEventListener('click', () => {
-    muted =!muted;
-    updateMuteButton();
-});
-pauseBtn.addEventListener('click', () => {
-    if (gameRunning) {
-        pauseGame();
-    } else if (gamePaused) {
-        resumeGame();
+document.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase();
+    const keyMap = {
+        arrowup: 'up', w: 'up',
+        arrowdown: 'down', s: 'down',
+        arrowleft: 'left', a: 'left',
+        arrowright: 'right', d: 'right',
+    };
+
+    if (keyMap[key]) {
+        event.preventDefault(); // stop page scrolling
+        queueDirection(keyMap[key]);
+    } else if (key === 'p' || key === ' ') {
+        if (/BUTTON|SELECT|INPUT/.test(event.target.tagName)) return;
+        event.preventDefault();
+        if (state === 'running') pauseGame();
+        else if (state === 'paused') resumeGame();
+        else startGame();
+    } else if (key === 'enter' && state !== 'running' && state !== 'paused') {
+        startGame();
     }
 });
-resetBtn.addEventListener('click', () => {
+
+document.querySelectorAll('.dpad button').forEach((button) => {
+    button.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        queueDirection(button.dataset.dir);
+    });
+});
+
+// Swipe on canvas
+let touchStart = null;
+canvas.addEventListener('touchstart', (event) => {
+    touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+}, { passive: true });
+canvas.addEventListener('touchmove', (event) => {
+    if (!touchStart) return;
+    const dx = event.touches[0].clientX - touchStart.x;
+    const dy = event.touches[0].clientY - touchStart.y;
+    if (Math.hypot(dx, dy) < 24) return;
+    queueDirection(Math.abs(dx) > Math.abs(dy)
+        ? (dx > 0 ? 'right' : 'left')
+        : (dy > 0 ? 'down' : 'up'));
+    touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+}, { passive: true });
+
+$('start-btn').addEventListener('click', startGame);
+$('resume-btn').addEventListener('click', resumeGame);
+$('pause-btn').addEventListener('click', () => {
+    if (state === 'running') pauseGame();
+    else if (state === 'paused') resumeGame();
+});
+$('reset-btn').addEventListener('click', () => {
     initGame();
-    gameOverlay.classList.remove('hidden'); // Show overlay
-    overlayTitle.textContent = 'Retro Snake Classic';
-    overlayMessage.textContent = 'Press START to play!';
-    startGameBtn.textContent = 'START GAME';
-    // Ensure background music is paused
-    if (sounds.background_music) sounds.background_music.pause();
-    updatePauseButton();
+    $('pause-overlay').classList.add('hidden');
+    $('overlay-title').textContent = 'Retro Snake';
+    $('overlay-message').textContent = 'Press START to play!';
+    $('start-btn').textContent = '▶ START GAME';
+    $('game-overlay').classList.remove('hidden');
+});
+$('difficulty').addEventListener('change', updateInfo);
+
+function updateMuteButton() {
+    $('mute-btn').innerHTML =
+        `<i class="fas fa-volume-${muted ? 'mute' : 'up'}"></i>`;
+}
+$('mute-btn').addEventListener('click', () => {
+    muted = !muted;
+    store.set('snakeMuted', String(muted));
+    updateMuteButton();
+    if (!muted) beep(660, 0.1);
 });
 
-// --- Initialization ---
-document.addEventListener('DOMContentLoaded', () => {
-    highScoreDisplay.textContent = highScore;
-    updateMuteButton(); // Set initial mute button state
-    startGameBtn.disabled = true; // Disable until assets loaded
-    overlayTitle.textContent = 'Loading Assets...';
-    overlayMessage.textContent = 'Please wait.';
-    loadAssets(); // Start loading assets
-    initGame(); // Initialize game state
+// Auto-pause when tab hidden
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseGame();
 });
+
+// Init
+$('current-year').textContent = new Date().getFullYear();
+updateMuteButton();
+initGame();

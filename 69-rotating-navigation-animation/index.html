@@ -1,43 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
-    <link rel="stylesheet" href="style.css" />
-    <title>Rotating Navigation</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rotating Navigation</title>
+  <meta name="description" content="A rotating navigation menu that swings the whole page to reveal links, with page switching, angle control and dark mode.">
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <div class="circle-container">
-            <div class="circle">
-                <button id="open" aria-label="Open navigation menu">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <button id="close" aria-label="Close navigation menu">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-        </div>
 
-        <div class="content">
-            <h1>Amazing Article</h1>
-            <small>Florin Pop</small>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium quia in ratione dolores cupiditate, maxime aliquid impedit dolorem nam dolor omnis atque fuga labore modi veritatis porro laborum minus, illo, maiores recusandae cumque ipsa quos. Tenetur, consequuntur mollitia labore pariatur sunt quia harum aut. Eum maxime dolorem provident natus veritatis molestiae cumque quod voluptates ab non, tempore cupiditate? Voluptatem, molestias culpa. Corrupti, laudantium iure aliquam rerum sint nam quas dolor dignissimos in error placeat quae temporibus minus optio eum soluta cupiditate! Cupiditate saepe voluptates laudantium. Ducimus consequuntur perferendis consequatur nobis exercitationem molestias fugiat commodi omnis. Asperiores quia tenetur nemo ipsa.</p>
-
-            <h3>My Dog</h3>
-            <img src="https://images.unsplash.com/photo-1507146426996-ef05306b995a?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=2100&q=80" alt="doggy" />
-            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sit libero deleniti rerum quo, incidunt vel consequatur culpa ullam. Magnam facere earum unde harum. Ea culpa veritatis magnam at aliquid. Perferendis totam placeat molestias illo laudantium? Minus id minima doloribus dolorum fugit deserunt qui vero voluptas, ut quia cum amet temporibus veniam ad ea ab perspiciatis, enim accusamus asperiores explicabo provident. Voluptates sint, neque fuga cum illum, tempore autem maxime similique laborum odio, magnam esse. Aperiam?</p>
-        </div>
+  <div class="container" id="container">
+    <div class="circle-container">
+      <div class="circle">
+        <button id="open" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">
+          <i class="fas fa-bars"></i>
+        </button>
+        <button id="close" aria-label="Close navigation menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
     </div>
 
-    <nav>
-        <ul>
-            <li><i class="fas fa-home"></i><a href="#"> Home</a></li>
-            <li><i class="fas fa-user-alt"></i><a href="#"> About</a></li>
-            <li><i class="fas fa-envelope"></i><a href="#"> Contact</a></li>
+    <div class="content">
+      <!-- Home page -->
+      <article class="page active" id="page-home">
+        <h1>Amazing Article</h1>
+        <small>By V.Karthik</small>
+        <p>This is the famous rotating navigation: click the hamburger in the top-left corner and the whole page swings around its corner to reveal the menu hiding underneath. The trick is just two CSS transforms — the container rotates <code>-20deg</code> with <code>transform-origin: top left</code>, and the circle button counter-rotates so the close icon swings into place.</p>
+        <p>Open the menu and try the other pages — Home, About, Projects and Contact actually switch content now instead of being dead links. You can also close the menu with the <kbd>Esc</kbd> key or by clicking the rotated page.</p>
+        <h3>My Dog</h3>
+        <img src="https://images.unsplash.com/photo-1507146426996-ef05306b995a?auto=format&fit=crop&w=1200&q=80" alt="A happy dog looking at the camera" loading="lazy">
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sit libero deleniti rerum quo, incidunt vel consequatur culpa ullam. Magnam facere earum unde harum, ea culpa veritatis magnam at aliquid.</p>
+      </article>
+
+      <!-- About page -->
+      <article class="page" id="page-about">
+        <h1>About Me</h1>
+        <small>V.Karthik</small>
+        <p>I'm Karthik, a coder working through 100 Days, 100 Websites — rebuilding classic front-end projects and upgrading each one with dark mode, accessibility fixes and real functionality.</p>
+        <p>This project taught me <code>transform-origin</code>, staggered transitions with <code>transition-delay</code>, and why a white menu on a white background is a bad idea.</p>
+      </article>
+
+      <!-- Projects page -->
+      <article class="page" id="page-projects">
+        <h1>Projects</h1>
+        <small>Recent upgrades</small>
+        <ul class="project-list">
+          <li>⏳ <strong>Countdown Timer</strong> — presets, share links, dark mode</li>
+          <li>🗺️ <strong>Progress Steps</strong> — profile quest wizard with confetti</li>
+          <li>🎨 <strong>CSS Quiz</strong> — streaks, explanations, leaderboard</li>
+          <li>🐛 <strong>Insect Catch Game</strong> — every catch spawns two more</li>
+          <li>✊ <strong>Rock Paper Scissors Lizard Spock</strong> — with a learning AI</li>
         </ul>
-    </nav>
-    <script src="script.js"></script>
+      </article>
+
+      <!-- Contact page -->
+      <article class="page" id="page-contact">
+        <h1>Contact</h1>
+        <small>Get in touch</small>
+        <form id="contact-form" novalidate>
+          <label for="name">Name</label>
+          <input type="text" id="name" required autocomplete="name" placeholder="Your name">
+          <label for="email">Email</label>
+          <input type="email" id="email" required autocomplete="email" placeholder="you@example.com">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" required placeholder="Say hello..."></textarea>
+          <p id="form-status" role="alert"></p>
+          <button type="submit" class="btn">Send</button>
+        </form>
+      </article>
+
+      <!-- Controls -->
+      <div class="controls">
+        <label>Rotation: <strong id="angle-value">20°</strong>
+          <input type="range" id="angle-slider" min="8" max="35" value="20">
+        </label>
+        <button class="btn btn-outline" id="theme-toggle">🌙 Dark Mode</button>
+        <div class="swatches">
+          <button class="swatch" data-color="#333333" style="background:#333" aria-label="Dark theme"></button>
+          <button class="swatch" data-color="#007bff" style="background:#007bff" aria-label="Blue theme"></button>
+          <button class="swatch" data-color="#9b59b6" style="background:#9b59b6" aria-label="Purple theme"></button>
+          <button class="swatch" data-color="#e91e63" style="background:#e91e63" aria-label="Pink theme"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="main-nav" aria-label="Main navigation">
+    <ul>
+      <li><i class="fas fa-home"></i><a href="#home" data-page="home">Home</a></li>
+      <li><i class="fas fa-user-alt"></i><a href="#about" data-page="about">About</a></li>
+      <li><i class="fas fa-code"></i><a href="#projects" data-page="projects">Projects</a></li>
+      <li><i class="fas fa-envelope"></i><a href="#contact" data-page="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>

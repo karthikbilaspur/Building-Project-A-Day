@@ -1,57 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dynamic Scroll Experience</title>
-    <link rel="stylesheet" href="style.css" />
-    <!-- Preconnect to improve performance for image loading from Picsum -->
-    <link rel="preconnect" href="https://picsum.photos">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Scroll Experience</title>
+  <meta name="description" content="Smooth scroll animations, progress bar, draggable scrollbar, dot navigation and lazy-loaded backgrounds.">
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="preconnect" href="https://picsum.photos">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <!-- Live region for screen reader announcements - visually hidden -->
-    <div id="aria-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Scroll Indicator (visually fixed to top) -->
-    <div class="scroll-indicator" role="progressbar" aria-label="Page scroll progress">
-        <div class="scroll-indicator-bar"></div>
-    </div>
+  <div id="aria-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Custom Scrollbar (visually fixed to right) -->
-    <div class="custom-scrollbar" aria-hidden="true">
-        <div class="custom-scrollbar-thumb"></div>
-    </div>
+  <div class="scroll-indicator" role="progressbar" aria-label="Page scroll progress"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="scroll-indicator-bar"></div>
+  </div>
 
-    <main id="main-content">
-        <!-- Section 1 -->
-        <section class="section" id="section-1" aria-label="Welcome Section">
-            <h1>Welcome to Our Page!</h1>
-            <p>Experience smooth scroll animations and dynamic content loading. Use your arrow keys to navigate effortlessly!</p>
-            <button class="lazy-load-button">Load Dynamic Background</button>
-        </section>
+  <div class="custom-scrollbar" aria-hidden="true">
+    <div class="custom-scrollbar-thumb"></div>
+  </div>
 
-        <!-- Section 2 -->
-        <section class="section" id="section-2" aria-label="Features Section" tabindex="-1">
-            <h1>Discover Amazing Features</h1>
-            <p>Each section offers a unique perspective. Click the button below to transform the background of this section.</p>
-            <button class="lazy-load-button">Load Dynamic Background</button>
-        </section>
+  <!-- Dot navigation, built by script.js -->
+  <nav class="dot-nav" id="dot-nav" aria-label="Section navigation"></nav>
 
-        <!-- Section 3 -->
-        <section class="section" id="section-3" aria-label="Gallery Section" tabindex="-1">
-            <h1>Explore Our Gallery</h1>
-            <p>Our content adapts to your scrolling. Try lazy loading a beautiful image here!</p>
-            <button class="lazy-load-button">Load Dynamic Background</button>
-        </section>
+  <div class="toolbar">
+    <button id="snap-toggle" aria-pressed="false">🧲 Snap: Off</button>
+    <button id="load-all">🖼️ Load All Backgrounds</button>
+  </div>
 
-        <!-- Section 4 (Added for more content) -->
-        <section class="section" id="section-4" aria-label="Contact Section" tabindex="-1">
-            <h1>Get in Touch</h1>
-            <p>We'd love to hear from you. This is the final section of our scroll experience.</p>
-            <button class="lazy-load-button">Load Dynamic Background</button>
-        </section>
-    </main>
+  <main id="main-content">
+    <section class="section theme-blue" id="section-1" data-title="Welcome" tabindex="-1">
+      <div class="card">
+        <span class="badge">01 / 05</span>
+        <h1>Welcome to Our Page!</h1>
+        <p>Experience smooth scroll animations and dynamic content loading. Use ↑ ↓ arrow keys, the dots on the left, or drag the scrollbar on the right.</p>
+        <button class="lazy-load-button">Load Dynamic Background</button>
+        <p class="scroll-hint">Scroll down ↓</p>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <section class="section theme-purple" id="section-2" data-title="Features" tabindex="-1">
+      <div class="card">
+        <span class="badge">02 / 05</span>
+        <h2>Discover Amazing Features</h2>
+        <p>Each section reveals itself with an IntersectionObserver — no scroll-event math, no jank. Load a background, then shuffle it for a new random photo.</p>
+        <button class="lazy-load-button">Load Dynamic Background</button>
+      </div>
+    </section>
+
+    <section class="section theme-pink" id="section-3" data-title="Stats" tabindex="-1">
+      <div class="card">
+        <span class="badge">03 / 05</span>
+        <h2>Numbers That Count Up</h2>
+        <p>These animate when the section scrolls into view — and only once.</p>
+        <div class="stats">
+          <div><strong class="counter" data-target="100">0</strong><span>Projects</span></div>
+          <div><strong class="counter" data-target="365">0</strong><span>Days</span></div>
+          <div><strong class="counter" data-target="10000">0</strong><span>Lines of Code</span></div>
+        </div>
+        <button class="lazy-load-button">Load Dynamic Background</button>
+      </div>
+    </section>
+
+    <section class="section theme-green" id="section-4" data-title="Gallery" tabindex="-1">
+      <div class="card">
+        <span class="badge">04 / 05</span>
+        <h2>Explore Our Gallery</h2>
+        <p>Backgrounds lazy-load from picsum.photos with a seeded URL, so each section always gets the same photo — until you shuffle it.</p>
+        <button class="lazy-load-button">Load Dynamic Background</button>
+      </div>
+    </section>
+
+    <section class="section theme-orange" id="section-5" data-title="Contact" tabindex="-1">
+      <div class="card">
+        <span class="badge">05 / 05</span>
+        <h2>Get in Touch</h2>
+        <p>We'd love to hear from you. This is the final section of our scroll experience.</p>
+        <button class="lazy-load-button">Load Dynamic Background</button>
+        <button class="back-to-top" id="back-to-top">↑ Back to Top</button>
+      </div>
+    </section>
+  </main>
+
 </body>
 </html>

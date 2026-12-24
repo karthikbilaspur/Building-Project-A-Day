@@ -1,693 +1,839 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // --- DOM Elements ---
-    const loadingScreen = document.getElementById('loading-screen');
-    const loadingProgress = document.getElementById('loading-progress');
-    const mainContent = document.getElementById('main-content');
-    const soundCategoriesContainer = document.querySelector('.sound-categories-container');
-    const noResultsMessage = document.querySelector('.no-results');
+// ============================================================
+// Super Soundboard Ultimate — script.js
+// All built-in sounds are synthesized with WebAudio.
+// Recordings/uploads are saved as base64 in localStorage.
+// ============================================================
 
-    const searchInput = document.getElementById('search-input');
-    const searchForm = document.querySelector('.search-form');
-    const clearSearchButton = document.getElementById('clear-search-button');
-    const categoryFilter = document.getElementById('category-filter');
-    const sortBy = document.getElementById('sort-by');
+const $ = (id) => document.getElementById(id);
 
-    const volumeSlider = document.getElementById('volume-slider');
-    const volumeLevelSpan = document.getElementById('volume-level');
-    const muteToggleButton = document.getElementById('mute-toggle-button');
-    const loopToggle = document.getElementById('loop-toggle');
-    const playbackRateSlider = document.getElementById('playback-rate');
-    const playbackRateValueSpan = document.getElementById('playback-rate-value');
-
-    const recordButton = document.getElementById('record-button');
-    const recordText = document.getElementById('record-text');
-    const stopAllButton = document.getElementById('stop-all-button');
-    const currentYearSpan = document.getElementById('current-year');
-
-    // --- Configuration & State ---
-    const BASE_AUDIO_PATH = 'assets/audio/';
-    const SOUNDS_DATA = [
-        { category: 'Favorites', files: [] }, // Dynamic category for favorites
-        { category: 'Applause', files: ['applause-1', 'applause-2', 'applause-3'] },
-        { category: 'Boos', files: ['boo-1', 'boo-2', 'boo-3'] },
-        { category: 'Cheering', files: ['cheering-1', 'cheering-2', 'cheering-3'] },
-        { category: 'Bells', files: ['bell-ding', 'bell-toll', 'doorbell'] },
-        { category: 'Whooshes', files: ['whoosh-1', 'whoosh-2', 'whoosh-3'] },
-        { category: 'Alerts', files: ['alert-beep', 'alert-siren', 'alert-alarm'] },
-        { category: 'Animals', files: ['cat-meow', 'dog-bark', 'lion-roar'] },
-        { category: 'Funny', files: ['boing', 'honk', 'wah-wah'] },
-        // Add more categories and sounds as needed
-    ];
-
-    let audioContext; // Initialized in initializeApp
-    let gainNode; // Global volume control node
-    let loadedSounds = {}; // Stores {soundName: AudioBuffer}
-    let playingSources = new Map(); // Stores {soundName: {source: AudioBufferSourceNode, localGain: GainNode, progressInterval: number}}
-    let mediaRecorder; // For recording audio
-    let audioChunks = []; // Stores recorded audio chunks
-    let currentRecording = null; // Stores info about a sound being recorded
-
-    let globalVolume = 0.5; // Initial volume, corresponds to slider value 50
-    let isMuted = false;
-    let loopEnabled = false;
-    let playbackSpeed = 1.0;
-    let favorites = new Set(JSON.parse(localStorage.getItem('soundboardFavorites') || '[]')); // Load favorites from local storage
-    let userRecordedSounds = JSON.parse(localStorage.getItem('soundboardRecordings') || '[]'); // Load user recordings
-
-    let allSoundButtons = []; // Cached array of all sound buttons for keyboard navigation
-
-    // --- Utility Functions ---
-
-    /**
-     * Capitalizes the first letter of each word in a string.
-     * @param {string} str
-     * @returns {string}
-     */
-    function capitalizeWords(str) {
-        return str.replace(/\b\w/g, char => char.toUpperCase());
-    }
-
-    /**
-     * Creates a user-friendly display name from a sound filename.
-     * @param {string} soundFilename e.g., "applause-1"
-     * @returns {string} e.g., "Applause 1"
-     */
-    function getSoundDisplayName(soundFilename) {
-        return capitalizeWords(soundFilename.replace(/-/g, ' '));
-    }
-
-    /**
-     * Loads a single audio file.
-     * @param {string} soundName
-     * @param {string} path
-     * @returns {Promise<AudioBuffer>}
-     */
-    async function loadAudio(soundName, path) {
-        const url = `${path}${soundName}.mp3`;
+const store = {
+    get(key, fallback) {
         try {
-            const response = await fetch(url);
-            if (!response.ok) {
-                throw new Error(`HTTP error! Status: ${response.status} for ${url}`);
-            }
-            const arrayBuffer = await response.arrayBuffer();
-            const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
-            loadedSounds[soundName] = audioBuffer;
-            return audioBuffer;
-        } catch (error) {
-            console.error(`Failed to load or decode audio ${soundName} from ${url}:`, error);
-            loadedSounds[soundName] = null; // Mark as failed
-            return Promise.reject(error);
-        }
-    }
+            const value = localStorage.getItem(key);
+            return value === null ? fallback : JSON.parse(value);
+        } catch { return fallback; }
+    },
+    set(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+        catch { return false; }
+    },
+};
 
-    /**
-     * Plays a sound from the loaded buffer.
-     * @param {string} soundName
-     * @param {number} [volume] - Specific volume for this sound, defaults to global.
-     * @param {boolean} [loop] - Whether to loop this sound, defaults to global loop toggle.
-     * @param {number} [playbackRate] - Specific playback rate, defaults to global slider.
-     */
-    function playSound(soundName, volume = globalVolume, loop = loopEnabled, playbackRate = playbackSpeed) {
-        if (!loadedSounds[soundName]) {
-            console.warn(`Sound '${soundName}' not loaded or failed to load.`);
-            return;
-        }
-        if (audioContext.state === 'suspended') {
-            audioContext.resume().then(() => {
-                console.log('AudioContext resumed!');
-                actuallyPlaySound(soundName, volume, loop, playbackRate);
+// ============================================================
+// Audio engine
+// ============================================================
+
+let audioCtx = null;
+let masterGain = null;
+
+function ensureAudio() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.connect(audioCtx.destination);
+        applyVolume();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+}
+
+// A "voice" tracks every node a sound creates so Stop works.
+function makeVoice() {
+    const ctx = ensureAudio();
+    const gain = ctx.createGain();
+    gain.connect(masterGain);
+    const nodes = [];
+    return {
+        ctx,
+        out: gain,
+        track(node) { nodes.push(node); return node; },
+        stop() {
+            nodes.forEach((node) => {
+                try { node.stop?.(); } catch { /* already stopped */ }
+                try { node.disconnect(); } catch { /* ignore */ }
             });
-        } else {
-            actuallyPlaySound(soundName, volume, loop, playbackRate);
-        }
+            gain.disconnect();
+        },
+    };
+}
+
+function tone(voice, { freq, freqEnd, type = 'sine', at = 0, dur = 0.3, vol = 0.5 }) {
+    const { ctx } = voice;
+    const start = ctx.currentTime + at;
+    const osc = voice.track(ctx.createOscillator());
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, start);
+    if (freqEnd) osc.frequency.exponentialRampToValueAtTime(Math.max(freqEnd, 1), start + dur);
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(vol, start + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+    osc.connect(gain).connect(voice.out);
+    osc.start(start);
+    osc.stop(start + dur + 0.05);
+}
+
+let noiseBuffer = null;
+function noise(voice, { at = 0, dur = 0.3, vol = 0.4, filterType = 'bandpass',
+    freq = 1000, freqEnd, q = 1 }) {
+    const { ctx } = voice;
+    if (!noiseBuffer) {
+        noiseBuffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
     }
+    const start = ctx.currentTime + at;
+    const source = voice.track(ctx.createBufferSource());
+    source.buffer = noiseBuffer;
+    source.loop = true;
+    const filter = ctx.createBiquadFilter();
+    filter.type = filterType;
+    filter.Q.value = q;
+    filter.frequency.setValueAtTime(freq, start);
+    if (freqEnd) filter.frequency.exponentialRampToValueAtTime(freqEnd, start + dur);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(vol, start + Math.min(0.05, dur / 3));
+    gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+    source.connect(filter).connect(gain).connect(voice.out);
+    source.start(start);
+    source.stop(start + dur + 0.05);
+}
 
-    function actuallyPlaySound(soundName, volume, loop, playbackRate) {
-        stopSound(soundName); // Always stop previous instance of the same sound
-
-        const source = audioContext.createBufferSource();
-        source.buffer = loadedSounds[soundName];
-        source.loop = loop;
-        source.playbackRate.value = playbackRate;
-
-        const localGainNode = audioContext.createGain();
-        localGainNode.gain.value = isMuted? 0 : volume;
-        source.connect(localGainNode);
-        localGainNode.connect(gainNode);
-
-        source.start(0);
-
-        const buttonElement = document.querySelector(`button[data-sound="${soundName}"]`);
-        const progressBar = buttonElement? buttonElement.querySelector('.sound-progress') : null;
-
-        let progressInterval = null;
-        if (progressBar) {
-            progressBar.style.width = '0%';
-            progressBar.style.transition = 'none'; // Disable transition for reset
-            requestAnimationFrame(() => {
-                progressBar.style.transition = `width ${(source.buffer.duration / playbackRate)}s linear`;
-                progressBar.style.width = '100%';
-            });
-
-            progressInterval = setInterval(() => {
-                // If the sound ends early (e.g., manually stopped), clear interval
-                if (!playingSources.has(soundName)) {
-                    clearInterval(progressInterval);
-                }
-            }, 50); // Update frequently
-        }
-
-        playingSources.set(soundName, { source, localGain: localGainNode, progressInterval });
-        if (buttonElement) buttonElement.classList.add('playing');
-
-        source.onended = () => {
-            source.disconnect();
-            localGainNode.disconnect();
-            playingSources.delete(soundName);
-            if (buttonElement) buttonElement.classList.remove('playing');
-            if (progressInterval) clearInterval(progressInterval);
-            if (progressBar) {
-                progressBar.style.transition = 'none'; // Disable transition before resetting
-                progressBar.style.width = '0%';
-            }
-        };
-    }
-
-    /**
-     * Stops a specific sound.
-     * @param {string} soundName
-     */
-    function stopSound(soundName) {
-        if (playingSources.has(soundName)) {
-            const { source, localGain, progressInterval } = playingSources.get(soundName);
-            source.stop(0); // Stop immediately
-            source.disconnect();
-            localGain.disconnect();
-            playingSources.delete(soundName);
-            const button = document.querySelector(`button[data-sound="${soundName}"]`);
-            if (button) button.classList.remove('playing');
-            if (progressInterval) clearInterval(progressInterval);
-            const progressBar = button? button.querySelector('.sound-progress') : null;
-            if (progressBar) {
-                progressBar.style.transition = 'none';
-                progressBar.style.width = '0%';
-            }
-        }
-    }
-
-    /**
-     * Stops all currently playing sounds.
-     */
-    function stopAllSounds() {
-        playingSources.forEach(({ source, localGain, progressInterval }, soundName) => {
-            source.stop(0);
-            source.disconnect();
-            localGain.disconnect();
-            const button = document.querySelector(`button[data-sound="${soundName}"]`);
-            if (button) button.classList.remove('playing');
-            if (progressInterval) clearInterval(progressInterval);
-            const progressBar = button? button.querySelector('.sound-progress') : null;
-            if (progressBar) {
-                progressBar.style.transition = 'none';
-                progressBar.style.width = '0%';
-            }
+// Crowd = many short noise claps / voices at random pitches
+function crowd(voice, { dur, claps, baseFreq }) {
+    for (let i = 0; i < claps; i++) {
+        noise(voice, {
+            at: Math.random() * dur * 0.85,
+            dur: 0.06 + Math.random() * 0.08,
+            vol: 0.12 + Math.random() * 0.15,
+            freq: baseFreq + Math.random() * 1200,
+            q: 2,
         });
-        playingSources.clear();
     }
+}
 
-    /**
-     * Sets the global volume and updates UI.
-     * @param {number} volume (0-100)
-     */
-    function setGlobalVolume(volume) {
-        globalVolume = volume / 100;
-        gainNode.gain.value = isMuted? 0 : globalVolume;
-        volumeLevelSpan.textContent = `${volume}%`;
-        localStorage.setItem('soundboardVolume', volume);
-    }
+// ============================================================
+// Sound definitions: play(voice, rate) -> duration in seconds
+// ============================================================
 
-    /**
-     * Toggles mute state.
-     */
-    function toggleMute() {
-        isMuted =!isMuted;
-        muteToggleButton.classList.toggle('muted', isMuted);
-        muteToggleButton.innerHTML = isMuted? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
-        gainNode.gain.value = isMuted? 0 : globalVolume;
-        localStorage.setItem('soundboardMuted', isMuted);
-    }
-
-    /**
-     * Saves favorites to local storage.
-     */
-    function saveFavorites() {
-        localStorage.setItem('soundboardFavorites', JSON.stringify(Array.from(favorites)));
-    }
-
-    /**
-     * Adds/removes a sound from favorites.
-     * @param {string} soundName
-     * @param {HTMLElement} button
-     */
-    function toggleFavorite(soundName, button) {
-        if (favorites.has(soundName)) {
-            favorites.delete(soundName);
-            button.classList.remove('active');
-        } else {
-            favorites.add(soundName);
-            button.classList.add('active');
+const SOUNDS = [
+    // Applause & crowd
+    {
+        id: 'applause-1', name: 'Applause', emoji: '👏', category: 'Crowd',
+        play: (v, r) => { crowd(v, { dur: 2.2 / r, claps: 90, baseFreq: 1200 }); return 2.2 / r; }
+    },
+    {
+        id: 'applause-big', name: 'Big Applause', emoji: '👏👏', category: 'Crowd',
+        play: (v, r) => { crowd(v, { dur: 3.5 / r, claps: 180, baseFreq: 1000 }); return 3.5 / r; }
+    },
+    {
+        id: 'cheering', name: 'Cheering', emoji: '🎉', category: 'Crowd',
+        play: (v, r) => {
+            crowd(v, { dur: 2.5 / r, claps: 70, baseFreq: 700 });
+            [523, 659, 784].forEach((f, i) =>
+                tone(v, { freq: f * r, type: 'triangle', at: i * 0.12 / r, dur: 0.5 / r, vol: 0.12 }));
+            return 2.5 / r;
         }
-        saveFavorites();
-        renderSoundboard(); // Re-render to update Favorites category
-        applyFiltersAndSort(); // Apply current filters/sort after re-render
-    }
-
-    /**
-     * Renders all sound categories and buttons based on current data.
-     */
-    function renderSoundboard(filteredData = SOUNDS_DATA) {
-        soundCategoriesContainer.innerHTML = ''; // Clear previous content
-
-        let dataToRender = [...filteredData];
-
-        // Process user recorded sounds
-        if (userRecordedSounds.length > 0) {
-            dataToRender.push({ category: 'My Recordings', files: userRecordedSounds.map(s => s.name) });
-        }
-
-        // Always show Favorites category if there are favorites
-        const favoriteSoundsArray = Array.from(favorites).filter(favName => loadedSounds[favName] || userRecordedSounds.some(s => s.name === favName));
-        if (favoriteSoundsArray.length > 0) {
-            // Find the 'Favorites' category, update its files, and move it to the top
-            let favCategoryIndex = dataToRender.findIndex(cat => cat.category === 'Favorites');
-            if (favCategoryIndex === -1) {
-                // If it doesn't exist, create it and add to dataToRender
-                dataToRender.unshift({ category: 'Favorites', files: favoriteSoundsArray });
-            } else {
-                // If it exists, update its files and ensure it's at the top
-                dataToRender[favCategoryIndex].files = favoriteSoundsArray;
-                const favCategory = dataToRender.splice(favCategoryIndex, 1)[0];
-                dataToRender.unshift(favCategory);
+    },
+    {
+        id: 'boo', name: 'Boos', emoji: '👎', category: 'Crowd',
+        play: (v, r) => {
+            for (let i = 0; i < 6; i++) {
+                tone(v, {
+                    freq: (220 + Math.random() * 60) * r, freqEnd: 150 * r,
+                    type: 'sawtooth', at: Math.random() * 0.5 / r, dur: 1.4 / r, vol: 0.07
+                });
             }
-        } else {
-            // Remove Favorites category if empty
-            dataToRender = dataToRender.filter(cat => cat.category!== 'Favorites');
+            return 2 / r;
         }
-
-        dataToRender.forEach(categoryData => {
-            if (categoryData.files.length === 0 && categoryData.category!== 'Favorites') return; // Skip empty categories (unless Favorites which is handled)
-
-            const categoryElement = document.createElement('div');
-            categoryElement.classList.add('sound-category');
-            categoryElement.setAttribute('data-category-name', categoryData.category.toLowerCase());
-
-            const categoryTitle = document.createElement('h2');
-            categoryTitle.textContent = categoryData.category;
-            categoryElement.appendChild(categoryTitle);
-
-            const buttonsList = document.createElement('ul');
-            buttonsList.classList.add('sound-buttons');
-            buttonsList.setAttribute('aria-label', `${categoryData.category} sounds`);
-
-            categoryData.files.forEach((soundName, index) => {
-                const listItem = document.createElement('li');
-                const button = document.createElement('button');
-                button.classList.add('sound-button');
-                button.setAttribute('data-sound', soundName);
-                button.setAttribute('aria-label', getSoundDisplayName(soundName));
-                button.setAttribute('data-keyboard-shortcut', index + 1); // For 1-9 shortcuts
-                button.textContent = getSoundDisplayName(soundName);
-
-                // Progress bar
-                const progressBar = document.createElement('div');
-                progressBar.classList.add('sound-progress');
-                button.appendChild(progressBar);
-
-                // Favorite toggle
-                const favoriteToggle = document.createElement('button');
-                favoriteToggle.classList.add('favorite-toggle');
-                favoriteToggle.setAttribute('aria-label', 'Toggle Favorite');
-                favoriteToggle.innerHTML = '<i class="fas fa-star"></i>';
-                if (favorites.has(soundName)) {
-                    favoriteToggle.classList.add('active');
-                }
-                favoriteToggle.addEventListener('click', (e) => {
-                    e.stopPropagation(); // Prevent playing sound when toggling favorite
-                    toggleFavorite(soundName, favoriteToggle);
+    },
+    {
+        id: 'aww', name: 'Aww', emoji: '🥺', category: 'Crowd',
+        play: (v, r) => {
+            for (let i = 0; i < 5; i++) {
+                tone(v, {
+                    freq: 500 * r, freqEnd: 350 * r, type: 'triangle',
+                    at: Math.random() * 0.3 / r, dur: 0.9 / r, vol: 0.09
                 });
-                button.appendChild(favoriteToggle);
-
-                // Event listeners for playing sound
-                button.addEventListener('click', () => playSound(soundName));
-                button.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        playSound(soundName);
-                    }
+            }
+            return 1.3 / r;
+        }
+    },
+    {
+        id: 'laugh', name: 'Laugh Track', emoji: '😂', category: 'Crowd',
+        play: (v, r) => {
+            for (let i = 0; i < 14; i++) {
+                tone(v, {
+                    freq: (600 + Math.random() * 400) * r, freqEnd: 400 * r,
+                    type: 'triangle', at: (i * 0.13 + Math.random() * 0.05) / r,
+                    dur: 0.1 / r, vol: 0.1
                 });
+            }
+            return 2.1 / r;
+        }
+    },
+    {
+        id: 'drumroll', name: 'Drum Roll', emoji: '🥁', category: 'Crowd',
+        play: (v, r) => {
+            for (let i = 0; i < 40; i++) {
+                noise(v, {
+                    at: (i * i * 0.0012) / r, dur: 0.05, vol: 0.1 + i * 0.006,
+                    filterType: 'lowpass', freq: 900
+                });
+            }
+            noise(v, { at: 2 / r, dur: 0.6 / r, vol: 0.5, filterType: 'highpass', freq: 4000 });
+            return 2.7 / r;
+        }
+    },
+    {
+        id: 'tada', name: 'Ta-Da!', emoji: '🎺', category: 'Crowd',
+        play: (v, r) => {
+            [523, 659, 784, 1046].forEach((f, i) =>
+                tone(v, {
+                    freq: f * r, type: 'square', at: i * 0.11 / r,
+                    dur: (i === 3 ? 0.8 : 0.18) / r, vol: 0.14
+                }));
+            return 1.3 / r;
+        }
+    },
 
-                listItem.appendChild(button);
-                buttonsList.appendChild(listItem);
+    // Bells
+    {
+        id: 'bell-ding', name: 'Bell Ding', emoji: '🔔', category: 'Bells',
+        play: (v, r) => {
+            [1568, 2093, 2637].forEach((f, i) =>
+                tone(v, { freq: f * r, dur: 1.4 / r, vol: 0.22 / (i + 1) }));
+            return 1.4 / r;
+        }
+    },
+    {
+        id: 'bell-toll', name: 'Church Bell', emoji: '⛪', category: 'Bells',
+        play: (v, r) => {
+            [0, 1.1].forEach((at) =>
+                [392, 587, 784].forEach((f, i) =>
+                    tone(v, { freq: f * r, at: at / r, dur: 1.6 / r, vol: 0.25 / (i + 1) })));
+            return 2.8 / r;
+        }
+    },
+    {
+        id: 'doorbell', name: 'Doorbell', emoji: '🚪', category: 'Bells',
+        play: (v, r) => {
+            tone(v, { freq: 659 * r, dur: 0.7 / r, vol: 0.3 });
+            tone(v, { freq: 523 * r, at: 0.45 / r, dur: 1 / r, vol: 0.3 });
+            return 1.5 / r;
+        }
+    },
+    {
+        id: 'chime', name: 'Wind Chime', emoji: '🎐', category: 'Bells',
+        play: (v, r) => {
+            [1568, 1760, 2093, 2349, 2637].forEach((f, i) =>
+                tone(v, { freq: f * r, at: i * 0.16 / r, dur: 1.2 / r, vol: 0.14 }));
+            return 2 / r;
+        }
+    },
+
+    // Whooshes & effects
+    {
+        id: 'whoosh', name: 'Whoosh', emoji: '💨', category: 'Effects',
+        play: (v, r) => {
+            noise(v, { dur: 0.7 / r, vol: 0.5, freq: 300 * r, freqEnd: 3000 * r, q: 2 });
+            return 0.7 / r;
+        }
+    },
+    {
+        id: 'whoosh-down', name: 'Swoosh Down', emoji: '🌪️', category: 'Effects',
+        play: (v, r) => {
+            noise(v, { dur: 0.7 / r, vol: 0.5, freq: 3000 * r, freqEnd: 250 * r, q: 2 });
+            return 0.7 / r;
+        }
+    },
+    {
+        id: 'laser', name: 'Laser', emoji: '🔫', category: 'Effects',
+        play: (v, r) => {
+            tone(v, { freq: 1400 * r, freqEnd: 120 * r, type: 'square', dur: 0.35 / r, vol: 0.18 });
+            return 0.4 / r;
+        }
+    },
+    {
+        id: 'powerup', name: 'Power-Up', emoji: '⭐', category: 'Effects',
+        play: (v, r) => {
+            [523, 659, 784, 1046, 1318].forEach((f, i) =>
+                tone(v, { freq: f * r, type: 'square', at: i * 0.08 / r, dur: 0.22 / r, vol: 0.13 }));
+            return 0.7 / r;
+        }
+    },
+    {
+        id: 'coin', name: 'Coin', emoji: '🪙', category: 'Effects',
+        play: (v, r) => {
+            tone(v, { freq: 988 * r, type: 'square', dur: 0.09 / r, vol: 0.15 });
+            tone(v, { freq: 1319 * r, type: 'square', at: 0.09 / r, dur: 0.45 / r, vol: 0.15 });
+            return 0.6 / r;
+        }
+    },
+    {
+        id: 'explosion', name: 'Explosion', emoji: '💥', category: 'Effects',
+        play: (v, r) => {
+            noise(v, { dur: 1.1 / r, vol: 0.8, filterType: 'lowpass', freq: 3000, freqEnd: 60 });
+            tone(v, { freq: 120 * r, freqEnd: 30 * r, dur: 1 / r, vol: 0.6 });
+            return 1.2 / r;
+        }
+    },
+    {
+        id: 'thunder', name: 'Thunder', emoji: '⛈️', category: 'Effects',
+        play: (v, r) => {
+            noise(v, { dur: 2.4 / r, vol: 0.55, filterType: 'lowpass', freq: 500, freqEnd: 80 });
+            return 2.5 / r;
+        }
+    },
+    {
+        id: 'heartbeat', name: 'Heartbeat', emoji: '💓', category: 'Effects',
+        play: (v, r) => {
+            [0, 0.28, 0.95, 1.23].forEach((at, i) =>
+                tone(v, {
+                    freq: 65 * r, freqEnd: 45 * r, at: at / r, dur: 0.18 / r,
+                    vol: i % 2 === 0 ? 0.8 : 0.55
+                }));
+            return 1.6 / r;
+        }
+    },
+
+    // Alerts
+    {
+        id: 'beep', name: 'Beep', emoji: '📟', category: 'Alerts',
+        play: (v, r) => {
+            [0, 0.25, 0.5].forEach((at) =>
+                tone(v, { freq: 880 * r, type: 'square', at: at / r, dur: 0.15 / r, vol: 0.16 }));
+            return 0.8 / r;
+        }
+    },
+    {
+        id: 'siren', name: 'Siren', emoji: '🚨', category: 'Alerts',
+        play: (v, r) => {
+            for (let i = 0; i < 3; i++) {
+                tone(v, {
+                    freq: 700 * r, freqEnd: 1300 * r, type: 'triangle',
+                    at: i * 0.7 / r, dur: 0.35 / r, vol: 0.22
+                });
+                tone(v, {
+                    freq: 1300 * r, freqEnd: 700 * r, type: 'triangle',
+                    at: (i * 0.7 + 0.35) / r, dur: 0.35 / r, vol: 0.22
+                });
+            }
+            return 2.2 / r;
+        }
+    },
+    {
+        id: 'alarm', name: 'Alarm Clock', emoji: '⏰', category: 'Alerts',
+        play: (v, r) => {
+            for (let i = 0; i < 12; i++) {
+                tone(v, { freq: 2093 * r, type: 'square', at: i * 0.11 / r, dur: 0.07 / r, vol: 0.1 });
+            }
+            return 1.4 / r;
+        }
+    },
+    {
+        id: 'error', name: 'Error Buzz', emoji: '❌', category: 'Alerts',
+        play: (v, r) => {
+            tone(v, { freq: 160 * r, type: 'sawtooth', dur: 0.45 / r, vol: 0.25 });
+            tone(v, { freq: 152 * r, type: 'sawtooth', dur: 0.45 / r, vol: 0.25 });
+            return 0.5 / r;
+        }
+    },
+
+    // Animals (approximations!)
+    {
+        id: 'cat', name: 'Cat Meow', emoji: '🐱', category: 'Animals',
+        play: (v, r) => {
+            tone(v, { freq: 700 * r, freqEnd: 1100 * r, type: 'triangle', dur: 0.25 / r, vol: 0.3 });
+            tone(v, { freq: 1100 * r, freqEnd: 500 * r, type: 'triangle', at: 0.25 / r, dur: 0.4 / r, vol: 0.3 });
+            return 0.7 / r;
+        }
+    },
+    {
+        id: 'dog', name: 'Dog Bark', emoji: '🐶', category: 'Animals',
+        play: (v, r) => {
+            [0, 0.32].forEach((at) => {
+                tone(v, { freq: 400 * r, freqEnd: 150 * r, type: 'sawtooth', at: at / r, dur: 0.14 / r, vol: 0.35 });
+                noise(v, { at: at / r, dur: 0.12 / r, vol: 0.25, freq: 800, q: 1 });
             });
-            categoryElement.appendChild(buttonsList);
-            soundCategoriesContainer.appendChild(categoryElement);
-        });
-        cacheSoundButtons();
-        addKeyboardNavigationEvents();
-        populateCategoryFilter(); // Re-populate filter dropdown after rendering
-    }
-
-    /**
-     * Caches all visible sound buttons for keyboard navigation.
-     */
-    function cacheSoundButtons() {
-        allSoundButtons = Array.from(document.querySelectorAll('.sound-button'));
-    }
-
-    /**
-     * Applies search, category filter, and sort order.
-     */
-    function applyFiltersAndSort() {
-        const searchTerm = searchInput.value.toLowerCase().trim();
-        const selectedCategory = categoryFilter.value.toLowerCase();
-        const sortOption = sortBy.value;
-
-        // Combine original data with user recordings
-        let combinedData = JSON.parse(JSON.stringify(SOUNDS_DATA.filter(cat => cat.category!== 'Favorites'))); // Deep copy and exclude initial favorites
-        if (userRecordedSounds.length > 0) {
-            combinedData.push({ category: 'My Recordings', files: userRecordedSounds.map(s => s.name) });
+            return 0.6 / r;
         }
+    },
+    {
+        id: 'bird', name: 'Bird Chirp', emoji: '🐦', category: 'Animals',
+        play: (v, r) => {
+            [0, 0.22, 0.4, 0.68].forEach((at) =>
+                tone(v, { freq: 2800 * r, freqEnd: 3800 * r, at: at / r, dur: 0.12 / r, vol: 0.16 }));
+            return 0.9 / r;
+        }
+    },
+    {
+        id: 'frog', name: 'Frog', emoji: '🐸', category: 'Animals',
+        play: (v, r) => {
+            [0, 0.4].forEach((at) =>
+                tone(v, { freq: 180 * r, freqEnd: 90 * r, type: 'square', at: at / r, dur: 0.22 / r, vol: 0.22 }));
+            return 0.8 / r;
+        }
+    },
+    {
+        id: 'owl', name: 'Owl Hoot', emoji: '🦉', category: 'Animals',
+        play: (v, r) => {
+            tone(v, { freq: 380 * r, freqEnd: 340 * r, dur: 0.3 / r, vol: 0.3 });
+            tone(v, { freq: 380 * r, freqEnd: 300 * r, at: 0.45 / r, dur: 0.5 / r, vol: 0.3 });
+            return 1.1 / r;
+        }
+    },
 
-        let filteredData = combinedData.map(categoryData => {
-            let files = categoryData.files;
-
-            // Apply search term
-            if (searchTerm) {
-                files = files.filter(soundName =>
-                    getSoundDisplayName(soundName).toLowerCase().includes(searchTerm) ||
-                    categoryData.category.toLowerCase().includes(searchTerm)
+    // Funny
+    {
+        id: 'boing', name: 'Boing', emoji: '🌀', category: 'Funny',
+        play: (v, r) => {
+            const { ctx } = v;
+            const osc = v.track(ctx.createOscillator());
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            const start = ctx.currentTime;
+            // Spring wobble: frequency oscillates while decaying
+            for (let i = 0; i <= 20; i++) {
+                const t = i / 20;
+                osc.frequency.setValueAtTime(
+                    (300 + Math.sin(t * Math.PI * 8) * 220 * (1 - t)) * r,
+                    start + t * 0.7 / r
                 );
             }
+            gain.gain.setValueAtTime(0.4, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.75 / r);
+            osc.connect(gain).connect(v.out);
+            osc.start(start);
+            osc.stop(start + 0.8 / r);
+            return 0.8 / r;
+        }
+    },
+    {
+        id: 'honk', name: 'Clown Horn', emoji: '🤡', category: 'Funny',
+        play: (v, r) => {
+            [0, 0.28].forEach((at) =>
+                tone(v, { freq: 466 * r, type: 'square', at: at / r, dur: 0.2 / r, vol: 0.16 }));
+            return 0.6 / r;
+        }
+    },
+    {
+        id: 'wahwah', name: 'Wah Wah', emoji: '🎭', category: 'Funny',
+        play: (v, r) => {
+            [392, 370, 349, 311].forEach((f, i) =>
+                tone(v, {
+                    freq: f * r, freqEnd: f * 0.94 * r, type: 'sawtooth',
+                    at: i * 0.42 / r, dur: (i === 3 ? 0.9 : 0.4) / r, vol: 0.13
+                }));
+            return 2.2 / r;
+        }
+    },
+    {
+        id: 'slide-whistle', name: 'Slide Whistle', emoji: '🛝', category: 'Funny',
+        play: (v, r) => {
+            tone(v, { freq: 600 * r, freqEnd: 1800 * r, dur: 0.5 / r, vol: 0.22 });
+            tone(v, { freq: 1800 * r, freqEnd: 400 * r, at: 0.55 / r, dur: 0.7 / r, vol: 0.22 });
+            return 1.3 / r;
+        }
+    },
+    {
+        id: 'pop', name: 'Pop', emoji: '🫧', category: 'Funny',
+        play: (v, r) => {
+            tone(v, { freq: 900 * r, freqEnd: 200 * r, dur: 0.09 / r, vol: 0.45 });
+            return 0.15 / r;
+        }
+    },
+    {
+        id: 'fart', name: 'Whoopee', emoji: '💨', category: 'Funny',
+        play: (v, r) => {
+            tone(v, { freq: 90 * r, freqEnd: 55 * r, type: 'sawtooth', dur: 0.55 / r, vol: 0.4 });
+            noise(v, { dur: 0.55 / r, vol: 0.12, filterType: 'lowpass', freq: 400 });
+            return 0.6 / r;
+        }
+    },
+];
 
-            // Apply category filter
-            if (selectedCategory!== 'all' && selectedCategory!== categoryData.category.toLowerCase() && selectedCategory!== 'favorites') {
-                files = []; // Hide files from other categories
-            }
+// ============================================================
+// State
+// ============================================================
 
-            // Sort files within categories
-            if (sortOption === 'name-asc') {
-                files.sort((a, b) => getSoundDisplayName(a).localeCompare(getSoundDisplayName(b)));
-            } else if (sortOption === 'name-desc') {
-                files.sort((a, b) => getSoundDisplayName(b).localeCompare(getSoundDisplayName(a)));
-            }
+let favorites = new Set(store.get('sbFavorites', []));
+let customSounds = store.get('sbCustomSounds', []); // {id, name, dataUrl}
+const customBuffers = new Map(); // id -> AudioBuffer
+const playing = new Map();       // id -> { voice, timer }
 
-            return {...categoryData, files };
-        }).filter(categoryData => categoryData.files.length > 0 || (categoryData.category.toLowerCase() === selectedCategory && selectedCategory!== 'all')); // Keep category if selected, even if empty after search
+const settings = {
+    volume: store.get('sbVolume', 60),
+    muted: store.get('sbMuted', false),
+    loop: store.get('sbLoop', false),
+    rate: store.get('sbRate', 1),
+};
 
-        renderSoundboard(filteredData);
+function allSounds() {
+    const custom = customSounds.map((sound) => ({
+        id: sound.id,
+        name: sound.name,
+        emoji: '🎙️',
+        category: 'My Sounds',
+        custom: true,
+    }));
+    return [...SOUNDS, ...custom];
+}
 
-        const anyResults = document.querySelectorAll('.sound-button').length > 0;
-        noResultsMessage.classList.toggle('hidden', anyResults);
+// ============================================================
+// Playback
+// ============================================================
+
+async function playSound(sound) {
+    ensureAudio();
+    if (playing.has(sound.id)) {
+        stopSound(sound.id);
+        return;
     }
 
-    /**
-     * Populates the category filter dropdown.
-     */
-    function populateCategoryFilter() {
-        categoryFilter.innerHTML = '<option value="all">All</option>';
-        const uniqueCategories = new Set();
-        SOUNDS_DATA.forEach(data => uniqueCategories.add(data.category));
-        if (userRecordedSounds.length > 0) uniqueCategories.add('My Recordings');
-        if (favorites.size > 0) uniqueCategories.add('Favorites');
+    const voice = makeVoice();
+    let duration;
 
-        Array.from(uniqueCategories).sort().forEach(category => {
-            const option = document.createElement('option');
-            option.value = category.toLowerCase();
-            option.textContent = category;
-            categoryFilter.appendChild(option);
+    if (sound.custom) {
+        let buffer = customBuffers.get(sound.id);
+        if (!buffer) {
+            const record = customSounds.find((s) => s.id === sound.id);
+            const arrayBuffer = await (await fetch(record.dataUrl)).arrayBuffer();
+            buffer = await audioCtx.decodeAudioData(arrayBuffer);
+            customBuffers.set(sound.id, buffer);
+        }
+        const source = voice.track(audioCtx.createBufferSource());
+        source.buffer = buffer;
+        source.playbackRate.value = settings.rate;
+        source.loop = settings.loop;
+        source.connect(voice.out);
+        source.start();
+        duration = buffer.duration / settings.rate;
+        if (settings.loop) duration = Infinity;
+    } else {
+        duration = sound.play(voice, settings.rate);
+    }
+
+    const button = document.querySelector(`[data-sound-id="${sound.id}"]`);
+    button?.classList.add('playing');
+    const progress = button?.querySelector('.sound-progress');
+    if (progress && Number.isFinite(duration)) {
+        progress.style.transition = 'none';
+        progress.style.width = '0%';
+        requestAnimationFrame(() => {
+            progress.style.transition = `width ${duration}s linear`;
+            progress.style.width = '100%';
         });
-        categoryFilter.value = localStorage.getItem('soundboardCategoryFilter') || 'all';
     }
 
-    /**
-     * Adds keyboard navigation (Arrow keys for button focus, 1-9 for quick play).
-     */
-    function addKeyboardNavigationEvents() {
-        document.removeEventListener('keydown', handleGlobalKeyboardNavigation);
-        document.addEventListener('keydown', handleGlobalKeyboardNavigation);
-
-        function handleGlobalKeyboardNavigation(event) {
-            if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA' || event.target.tagName === 'SELECT') {
-                return;
-            }
-
-            // Quick play with number keys 1-9
-            if (!isNaN(parseInt(event.key)) && parseInt(event.key) >= 1 && parseInt(event.key) <= 9) {
-                const shortcutIndex = parseInt(event.key) - 1;
-                const targetButton = allSoundButtons[shortcutIndex];
-                if (targetButton) {
-                    targetButton.click();
-                    targetButton.focus(); // Give visual focus
-                    return;
-                }
-            }
-
-            let nextButton = null;
-            const focusedButton = document.activeElement;
-            const focusedIndex = allSoundButtons.indexOf(focusedButton);
-
-            if (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-                event.preventDefault(); // Prevent page scroll
-
-                if (focusedIndex === -1) {
-                    nextButton = allSoundButtons[0];
-                } else {
-                    const currentRow = focusedButton.closest('ul.sound-buttons');
-                    const buttonsInCurrentRow = Array.from(currentRow.querySelectorAll('.sound-button:not([style*="display: none"])')); // Only visible buttons
-                    const focusedInRowIndex = buttonsInCurrentRow.indexOf(focusedButton);
-
-                    if (event.key === 'ArrowLeft') {
-                        nextButton = buttonsInCurrentRow[focusedInRowIndex - 1] || buttonsInCurrentRow[buttonsInCurrentRow.length - 1];
-                    } else if (event.key === 'ArrowRight') {
-                        nextButton = buttonsInCurrentRow[focusedInRowIndex + 1] || buttonsInCurrentRow[0];
-                    } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-                        const allVisibleButtons = allSoundButtons.filter(btn => {
-                            const li = btn.closest('li');
-                            const category = btn.closest('.sound-category');
-                            return li && category && li.style.display!== 'none' && category.style.display!== 'none';
-                        });
-                        const focusedVisibleIndex = allVisibleButtons.indexOf(focusedButton);
-                        if (event.key === 'ArrowUp') {
-                            nextButton = allVisibleButtons[focusedVisibleIndex - 1] || allVisibleButtons[allVisibleButtons.length - 1];
-                        } else { // ArrowDown
-                            nextButton = allVisibleButtons[focusedVisibleIndex + 1] || allVisibleButtons[0];
-                        }
-                    }
-                }
-            }
-
-            if (nextButton) {
-                nextButton.focus();
-            }
-        }
+    let timer = null;
+    if (settings.loop && !sound.custom) {
+        // Re-trigger synthesized sounds to loop them
+        timer = setInterval(() => {
+            if (!playing.has(sound.id)) return;
+            stopVoiceOnly(sound.id);
+            const nextVoice = makeVoice();
+            sound.play(nextVoice, settings.rate);
+            playing.get(sound.id).voice = nextVoice;
+        }, duration * 1000);
+    } else if (Number.isFinite(duration)) {
+        timer = setTimeout(() => stopSound(sound.id), duration * 1000 + 80);
     }
 
-    // --- Recording Logic ---
+    playing.set(sound.id, { voice, timer });
+    setStatus(`▶ ${sound.name}`);
+}
 
-    async function startRecording() {
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            mediaRecorder = new MediaRecorder(stream);
-            audioChunks = [];
+function stopVoiceOnly(id) {
+    playing.get(id)?.voice.stop();
+}
 
-            mediaRecorder.ondataavailable = event => {
-                audioChunks.push(event.data);
-            };
-
-            mediaRecorder.onstop = () => {
-                const audioBlob = new Blob(audioChunks, { type: 'audio/mp3' }); // Try mp3
-                const audioUrl = URL.createObjectURL(audioBlob);
-                const soundName = prompt('Enter a name for your recording:');
-                if (soundName && soundName.trim()!== '') {
-                    const uniqueSoundName = `rec-${Date.now()}-${soundName.toLowerCase().replace(/[^a-z0-9]/g, '-')}`;
-                    userRecordedSounds.push({ name: uniqueSoundName, category: 'My Recordings', url: audioUrl, blob: audioBlob });
-                    localStorage.setItem('soundboardRecordings', JSON.stringify(userRecordedSounds.map(s => ({name: s.name, category: s.category, url: s.url})))); // Store URL, not blob
-                    loadedSounds[uniqueSoundName] = audioContext.createBufferSource().buffer; // Placeholder, real buffer loaded on demand
-                    // To actually load the blob into AudioBuffer:
-                    audioBlob.arrayBuffer().then(arrayBuffer => audioContext.decodeAudioData(arrayBuffer)).then(buffer => {
-                        loadedSounds[uniqueSoundName] = buffer;
-                        renderSoundboard(); // Re-render to show new sound
-                        applyFiltersAndSort();
-                    }).catch(e => console.error("Error decoding recorded audio:", e));
-                } else {
-                    alert('Recording not saved. Please provide a name.');
-                }
-                stream.getTracks().forEach(track => track.stop()); // Stop mic access
-                recordButton.classList.remove('recording');
-                recordText.textContent = 'Record';
-                recordButton.disabled = false;
-            };
-
-            mediaRecorder.start();
-            recordButton.classList.add('recording');
-            recordText.textContent = 'Stop Recording';
-            recordButton.disabled = false; // Enable stop button
-            recordButton.removeEventListener('click', startRecording);
-            recordButton.addEventListener('click', stopRecording);
-        } catch (err) {
-            console.error('Error accessing microphone:', err);
-            alert('Cannot access microphone. Please ensure it is connected and permissions are granted.');
-            recordButton.disabled = false;
-        }
+function stopSound(id) {
+    const entry = playing.get(id);
+    if (!entry) return;
+    clearTimeout(entry.timer);
+    clearInterval(entry.timer);
+    entry.voice.stop();
+    playing.delete(id);
+    const button = document.querySelector(`[data-sound-id="${id}"]`);
+    button?.classList.remove('playing');
+    const progress = button?.querySelector('.sound-progress');
+    if (progress) {
+        progress.style.transition = 'none';
+        progress.style.width = '0%';
     }
+}
 
-    function stopRecording() {
-        if (mediaRecorder && mediaRecorder.state === 'recording') {
-            mediaRecorder.stop();
-            recordButton.removeEventListener('click', stopRecording);
-            recordButton.addEventListener('click', startRecording);
-        }
+function stopAll() {
+    [...playing.keys()].forEach(stopSound);
+    setStatus('⏹ All stopped');
+}
+
+let statusTimer;
+function setStatus(text) {
+    $('status').textContent = text;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { $('status').textContent = ''; }, 3000);
+}
+
+// ============================================================
+// Rendering (favorites first, then filtered categories)
+// ============================================================
+
+function visibleSounds() {
+    const term = $('search-input').value.toLowerCase().trim();
+    const category = $('category-filter').value;
+    const sort = $('sort-by').value;
+
+    let sounds = allSounds().filter((sound) => {
+        const matchesSearch = !term ||
+            sound.name.toLowerCase().includes(term) ||
+            sound.category.toLowerCase().includes(term);
+        const matchesCategory =
+            category === 'all' ||
+            (category === 'Favorites' ? favorites.has(sound.id) : sound.category === category);
+        return matchesSearch && matchesCategory;
+    });
+
+    if (sort === 'name-asc') sounds.sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === 'name-desc') sounds.sort((a, b) => b.name.localeCompare(a.name));
+    return sounds;
+}
+
+function render() {
+    const sounds = visibleSounds();
+    const board = $('board');
+    board.innerHTML = '';
+    $('no-results').classList.toggle('hidden', sounds.length > 0);
+
+    // Group: Favorites section first (when showing all), then categories
+    const groups = new Map();
+    const showFavorites = $('category-filter').value === 'all';
+    if (showFavorites) {
+        const favs = sounds.filter((s) => favorites.has(s.id));
+        if (favs.length) groups.set('⭐ Favorites', favs);
     }
-
-    // --- Event Listeners ---
-
-    searchForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        applyFiltersAndSort();
+    sounds.forEach((sound) => {
+        if (!groups.has(sound.category)) groups.set(sound.category, []);
+        groups.get(sound.category).push(sound);
     });
 
-    searchInput.addEventListener('input', () => {
-        applyFiltersAndSort(); // Live filter as user types
-        if (searchInput.value === '') {
-            clearSearchButton.classList.remove('active');
-        } else {
-            clearSearchButton.classList.add('active');
-        }
-    });
+    let keyIndex = 0;
+    groups.forEach((groupSounds, categoryName) => {
+        const section = document.createElement('div');
+        section.className = 'sound-category';
+        const heading = document.createElement('h2');
+        heading.textContent = categoryName;
+        section.appendChild(heading);
 
-    clearSearchButton.addEventListener('click', () => {
-        searchInput.value = '';
-        applyFiltersAndSort();
-        clearSearchButton.classList.remove('active');
-        searchInput.focus();
-    });
+        const grid = document.createElement('ul');
+        grid.className = 'sound-grid';
 
-    categoryFilter.addEventListener('change', () => {
-        localStorage.setItem('soundboardCategoryFilter', categoryFilter.value);
-        applyFiltersAndSort();
-    });
+        groupSounds.forEach((sound) => {
+            keyIndex++;
+            const item = document.createElement('li');
+            item.className = 'sound-wrap';
 
-    sortBy.addEventListener('change', () => {
-        localStorage.setItem('soundboardSortOrder', sortBy.value);
-        applyFiltersAndSort();
-    });
+            const button = document.createElement('button');
+            button.className = 'sound-button' + (playing.has(sound.id) ? ' playing' : '');
+            button.dataset.soundId = sound.id;
+            button.innerHTML =
+                (keyIndex <= 9 ? `<span class="key-hint">${keyIndex}</span>` : '') +
+                `<span class="emoji">${sound.emoji}</span><span></span>` +
+                '<span class="sound-progress"></span>';
+            button.children[button.children.length - 2].textContent = sound.name;
+            button.addEventListener('click', () => playSound(sound));
+            item.appendChild(button);
 
-    volumeSlider.addEventListener('input', (event) => {
-        setGlobalVolume(parseInt(event.target.value));
-    });
+            // Sibling buttons, NOT nested inside the sound button
+            const star = document.createElement('button');
+            star.className = 'favorite-toggle' + (favorites.has(sound.id) ? ' active' : '');
+            star.textContent = '★';
+            star.setAttribute('aria-label', `Favorite ${sound.name}`);
+            star.addEventListener('click', () => {
+                favorites.has(sound.id) ? favorites.delete(sound.id) : favorites.add(sound.id);
+                store.set('sbFavorites', [...favorites]);
+                render();
+            });
+            item.appendChild(star);
 
-    muteToggleButton.addEventListener('click', toggleMute);
-
-    loopToggle.addEventListener('change', () => {
-        loopEnabled = loopToggle.checked;
-        localStorage.setItem('soundboardLoopEnabled', loopEnabled);
-    });
-
-    playbackRateSlider.addEventListener('input', (event) => {
-        playbackSpeed = parseFloat(event.target.value);
-        playbackRateValueSpan.textContent = `${playbackSpeed}x`;
-        localStorage.setItem('soundboardPlaybackSpeed', playbackSpeed);
-    });
-
-    recordButton.addEventListener('click', startRecording);
-    stopAllButton.addEventListener('click', stopAllSounds);
-
-    // --- Initialization ---
-
-    async function initializeApp() {
-        currentYearSpan.textContent = new Date().getFullYear();
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        gainNode = audioContext.createGain();
-        gainNode.connect(audioContext.destination);
-
-        // Load saved preferences
-        const savedVolume = parseInt(localStorage.getItem('soundboardVolume') || '50');
-        const savedMuted = localStorage.getItem('soundboardMuted') === 'true';
-        const savedLoop = localStorage.getItem('soundboardLoopEnabled') === 'true';
-        const savedPlaybackSpeed = parseFloat(localStorage.getItem('soundboardPlaybackSpeed') || '1.0');
-        const savedCategoryFilter = localStorage.getItem('soundboardCategoryFilter') || 'all';
-        const savedSortOrder = localStorage.getItem('soundboardSortOrder') || 'default';
-
-        volumeSlider.value = savedVolume;
-        setGlobalVolume(savedVolume);
-        isMuted = savedMuted;
-        muteToggleButton.classList.toggle('muted', isMuted);
-        muteToggleButton.innerHTML = isMuted? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
-        loopToggle.checked = savedLoop;
-        loopEnabled = savedLoop;
-        playbackRateSlider.value = savedPlaybackSpeed;
-        playbackSpeed = savedPlaybackSpeed;
-        playbackRateValueSpan.textContent = `${savedPlaybackSpeed}x`;
-        categoryFilter.value = savedCategoryFilter;
-        sortBy.value = savedSortOrder;
-
-        // Combine all sound names (including user recordings)
-        let allSoundNames = SOUNDS_DATA.flatMap(category => category.files);
-        userRecordedSounds.forEach(rec => {
-            allSoundNames.push(rec.name);
-            // Recreate blob for recorded sounds from URL if needed (e.g., if reloaded from LS)
-            // This is a simplification; in a real app, you'd store blobs in IndexedDB or on a server.
-            // For now, we'll assume the URL is directly usable by AudioContext if the user just recorded it.
-            if (rec.url && rec.name.startsWith('rec-') &&!loadedSounds[rec.name]) {
-                fetch(rec.url)
-                   .then(response => response.arrayBuffer())
-                   .then(arrayBuffer => audioContext.decodeAudioData(arrayBuffer))
-                   .then(audioBuffer => {
-                        loadedSounds[rec.name] = audioBuffer;
-                        renderSoundboard(); // Re-render once recorded sounds are loaded
-                        applyFiltersAndSort();
-                    })
-                   .catch(e => console.error(`Error loading recorded sound from URL ${rec.url}:`, e));
+            if (sound.custom) {
+                const del = document.createElement('button');
+                del.className = 'delete-sound';
+                del.textContent = '🗑';
+                del.setAttribute('aria-label', `Delete ${sound.name}`);
+                del.addEventListener('click', () => {
+                    if (!confirm(`Delete "${sound.name}"?`)) return;
+                    stopSound(sound.id);
+                    customSounds = customSounds.filter((s) => s.id !== sound.id);
+                    favorites.delete(sound.id);
+                    customBuffers.delete(sound.id);
+                    store.set('sbCustomSounds', customSounds);
+                    store.set('sbFavorites', [...favorites]);
+                    populateCategories();
+                    render();
+                });
+                item.appendChild(del);
             }
+
+            grid.appendChild(item);
         });
 
-        let loadedCount = 0;
-        const promises = allSoundNames.filter(name =>!name.startsWith('rec-')).map(soundName => // Exclude recordings initially, handle them above
-            loadAudio(soundName, BASE_AUDIO_PATH)
-              .finally(() => {
-                    loadedCount++;
-                    loadingProgress.textContent = `${Math.floor((loadedCount / allSoundNames.filter(name =>!name.startsWith('rec-')).length) * 100)}%`;
-                })
-        );
+        section.appendChild(grid);
+        board.appendChild(section);
+    });
+}
 
-        try {
-            await Promise.all(promises);
-            console.log('All initial audio assets processed.');
-            loadingScreen.classList.add('hidden');
-            mainContent.classList.remove('hidden');
-            searchInput.focus();
+function populateCategories() {
+    const select = $('category-filter');
+    const current = select.value;
+    const categories = [...new Set(allSounds().map((s) => s.category))];
+    select.innerHTML = '<option value="all">All</option><option value="Favorites">⭐ Favorites</option>' +
+        categories.map((c) => `<option value="${c}">${c}</option>`).join('');
+    select.value = [...select.options].some((o) => o.value === current) ? current : 'all';
+}
 
-            renderSoundboard(); // Initial render after loading
-            applyFiltersAndSort(); // Apply any saved filters/sort
-        } catch (error) {
-            console.error("Some audio assets failed to load:", error);
-            loadingScreen.querySelector('p').textContent = 'Some sounds failed to load. Proceeding with available sounds.';
-            setTimeout(() => {
-                loadingScreen.classList.add('hidden');
-                mainContent.classList.remove('hidden');
-                searchInput.focus();
-            }, 3000);
-            renderSoundboard(); // Render even with errors
-            applyFiltersAndSort(); // Apply any saved filters/sort
-        }
+// ============================================================
+// Controls
+// ============================================================
 
-        // Check for microphone support
-        if (!navigator.mediaDevices ||!navigator.mediaDevices.getUserMedia) {
-            recordButton.disabled = true;
-            recordText.textContent = 'Recording Not Supported';
-            recordButton.title = 'Your browser does not support audio recording.';
-        }
-    }
+function applyVolume() {
+    if (masterGain) masterGain.gain.value = settings.muted ? 0 : settings.volume / 100;
+    $('volume-level').textContent = `${settings.volume}%`;
+    $('mute-btn').textContent = settings.muted ? '🔇' : '🔊';
+    $('mute-btn').classList.toggle('muted', settings.muted);
+}
 
-    initializeApp();
+$('volume-slider').value = settings.volume;
+$('rate-slider').value = settings.rate;
+$('rate-value').textContent = `${Number(settings.rate).toFixed(1)}x`;
+$('loop-toggle').checked = settings.loop;
+applyVolume();
+
+$('volume-slider').addEventListener('input', (event) => {
+    settings.volume = Number(event.target.value);
+    settings.muted = false;
+    store.set('sbVolume', settings.volume);
+    store.set('sbMuted', false);
+    ensureAudio();
+    applyVolume();
 });
+$('mute-btn').addEventListener('click', () => {
+    settings.muted = !settings.muted;
+    store.set('sbMuted', settings.muted);
+    ensureAudio();
+    applyVolume();
+});
+$('rate-slider').addEventListener('input', (event) => {
+    settings.rate = Number(event.target.value);
+    $('rate-value').textContent = `${settings.rate.toFixed(1)}x`;
+    store.set('sbRate', settings.rate);
+});
+$('loop-toggle').addEventListener('change', (event) => {
+    settings.loop = event.target.checked;
+    store.set('sbLoop', settings.loop);
+});
+
+$('search-input').addEventListener('input', () => {
+    $('clear-search').classList.toggle('hidden', !$('search-input').value);
+    render();
+});
+$('clear-search').addEventListener('click', () => {
+    $('search-input').value = '';
+    $('clear-search').classList.add('hidden');
+    render();
+    $('search-input').focus();
+});
+$('category-filter').addEventListener('change', render);
+$('sort-by').addEventListener('change', render);
+$('stop-all-btn').addEventListener('click', stopAll);
+$('random-btn').addEventListener('click', () => {
+    const sounds = visibleSounds();
+    if (sounds.length) playSound(sounds[Math.floor(Math.random() * sounds.length)]);
+});
+
+document.addEventListener('keydown', (event) => {
+    if (/INPUT|SELECT|TEXTAREA/.test(event.target.tagName)) return;
+    const number = Number(event.key);
+    if (number >= 1 && number <= 9) {
+        const buttons = document.querySelectorAll('.sound-button');
+        buttons[number - 1]?.click();
+    }
+});
+
+// ============================================================
+// Recording + upload (saved as base64, survives reload)
+// ============================================================
+
+function saveCustomSound(name, dataUrl) {
+    const sound = { id: `custom-${Date.now()}`, name, dataUrl };
+    customSounds.push(sound);
+    if (!store.set('sbCustomSounds', customSounds)) {
+        customSounds.pop();
+        alert('Storage full — delete some recordings first (browser limit ~5MB).');
+        return;
+    }
+    populateCategories();
+    render();
+    setStatus(`💾 Saved "${name}"`);
+}
+
+let mediaRecorder = null;
+let recordChunks = [];
+let recordStream = null;
+
+$('record-btn').addEventListener('click', async () => {
+    if (mediaRecorder?.state === 'recording') {
+        mediaRecorder.stop();
+        return;
+    }
+    try {
+        recordStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+        alert('Microphone access denied or unavailable.');
+        return;
+    }
+    recordChunks = [];
+    mediaRecorder = new MediaRecorder(recordStream);
+    mediaRecorder.ondataavailable = (event) => recordChunks.push(event.data);
+    mediaRecorder.onstop = () => {
+        recordStream.getTracks().forEach((track) => track.stop());
+        $('record-btn').classList.remove('recording');
+        $('record-text').textContent = 'Record';
+        const blob = new Blob(recordChunks, { type: mediaRecorder.mimeType });
+        const name = prompt('Name your recording:', `Recording ${customSounds.length + 1}`);
+        if (!name?.trim()) return;
+        const reader = new FileReader();
+        reader.onload = () => saveCustomSound(name.trim(), reader.result);
+        reader.readAsDataURL(blob);
+    };
+    mediaRecorder.start();
+    $('record-btn').classList.add('recording');
+    $('record-text').textContent = 'Stop';
+    setStatus('🔴 Recording… click Stop when done');
+});
+
+if (!navigator.mediaDevices?.getUserMedia) {
+    $('record-btn').disabled = true;
+    $('record-text').textContent = 'No Mic Support';
+}
+
+$('upload-input').addEventListener('change', (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+        alert('File too large — keep uploads under 2MB for browser storage.');
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = () =>
+        saveCustomSound(file.name.replace(/\.[^.]+$/, ''), reader.result);
+    reader.readAsDataURL(file);
+    event.target.value = '';
+});
+
+// Init
+$('current-year').textContent = new Date().getFullYear();
+populateCategories();
+render();

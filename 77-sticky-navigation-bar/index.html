@@ -1,40 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sticky Navigation Bar</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sticky Navigation Bar</title>
+  <meta name="description" content="Responsive sticky navbar with dropdown, scrollspy, shrink-on-scroll and mobile menu.">
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <nav class="nav" role="navigation">
-        <div class="nav-brand">
-            <a href="#">Brand Name</a>
-        </div>
-        <ul class="nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Services</a></li>
-            <li class="dropdown">
-                <a href="#" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Dropdown</a>
-                <ul class="dropdown-menu">
-                    <li><a href="#">Item 1</a></li>
-                    <li><a href="#">Item 2</a></li>
-                    <li><a href="#">Item 3</a></li>
-                </ul>
-            </li>
-            <li><a href="#">Contact</a></li>
-        </ul>
-        <div class="nav-toggle" aria-label="Toggle navigation">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </nav>
-    <div class="content">
-        <!-- page content here -->
-    </div>
 
-    <script src="script.js"></script>
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+  </div>
+
+  <nav class="nav" id="main-nav" aria-label="Main navigation">
+    <a href="#home" class="nav-brand">◆ Karthik<span>CodingSolutions</span></a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li class="dropdown" id="projects-dropdown">
+        <button class="dropdown-toggle nav-link" id="dropdown-toggle"
+                aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-menu">
+          Projects <span class="caret" aria-hidden="true">▾</span>
+        </button>
+        <ul class="dropdown-menu" id="dropdown-menu" role="menu">
+          <li><a href="#projects" role="menuitem">🎮 Games</a></li>
+          <li><a href="#projects" role="menuitem">🧮 Tools</a></li>
+          <li><a href="#projects" role="menuitem">🎨 UI Experiments</a></li>
+        </ul>
+      </li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation"
+              aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="section hero">
+      <h1>Sticky Navigation Bar</h1>
+      <p>Scroll down — the bar sticks, shrinks, tracks which section you're in, and fills the progress bar up top.</p>
+      <a href="#about" class="hero-btn">Start Scrolling ↓</a>
+    </section>
+
+    <section id="about" class="section">
+      <h2>👋 About</h2>
+      <p>I'm V.Karthik, building 100 websites in 100 days — games, tools, calculators, soundboards and UI experiments with HTML, CSS, JavaScript and Python.</p>
+      <p>Watch the nav: <strong>About</strong> is highlighted right now thanks to scrollspy (IntersectionObserver, no scroll-math hacks).</p>
+      <div class="cards">
+        <article class="card"><span>💻</span><h3>Frontend</h3><p>HTML, CSS, vanilla JavaScript — no frameworks needed.</p></article>
+        <article class="card"><span>🐍</span><h3>Python</h3><p>OpenCV, YOLO, automation and utility suites.</p></article>
+        <article class="card"><span>🎯</span><h3>100 Day Challenge</h3><p>One project a day, linked with previous/next navigation.</p></article>
+      </div>
+    </section>
+
+    <section id="services" class="section alt">
+      <h2>🛠️ Services</h2>
+      <p>On desktop, hover <strong>Projects ▾</strong> in the nav. On mobile, open the hamburger and tap it. Both work — the old version's `.show` class had no CSS, so neither did.</p>
+      <div class="cards">
+        <article class="card"><span>🌐</span><h3>Websites</h3><p>Responsive landing pages and portfolios.</p></article>
+        <article class="card"><span>🎮</span><h3>Browser Games</h3><p>Canvas games with sound, levels and touch controls.</p></article>
+        <article class="card"><span>🤖</span><h3>Automation</h3><p>Scripts that rename, convert and organize for you.</p></article>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>🚀 Projects</h2>
+      <p>Recent builds from the challenge:</p>
+      <div class="cards">
+        <article class="card"><span>🐍</span><h3>Retro Snake</h3><p>Levels, power-ups, golden apples.</p></article>
+        <article class="card"><span>🔊</span><h3>Super Soundboard</h3><p>24 synthesized sounds, zero audio files.</p></article>
+        <article class="card"><span>🔐</span><h3>Secure Auth Portal</h3><p>Hashed passwords, real expiring 2FA.</p></article>
+        <article class="card"><span>🧮</span><h3>Scientific Calculator</h3><p>History, memory, degree/radian modes.</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <h2>📬 Contact</h2>
+      <p>Nearly at the bottom — the progress bar should be almost full, and a back-to-top button has appeared.</p>
+      <form id="contact-form" novalidate>
+        <input type="text" id="contact-name" placeholder="Your name" autocomplete="name">
+        <input type="email" id="contact-email" placeholder="you@example.com" autocomplete="email">
+        <textarea id="contact-message" rows="4" placeholder="Your message…"></textarea>
+        <button type="submit" class="hero-btn">Send Message</button>
+        <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="current-year"></span> KarthikCodingSolutions · Built with HTML, CSS &amp; JavaScript</p>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast" aria-live="polite"></div>
+
 </body>
 </html>

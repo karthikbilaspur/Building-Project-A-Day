@@ -1,0 +1,267 @@
+/* ============================================================
+   Project Starter — styles.css
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+:root {
+  --bg: #f4f4f4;
+  --card: #ffffff;
+  --text: #222222;
+  --muted: #666666;
+  --border: #dddddd;
+  --header-bg: #222222;
+  --accent: #007bff; /* change this one variable to re-theme everything */
+  --error: #dc3545;
+  --success: #28a745;
+  font-family: 'Roboto', Arial, sans-serif;
+}
+
+body.dark-mode {
+  --bg: #161a22;
+  --card: #232833;
+  --text: #eeeeee;
+  --muted: #aaaaaa;
+  --border: #3a4152;
+  --header-bg: #10131a;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Visible only when focused by keyboard */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 2000;
+}
+.skip-link:focus { left: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--header-bg);
+  transition: box-shadow 0.3s ease, padding 0.3s ease;
+}
+header.scrolled { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+header.scrolled nav { padding-top: 0.4em; padding-bottom: 0.4em; }
+
+header nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.9em 1em;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  transition: padding 0.3s ease;
+}
+
+.logo { color: #fff; font-weight: 700; font-size: 1.25em; margin-right: auto; text-decoration: none; }
+
+header nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.3em;
+}
+header nav ul a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5em 0.9em;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+header nav ul a:hover,
+header nav ul a.active { background: var(--accent); }
+
+#menu-toggle, #theme-toggle {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.3em;
+  cursor: pointer;
+}
+#menu-toggle { display: none; }
+
+#scroll-progress { height: 3px; width: 0; background: var(--accent); }
+
+/* ---------- Layout / sections ---------- */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2em 1em;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+section {
+  background: var(--card);
+  padding: 2.2em;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  scroll-margin-top: 80px;
+}
+
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+.hint { color: var(--muted); }
+
+/* ---------- Buttons / accent picker ---------- */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 26px;
+  font-size: 1em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--accent); color: #fff; }
+
+.accent-picker {
+  margin-top: 26px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.swatch:hover { transform: scale(1.2); }
+.swatch.selected { border-color: var(--text); }
+
+/* ---------- Feature grid ---------- */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+.feature-grid article {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 14px;
+}
+.feature-grid span { font-size: 2em; }
+.feature-grid h3 { margin: 8px 0 4px; }
+.feature-grid p { color: var(--muted); margin: 0; font-size: 0.92em; }
+
+/* ---------- Form ---------- */
+form {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+form label { font-weight: 700; margin: 14px 0 6px; }
+form input, form textarea {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1em;
+  font-family: inherit;
+  background: var(--bg);
+  color: var(--text);
+}
+form input:focus, form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+form .btn { margin-top: 18px; }
+#form-status { min-height: 1.4em; font-weight: 700; text-align: center; }
+
+/* ---------- Footer / toast / misc ---------- */
+footer { text-align: center; color: var(--muted); padding: 1.5em; }
+
+#back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.2em;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#back-to-top.show { opacity: 1; pointer-events: auto; }
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 80px);
+  background: #222;
+  color: #fff;
+  padding: 13px 24px;
+  border-radius: 99px;
+  font-weight: 600;
+  transition: transform 0.35s ease;
+  z-index: 1500;
+}
+#toast.show { transform: translate(-50%, 0); }
+
+.screen-reader-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  #menu-toggle { display: block; }
+  header nav ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--header-bg);
+    padding: 10px;
+  }
+  header nav ul.open { display: flex; }
+  section { padding: 1.4em; }
+}

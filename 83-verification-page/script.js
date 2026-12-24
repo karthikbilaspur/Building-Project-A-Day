@@ -1,423 +1,397 @@
-// --- Configuration ---
-const CODE_LENGTH = 6;
-const CODE_EXPIRY_SECONDS = 120; // Increased to 120 seconds (2 minutes)
-const RESEND_COOLDOWN_SECONDS = 30; // 30 seconds before user can resend
-const MAX_VERIFICATION_ATTEMPTS = 5; // Max attempts before locking out/resending
-const VERIFICATION_THROTTLE_MS = 1000; // Time to wait between verification attempts (anti-brute-force)
-const REDIRECT_DELAY_MS = 1500; // Delay before redirecting after successful verification
-const DEBUG_MODE = true; // Set to true to show generated code on page for testing
+// ============================================================
+// Ultimate Verification — script.js
+// Simulated backend: swap the two API functions for real fetch()
+// ============================================================
 
-// --- DOM Elements ---
-const verificationForm = document.getElementById('verification-form');
-const codeDigitInputs = Array.from({ length: CODE_LENGTH }, (_, i) => document.getElementById(`code-input-${i}`));
-const fullCodeInput = document.getElementById('full-code-input'); // Hidden input for paste/autocomplete
-const verifyBtn = document.getElementById('verify-btn');
-const errorMessage = document.getElementById('error-message');
-const successMessage = document.getElementById('success-message');
-const countdownTimerDisplay = document.getElementById('countdown-timer');
-const timerValueSpan = document.getElementById('timer-value');
-const resendBtn = document.getElementById('resend-btn');
-const resendCooldownMessage = document.getElementById('resend-cooldown-message');
-const resendTimerValueSpan = document.getElementById('resend-timer-value');
-const instructionText = document.getElementById('instruction-text');
-const debugCodeDisplay = document.getElementById('debug-code-display'); // New debug element
-const debugCodeValueSpan = document.getElementById('debug-code-value'); // New debug element
-const copyCodeBtn = document.getElementById('copy-code-btn'); // New copy button
+const $ = (id) => document.getElementById(id);
 
-// --- State Variables ---
-let currentVerificationCode = ''; // The actual code sent by (simulated) backend
-let codeExpiryIntervalId = null;
-let resendCooldownIntervalId = null;
-let currentCodeExpiryTime = 0; // Timestamp for when code expires
-let currentResendCooldownTime = 0; // Timestamp for when resend is available
-let verificationAttempts = 0; // Tracks failed attempts for current code
-let lastVerificationAttemptTime = 0; // For throttling
-let sessionId = null; // Simulated session ID for backend tracking
+const CONFIG = {
+    codeLength: 6,
+    expirySeconds: 120,
+    maxAttempts: 5,
+    // Resend cooldown grows each time: 15s, 30s, 60s, 60s...
+    cooldowns: [15, 30, 60],
+};
 
-// --- Simulated Backend Functions (Replace with actual API calls in production) ---
+// ---------- State ----------
+let serverCode = '';        // in production this NEVER reaches the client
+let expiresAt = 0;
+let resendAvailableAt = 0;
+let attemptsLeft = CONFIG.maxAttempts;
+let resendCount = 0;
+let verifying = false;
+let locked = false;
+let destinationIsPhone = false;
+let timerId = null;
 
-/**
- * Simulates a backend call to generate and "send" a new verification code.
- * @returns {Promise<{code: string, sessionId: string}>} A promise that resolves with the new code and session ID.
- */
-async function simulateGenerateCodeAPI() {
-    console.log("Simulating API call: Generating new code...");
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 500 + Math.random() * 500));
-
-    const newCode = Math.floor(100000 + Math.random() * 900000).toString();
-    const newSessionId = `session-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
-
-    // In a real app, the server would store this. For simulation, we'll use localStorage.
-    localStorage.setItem('simulated_server_code', newCode);
-    localStorage.setItem('simulated_session_id', newSessionId);
-
-    return { code: newCode, sessionId: newSessionId };
-}
-
-/**
- * Simulates a backend call to verify the user's code.
- * @param {string} userCode The code entered by the user.
- * @param {string} currentSessionId The session ID.
- * @returns {Promise<{success: boolean, message: string}>} A promise that resolves with verification result.
- */
-async function simulateVerifyCodeAPI(userCode, currentSessionId) {
-    console.log(`Simulating API call: Verifying code "${userCode}" for session "${currentSessionId}"`);
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 300 + Math.random() * 500));
-
-    const simulatedServerCode = localStorage.getItem('simulated_server_code');
-    const simulatedSessionId = localStorage.getItem('simulated_session_id');
-
-    if (!simulatedServerCode ||!simulatedSessionId) {
-        return { success: false, message: 'Verification session invalid. Please request a new code.' };
-    }
-    if (currentSessionId!== simulatedSessionId) {
-        return { success: false, message: 'Session mismatch. Please request a new code.' };
-    }
-    if (userCode === simulatedServerCode) {
-        return { success: true, message: 'Account verified successfully!' };
-    } else {
-        return { success: false, message: 'Invalid verification code.' };
-    }
-}
-
-// --- UI Utility Functions ---
-
-// Shows/hides loading spinner on buttons
-function toggleSpinner(buttonElement, show) {
-    const spinner = buttonElement.querySelector('.spinner');
-    if (spinner) {
-        spinner.classList.toggle('hidden',!show);
-        buttonElement.disabled = show; // Disable button while spinning
-    } else {
-        buttonElement.disabled = show; // Just disable if no spinner
-    }
-}
-
-// Displays messages (error/success)
-function showMessage(element, message, persist = false) {
-    element.textContent = message;
-    element.classList.remove('hidden');
-    // Clear other message if any
-    if (element === errorMessage) successMessage.classList.add('hidden');
-    if (element === successMessage) errorMessage.classList.add('hidden');
-
-    // Auto-hide messages after a delay, unless persist is true
-    if (!persist) {
-        setTimeout(() => {
-            element.classList.add('hidden');
-            element.textContent = '';
-        }, 5000);
-    }
-}
-
-// Clears all feedback messages
-function hideMessages() {
-    errorMessage.classList.add('hidden');
-    successMessage.classList.add('hidden');
-    errorMessage.textContent = '';
-    successMessage.textContent = '';
-}
-
-// --- Timer Functions ---
-
-// Updates the code expiry timer display
-function updateCodeExpiryTimer() {
-    const now = Date.now();
-    const timeLeft = Math.max(0, Math.floor((currentCodeExpiryTime - now) / 1000));
-
-    const minutes = Math.floor(timeLeft / 60);
-    const seconds = timeLeft % 60;
-
-    timerValueSpan.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-
-    if (timeLeft <= 0) {
-        clearInterval(codeExpiryIntervalId);
-        timerValueSpan.textContent = '00:00';
-        countdownTimerDisplay.classList.add('expired'); // Visual indicator for expiry
-        showMessage(errorMessage, 'Verification code expired. Please resend a new one.', true); // Persist expiry message
-        resendBtn.disabled = false; // Enable resend button
-        verifyBtn.disabled = true; // Disable verify button
-        currentVerificationCode = ''; // Invalidate client-side code
-        localStorage.removeItem('simulated_server_code'); // Clear simulated backend code
-        highlightCodeInputs(true);
-    } else {
-        countdownTimerDisplay.classList.remove('expired');
-        resendBtn.disabled = true; // Disable resend button while current code is active
-        // Only enable verify button if code isn't expired and no errors
-        verifyBtn.disabled = (codeDigitInputs.some(input => input.value === ''));
-    }
-}
-
-// Starts the code expiry timer
-function startCodeExpiryTimer() {
-    clearInterval(codeExpiryIntervalId); // Clear any existing timer
-    currentCodeExpiryTime = Date.now() + (CODE_EXPIRY_SECONDS * 1000);
-    updateCodeExpiryTimer(); // Call immediately to avoid 1-sec delay on display
-    codeExpiryIntervalId = setInterval(updateCodeExpiryTimer, 1000);
-}
-
-// Updates the resend cooldown timer display
-function updateResendCooldownTimer() {
-    const now = Date.now();
-    const timeLeft = Math.max(0, Math.floor((currentResendCooldownTime - now) / 1000));
-
-    resendTimerValueSpan.textContent = timeLeft;
-
-    if (timeLeft <= 0) {
-        clearInterval(resendCooldownIntervalId);
-        resendCooldownMessage.classList.add('hidden');
-        if (Date.now() >= currentCodeExpiryTime) { // Only enable if code has expired or if no active code
-            resendBtn.disabled = false;
-        } else if (currentVerificationCode) { // If there's an active code, resend should still be disabled
-            resendBtn.disabled = true;
-        } else { // No active code, not expired, cooldown finished -> enable resend
-            resendBtn.disabled = false;
+// ---------- Build digit inputs ----------
+const inputs = [];
+(function buildInputs() {
+    const group = $('code-group');
+    for (let i = 0; i < CONFIG.codeLength; i++) {
+        if (i === CONFIG.codeLength / 2) {
+            const separator = document.createElement('span');
+            separator.className = 'code-separator';
+            group.appendChild(separator);
         }
-    } else {
-        resendCooldownMessage.classList.remove('hidden');
-        resendBtn.disabled = true; // Always disable while cooldown is active
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'code-digit-input';
+        input.inputMode = 'numeric';
+        input.maxLength = 1;
+        input.setAttribute('aria-label', `Digit ${i + 1} of ${CONFIG.codeLength}`);
+        // First box gets one-time-code so SMS autofill lands here
+        input.autocomplete = i === 0 ? 'one-time-code' : 'off';
+        group.appendChild(input);
+        inputs.push(input);
     }
+})();
+
+const enteredCode = () => inputs.map((input) => input.value).join('');
+
+// ============================================================
+// Simulated backend
+// ============================================================
+
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function apiGenerateCode() {
+    await delay(600 + Math.random() * 500);
+    // crypto-grade randomness, leading zeros allowed
+    const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000)
+        .padStart(CONFIG.codeLength, '0');
+    return { code };
 }
 
-// Starts the resend cooldown timer
-function startResendCooldownTimer() {
-    clearInterval(resendCooldownIntervalId);
-    currentResendCooldownTime = Date.now() + (RESEND_COOLDOWN_SECONDS * 1000);
-    updateResendCooldownTimer(); // Call immediately to avoid 1-sec delay on display
-    resendCooldownIntervalId = setInterval(updateResendCooldownTimer, 1000);
+async function apiVerifyCode(userCode) {
+    await delay(500 + Math.random() * 500);
+    return userCode === serverCode;
 }
 
-// --- Main Logic ---
+// ============================================================
+// Send / resend
+// ============================================================
 
-// Initializes or "sends" a new verification code
-async function sendNewCode() {
-    if (resendBtn.disabled) return; // Prevent double-clicks during cooldown
-
-    hideMessages();
-    clearCodeInputs();
-    toggleSpinner(resendBtn, true); // Show spinner on resend button
-
+async function sendCode(isResend) {
+    setLoading('resend', true);
+    hideMessage();
     try {
-        const response = await simulateGenerateCodeAPI();
-        currentVerificationCode = response.code;
-        sessionId = response.sessionId;
-        verificationAttempts = 0; // Reset attempts for new code
+        const { code } = await apiGenerateCode();
+        serverCode = code;
+        attemptsLeft = CONFIG.maxAttempts;
+        locked = false;
+        expiresAt = Date.now() + CONFIG.expirySeconds * 1000;
 
-        startCodeExpiryTimer();
-        startResendCooldownTimer(); // Start cooldown for resend button
+        const cooldown = CONFIG.cooldowns[Math.min(resendCount, CONFIG.cooldowns.length - 1)];
+        resendAvailableAt = Date.now() + cooldown * 1000;
+        if (isResend) resendCount++;
 
-        codeDigitInputs[0].focus(); // Focus the first input field
-        showMessage(successMessage, 'A new verification code has been sent!');
+        // Show the simulated message
+        $('inbox').hidden = false;
+        $('inbox-code').textContent =
+            `${code.slice(0, 3)} ${code.slice(3)}`;
+        $('inbox-time').textContent = 'just now';
+        $('inbox').style.animation = 'none';
+        void $('inbox').offsetWidth; // restart slide-in
+        $('inbox').style.animation = '';
 
-        // Debug mode: show code on page
-        if (DEBUG_MODE) {
-            debugCodeDisplay.classList.remove('hidden');
-            debugCodeValueSpan.textContent = formatCodeForDisplay(currentVerificationCode);
-        }
-    } catch (error) {
-        console.error("Failed to generate code:", error);
-        showMessage(errorMessage, 'Failed to send new code. Please try again later.');
+        clearInputs();
+        inputs.forEach((input) => { input.disabled = false; });
+        renderAttempts();
+        showMessage(
+            isResend ? 'A new code has been sent. The old code no longer works.'
+                : 'A verification code has been sent.',
+            'info');
+        inputs[0].focus();
+    } catch {
+        showMessage('Failed to send the code. Please try again.', 'error');
     } finally {
-        toggleSpinner(resendBtn, false); // Hide spinner
+        setLoading('resend', false);
+        startTicker();
     }
 }
 
-// --- Event Handlers ---
+$('resend-btn').addEventListener('click', () => {
+    if (Date.now() >= resendAvailableAt) sendCode(true);
+});
 
-verificationForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (verifyBtn.disabled) return; // Prevent multiple submissions if button is already disabled
-
-    hideMessages(); // Clear previous messages
-
-    const userVerificationCode = codeDigitInputs.map(input => input.value).join('');
-
-    // Basic client-side validation
-    if (userVerificationCode.length!== CODE_LENGTH ||!/^\d+$/.test(userVerificationCode)) {
-        showMessage(errorMessage, `Please enter a complete ${CODE_LENGTH}-digit numeric code.`);
-        highlightCodeInputs(true); // Highlight all inputs as error
-        return;
-    }
-
-    // Client-side throttling
-    const now = Date.now();
-    if (now - lastVerificationAttemptTime < VERIFICATION_THROTTLE_MS) {
-        showMessage(errorMessage, 'Too many attempts. Please wait a moment before trying again.');
-        return;
-    }
-    lastVerificationAttemptTime = now;
-
-    // Check if code has expired (client-side check for immediate feedback)
-    if (Date.now() >= currentCodeExpiryTime) {
-        showMessage(errorMessage, 'Verification code expired. Please resend a new one.', true);
-        resendBtn.disabled = false;
-        verifyBtn.disabled = true;
-        currentVerificationCode = ''; // Invalidate client-side code
-        localStorage.removeItem('simulated_server_code');
-        highlightCodeInputs(true);
-        return;
-    }
-
-    verificationAttempts++;
-
-    if (verificationAttempts > MAX_VERIFICATION_ATTEMPTS) {
-        showMessage(errorMessage, 'Too many failed attempts. A new code has been sent.', true);
-        await sendNewCode(); // Auto-resend after too many attempts
-        highlightCodeInputs(true);
-        return;
-    }
-
-    toggleSpinner(verifyBtn, true); // Show spinner on verify button
-
+$('copy-code-btn').addEventListener('click', async () => {
     try {
-        const response = await simulateVerifyCodeAPI(userVerificationCode, sessionId);
-        if (response.success) {
-            showMessage(successMessage, 'Account verified successfully! Redirecting...');
-            verifyBtn.disabled = true;
-            clearInterval(codeExpiryIntervalId);
-            clearInterval(resendCooldownIntervalId);
-            highlightCodeInputs(false); // Clear any error highlights
-            // Simulate redirection
-            setTimeout(() => {
-                // window.location.href = 'next-page.html'; // Uncomment for actual redirection
-                alert("Redirecting to next-page.html (simulated)"); // For demo
-            }, REDIRECT_DELAY_MS);
-        } else {
-            showMessage(errorMessage, response.message + ` (${MAX_VERIFICATION_ATTEMPTS - verificationAttempts} attempts left)`);
-            highlightCodeInputs(true);
-        }
-    } catch (error) {
-        console.error("Verification failed:", error);
-        showMessage(errorMessage, 'An unexpected error occurred during verification. Please try again.');
-        highlightCodeInputs(true);
-    } finally {
-        toggleSpinner(verifyBtn, false); // Hide spinner
+        await navigator.clipboard.writeText(serverCode);
+        $('copy-code-btn').textContent = '✓ Copied!';
+        setTimeout(() => { $('copy-code-btn').textContent = '📋 Copy code'; }, 1800);
+    } catch {
+        showMessage('Copy failed. Type the code manually.', 'error');
     }
 });
 
-resendBtn.addEventListener('click', sendNewCode);
-
-// Input handling for individual code digits (UX for entering OTP)
-codeDigitInputs.forEach((input, index) => {
-    input.addEventListener('input', (e) => {
-        // Ensure only one digit
-        e.target.value = e.target.value.replace(/[^0-9]/g, '').substring(0, 1);
-        hideMessages(); // Clear messages on new input
-        highlightCodeInputs(false); // Remove error highlights
-
-        // Move focus to next input if a digit is entered
-        if (e.target.value && index < CODE_LENGTH - 1) {
-            codeDigitInputs[index + 1].focus();
-        }
-        updateFullCodeInput(); // Keep hidden input updated
-        checkAndSubmitCode(); // Check if all digits are entered
-    });
-
-    input.addEventListener('keydown', (e) => {
-        // Move focus to previous input on Backspace if current is empty
-        if (e.key === 'Backspace' && e.target.value === '' && index > 0) {
-            e.preventDefault(); // Prevent default backspace behavior
-            codeDigitInputs[index - 1].focus();
-            codeDigitInputs[index - 1].value = ''; // Clear previous input on backspace
-            updateFullCodeInput();
-        } else if (e.key === 'ArrowLeft' && index > 0) {
-            codeDigitInputs[index - 1].focus();
-        } else if (e.key === 'ArrowRight' && index < CODE_LENGTH - 1) {
-            codeDigitInputs[index + 1].focus();
-        }
-    });
-
-    input.addEventListener('focus', (e) => {
-        // Select text on focus for easier overwrite
-        e.target.select();
-    });
+$('change-destination').addEventListener('click', (event) => {
+    event.preventDefault();
+    destinationIsPhone = !destinationIsPhone;
+    $('destination').textContent = destinationIsPhone
+        ? 'your phone ••• ••• 4321' : 'your email';
+    event.target.textContent = destinationIsPhone
+        ? 'Use email instead' : 'Use phone instead';
+    resendAvailableAt = 0; // allow immediate send to the new destination
+    sendCode(true);
 });
 
-// Handle paste events on the hidden full code input for better autocomplete support
-fullCodeInput.addEventListener('input', (e) => {
-    const paste = e.target.value;
-    const cleanedPaste = paste.replace(/[^0-9]/g, '');
+// ============================================================
+// Countdown ticker (expiry + cooldown in one loop)
+// ============================================================
 
-    // Fill individual inputs from the hidden input
-    for (let i = 0; i < CODE_LENGTH; i++) {
-        codeDigitInputs[i].value = i < cleanedPaste.length? cleanedPaste[i] : '';
+function startTicker() {
+    clearInterval(timerId);
+    tick();
+    timerId = setInterval(tick, 250);
+}
+
+function tick() {
+    const now = Date.now();
+    const expiryLeft = Math.max(0, Math.ceil((expiresAt - now) / 1000));
+    const cooldownLeft = Math.max(0, Math.ceil((resendAvailableAt - now) / 1000));
+
+    const minutes = Math.floor(expiryLeft / 60);
+    const seconds = expiryLeft % 60;
+    $('timer-value').textContent =
+        `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+    const fraction = expiryLeft / CONFIG.expirySeconds;
+    const bar = $('expiry-bar');
+    bar.style.width = `${fraction * 100}%`;
+    bar.classList.toggle('warning', fraction <= 0.5 && fraction > 0.2);
+    bar.classList.toggle('danger', fraction <= 0.2);
+
+    if (expiryLeft <= 0 && serverCode && !locked) {
+        serverCode = ''; // invalidate
+        $('countdown-timer').classList.add('expired');
+        $('countdown-timer').innerHTML = '⏰ Code expired. Request a new one.';
+        inputs.forEach((input) => { input.disabled = true; });
+        showMessage('Your code expired. Resend a new code to continue.', 'error');
     }
 
-    // Move focus to the last digit or the end
-    const lastFilledIndex = Math.min(cleanedPaste.length - 1, CODE_LENGTH - 1);
-    if (lastFilledIndex >= 0 && cleanedPaste.length > 0) {
-        codeDigitInputs[lastFilledIndex].focus();
+    $('resend-btn').disabled = cooldownLeft > 0;
+    $('resend-cooldown').hidden = cooldownLeft === 0;
+    if (cooldownLeft > 0) {
+        $('resend-cooldown').textContent =
+            `You can resend in ${cooldownLeft}s`;
+        $('resend-text').textContent = `Resend Code (${cooldownLeft}s)`;
     } else {
-        codeDigitInputs[0].focus();
+        $('resend-text').textContent = 'Resend Code';
     }
-    checkAndSubmitCode();
-});
-
-// Helper to update the hidden full code input
-function updateFullCodeInput() {
-    fullCodeInput.value = codeDigitInputs.map(input => input.value).join('');
-    // Dispatch an input event on the fullCodeInput to trigger autocomplete="one-time-code" behavior
-    fullCodeInput.dispatchEvent(new Event('input', { bubbles: true }));
+    updateVerifyButton();
 }
 
-// Automatically submit if all inputs are filled
-function checkAndSubmitCode() {
-    const fullCode = codeDigitInputs.map(input => input.value).join('');
-    if (fullCode.length === CODE_LENGTH) {
-        // Delay submission slightly to allow user to see full code and prevent accidental rapid submission
-        setTimeout(() => {
-            verificationForm.dispatchEvent(new Event('submit', { cancelable: true }));
-        }, 100);
-    }
-}
+// ============================================================
+// Input handling
+// ============================================================
 
-// Visual feedback for error on code inputs
-function highlightCodeInputs(isError) {
-    codeDigitInputs.forEach(input => {
-        input.classList.toggle('input-error', isError);
+function clearInputs() {
+    inputs.forEach((input) => {
+        input.value = '';
+        input.classList.remove('filled', 'input-error');
     });
-    if (isError) {
-        // Trigger shake animation on first input
-        codeDigitInputs[0].classList.add('shake');
-        setTimeout(() => codeDigitInputs[0].classList.remove('shake'), 500);
-    } else {
-        codeDigitInputs.forEach(input => input.classList.remove('shake')); // Clear shake
-    }
 }
 
-// Clears all individual code input fields
-function clearCodeInputs() {
-    codeDigitInputs.forEach(input => input.value = '');
-    codeDigitInputs[0].focus();
-    updateFullCodeInput();
+function fillFrom(startIndex, text) {
+    const digits = text.replace(/\D/g, '').slice(0, CONFIG.codeLength - startIndex);
+    digits.split('').forEach((digit, offset) => {
+        inputs[startIndex + offset].value = digit;
+    });
+    const nextIndex = Math.min(startIndex + digits.length, CONFIG.codeLength - 1);
+    inputs[nextIndex].focus();
+    inputs[nextIndex].select();
+    syncInputStyles();
+    maybeAutoSubmit();
 }
 
-// Formats code for display (e.g., "123 456" for debug)
-function formatCodeForDisplay(code) {
-    if (code.length === CODE_LENGTH) {
-        return `${code.substring(0, CODE_LENGTH / 2)} ${code.substring(CODE_LENGTH / 2)}`;
-    }
-    return code;
+function syncInputStyles() {
+    inputs.forEach((input) => {
+        input.classList.toggle('filled', input.value !== '');
+        input.classList.remove('input-error');
+    });
+    updateVerifyButton();
 }
 
-// --- Debug & Clipboard ---
-if (DEBUG_MODE && copyCodeBtn) {
-    copyCodeBtn.addEventListener('click', async () => {
-        try {
-            await navigator.clipboard.writeText(currentVerificationCode);
-            showMessage(successMessage, 'Code copied to clipboard!', false);
-        } catch (err) {
-            console.error('Failed to copy text: ', err);
-            showMessage(errorMessage, 'Failed to copy code to clipboard.', false);
+function updateVerifyButton() {
+    $('verify-btn').disabled =
+        verifying || locked || !serverCode ||
+        enteredCode().length !== CONFIG.codeLength;
+}
+
+inputs.forEach((input, index) => {
+    input.addEventListener('input', () => {
+        const digits = input.value.replace(/\D/g, '');
+        if (digits.length > 1) {
+            // Autofill / fast typing delivered several digits at once
+            input.value = '';
+            fillFrom(index, digits);
+            return;
+        }
+        input.value = digits;
+        hideMessage();
+        syncInputStyles();
+        if (digits && index < CONFIG.codeLength - 1) inputs[index + 1].focus();
+        maybeAutoSubmit();
+    });
+
+    input.addEventListener('keydown', (event) => {
+        if (event.key === 'Backspace' && !input.value && index > 0) {
+            event.preventDefault();
+            inputs[index - 1].value = '';
+            inputs[index - 1].focus();
+            syncInputStyles();
+        } else if (event.key === 'ArrowLeft' && index > 0) {
+            event.preventDefault();
+            inputs[index - 1].focus();
+        } else if (event.key === 'ArrowRight' && index < CONFIG.codeLength - 1) {
+            event.preventDefault();
+            inputs[index + 1].focus();
+        } else if (event.key === 'Delete') {
+            input.value = '';
+            syncInputStyles();
         }
     });
+
+    // Paste anywhere fills from that box onward
+    input.addEventListener('paste', (event) => {
+        event.preventDefault();
+        const text = (event.clipboardData || window.clipboardData).getData('text');
+        fillFrom(index, text);
+    });
+
+    input.addEventListener('focus', () => input.select());
+});
+
+function maybeAutoSubmit() {
+    if (enteredCode().length === CONFIG.codeLength && serverCode && !verifying) {
+        setTimeout(() => $('verification-form').requestSubmit(), 150);
+    }
 }
 
-// --- Initial Load ---
-document.addEventListener('DOMContentLoaded', () => {
-    sendNewCode(); // Simulate sending a code on page load
-    updateResendCooldownTimer(); // Ensure resend button state is correct on load
-    codeDigitInputs[0].focus(); // Focus the first input field on load
+// ============================================================
+// Verify
+// ============================================================
+
+function renderAttempts() {
+    $('attempts').innerHTML =
+        Array.from({ length: CONFIG.maxAttempts }, (_, i) =>
+            `<span class="attempt-dot${i < CONFIG.maxAttempts - attemptsLeft ? ' used' : ''}"></span>`
+        ).join('') +
+        `<span>${attemptsLeft} attempt${attemptsLeft === 1 ? '' : 's'} left</span>`;
+}
+
+$('verification-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (verifying || locked) return;
+
+    if (!serverCode) {
+        showMessage('This code has expired. Resend a new code.', 'error');
+        return;
+    }
+    if (enteredCode().length !== CONFIG.codeLength) {
+        showMessage(`Please enter all ${CONFIG.codeLength} digits.`, 'error');
+        return;
+    }
+
+    verifying = true;
+    setLoading('verify', true);
+    hideMessage();
+
+    const success = await apiVerifyCode(enteredCode());
+    verifying = false;
+    setLoading('verify', false);
+
+    if (success) {
+        serverCode = '';
+        clearInterval(timerId);
+        showSuccess();
+        return;
+    }
+
+    attemptsLeft--;
+    renderAttempts();
+    inputs.forEach((input) => input.classList.add('input-error'));
+    const group = $('code-group');
+    group.classList.remove('shake');
+    void group.offsetWidth;
+    group.classList.add('shake');
+    if (navigator.vibrate) navigator.vibrate(120);
+
+    if (attemptsLeft <= 0) {
+        locked = true;
+        serverCode = '';
+        inputs.forEach((input) => { input.disabled = true; });
+        resendAvailableAt = 0; // let them request a fresh code now
+        showMessage('Too many incorrect attempts. This code is locked. Resend a new code.', 'error');
+    } else {
+        showMessage(
+            `Incorrect code. ${attemptsLeft} attempt${attemptsLeft === 1 ? '' : 's'} remaining.`,
+            'error');
+        clearInputs();
+        inputs[0].focus();
+    }
+    updateVerifyButton();
 });
+
+function showSuccess() {
+    $('verification-form').hidden = true;
+    $('inbox').hidden = true;
+    document.querySelector('.resend-section').hidden = true;
+    document.querySelector('.additional-options').hidden = true;
+    document.querySelector('.instruction-text').hidden = true;
+    $('shield-icon').textContent = '✅';
+    $('success-state').hidden = false;
+    hideMessage();
+    $('success-detail').textContent =
+        `Verified via ${destinationIsPhone ? 'phone' : 'email'} just now. Redirecting to your dashboard…`;
+}
+
+$('restart-btn').addEventListener('click', () => {
+    $('success-state').hidden = true;
+    $('verification-form').hidden = false;
+    document.querySelector('.resend-section').hidden = false;
+    document.querySelector('.additional-options').hidden = false;
+    document.querySelector('.instruction-text').hidden = false;
+    $('shield-icon').textContent = '🛡️';
+    $('countdown-timer').classList.remove('expired');
+    $('countdown-timer').innerHTML =
+        'Code expires in <span id="timer-value">02:00</span>';
+    resendCount = 0;
+    resendAvailableAt = 0;
+    sendCode(false);
+});
+
+// ============================================================
+// UI helpers + init
+// ============================================================
+
+function setLoading(which, loading) {
+    if (which === 'verify') {
+        $('verify-spinner').hidden = !loading;
+        $('verify-text').textContent = loading ? 'Verifying…' : 'Verify Account';
+    } else {
+        $('resend-spinner').hidden = !loading;
+        if (loading) $('resend-btn').disabled = true;
+    }
+    updateVerifyButton();
+}
+
+let messageTimer = null;
+function showMessage(text, type) {
+    const message = $('message');
+    message.textContent = text;
+    message.className = `message ${type}`;
+    message.hidden = false;
+    clearTimeout(messageTimer);
+    if (type === 'info') {
+        messageTimer = setTimeout(hideMessage, 4500);
+    }
+}
+function hideMessage() {
+    $('message').hidden = true;
+}
+
+renderAttempts();
+sendCode(false); // actually sends: no disabled-button guard blocking it
+$('current-year').textContent = new Date().getFullYear();

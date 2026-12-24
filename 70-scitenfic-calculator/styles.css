@@ -1,0 +1,338 @@
+/* ============================================================
+   Scientific Calculator — styles.css
+   ============================================================ */
+
+:root {
+  --bg: #eef1f6;
+  --card: #ffffff;
+  --text: #1c2333;
+  --muted: #77809a;
+  --border: #dde2ee;
+  --key: #f2f4fa;
+  --key-hover: #e2e7f5;
+  --fn: #e8ecfb;
+  --accent: #4f6df5;
+  --equals: #4f6df5;
+  --danger: #e74c3c;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body.dark-mode {
+  --bg: #12151d;
+  --card: #1e2330;
+  --text: #eef1f8;
+  --muted: #8b94ad;
+  --border: #303849;
+  --key: #262d3f;
+  --key-hover: #313a52;
+  --fn: #2a3350;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+header {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.4em, 4vw, 2em);
+}
+
+#theme-toggle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 1.3em;
+  cursor: pointer;
+}
+
+main {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0 16px 24px;
+  width: 100%;
+}
+
+/* ---------- Calculator ---------- */
+.calc {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  padding: 20px;
+  width: 400px;
+  max-width: 100%;
+}
+
+.display {
+  background: var(--key);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: right;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.display-top {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 22px;
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+#mode-indicator,
+#memory-indicator {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+#expression {
+  margin-left: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: monospace;
+}
+
+#result {
+  font-size: 2.5em;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#result.error {
+  color: var(--danger);
+  font-size: 1.6em;
+}
+
+.mode-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 15px 4px;
+  font-size: 1.02em;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--key);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease, filter 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--key-hover);
+}
+
+.btn:active {
+  transform: scale(0.94);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-mode {
+  padding: 9px 4px;
+  font-size: 0.88em;
+  color: var(--accent);
+}
+
+.btn-fn {
+  background: var(--fn);
+  font-size: 0.94em;
+}
+
+.btn-op {
+  color: var(--accent);
+  font-size: 1.2em;
+}
+
+.btn-clear {
+  color: var(--danger);
+}
+
+.btn-equals {
+  background: var(--equals);
+  color: #fff;
+  font-size: 1.25em;
+}
+
+.btn-equals:hover {
+  background: var(--equals);
+  filter: brightness(1.15);
+}
+
+.btn-small {
+  padding: 8px 14px;
+  font-size: 0.9em;
+}
+
+/* ---------- Side panel ---------- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 380px;
+  max-width: 100%;
+}
+
+.panel section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 1.15em;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.88em;
+}
+
+.hint code {
+  background: var(--key);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+#history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+#history-list li {
+  border-bottom: 1px solid var(--border);
+}
+
+#history-list button {
+  width: 100%;
+  text-align: right;
+  background: none;
+  border: none;
+  padding: 9px 6px;
+  cursor: pointer;
+  color: var(--text);
+  font-family: monospace;
+  font-size: 0.95em;
+}
+
+#history-list button:hover {
+  background: var(--key);
+  border-radius: 8px;
+}
+
+#history-list .expr {
+  color: var(--muted);
+}
+
+#history-list .ans {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.graph-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+#graph-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--key);
+  color: var(--text);
+  font-family: monospace;
+  font-size: 1em;
+}
+
+#graph {
+  width: 100%;
+  height: auto;
+  background: var(--key);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+footer {
+  color: var(--muted);
+  padding: 14px;
+  font-size: 0.88em;
+  text-align: center;
+}
+
+@media (max-width: 440px) {
+  .calc {
+    padding: 14px;
+  }
+
+  .btn {
+    padding: 13px 2px;
+    font-size: 0.94em;
+  }
+
+  #result {
+    font-size: 2em;
+  }
+}

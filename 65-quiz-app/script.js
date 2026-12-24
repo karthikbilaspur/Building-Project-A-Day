@@ -1,362 +1,367 @@
+// ============================================================
+// CSS Quiz Challenge — script.js
+// ============================================================
+
+const TIME_PER_QUESTION = 20;
+const HINT_COST = 1;
+
 const quizData = [
-    {
-        question: "What does CSS stand for?",
-        options: ["Cascading Style Sheets", "Creative Style Sheets", "Computer Style Sheets", "Colorful Style Sheets"],
-        answer: "Cascading Style Sheets",
-        hint: "It's a style sheet language used for styling web pages."
-    },
-    {
-        question: "Which CSS property is used to set the background color of an element?",
-        options: ["background-color", "color", "background-image", "text-color"],
-        answer: "background-color",
-        hint: "It's used to set the background color of an element."
-    },
-    {
-        question: "What is the purpose of the CSS box model?",
-        options: ["To define the layout of a web page", "To style the appearance of an element", "To define the structure of an HTML document", "To determine the size and position of an element"],
-        answer: "To determine the size and position of an element",
-        hint: "It defines how element dimensions (content, padding, border, margin) are calculated."
-    },
-    {
-        question: "Which CSS selector is used to select all elements of a particular class?",
-        options: [".class", "#id", "tagname", "*"],
-        answer: ".class",
-        hint: "It starts with a dot (.)."
-    },
-    {
-        question: "What is the difference between inline and block-level elements in CSS?",
-        options: ["Inline elements take up the full width of their parent, while block-level elements do not", "Inline elements do not take up the full width of their parent, while block-level elements do", "Inline elements are used for layout, while block-level elements are used for styling", "Inline elements are used for styling, while block-level elements are used for layout"],
-        answer: "Inline elements do not take up the full width of their parent, while block-level elements do",
-        hint: "Think about how they behave with surrounding content and their default width."
-    },
-    {
-        question: "How do you add a comment in CSS?",
-        options: ["/* comment */", "// comment", "# comment", "<!-- comment -->"],
-        answer: "/* comment */",
-        hint: "It's similar to comments in C++ or Java, but with asterisks."
-    },
-    {
-        question: "What is the purpose of the CSS z-index property?",
-        options: ["To set the background color of an element", "To set the position of an element", "To determine the stacking order of elements", "To set the font size of an element"],
-        answer: "To determine the stacking order of elements",
-        hint: "It controls which element appears on top when elements overlap."
-    },
-    {
-        question: "Which CSS property is used to set the font size of an element?",
-        options: ["font-size", "text-size", "font-style", "text-style"],
-        answer: "font-size",
-        hint: "It literally has 'font' and 'size' in its name."
-    },
-    {
-        question: "What is the purpose of the CSS float property?",
-        options: ["To set the position of an element", "To determine the stacking order of elements", "To allow an element to float to the left or right of its parent", "To set the background color of an element"],
-        answer: "To allow an element to float to the left or right of its parent",
-        hint: "It's often used for image placement or creating column layouts."
-    },
-    {
-        question: "Which CSS property is used to set the opacity of an element?",
-        options: ["opacity", "transparency", "visibility", "alpha"],
-        answer: "opacity",
-        hint: "It controls how transparent an element is."
-    }
+    { question: 'What does CSS stand for?', options: ['Cascading Style Sheets', 'Creative Style Sheets', 'Computer Style Sheets', 'Colorful Style Sheets'], answer: 'Cascading Style Sheets', hint: "Think 'cascade' — styles flow down and override.", explain: 'CSS = Cascading Style Sheets; later/more specific rules win in the cascade.' },
+    { question: 'Which property sets the background color of an element?', options: ['background-color', 'color', 'background-image', 'text-color'], answer: 'background-color', hint: "It's literally named after what it does.", explain: 'color sets text color; background-color sets the element background.' },
+    { question: 'In the box model, what is the correct order from inside out?', options: ['Content → Padding → Border → Margin', 'Margin → Border → Padding → Content', 'Content → Border → Padding → Margin', 'Padding → Content → Margin → Border'], answer: 'Content → Padding → Border → Margin', hint: 'Padding is inside the border, margin is outside.', explain: 'Content, then padding, then border, then margin on the outside.' },
+    { question: 'Which selector selects all elements of a class?', options: ['.class', '#id', 'tagname', '*'], answer: '.class', hint: 'It starts with a dot.', explain: '.class = class, #id = id, * = everything.' },
+    { question: 'How do inline elements differ from block elements?', options: ['Inline do not take full width; block do', 'Inline take full width; block do not', 'Inline are for layout; block are for styling', 'There is no difference'], answer: 'Inline do not take full width; block do', hint: 'Think of <span> vs <div>.', explain: 'Block elements start on a new line and stretch full width; inline flow with text.' },
+    { question: 'How do you write a comment in CSS?', options: ['/* comment */', '// comment', '# comment', '<!-- comment -->'], answer: '/* comment */', hint: 'Same as C / Java block comments.', explain: '// is JS/SCSS, <!-- --> is HTML. CSS only supports /* */.' },
+    { question: 'What does z-index control?', options: ['Stacking order of overlapping elements', 'Background color', 'Font size', 'Element position type'], answer: 'Stacking order of overlapping elements', hint: 'Higher number = closer to you.', explain: 'z-index works on positioned elements; higher values stack on top.' },
+    { question: 'Which property sets font size?', options: ['font-size', 'text-size', 'font-style', 'text-style'], answer: 'font-size', hint: "It has 'font' and 'size' in the name.", explain: 'font-style is italic/normal; font-size is the size.' },
+    { question: 'What does display: flex do to children?', options: ['Lays them out in a flexible row/column', 'Hides them', 'Makes them float', 'Centers the page'], answer: 'Lays them out in a flexible row/column', hint: 'Flexbox = one-dimensional layout.', explain: 'Flexbox arranges children along one axis; Grid handles two.' },
+    { question: 'Which property makes an element transparent?', options: ['opacity', 'transparency', 'visibility', 'alpha'], answer: 'opacity', hint: 'Values go from 0 to 1.', explain: 'opacity: 0 is invisible but still takes space; visibility: hidden too.' },
+    { question: 'How do you center a block element horizontally?', options: ['margin: 0 auto', 'text-align: center on itself', 'float: center', 'align: center'], answer: 'margin: 0 auto', hint: 'Auto left/right margins split the space.', explain: 'Needs a set width; auto margins share leftover space equally.' },
+    { question: 'Which unit is relative to the root font size?', options: ['rem', 'em', 'px', 'vh'], answer: 'rem', hint: "The 'r' stands for root.", explain: 'rem = root em (html); em = parent font size; vh = viewport height.' },
+    { question: 'What does position: sticky do?', options: ['Sticks within its container once scrolled to', 'Fixes to the viewport forever', 'Removes element from flow', 'Same as absolute'], answer: 'Sticks within its container once scrolled to', hint: 'Like fixed, but only within its parent.', explain: 'Sticky acts relative until a scroll threshold, then sticks.' },
+    { question: 'Which pseudo-class styles a link on mouse-over?', options: [':hover', ':focus', ':active', ':visited'], answer: ':hover', hint: 'Your cursor hovers.', explain: ':focus = keyboard, :active = being clicked, :visited = already opened.' },
+    { question: 'How do you define a CSS variable?', options: ['--main-color: blue;', '$main-color: blue;', '@main-color: blue;', 'var main-color = blue;'], answer: '--main-color: blue;', hint: 'Two dashes, then use var(--main-color).', explain: 'Custom properties start with -- and are read with var().' },
 ];
 
-// --- State Management ---
-const quizState = {
-    currentQuestionIndex: 0,
+// ---------- State ----------
+const state = {
+    questions: [],
+    index: 0,
     score: 0,
-    timer: 60, // 1 minute per quiz session
+    correctCount: 0,
+    streak: 0,
+    bestStreak: 0,
+    timeLeft: TIME_PER_QUESTION,
     intervalId: null,
-    answeredCorrectly: false, // Track if current question was answered correctly
-    hasHintBeenUsed: false,
-    quizActive: false // To control quiz flow
+    answered: false,
+    hintUsed: false,
+    answers: [], // { question, picked, correct, explain }
 };
 
-// --- DOM Elements ---
-const startSection = document.getElementById("start-section");
-const quizSection = document.getElementById("quiz-section");
-const resultsSection = document.getElementById("results-section");
+const $ = (id) => document.getElementById(id);
+const sections = ['start-section', 'quiz-section', 'results-section', 'leaderboard-section'];
 
-const startQuizBtn = document.getElementById("start-quiz-btn");
-const questionElement = document.getElementById("current-question");
-const timeLeftSpan = document.getElementById("time-left");
-const scoreDisplay = document.getElementById("current-score");
-const progressBar = document.getElementById("progress-bar");
-const questionCountDisplay = document.getElementById("question-count-display");
-const optionsList = document.getElementById("options");
-const feedbackArea = document.getElementById("feedback-area");
-const hintBtn = document.getElementById("hint-btn");
-const hintText = document.getElementById("hint-text");
-const nextQuestionBtn = document.getElementById("next-question-btn");
-const finalScoreDisplay = document.getElementById("final-score");
-const scoreValueSpan = document.getElementById("score-value");
-const totalQuestionsSpan = document.getElementById("total-questions");
-const playAgainBtn = document.getElementById("play-again-btn");
-const viewLeaderboardBtn = document.getElementById("view-leaderboard-btn");
-
-// --- Utility Functions ---
-
-/**
- * Shows a specific section and hides others.
- * @param {HTMLElement} sectionToShow - The section to display.
- */
-function showSection(sectionToShow) {
-    [startSection, quizSection, resultsSection].forEach(section => {
-        section.style.display = 'none'; // Hide all
-        section.classList.remove('active'); // Remove active class for transitions
-        section.setAttribute('aria-hidden', 'true'); // Hide from screen readers
-    });
-    sectionToShow.style.display = 'block'; // Show target section
-    sectionToShow.classList.add('active'); // Add active class for transitions
-    sectionToShow.setAttribute('aria-hidden', 'false'); // Show to screen readers
-    sectionToShow.focus(); // Focus the newly shown section for accessibility
+function showSection(id) {
+    sections.forEach((sectionId) =>
+        $(sectionId).classList.toggle('active', sectionId === id)
+    );
 }
 
-/**
- * Resets quiz state variables to their initial values.
- */
-function resetQuizState() {
-    quizState.currentQuestionIndex = 0;
-    quizState.score = 0;
-    quizState.timer = 60;
-    quizState.answeredCorrectly = false;
-    quizState.hasHintBeenUsed = false;
-    quizState.quizActive = false;
-    clearInterval(quizState.intervalId); // Ensure any running timer is stopped
+// Proper Fisher-Yates shuffle (sort + Math.random is biased)
+function shuffle(array) {
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
 }
 
-/**
- * Initializes the quiz display and starts the timer.
- */
+const store = {
+    get(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+    },
+    set(key, value) {
+        try { localStorage.setItem(key, value); } catch { /* ignore */ }
+    },
+};
+
+// ---------- Quiz flow ----------
 function startQuiz() {
-    resetQuizState();
-    quizState.quizActive = true;
-    showSection(quizSection);
+    state.questions = shuffle(quizData);
+    state.index = 0;
+    state.score = 0;
+    state.correctCount = 0;
+    state.streak = 0;
+    state.bestStreak = 0;
+    state.answers = [];
+
+    showSection('quiz-section');
     renderQuestion();
-    updateScoreDisplay();
-    updateProgressBarAndCount();
-    quizState.intervalId = setInterval(updateTimer, 1000);
-    nextQuestionBtn.disabled = true; // Disable next button until answer is chosen
 }
 
-/**
- * Renders the current question and its options to the UI.
- */
 function renderQuestion() {
-    if (quizState.currentQuestionIndex >= quizData.length) {
-        endQuiz();
-        return;
-    }
+    const item = state.questions[state.index];
+    state.answered = false;
+    state.hintUsed = false;
 
-    const currentQuizItem = quizData[quizState.currentQuestionIndex];
-    questionElement.textContent = currentQuizItem.question;
-    questionElement.setAttribute('aria-label', `Question ${quizState.currentQuestionIndex + 1}: ${currentQuizItem.question}`);
+    $('current-question').textContent = item.question;
+    $('question-count').textContent = `Question ${state.index + 1} of ${state.questions.length}`;
+    $('progress-fill').style.width = `${(state.index / state.questions.length) * 100}%`;
+    $('feedback-area').textContent = '';
+    $('feedback-area').className = '';
+    $('hint-text').hidden = true;
+    $('hint-btn').disabled = false;
+    $('next-question-btn').disabled = true;
+    $('next-question-btn').textContent =
+        state.index === state.questions.length - 1 ? 'See Results →' : 'Next →';
+    updateScore();
 
-    optionsList.innerHTML = "";
-    optionsList.setAttribute('aria-labelledby', 'current-question'); // Associate options with the question
-
-    // Shuffle options for variety
-    const shuffledOptions = [...currentQuizItem.options].sort(() => Math.random() - 0.5);
-
-    shuffledOptions.forEach((optionText, index) => {
-        const li = document.createElement("li");
-        li.textContent = optionText;
-        li.classList.add('option-item');
-        li.setAttribute('role', 'radio'); // ARIA role for radio button
-        li.setAttribute('aria-checked', 'false'); // Initial state
-        li.setAttribute('tabindex', '0'); // Make options focusable
-        li.setAttribute('id', `option-${index}`); // Unique ID for each option
-        optionsList.appendChild(li);
+    const optionsEl = $('options');
+    optionsEl.innerHTML = '';
+    shuffle(item.options).forEach((option, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'option-item';
+        button.setAttribute('role', 'radio');
+        button.setAttribute('aria-checked', 'false');
+        button.innerHTML = `<span class="key">${i + 1}</span>`;
+        button.append(document.createTextNode(option));
+        button.dataset.answer = option;
+        button.addEventListener('click', () => checkAnswer(option, button));
+        optionsEl.appendChild(button);
     });
 
-    feedbackArea.textContent = ''; // Clear previous feedback
-    hintText.style.display = 'none'; // Hide hint
-    quizState.hasHintBeenUsed = false; // Reset hint state for new question
-    hintBtn.disabled = false; // Enable hint button
-    nextQuestionBtn.disabled = true; // Next button disabled until answer
-    optionsList.classList.remove('answered'); // Enable clicking options again
-    optionsList.focus(); // Focus the options list for keyboard users
-    updateProgressBarAndCount();
+    startTimer();
 }
 
-/**
- * Updates the timer display and ends the quiz if time runs out.
- */
-function updateTimer() {
-    quizState.timer--;
-    timeLeftSpan.textContent = quizState.timer;
+function startTimer() {
+    clearInterval(state.intervalId);
+    state.timeLeft = TIME_PER_QUESTION;
+    renderTimer();
 
-    if (quizState.timer <= 10) {
-        timeLeftSpan.style.color = 'red'; // Visual warning
-    } else {
-        timeLeftSpan.style.color = '';
-    }
-
-    if (quizState.timer <= 0) {
-        endQuiz();
-    }
+    state.intervalId = setInterval(() => {
+        state.timeLeft -= 1;
+        renderTimer();
+        if (state.timeLeft <= 0) {
+            // Time out = wrong answer, reveal correct, move on (not game over)
+            checkAnswer(null, null);
+        }
+    }, 1000);
 }
 
-/**
- * Updates the score display in the quiz section.
- */
-function updateScoreDisplay() {
-    scoreDisplay.textContent = quizState.score;
+function renderTimer() {
+    $('time-left').textContent = state.timeLeft;
+    $('time-left').classList.toggle('low', state.timeLeft <= 5);
+    const fill = $('timer-fill');
+    fill.style.width = `${(state.timeLeft / TIME_PER_QUESTION) * 100}%`;
+    fill.classList.toggle('low', state.timeLeft <= 5);
 }
 
-/**
- * Updates the progress bar and question count display.
- */
-function updateProgressBarAndCount() {
-    progressBar.value = quizState.currentQuestionIndex + 1;
-    progressBar.max = quizData.length;
-    questionCountDisplay.textContent = `Question ${quizState.currentQuestionIndex + 1} of ${quizData.length}`;
-    progressBar.setAttribute('aria-valuenow', quizState.currentQuestionIndex + 1);
-    progressBar.setAttribute('aria-valuemax', quizData.length);
-    progressBar.setAttribute('aria-label', `Question ${quizState.currentQuestionIndex + 1} of ${quizData.length}`);
+function updateScore() {
+    $('current-score').textContent = state.score;
+    $('streak').textContent = state.streak >= 2 ? `🔥×${state.streak}` : '';
 }
 
-/**
- * Checks the user's selected answer against the correct answer.
- * @param {string} userAnswer - The text of the option selected by the user.
- * @param {HTMLElement} selectedOptionElement - The HTMLElement that was clicked.
- */
-function checkAnswer(userAnswer, selectedOptionElement) {
-    if (!quizState.quizActive || optionsList.classList.contains('answered')) {
-        return; // Prevent multiple answers per question or if quiz is not active
-    }
+function checkAnswer(picked, button) {
+    if (state.answered) return;
+    state.answered = true;
+    clearInterval(state.intervalId);
 
-    clearInterval(quizState.intervalId); // Stop timer temporarily
-    optionsList.classList.add('answered'); // Disable further clicks on options
-    nextQuestionBtn.disabled = false; // Enable next button
+    const item = state.questions[state.index];
+    const isCorrect = picked === item.answer;
 
-    const correctAnswer = quizData[quizState.currentQuestionIndex].answer;
-
-    // Highlight correct answer
-    Array.from(optionsList.children).forEach(optionEl => {
-        if (optionEl.textContent === correctAnswer) {
+    document.querySelectorAll('.option-item').forEach((optionEl) => {
+        optionEl.disabled = true;
+        if (optionEl.dataset.answer === item.answer) {
             optionEl.classList.add('correct');
             optionEl.setAttribute('aria-checked', 'true');
+        } else if (optionEl === button) {
+            optionEl.classList.add('incorrect');
         } else {
-            optionEl.classList.add('incorrect-unselected'); // Style for unselected wrong answers
+            optionEl.classList.add('dim');
         }
-        optionEl.removeAttribute('tabindex'); // Make all options unfocusable after answer
     });
 
-    if (userAnswer === correctAnswer) {
-        quizState.score++;
-        feedbackArea.textContent = "Correct!";
-        feedbackArea.classList.add('correct-feedback');
-        selectedOptionElement.classList.add('correct'); // Highlight user's correct choice
-        selectedOptionElement.setAttribute('aria-checked', 'true');
-        quizState.answeredCorrectly = true;
+    if (isCorrect) {
+        state.streak += 1;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+        state.correctCount += 1;
+        const bonus = state.streak >= 3 ? 1 : 0; // streak bonus
+        state.score += 1 + bonus;
+        $('feedback-area').innerHTML =
+            `✅ Correct!${bonus ? ' 🔥 Streak bonus +1' : ''}<small>${item.explain}</small>`;
+        $('feedback-area').className = 'correct-feedback';
     } else {
-        feedbackArea.textContent = `Incorrect! The correct answer was "${correctAnswer}".`;
-        feedbackArea.classList.add('incorrect-feedback');
-        selectedOptionElement.classList.add('incorrect'); // Highlight user's incorrect choice
-        selectedOptionElement.setAttribute('aria-checked', 'true');
-        quizState.answeredCorrectly = false;
+        state.streak = 0;
+        $('feedback-area').innerHTML =
+            `${picked === null ? "⏰ Time's up!" : '❌ Incorrect.'} Answer: "${item.answer}"<small>${item.explain}</small>`;
+        $('feedback-area').className = 'incorrect-feedback';
     }
 
-    updateScoreDisplay();
-    selectedOptionElement.focus(); // Keep focus on the selected answer for feedback
-    nextQuestionBtn.focus(); // Suggest next action
+    state.answers.push({
+        question: item.question,
+        picked: picked ?? '(no answer — timed out)',
+        correct: item.answer,
+        explain: item.explain,
+        isCorrect,
+    });
+
+    updateScore();
+    $('hint-btn').disabled = true;
+    $('next-question-btn').disabled = false;
+    $('next-question-btn').focus();
 }
 
-/**
- * Advances to the next question or ends the quiz.
- */
 function nextQuestion() {
-    feedbackArea.textContent = ''; // Clear feedback
-    feedbackArea.classList.remove('correct-feedback', 'incorrect-feedback'); // Clear feedback styling
-    quizState.currentQuestionIndex++;
-    quizState.timer = 60; // Reset timer for next question
-    timeLeftSpan.style.color = ''; // Reset timer color
-    if (quizState.currentQuestionIndex < quizData.length) {
-        renderQuestion();
-        quizState.intervalId = setInterval(updateTimer, 1000); // Restart timer
-    } else {
-        endQuiz();
-    }
+    state.index += 1;
+    if (state.index < state.questions.length) renderQuestion();
+    else endQuiz();
 }
 
-/**
- * Ends the quiz, displays results, and clears the timer.
- */
 function endQuiz() {
-    clearInterval(quizState.intervalId);
-    quizState.quizActive = false;
-    showSection(resultsSection);
-    scoreValueSpan.textContent = quizState.score;
-    totalQuestionsSpan.textContent = quizData.length;
-    finalScoreDisplay.setAttribute('aria-label', `Your final score is ${quizState.score} out of ${quizData.length}.`);
-    playAgainBtn.focus(); // Focus play again button for next action
+    clearInterval(state.intervalId);
+    showSection('results-section');
+
+    $('score-value').textContent = state.correctCount;
+    $('score-total').textContent = `/ ${state.questions.length}`;
+    $('result-stats').textContent =
+        `⭐ ${state.score} points · 🔥 Best streak ${state.bestStreak}`;
+
+    const percent = (state.correctCount / state.questions.length) * 100;
+    $('final-message').textContent =
+        percent === 100 ? '🏆 Perfect! CSS master!' :
+            percent >= 80 ? '🎉 Excellent work!' :
+                percent >= 50 ? '👍 Good job — keep practicing!' :
+                    '💪 Keep learning, you will get there!';
+
+    if (percent >= 80) confetti();
+
+    const best = Number(store.get('cssQuizBest')) || 0;
+    if (state.score > best) store.set('cssQuizBest', String(state.score));
+    renderBest();
+
+    $('review-list').hidden = true;
+    $('save-score-form').style.display = 'flex';
 }
 
-/**
- * Displays the hint for the current question.
- */
-function showHint() {
-    if (quizState.hasHintBeenUsed) return; // Prevent multiple hint uses
-    const currentQuizItem = quizData[quizState.currentQuestionIndex];
-    hintText.textContent = `Hint: ${currentQuizItem.hint}`;
-    hintText.style.display = 'block';
-    hintText.setAttribute('aria-hidden', 'false');
-    quizState.hasHintBeenUsed = true;
-    hintBtn.disabled = true; // Disable hint button after use
-    feedbackArea.textContent = 'Hint displayed!'; // Provide temporary feedback
-    setTimeout(() => { feedbackArea.textContent = ''; }, 2000); // Clear feedback after 2 seconds
+function renderBest() {
+    const best = store.get('cssQuizBest');
+    $('best-score').textContent = best ? `⭐ Your best: ${best} points` : '';
 }
 
-// --- Event Listeners ---
-
-document.addEventListener('DOMContentLoaded', () => {
-    // Set current year in footer
-    document.getElementById('current-year').textContent = new Date().getFullYear();
-
-    startQuizBtn.addEventListener("click", startQuiz);
-    nextQuestionBtn.addEventListener("click", nextQuestion);
-    hintBtn.addEventListener("click", showHint);
-    playAgainBtn.addEventListener("click", startQuiz);
-
-    // Event delegation for options list
-    optionsList.addEventListener("click", (event) => {
-        const target = event.target.closest('li.option-item');
-        if (target &&!optionsList.classList.contains('answered')) {
-            checkAnswer(target.textContent, target);
-        }
-    });
-
-    // Keyboard navigation for options
-    optionsList.addEventListener('keydown', (event) => {
-        if (optionsList.classList.contains('answered')) return; // Don't allow keypress after answered
-
-        const activeElement = document.activeElement;
-        const options = Array.from(optionsList.children);
-        let currentIndex = options.indexOf(activeElement);
-
-        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
-            event.preventDefault();
-            currentIndex = (currentIndex + 1) % options.length;
-            options[currentIndex].focus();
-        } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-            event.preventDefault();
-            currentIndex = (currentIndex - 1 + options.length) % options.length;
-            options[currentIndex].focus();
-        } else if (event.key === 'Enter' || event.key === ' ') {
-            if (activeElement.classList.contains('option-item')) {
-                event.preventDefault();
-                checkAnswer(activeElement.textContent, activeElement);
-            }
-        }
-    });
-
-    // Placeholder for leaderboard functionality (to be implemented)
-    viewLeaderboardBtn.addEventListener("click", () => {
-        alert("Leaderboard functionality is coming soon!");
-        // Here you would navigate to a leaderboard page or display a modal
-    });
-
-    // Initial display setup
-    showSection(startSection);
+// ---------- Hint (costs a point) ----------
+$('hint-btn').addEventListener('click', () => {
+    if (state.hintUsed || state.answered) return;
+    state.hintUsed = true;
+    state.score = Math.max(0, state.score - HINT_COST);
+    updateScore();
+    $('hint-text').textContent = `💡 ${state.questions[state.index].hint}`;
+    $('hint-text').hidden = false;
+    $('hint-btn').disabled = true;
 });
+
+// ---------- Review ----------
+$('review-btn').addEventListener('click', () => {
+    const list = $('review-list');
+    list.hidden = !list.hidden;
+    if (list.hidden) return;
+
+    list.innerHTML = state.answers.map((a, i) => `
+    <div class="review-item ${a.isCorrect ? 'right' : ''}">
+      <p><strong>${i + 1}. ${a.question}</strong></p>
+      <p>${a.isCorrect ? '✅' : '❌'} You: ${a.picked}</p>
+      ${a.isCorrect ? '' : `<p>✔️ Correct: ${a.correct}</p>`}
+      <p class="muted">${a.explain}</p>
+    </div>`).join('');
+});
+
+// ---------- Leaderboard (localStorage) ----------
+function getLeaderboard() {
+    try { return JSON.parse(store.get('cssQuizLeaderboard')) || []; }
+    catch { return []; }
+}
+
+function renderLeaderboard() {
+    const entries = getLeaderboard();
+    $('leaderboard-list').innerHTML = entries.length
+        ? entries.map((e) =>
+            `<li><span>${e.name}</span><span>⭐ ${e.score} · ${e.date}</span></li>`
+        ).join('')
+        : '<li>No scores yet — be the first!</li>';
+}
+
+$('save-score-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = $('player-name').value.trim() || 'Anonymous';
+    const entries = getLeaderboard();
+    entries.push({
+        name,
+        score: state.score,
+        date: new Date().toLocaleDateString(),
+    });
+    entries.sort((a, b) => b.score - a.score);
+    store.set('cssQuizLeaderboard', JSON.stringify(entries.slice(0, 10)));
+    event.target.style.display = 'none';
+    renderLeaderboard();
+    showSection('leaderboard-section');
+});
+
+let leaderboardReturn = 'start-section';
+function openLeaderboard(from) {
+    leaderboardReturn = from;
+    renderLeaderboard();
+    showSection('leaderboard-section');
+}
+
+$('view-leaderboard-btn').addEventListener('click', () => openLeaderboard('start-section'));
+$('results-leaderboard-btn').addEventListener('click', () => openLeaderboard('results-section'));
+$('leaderboard-back-btn').addEventListener('click', () => showSection(leaderboardReturn));
+$('clear-leaderboard-btn').addEventListener('click', () => {
+    store.set('cssQuizLeaderboard', '[]');
+    renderLeaderboard();
+});
+
+// ---------- Keyboard: 1-4 answer, Enter next ----------
+document.addEventListener('keydown', (event) => {
+    if (!$('quiz-section').classList.contains('active')) return;
+    if (/INPUT|TEXTAREA/.test(event.target.tagName)) return;
+
+    if (!state.answered && ['1', '2', '3', '4'].includes(event.key)) {
+        const option = document.querySelectorAll('.option-item')[Number(event.key) - 1];
+        if (option) checkAnswer(option.dataset.answer, option);
+    } else if (state.answered && event.key === 'Enter') {
+        nextQuestion();
+    }
+});
+
+// ---------- Confetti ----------
+function confetti() {
+    const canvas = $('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const pieces = Array.from({ length: 150 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * (canvas.height / 2),
+        speed: 2 + Math.random() * 4,
+        size: 5 + Math.random() * 7,
+        hue: Math.random() * 360,
+    }));
+    let frame = 0;
+    (function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const piece of pieces) {
+            piece.y += piece.speed;
+            ctx.fillStyle = `hsl(${piece.hue}, 90%, 60%)`;
+            ctx.fillRect(piece.x, piece.y, piece.size, piece.size * 0.6);
+        }
+        frame += 1;
+        if (frame < 180) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    })();
+}
+
+// ---------- Theme ----------
+function setTheme(dark) {
+    document.body.classList.toggle('dark-mode', dark);
+    $('theme-toggle').textContent = dark ? '🌙' : '💡';
+}
+const savedTheme = store.get('darkMode');
+setTheme(
+    savedTheme === 'true' ||
+    (savedTheme === null && window.matchMedia('(prefers-color-scheme: dark)').matches)
+);
+$('theme-toggle').addEventListener('click', () => {
+    const dark = !document.body.classList.contains('dark-mode');
+    store.set('darkMode', String(dark));
+    setTheme(dark);
+});
+
+// ---------- Init ----------
+$('start-quiz-btn').addEventListener('click', startQuiz);
+$('play-again-btn').addEventListener('click', startQuiz);
+$('next-question-btn').addEventListener('click', nextQuestion);
+$('current-year').textContent = new Date().getFullYear();
+renderBest();
+showSection('start-section');

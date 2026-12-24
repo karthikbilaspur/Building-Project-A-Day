@@ -1,331 +1,428 @@
-// This JavaScript code remains identical to the previous round.
-// It is self-contained and only interacts with elements within the
-//.testimonial-carousel. The only addition needed for the new
-// page structure is the current year for the footer, which is
-// already included from the prior round.
+// ============================================================
+// Client Success Stories — script.js
+// ============================================================
 
-document.addEventListener('DOMContentLoaded', () => {
-    // --- Configuration ---
-    const config = {
-        autoPlayInterval: 6000, // Time in ms for auto-play
-        animationDuration: 400, // Matches CSS transition speed for card fade/slide
-        initialDelay: 100, // Small delay for initial render
-        testimonialData: [ // Array of testimonial objects
-            {
-                author: "John Doe",
-                title: "CEO, InnovateX Solutions",
-                avatar: "https://i.pravatar.cc/100?img=1", // Placeholder avatar
-                rating: 5,
-                textFront: "This product is a game-changer! The features are incredibly powerful and intuitive, making my workflow so much smoother. I can't imagine going back to how things were before. Highly recommended for anyone seeking top-tier solutions.",
-                textBack: "I've been using this product for months now, and it continues to impress me with its robust performance and excellent support. It's an indispensable tool in my daily operations, consistently delivering outstanding results and reliability."
-            },
-            {
-                author: "Jane Smith",
-                title: "Marketing Director, GrowthUp Agency",
-                avatar: "https://i.pravatar.cc/100?img=2",
-                rating: 4,
-                textFront: "I was blown away by the quality and efficiency of this service. It truly delivers on its promises, providing tangible results that have significantly boosted our team's productivity and client engagement. An outstanding tool!",
-                textBack: "This product has exceeded my expectations in every way. The user interface is clean, the documentation is thorough, and the impact on our business metrics has been phenomenal. A definite must-have for modern teams."
-            },
-            {
-                author: "Bob Johnson",
-                title: "Lead Developer, TechConnect",
-                avatar: "https://i.pravatar.cc/100?img=3",
-                rating: 5,
-                textFront: "Working with this platform has been a revelation. The codebase is clean, well-documented, and the API is incredibly flexible. It's allowed us to integrate complex functionalities with surprising ease.",
-                textBack: "I highly recommend this product to anyone looking for quality, scalable, and reliable software. It's built on solid principles, performs exceptionally under load, and the development experience is fantastic."
-            },
-            {
-                author: "Alice Williams",
-                title: "Founder, CreativeSpark",
-                avatar: "https://i.pravatar.cc/100?img=4",
-                rating: 4,
-                textFront: "As a small business owner, finding tools that are both powerful and affordable is key. This product fits the bill perfectly! It's streamlined our operations and provided excellent value for money.",
-                textBack: "What I appreciate most is the responsiveness of the support team and the continuous improvements. They genuinely listen to feedback, and the product evolves to meet user needs, making it a reliable long-term partner."
-            },
-            {
-                author: "David Lee",
-                title: "Product Manager, Innovision Corp",
-                avatar: "https://i.pravatar.cc/100?img=5",
-                rating: 5,
-                textFront: "The intuitive design and powerful features of this platform have drastically improved our product development lifecycle. It's a comprehensive solution that truly understands developer needs.",
-                textBack: "From robust API integrations to seamless deployment, every aspect of this product is meticulously crafted. The team behind it is constantly innovating, making it an indispensable asset for our tech stack."
-            }
-        ]
-    };
+const $ = (id) => document.getElementById(id);
+const AUTOPLAY_MS = 6000;
 
-    // --- Selectors ---
-    const testimonialCarousel = document.querySelector('.testimonial-carousel');
-    if (!testimonialCarousel) {
-        console.error('Testimonial carousel container not found.');
-        return; // Exit if critical element is missing
+const store = {
+    get(key, fallback) {
+        try {
+            const value = localStorage.getItem(key);
+            return value === null ? fallback : JSON.parse(value);
+        } catch { return fallback; }
+    },
+    set(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
+    },
+};
+
+const AVATAR_GRADIENTS = [
+    'linear-gradient(135deg,#3f51b5,#7986cb)',
+    'linear-gradient(135deg,#ff4081,#ff80ab)',
+    'linear-gradient(135deg,#009688,#4db6ac)',
+    'linear-gradient(135deg,#ff9800,#ffb74d)',
+    'linear-gradient(135deg,#9c27b0,#ba68c8)',
+    'linear-gradient(135deg,#2196f3,#64b5f6)',
+    'linear-gradient(135deg,#4caf50,#81c784)',
+    'linear-gradient(135deg,#f44336,#e57373)',
+];
+
+const DEFAULT_TESTIMONIALS = [
+    {
+        author: 'John Doe', title: 'CEO, InnovateX Solutions', rating: 5,
+        textFront: "This product is a game-changer! The features are incredibly powerful and intuitive, making my workflow so much smoother. I can't imagine going back to how things were before.",
+        textBack: "I've been using this for months and it continues to impress with robust performance and excellent support. An indispensable tool in my daily operations.",
+    },
+    {
+        author: 'Jane Smith', title: 'Marketing Director, GrowthUp Agency', rating: 4,
+        textFront: 'I was blown away by the quality and efficiency of this service. It truly delivers on its promises, providing tangible results that boosted our productivity and client engagement.',
+        textBack: 'The interface is clean, the documentation thorough, and the impact on our business metrics has been phenomenal. A definite must-have for modern teams.',
+    },
+    {
+        author: 'Bob Johnson', title: 'Lead Developer, TechConnect', rating: 5,
+        textFront: "Working with this platform has been a revelation. The codebase is clean, well-documented, and the API is incredibly flexible. Complex integrations became surprisingly easy.",
+        textBack: "I highly recommend this to anyone looking for quality, scalable, reliable software. It performs exceptionally under load and the dev experience is fantastic.",
+    },
+    {
+        author: 'Alice Williams', title: 'Founder, CreativeSpark', rating: 4,
+        textFront: "As a small business owner, finding tools that are both powerful and affordable is key. This fits the bill perfectly — streamlined operations, excellent value.",
+        textBack: 'What I appreciate most is the responsive support and continuous improvements. They genuinely listen to feedback, making it a reliable long-term partner.',
+    },
+    {
+        author: '【entity-David Lee¦canonical_name=David Lee】', title: 'Product Manager, Innovision Corp', rating: 5,
+        textFront: 'The intuitive design and powerful features drastically improved our product development lifecycle. A comprehensive solution that truly understands developer needs.',
+        textBack: 'From robust API integrations to seamless deployment, every aspect is meticulously crafted. The team is constantly innovating.',
+    },
+];
+
+let testimonials = [...DEFAULT_TESTIMONIALS, ...store.get('myReviews', [])];
+let currentIndex = 0;
+
+// ---------- Helpers ----------
+function initials(name) {
+    return name.split(/\s+/).map((word) => word[0]).slice(0, 2).join('').toUpperCase();
+}
+function gradientFor(name) {
+    const hash = [...name].reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+    return AVATAR_GRADIENTS[hash % AVATAR_GRADIENTS.length];
+}
+function starRating(rating) {
+    let html = '';
+    for (let i = 1; i <= 5; i++) {
+        html += `<span class="star${i <= rating ? '' : ' empty'}" aria-hidden="true">★</span>`;
     }
+    return `<div class="testimonial-rating" role="img" aria-label="${rating} out of 5 stars">${html}</div>`;
+}
+function avatarHtml(data) {
+    return `<div class="testimonial-avatar" style="background:${gradientFor(data.author)}"
+    aria-hidden="true">${initials(data.author)}</div>`;
+}
 
-    const testimonialDisplayWrapper = testimonialCarousel.querySelector('.testimonial-display-wrapper');
-    const prevButton = testimonialCarousel.querySelector('.control-button.prev');
-    const nextButton = testimonialCarousel.querySelector('.control-button.next');
-    const playPauseButton = testimonialCarousel.querySelector('.play-pause-button');
-    const dotsContainer = testimonialCarousel.querySelector('.testimonial-dots-container');
-    const autoplayProgressBar = testimonialCarousel.querySelector('.autoplay-progress-bar');
+let toastTimer;
+function showToast(message) {
+    const toast = $('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
 
-    // Basic error checking for elements
-    if (!testimonialDisplayWrapper ||!prevButton ||!nextButton ||!playPauseButton ||!dotsContainer ||!autoplayProgressBar) {
-        console.error('One or more essential carousel elements not found.');
+// ============================================================
+// Render carousel + dots + summary
+// ============================================================
+
+function renderCarousel() {
+    $('display-wrapper').innerHTML = testimonials.map((data, index) => `
+    <article class="testimonial-card${index === currentIndex ? ' active' : ''}"
+             data-index="${index}" aria-hidden="${index !== currentIndex}">
+      <div class="card-inner" role="button" tabindex="${index === currentIndex ? 0 : -1}"
+           aria-label="Testimonial by ${data.author}. Activate to flip.">
+        <div class="card-face card-front">
+          ${avatarHtml(data)}
+          ${starRating(data.rating)}
+          <p class="testimonial-text">${data.textFront}</p>
+          <p class="testimonial-author"><strong>${data.author}</strong>, ${data.title}</p>
+          <span class="flip-hint">↻ Click to flip</span>
+        </div>
+        <div class="card-face card-back">
+          ${starRating(data.rating)}
+          <p class="testimonial-text">${data.textBack}</p>
+          <p class="testimonial-author"><strong>${data.author}</strong>, ${data.title}</p>
+          <span class="flip-hint">↻ Click to flip back</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+    $('dots-container').innerHTML = testimonials.map((data, index) => `
+    <button class="testimonial-dot${index === currentIndex ? ' active' : ''}"
+            data-index="${index}"
+            aria-label="Show testimonial ${index + 1} by ${data.author}"></button>
+  `).join('');
+
+    document.querySelectorAll('.card-inner').forEach((inner) => {
+        const flip = () => inner.closest('.testimonial-card').classList.toggle('flipped');
+        inner.addEventListener('click', flip);
+        inner.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                flip();
+            }
+        });
+    });
+    document.querySelectorAll('.testimonial-dot').forEach((dot) => {
+        dot.addEventListener('click', () => goTo(Number(dot.dataset.index)));
+    });
+
+    updateChrome();
+    renderSummary();
+}
+
+function renderSummary() {
+    const total = testimonials.length;
+    const average = testimonials.reduce((sum, t) => sum + t.rating, 0) / total;
+    const fiveStar = testimonials.filter((t) => t.rating === 5).length;
+    $('summary-bar').innerHTML = `
+    <span class="summary-chip">⭐ <strong>${average.toFixed(1)}</strong> average rating</span>
+    <span class="summary-chip">💬 <strong>${total}</strong> reviews</span>
+    <span class="summary-chip">🏆 <strong>${Math.round(fiveStar / total * 100)}%</strong> five-star</span>
+  `;
+}
+
+function updateChrome() {
+    $('counter').textContent = `${currentIndex + 1} / ${testimonials.length}`;
+    document.querySelectorAll('.testimonial-dot').forEach((dot, i) =>
+        dot.classList.toggle('active', i === currentIndex));
+}
+
+// ============================================================
+// Navigation
+// ============================================================
+
+function goTo(index, direction) {
+    const total = testimonials.length;
+    const newIndex = ((index % total) + total) % total;
+    if (newIndex === currentIndex) { restartProgress(); return; }
+
+    const cards = document.querySelectorAll('.testimonial-card');
+    const dir = direction || (newIndex > currentIndex ? 'next' : 'prev');
+
+    cards[currentIndex].classList.remove('active', 'flipped');
+    cards[currentIndex].setAttribute('aria-hidden', 'true');
+    cards[currentIndex].querySelector('.card-inner').tabIndex = -1;
+
+    currentIndex = newIndex;
+    const card = cards[currentIndex];
+    card.classList.toggle('from-prev', dir === 'prev');
+    // Force reflow so the slide-in direction applies
+    void card.offsetWidth;
+    card.classList.add('active');
+    card.setAttribute('aria-hidden', 'false');
+    card.querySelector('.card-inner').tabIndex = 0;
+
+    updateChrome();
+    $('live-region').textContent =
+        `Testimonial ${currentIndex + 1} of ${total} by ${testimonials[currentIndex].author}`;
+    restartProgress();
+}
+
+$('prev-btn').addEventListener('click', () => goTo(currentIndex - 1, 'prev'));
+$('next-btn').addEventListener('click', () => goTo(currentIndex + 1, 'next'));
+
+$('shuffle-btn').addEventListener('click', () => {
+    // Fisher–Yates
+    for (let i = testimonials.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [testimonials[i], testimonials[j]] = [testimonials[j], testimonials[i]];
+    }
+    currentIndex = 0;
+    renderCarousel();
+    renderGrid();
+    restartProgress();
+    showToast('🔀 Testimonials shuffled');
+});
+
+// Keyboard: only when not typing in a field
+document.addEventListener('keydown', (event) => {
+    if (/INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+    if (event.key === 'ArrowLeft') goTo(currentIndex - 1, 'prev');
+    if (event.key === 'ArrowRight') goTo(currentIndex + 1, 'next');
+});
+
+// Swipe
+let touchStartX = null;
+const wrapper = $('display-wrapper');
+wrapper.addEventListener('touchstart', (event) => {
+    touchStartX = event.touches[0].clientX;
+}, { passive: true });
+wrapper.addEventListener('touchend', (event) => {
+    if (touchStartX === null) return;
+    const diff = touchStartX - event.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+        goTo(currentIndex + (diff > 0 ? 1 : -1), diff > 0 ? 'next' : 'prev');
+    }
+    touchStartX = null;
+}, { passive: true });
+
+// ============================================================
+// Autoplay — rAF progress, pauses on hover/focus/hidden tab
+// ============================================================
+
+let userPaused = false;
+let hoverPaused = false;
+let progressStart = performance.now();
+let elapsedBeforePause = 0;
+let rafId = null;
+
+const isPaused = () => userPaused || hoverPaused || document.hidden;
+
+function progressLoop(now) {
+    if (!isPaused()) {
+        const elapsed = elapsedBeforePause + (now - progressStart);
+        $('progress-fill').style.width = `${Math.min(elapsed / AUTOPLAY_MS * 100, 100)}%`;
+        if (elapsed >= AUTOPLAY_MS) {
+            goTo(currentIndex + 1, 'next');
+            return; // goTo restarts the loop
+        }
+    }
+    rafId = requestAnimationFrame(progressLoop);
+}
+
+function restartProgress() {
+    cancelAnimationFrame(rafId);
+    elapsedBeforePause = 0;
+    progressStart = performance.now();
+    $('progress-fill').style.width = '0%';
+    rafId = requestAnimationFrame(progressLoop);
+}
+
+function setPausedState() {
+    if (isPaused()) {
+        elapsedBeforePause += performance.now() - progressStart;
+    } else {
+        progressStart = performance.now();
+    }
+}
+
+$('play-pause-btn').addEventListener('click', () => {
+    setPausedState(); // bank elapsed time before flipping the flag
+    userPaused = !userPaused;
+    if (!userPaused) progressStart = performance.now();
+    $('play-pause-btn').classList.toggle('paused', userPaused);
+    $('play-pause-btn').setAttribute('aria-label',
+        userPaused ? 'Play autoplay' : 'Pause autoplay');
+});
+
+const carousel = $('carousel');
+carousel.addEventListener('mouseenter', () => { setPausedState(); hoverPaused = true; });
+carousel.addEventListener('mouseleave', () => {
+    hoverPaused = false;
+    progressStart = performance.now();
+});
+carousel.addEventListener('focusin', () => { setPausedState(); hoverPaused = true; });
+carousel.addEventListener('focusout', () => {
+    hoverPaused = false;
+    progressStart = performance.now();
+});
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) setPausedState();
+    else progressStart = performance.now();
+});
+
+// ============================================================
+// All-reviews grid
+// ============================================================
+
+function renderGrid() {
+    const minRating = Number($('rating-filter').value);
+    const sort = $('review-sort').value;
+
+    let list = testimonials
+        .map((data, index) => ({ ...data, index }))
+        .filter((data) => data.rating >= minRating);
+    if (sort === 'rating-desc') list.sort((a, b) => b.rating - a.rating);
+    if (sort === 'name') list.sort((a, b) => a.author.localeCompare(b.author));
+
+    $('review-grid').innerHTML = list.map((data) => `
+    <article class="review-card" data-index="${data.index}" tabindex="0"
+             aria-label="Jump to review by ${data.author}">
+      <div class="review-head">
+        ${avatarHtml(data)}
+        <div>
+          <h3>${data.author} ${data.mine ? '<span class="yours-tag">YOURS</span>' : ''}</h3>
+          <p>${data.title}</p>
+        </div>
+      </div>
+      ${starRating(data.rating)}
+      <p>${data.textFront}</p>
+    </article>
+  `).join('');
+    $('reviews-empty').hidden = list.length > 0;
+
+    document.querySelectorAll('.review-card').forEach((card) => {
+        const jump = () => {
+            goTo(Number(card.dataset.index));
+            $('testimonials').scrollIntoView({ behavior: 'smooth' });
+        };
+        card.addEventListener('click', jump);
+        card.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') jump();
+        });
+    });
+}
+
+$('rating-filter').addEventListener('change', renderGrid);
+$('review-sort').addEventListener('change', renderGrid);
+
+// ============================================================
+// Add your review (persisted)
+// ============================================================
+
+let pickedRating = 5;
+function paintStars() {
+    document.querySelectorAll('#star-picker button').forEach((button) => {
+        const filled = Number(button.dataset.rating) <= pickedRating;
+        button.textContent = filled ? '★' : '☆';
+        button.classList.toggle('filled', filled);
+    });
+}
+document.querySelectorAll('#star-picker button').forEach((button) => {
+    button.addEventListener('click', () => {
+        pickedRating = Number(button.dataset.rating);
+        paintStars();
+    });
+    button.addEventListener('mouseenter', () => {
+        const hover = Number(button.dataset.rating);
+        document.querySelectorAll('#star-picker button').forEach((b) => {
+            const filled = Number(b.dataset.rating) <= hover;
+            b.textContent = filled ? '★' : '☆';
+            b.classList.toggle('filled', filled);
+        });
+    });
+});
+$('star-picker').addEventListener('mouseleave', paintStars);
+paintStars();
+
+$('review-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = $('review-name').value.trim();
+    const title = $('review-title').value.trim() || 'Happy Client';
+    const text = $('review-text').value.trim();
+    const feedback = $('form-feedback');
+
+    if (name.length < 2 || text.length < 10) {
+        feedback.textContent = '⚠️ Add your name and a review of at least 10 characters.';
+        feedback.className = 'form-feedback error';
         return;
     }
 
-    // --- State ---
-    let currentTestimonialIndex = 0;
-    let autoPlayTimeoutId = null;
-    let isPlaying = true;
-    let testimonials = [];
-    let touchStartX = 0;
+    const review = {
+        author: name,
+        title,
+        rating: pickedRating,
+        textFront: text,
+        textBack: `Thanks for the ${pickedRating}-star review, ${name}! Your feedback keeps KarthikCodingSolutions improving every single day.`,
+        mine: true,
+    };
 
-    // --- Helper Functions ---
+    const mine = store.get('myReviews', []);
+    mine.push(review);
+    store.set('myReviews', mine);
+    testimonials.push(review);
 
-    /** Automatically set current year in footer */
-    const currentYearSpan = document.getElementById('current-year');
-    if (currentYearSpan) {
-        currentYearSpan.textContent = new Date().getFullYear();
-    }
+    currentIndex = testimonials.length - 1;
+    renderCarousel();
+    renderGrid();
+    restartProgress();
 
-    /**
-     * Creates star rating HTML.
-     * @param {number} rating
-     * @returns {string} HTML string for stars
-     */
-    function createStarRating(rating) {
-        let starsHtml = '';
-        for (let i = 0; i < 5; i++) {
-            starsHtml += `<span class="star" aria-hidden="true">${i < rating? '&#9733;' : '&#9734;'}</span>`;
-        }
-        return `<div class="testimonial-rating" aria-label="${rating} out of 5 stars">${starsHtml}</div>`;
-    }
-
-    /**
-     * Creates a testimonial card element from data.
-     * @param {object} data - Testimonial data
-     * @param {number} index - Index of the testimonial
-     * @returns {HTMLElement} The created testimonial card element
-     */
-    function createTestimonialCard(data, index) {
-        const card = document.createElement('div');
-        card.classList.add('testimonial-card');
-        card.setAttribute('data-index', index);
-        card.setAttribute('role', 'tabpanel');
-        card.setAttribute('id', `testimonial-${index}`);
-        card.setAttribute('aria-labelledby', `dot-${index}`);
-        card.setAttribute('tabindex', '0');
-
-        card.innerHTML = `
-            <img src="${data.avatar}" alt="Avatar of ${data.author}" class="testimonial-avatar">
-            <div class="testimonial-content">
-                ${createStarRating(data.rating)}
-                <p class="testimonial-text">${data.textFront}</p>
-                <p class="testimonial-author">- ${data.author}, ${data.title}</p>
-            </div>
-            <div class="testimonial-flip-content">
-                <p class="testimonial-text">${data.textBack}</p>
-                <p class="testimonial-author">- ${data.author}, ${data.title}</p>
-            </div>
-        `;
-
-        card.addEventListener('click', (event) => {
-            if (event.target.tagName!== 'A') {
-                card.classList.toggle('flipped');
-                card.setAttribute('aria-expanded', card.classList.contains('flipped'));
-            }
-        });
-
-        card.addEventListener('keydown', (event) => {
-            if (event.key === ' ' || event.key === 'Enter') {
-                event.preventDefault();
-                card.click();
-            }
-        });
-
-        return card;
-    }
-
-    /**
-     * Creates a dot control element.
-     * @param {number} index - Index of the testimonial
-     * @returns {HTMLElement} The created dot button element
-     */
-    function createDot(index) {
-        const dot = document.createElement('button');
-        dot.classList.add('testimonial-dot');
-        dot.setAttribute('role', 'tab');
-        dot.setAttribute('aria-controls', `testimonial-${index}`);
-        dot.setAttribute('aria-label', `Show testimonial ${index + 1}`);
-        dot.setAttribute('id', `dot-${index}`);
-        dot.addEventListener('click', () => {
-            showTestimonial(index);
-            pauseAutoPlay();
-        });
-        return dot;
-    }
-
-    /**
-     * Updates the displayed testimonial and active dot.
-     * @param {number} index - Index of the testimonial to show
-     * @param {string} direction - 'next' or 'prev' for animation
-     */
-    function showTestimonial(index, direction = 'next') {
-        const totalTestimonials = config.testimonialData.length;
-        if (totalTestimonials === 0) return;
-
-        let newIndex = index;
-        if (newIndex >= totalTestimonials) {
-            newIndex = 0;
-        } else if (newIndex < 0) {
-            newIndex = totalTestimonials - 1;
-        }
-
-        if (testimonials[currentTestimonialIndex]) {
-            testimonials[currentTestimonialIndex].classList.remove('active', 'flipped');
-            testimonials[currentTestimonialIndex].setAttribute('aria-hidden', 'true');
-            testimonials[currentTestimonialIndex].setAttribute('aria-expanded', 'false');
-
-            if (direction === 'next') {
-                testimonials[currentTestimonialIndex].classList.add('prev-active');
-            } else {
-                testimonials[currentTestimonialIndex].classList.add('next-active');
-            }
-        }
-
-        currentTestimonialIndex = newIndex;
-
-        if (testimonials[currentTestimonialIndex]) {
-            testimonials[currentTestimonialIndex].classList.remove('prev-active', 'next-active');
-            testimonials[currentTestimonialIndex].classList.add('active');
-            testimonials[currentTestimonialIndex].setAttribute('aria-hidden', 'false');
-            testimonials[currentTestimonialIndex].focus();
-        }
-
-        const dots = dotsContainer.querySelectorAll('.testimonial-dot');
-        dots.forEach((dot, i) => {
-            if (i === currentTestimonialIndex) {
-                dot.classList.add('active');
-                dot.setAttribute('aria-selected', 'true');
-            } else {
-                dot.classList.remove('active');
-                dot.setAttribute('aria-selected', 'false');
-            }
-        });
-
-        if (isPlaying) {
-            startAutoPlay();
-        }
-    }
-
-    /** Starts auto-play with progress bar animation. */
-    function startAutoPlay() {
-        if (!isPlaying) {
-            isPlaying = true;
-            playPauseButton.setAttribute('data-playing', 'true');
-            playPauseButton.setAttribute('aria-label', 'Pause autoplay');
-        }
-
-        clearTimeout(autoPlayTimeoutId);
-        autoplayProgressBar.style.transition = 'none';
-        autoplayProgressBar.style.width = '0%';
-        autoplayProgressBar.classList.remove('paused', 'active');
-
-        void autoplayProgressBar.offsetWidth;
-
-        setTimeout(() => {
-            autoplayProgressBar.classList.add('active');
-            autoplayProgressBar.style.transition = `width ${config.autoPlayInterval}ms linear`;
-            autoplayProgressBar.style.width = '100%';
-        }, 50);
-
-        autoPlayTimeoutId = setTimeout(() => {
-            showTestimonial(currentTestimonialIndex + 1);
-        }, config.autoPlayInterval);
-    }
-
-    /** Pauses auto-play and progress bar. */
-    function pauseAutoPlay() {
-        if (isPlaying) {
-            isPlaying = false;
-            playPauseButton.setAttribute('data-playing', 'false');
-            playPauseButton.setAttribute('aria-label', 'Play autoplay');
-            clearTimeout(autoPlayTimeoutId);
-            autoPlayTimeoutId = null;
-
-            autoplayProgressBar.classList.add('paused');
-            autoplayProgressBar.style.animationPlayState = 'paused';
-        }
-    }
-
-    // --- Initialization ---
-
-    /** Initializes the testimonial carousel. */
-    function initCarousel() {
-        if (config.testimonialData.length === 0) {
-            testimonialCarousel.innerHTML = '<p style="text-align:center;">No testimonials available.</p>';
-            return;
-        }
-
-        config.testimonialData.forEach((data, i) => {
-            const card = createTestimonialCard(data, i);
-            testimonialDisplayWrapper.appendChild(card);
-            testimonials.push(card);
-
-            const dot = createDot(i);
-            dotsContainer.appendChild(dot);
-        });
-
-        showTestimonial(0);
-        setTimeout(startAutoPlay, config.initialDelay);
-    }
-
-    // --- Event Listeners ---
-
-    prevButton.addEventListener('click', () => {
-        showTestimonial(currentTestimonialIndex - 1, 'prev');
-        pauseAutoPlay();
-    });
-
-    nextButton.addEventListener('click', () => {
-        showTestimonial(currentTestimonialIndex + 1, 'next');
-        pauseAutoPlay();
-    });
-
-    playPauseButton.addEventListener('click', () => {
-        if (isPlaying) {
-            pauseAutoPlay();
-        } else {
-            startAutoPlay();
-        }
-    });
-
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowLeft') {
-            prevButton.click();
-        } else if (event.key === 'ArrowRight') {
-            nextButton.click();
-        }
-    });
-
-    // --- Swipe/Touch Functionality ---
-    testimonialDisplayWrapper.addEventListener('touchstart', (e) => {
-        touchStartX = e.touches[0].clientX;
-    });
-
-    testimonialDisplayWrapper.addEventListener('touchend', (e) => {
-        const touchEndX = e.changedTouches[0].clientX;
-        const diff = touchStartX - touchEndX;
-
-        if (Math.abs(diff) > 50) {
-            if (diff > 0) {
-                nextButton.click();
-            } else {
-                prevButton.click();
-            }
-        }
-    });
-
-    initCarousel();
+    feedback.textContent = '✅ Review published — it\'s now live in the carousel above!';
+    feedback.className = 'form-feedback success';
+    showToast('🎉 Your review is live!');
+    event.target.reset();
+    pickedRating = 5;
+    paintStars();
+    $('testimonials').scrollIntoView({ behavior: 'smooth' });
 });
+
+// ============================================================
+// Dark mode + init
+// ============================================================
+
+function setTheme(dark) {
+    document.body.classList.toggle('dark-mode', dark);
+    $('theme-toggle').textContent = dark ? '☀️' : '🌙';
+}
+const savedTheme = store.get('darkMode');
+setTheme(savedTheme === 'true' ||
+    (savedTheme === null && window.matchMedia('(prefers-color-scheme: dark)').matches));
+$('theme-toggle').addEventListener('click', () => {
+    const dark = !document.body.classList.contains('dark-mode');
+    store.set('darkMode', String(dark));
+    setTheme(dark);
+});
+
+$('current-year').textContent = new Date().getFullYear();
+renderCarousel();
+renderGrid();
+restartProgress();

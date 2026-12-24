@@ -1,30 +1,34 @@
-# Tic Tac Toe Game
+# ❌⭕ Tic Tac Toe
 
-A simple yet engaging Tic Tac Toe game built with Phaser 3 and socket.io.
-Features
-Multiplayer support using socket.io
-Improved AI using the Minimax algorithm with alpha-beta pruning
-Animations and sound effects for an enhanced user experience
-Responsive design for a seamless experience across devices
-Modal window for game over messages and restart
-Getting Started
-Clone the repository: `git clone https://github.com/your-username/tic-tac-toe.git`
-Install dependencies: `npm install`
-Start the game: `npm start`
-Open your browser and navigate to <http://localhost:3000>
-How to Play
-Select your game mode: Player vs Player, Player vs AI, or Multiplayer
-Enter your player names (if applicable)
-Click the "Start Game" button to begin
-Take turns clicking on empty cells to place your mark (X or O)
-The game will automatically switch between players and display game over messages
-Contributing
-Contributions are welcome! If you'd like to report a bug, suggest a feature, or submit a pull request, please feel free to do so.
-License
-This project is licensed under the MIT License. See the LICENSE file for details.
-Acknowledgments
-Phaser 3: A fantastic game engine for building HTML5 games
-socket.io: A powerful library for real-time communication
-Minimax algorithm: A clever algorithm for building intelligent AI opponents
-Author
-V.Karthik
+Player vs Player or vs AI, on boards from 3×3 up to 10×10.
+
+## ✨ Features
+
+- 3 AI difficulties: Easy (blunders), Medium (blocks),
+  Hard (minimax + alpha-beta on 3×3 = unbeatable; win/block/
+  build heuristic on bigger boards where minimax is impossible)
+- Custom board size 3–10 and win length, validated live
+- Who starts: X always / alternate / loser starts
+- Ghost mark preview on hover, winning line pulses, confetti,
+  retro beeps, score board with draws
+- Undo (takes back both moves vs AI), next round, reset
+  scores, back to settings — no page reloads
+- Light/dark mode, fully responsive, keyboard-accessible cells
+
+## 🚀 Run
+
+Open `index.html`. Keep the folder one level below the repo root so
+`../nav.css` and `../nav.js` resolve for previous/next navigation.
+
+## 🛠 Tech
+
+HTML5 · CSS grid · Vanilla JS (minimax + alpha-beta pruning)
+
+## Version History
+
+- 1.0.0: Never ran — `import Phaser` in a classic script,
+  `style.css` name mismatch, minimax would hang on big boards
+- 2.0.0: Vanilla rewrite, difficulty levels, undo, confetti,
+  ghost preview, light mode
+
+Made with ❤️ by V.Karthik · KarthikCodingSolutions · MIT

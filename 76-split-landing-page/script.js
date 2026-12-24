@@ -1,144 +1,249 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const learnMoreButton = document.getElementById('learn-more-button');
-    const signUpButton = document.getElementById('sign-up-button');
-    const progressBarFill = document.querySelector('.progress-bar-fill');
+// ============================================================
+// Dynamic Splitscreen Experience — script.js
+// ============================================================
 
-    // Modal elements
-    const signupModal = document.getElementById('signup-modal');
-    const closeButton = document.querySelector('.close-button');
-    const signupForm = document.getElementById('signup-form');
-    const nameInput = document.getElementById('name-input');
-    const emailInput = document.getElementById('email-input');
-    const nameError = document.getElementById('name-error');
-    const emailError = document.getElementById('email-error');
-    const signupFeedback = document.getElementById('signup-feedback');
-    const modalSubmitButton = document.getElementById('modal-submit-button');
+const $ = (id) => document.getElementById(id);
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-    // --- Helper Functions ---
-    const isValidEmail = (email) => {
-        // A more robust regex for email validation
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    };
-
-    const showProgressBar = (width, color = 'var(--color-success)') => {
-        progressBarFill.style.width = `${width}%`;
-        progressBarFill.style.backgroundColor = color;
-    };
-
-    const resetProgressBar = () => {
-        showProgressBar(0);
-    };
-
-    const openModal = () => {
-        signupModal.classList.add('is-open');
-        signupModal.setAttribute('aria-hidden', 'false');
-        // Optional: Focus the first input for accessibility
-        nameInput.focus();
-        // Reset form and feedback
-        signupForm.reset();
-        nameError.textContent = '';
-        emailError.textContent = '';
-        signupFeedback.textContent = '';
-        signupFeedback.className = 'feedback-message';
-        modalSubmitButton.disabled = false;
-    };
-
-    const closeModal = () => {
-        signupModal.classList.remove('is-open');
-        signupModal.setAttribute('aria-hidden', 'true');
-    };
-
-    const showFeedback = (message, type) => {
-        signupFeedback.textContent = message;
-        signupFeedback.className = `feedback-message ${type}`; // Add type class (success/error)
-        signupFeedback.style.display = 'block';
-    };
-
-    // --- Event Listeners ---
-
-    // Learn More button functionality
-    learnMoreButton.addEventListener('click', () => {
-        // In a real app, this would navigate to another page or scroll to a section
-        showFeedback("Navigating to Services page...", "success"); // Example of using feedback for other actions
-        setTimeout(() => {
-            alert('Imagine a smooth transition to our detailed services page!');
-            signupFeedback.style.display = 'none';
-        }, 1000);
-    });
-
-    // Open Sign Up Modal
-    signUpButton.addEventListener('click', openModal);
-
-    // Close Modal button
-    closeButton.addEventListener('click', closeModal);
-
-    // Close Modal when clicking outside content
-    signupModal.addEventListener('click', (event) => {
-        if (event.target === signupModal) {
-            closeModal();
-        }
-    });
-
-    // Close Modal with Escape key
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && signupModal.classList.contains('is-open')) {
-            closeModal();
-        }
-    });
-
-    // Handle form submission
-    signupForm.addEventListener('submit', async (event) => {
-        event.preventDefault(); // Prevent default form submission
-
-        let isValid = true;
-        nameError.textContent = '';
-        emailError.textContent = '';
-        signupFeedback.style.display = 'none';
-
-        // Basic client-side validation
-        if (nameInput.value.trim() === '') {
-            nameError.textContent = 'Name is required.';
-            isValid = false;
-        }
-
-        if (!isValidEmail(emailInput.value.trim())) {
-            emailError.textContent = 'Please enter a valid email address.';
-            isValid = false;
-        }
-
-        if (!isValid) {
-            showFeedback('Please correct the errors in the form.', 'error');
-            return;
-        }
-
-        // If validation passes, simulate signup
-        modalSubmitButton.disabled = true; // Disable button to prevent multiple submissions
-        modalSubmitButton.textContent = 'Submitting...';
-        showProgressBar(30, 'var(--color-primary-light)'); // Indicate submission is in progress
-
+const store = {
+    get(key, fallback) {
         try {
-            // Simulate an API call
-            await new Promise(resolve => setTimeout(resolve, 2000)); // 2-second delay
+            const value = localStorage.getItem(key);
+            return value === null ? fallback : JSON.parse(value);
+        } catch { return fallback; }
+    },
+    set(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
+    },
+};
 
-            showProgressBar(70, 'var(--color-accent-gold)'); // Indicate more progress
-            await new Promise(resolve => setTimeout(resolve, 1000)); // Another 1-second delay
+// ============================================================
+// Split expansion (hover on desktop, tap/focus everywhere)
+// ============================================================
 
-            // Simulate success
-            showProgressBar(100, 'var(--color-success)');
-            showFeedback(`Thanks, ${nameInput.value.trim()}! Check your inbox at ${emailInput.value.trim()}.`, 'success');
-            signupForm.reset(); // Clear form
-            setTimeout(() => {
-                closeModal();
-                resetProgressBar();
-            }, 3000); // Close modal and reset progress bar after a short delay
-        } catch (error) {
-            console.error('Signup failed:', error);
-            showProgressBar(0, 'var(--color-error)'); // Show error in progress bar
-            showFeedback('Signup failed. Please try again later.', 'error');
-            resetProgressBar();
-        } finally {
-            modalSubmitButton.disabled = false;
-            modalSubmitButton.textContent = 'Submit';
+const splitScreen = $('split-screen');
+
+function setHover(side) {
+    splitScreen.classList.toggle('hover-left', side === 'left');
+    splitScreen.classList.toggle('hover-right', side === 'right');
+}
+
+document.querySelectorAll('.side').forEach((sideEl) => {
+    const side = sideEl.dataset.side;
+    sideEl.addEventListener('mouseenter', () => setHover(side));
+    sideEl.addEventListener('focusin', () => setHover(side));
+    // Tap toggles expansion on touch devices
+    sideEl.addEventListener('click', (event) => {
+        if (event.target.closest('button')) return;
+        const already = splitScreen.classList.contains(`hover-${side}`);
+        setHover(already ? null : side);
+    });
+});
+splitScreen.addEventListener('mouseleave', () => setHover(null));
+
+// ============================================================
+// Toast + progress bar
+// ============================================================
+
+let toastTimer;
+function showToast(message) {
+    const toast = $('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+}
+
+function setProgress(width, color = 'var(--color-success)') {
+    const fill = $('progress-fill');
+    fill.style.width = `${width}%`;
+    fill.style.background = color;
+}
+
+// ============================================================
+// Modals (shared open/close, focus trap, focus return)
+// ============================================================
+
+let lastFocused = null;
+
+function openModal(modal) {
+    lastFocused = document.activeElement;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    const first = modal.querySelector('input, button:not(.close-button), .close-button');
+    first?.focus();
+}
+
+function closeModal(modal) {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    lastFocused?.focus();
+}
+
+document.querySelectorAll('.modal').forEach((modal) => {
+    modal.addEventListener('click', (event) => {
+        if (event.target === modal || event.target.closest('[data-close]')) {
+            closeModal(modal);
+        }
+    });
+
+    // Keep Tab inside the open modal
+    modal.addEventListener('keydown', (event) => {
+        if (event.key !== 'Tab') return;
+        const focusable = [...modal.querySelectorAll(
+            'button:not(:disabled), input, a[href]'
+        )].filter((el) => el.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
         }
     });
 });
+
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.modal.is-open').forEach(closeModal);
+});
+
+// ============================================================
+// Services
+// ============================================================
+
+$('learn-more-button').addEventListener('click', () => {
+    openModal($('services-modal'));
+});
+
+$('services-subscribe').addEventListener('click', () => {
+    closeModal($('services-modal'));
+    openSignup();
+});
+
+// ============================================================
+// Signup — persisted subscribers, duplicate detection
+// ============================================================
+
+const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+function getSubscribers() {
+    return store.get('subscribers', []);
+}
+
+function updateSubscriberCount() {
+    const count = getSubscribers().length;
+    $('subscriber-count').textContent = count === 0
+        ? '✨ Be the first to join!'
+        : `🎉 ${count} ${count === 1 ? 'person has' : 'people have'} already joined`;
+}
+
+function openSignup() {
+    $('signup-form').reset();
+    $('weekly-digest').checked = true;
+    ['name-error', 'email-error'].forEach((id) => { $(id).textContent = ''; });
+    ['name-input', 'email-input'].forEach((id) => $(id).classList.remove('invalid'));
+    const feedback = $('signup-feedback');
+    feedback.textContent = '';
+    feedback.className = 'feedback-message';
+    const submit = $('modal-submit-button');
+    submit.disabled = false;
+    submit.textContent = 'Submit';
+    openModal($('signup-modal'));
+    $('name-input').focus();
+}
+
+$('sign-up-button').addEventListener('click', openSignup);
+
+function setFieldError(input, errorEl, message) {
+    errorEl.textContent = message || '';
+    input.classList.toggle('invalid', Boolean(message));
+    return !message;
+}
+
+$('name-input').addEventListener('input', () =>
+    setFieldError($('name-input'), $('name-error'), ''));
+$('email-input').addEventListener('input', () =>
+    setFieldError($('email-input'), $('email-error'), ''));
+
+let submitting = false;
+$('signup-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submitting) return;
+
+    const name = $('name-input').value.trim();
+    const email = $('email-input').value.trim().toLowerCase();
+    const feedback = $('signup-feedback');
+
+    const valid = [
+        setFieldError($('name-input'), $('name-error'),
+            name.length < 2 ? 'Please enter your name.' : ''),
+        setFieldError($('email-input'), $('email-error'),
+            !isValidEmail(email) ? 'Please enter a valid email address.' : ''),
+    ].every(Boolean);
+
+    if (!valid) {
+        feedback.textContent = 'Please correct the errors above.';
+        feedback.className = 'feedback-message error';
+        return;
+    }
+
+    if (getSubscribers().some((s) => s.email === email)) {
+        feedback.textContent = `ℹ️ ${email} is already subscribed. You're in!`;
+        feedback.className = 'feedback-message success';
+        return;
+    }
+
+    submitting = true;
+    const submit = $('modal-submit-button');
+    submit.disabled = true;
+    submit.textContent = 'Submitting…';
+    feedback.className = 'feedback-message';
+    setProgress(35, 'var(--color-accent-gold)');
+
+    await delay(900);
+    setProgress(75, 'var(--color-accent-gold)');
+    await delay(600);
+
+    const subscribers = getSubscribers();
+    subscribers.push({
+        name,
+        email,
+        weeklyDigest: $('weekly-digest').checked,
+        joinedAt: new Date().toISOString(),
+    });
+    store.set('subscribers', subscribers);
+    updateSubscriberCount();
+
+    setProgress(100);
+    feedback.textContent =
+        `🎉 Thanks, ${name}! Confirmation sent to ${email}` +
+        ($('weekly-digest').checked ? ' + weekly digest enabled.' : '.');
+    feedback.className = 'feedback-message success';
+    submit.textContent = 'Subscribed ✓';
+
+    await delay(2200);
+    closeModal($('signup-modal'));
+    showToast(`Welcome aboard, ${name}! 🎉`);
+    setProgress(0);
+    submitting = false;
+});
+
+// ============================================================
+// Footer links + init
+// ============================================================
+
+document.querySelectorAll('[data-toast]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+        event.preventDefault();
+        showToast(link.dataset.toast);
+    });
+});
+
+$('current-year').textContent = new Date().getFullYear();
+updateSubscriberCount();

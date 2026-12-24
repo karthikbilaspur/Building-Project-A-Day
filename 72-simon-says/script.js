@@ -1,319 +1,316 @@
-// ==========================================================
-// 1. Constants and Game Data
-// ==========================================================
+// ============================================================
+// Simon Says — script.js
+// Real rules: only obey "Simon says" commands, click them back
+// in order. Trick commands must be ignored.
+// ============================================================
+
+const $ = (id) => document.getElementById(id);
+
 const COMMANDS = [
-    "touch your nose", "hop on one foot", "clap your hands",
-    "pat your head", "spin around", "jump up and down",
-    "say your name", "point to the sky", "cross your arms",
-    "wiggle your fingers", "blink three times", "take a deep breath"
+    { text: 'touch your nose', emoji: '👃' },
+    { text: 'hop on one foot', emoji: '🦵' },
+    { text: 'clap your hands', emoji: '👏' },
+    { text: 'pat your head', emoji: '🖐️' },
+    { text: 'spin around', emoji: '🌀' },
+    { text: 'jump up and down', emoji: '🦘' },
+    { text: 'say your name', emoji: '🗣️' },
+    { text: 'point to the sky', emoji: '☝️' },
+    { text: 'cross your arms', emoji: '🙅' },
+    { text: 'wiggle your fingers', emoji: '🖖' },
+    { text: 'blink three times', emoji: '👁️' },
+    { text: 'take a deep breath', emoji: '🌬️' },
 ];
 
-const DIFFICULTY_SETTINGS = {
-    easy: {
-        commandDisplayTime: 3000, // Time Simon Says command is shown
-        actionTime: 5000, // Time to perform action and click "I did it!"
-        minCommands: 1, // Commands per round
-        maxCommands: 2,
-        commandDelay: 1000 // Delay between commands within a round
-    },
-    medium: {
-        commandDisplayTime: 2000,
-        actionTime: 3000,
-        minCommands: 2,
-        maxCommands: 3,
-        commandDelay: 800
-    },
-    hard: {
-        commandDisplayTime: 1500,
-        actionTime: 2000,
-        minCommands: 3,
-        maxCommands: 5,
-        commandDelay: 600
-    }
+const DIFFICULTY = {
+    easy: { showTime: 2200, timePerAction: 4500, baseCount: 2, trickChance: 0.25 },
+    medium: { showTime: 1700, timePerAction: 3500, baseCount: 3, trickChance: 0.35 },
+    hard: { showTime: 1300, timePerAction: 2600, baseCount: 4, trickChance: 0.45 },
 };
 
-const GAME_STATES = {
-    IDLE: 'idle',
-    SIMON_SAYS: 'simonSays',
-    AWAITING_ACTION: 'awaitingAction',
-    GAME_OVER: 'gameOver'
+const store = {
+    get(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+    },
+    set(key, value) {
+        try { localStorage.setItem(key, value); } catch { /* ignore */ }
+    },
 };
 
-// ==========================================================
-// 2. DOM Elements
-// ==========================================================
-const startGameButton = document.getElementById('start-game');
-const difficultySelect = document.getElementById('difficulty');
-const roundInfoSpan = document.querySelector('#round-info span');
-const scoreInfoSpan = document.querySelector('#score-info span');
-const simonSaysDisplay = document.getElementById('simon-says-display');
-const commandDisplay = document.getElementById('command-display');
-const countdownTimerBar = document.getElementById('countdown-timer');
-const gameFeedback = document.getElementById('game-feedback');
-const gameControlsDiv = document.getElementById('game-controls'); // To dynamically add "I did it!" button
-
-// ==========================================================
-// 3. Game State Variables
-// ==========================================================
-let currentGameState = GAME_STATES.IDLE;
-let currentRound = 0;
+// ---------- State ----------
+let round = 0;
 let score = 0;
-let currentCommandsInRound = [];
-let difficulty = 'medium'; // Default difficulty
-let actionTimer = null; // Timer for player's action phase
-let gameTimeout = null; // General game loop timeouts
-let actionButton = null; // Reference to the dynamically created "I did it!" button
+let lives = 3;
+let sequence = [];      // [{ command, isSimon }] as shown
+let expected = [];      // only the Simon ones, in order
+let playerIndex = 0;
+let playing = false;
+let acceptingInput = false;
+let soundOn = store.get('simonSound') !== 'false';
+let gameToken = 0;      // increment to cancel any pending async loop
+let actionDeadline = 0;
+let timerInterval = null;
 
-// ==========================================================
-// 4. Utility Functions
-// ==========================================================
-
-/**
- * Returns a random command from the COMMANDS array.
- * @returns {string} A random command.
- */
-function getRandomCommand() {
-    return COMMANDS[Math.floor(Math.random() * COMMANDS.length)];
+// ---------- Sound (WebAudio beeps, no files) ----------
+let audioCtx = null;
+function beep(frequency, duration = 0.15, type = 'sine') {
+    if (!soundOn) return;
+    try {
+        audioCtx ??= new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        oscillator.type = type;
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        oscillator.connect(gain).connect(audioCtx.destination);
+        oscillator.start();
+        oscillator.stop(audioCtx.currentTime + duration);
+    } catch { /* audio unavailable */ }
 }
 
-/**
- * Delays execution for a specified number of milliseconds.
- * @param {number} ms - The delay time in milliseconds.
- * @returns {Promise<void>} A Promise that resolves after the delay.
- */
-function delay(ms) {
-    return new Promise(resolve => gameTimeout = setTimeout(resolve, ms));
-}
+// ---------- Helpers ----------
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const shuffle = (array) => [...array].sort(() => Math.random() - 0.5);
 
-/**
- * Updates the game feedback display.
- * @param {string} message - The message to display.
- * @param {string} type - 'correct', 'wrong', or 'info' for styling.
- */
+let feedbackTimer = null;
 function showFeedback(message, type = 'info') {
-    gameFeedback.textContent = message;
-    gameFeedback.className = ''; // Clear previous classes
-    gameFeedback.classList.add(`feedback-${type}`);
+    const feedback = $('game-feedback');
+    feedback.textContent = message;
+    feedback.className = `feedback-${type}`;
+    clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(() => { feedback.className = ''; }, 2200);
 }
 
-/**
- * Clears the feedback message after a short delay.
- */
-function clearFeedback() {
-    clearTimeout(gameTimeout);
-    gameTimeout = setTimeout(() => {
-        gameFeedback.textContent = '';
-        gameFeedback.className = '';
-    }, 1500);
+function updateInfo() {
+    $('round-info').textContent = round;
+    $('score-info').textContent = score;
+    $('lives-info').textContent = '❤️'.repeat(Math.max(lives, 0)) + '🖤'.repeat(3 - Math.max(lives, 0));
+    $('best-info').textContent = store.get('simonBest') || 0;
 }
 
-/**
- * Disables/enables the start button and difficulty selector.
- * @param {boolean} isDisabled - True to disable, false to enable.
- */
-function setControlsDisabled(isDisabled) {
-    startGameButton.disabled = isDisabled;
-    difficultySelect.disabled = isDisabled;
+function setDisplay(simonText, commandText, isTrick = false) {
+    const simon = $('simon-says-display');
+    simon.textContent = simonText;
+    simon.classList.toggle('trick', isTrick);
+    const command = $('command-display');
+    command.textContent = commandText;
+    command.classList.remove('pop');
+    void command.offsetWidth;
+    command.classList.add('pop');
 }
 
-/**
- * Resets the countdown timer bar's width.
- */
+// Timer bar driven by interval so it can turn red when low
+function startTimerBar(duration) {
+    stopTimerBar();
+    actionDeadline = Date.now() + duration;
+    const bar = $('countdown-timer');
+    bar.classList.remove('low');
+
+    timerInterval = setInterval(() => {
+        const remaining = actionDeadline - Date.now();
+        const percent = Math.max(remaining / duration, 0) * 100;
+        bar.style.width = `${percent}%`;
+        bar.classList.toggle('low', percent < 30);
+        if (remaining <= 0) stopTimerBar();
+    }, 50);
+}
+function stopTimerBar() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
 function resetTimerBar() {
-    countdownTimerBar.style.width = '100%';
-    countdownTimerBar.style.transition = 'none'; // Remove transition for instant reset
-    // Force reflow to apply 'none' before setting new transition
-    void countdownTimerBar.offsetWidth;
+    stopTimerBar();
+    $('countdown-timer').style.width = '100%';
+    $('countdown-timer').classList.remove('low');
 }
 
-/**
- * Starts the countdown timer animation.
- * @param {number} duration - The total duration of the countdown in milliseconds.
- */
-function startTimerAnimation(duration) {
-    countdownTimerBar.style.transition = `width ${duration / 1000}s linear`;
-    countdownTimerBar.style.width = '0%';
-}
+// ============================================================
+// Game flow
+// ============================================================
 
-/**
- * Creates and appends the "I did it!" button.
- */
-function createActionButton() {
-    actionButton = document.createElement('button');
-    actionButton.id = 'action-button';
-    actionButton.classList.add('btn', 'btn-success');
-    actionButton.textContent = 'I did it!';
-    actionButton.addEventListener('click', handleActionButtonClick);
-    gameControlsDiv.appendChild(actionButton);
-}
+async function nextRound(token) {
+    round++;
+    updateInfo();
+    $('action-grid').innerHTML = '';
+    $('progress-display').textContent = '';
 
-/**
- * Removes the "I did it!" button.
- */
-function removeActionButton() {
-    if (actionButton) {
-        actionButton.removeEventListener('click', handleActionButtonClick);
-        actionButton.remove();
-        actionButton = null;
+    const settings = DIFFICULTY[$('difficulty').value];
+    // Rounds grow: +1 command every 2 rounds, capped
+    const count = Math.min(settings.baseCount + Math.floor((round - 1) / 2), 8);
+    // Speeds up slightly each round, with a floor
+    const showTime = Math.max(settings.showTime - round * 60, 800);
+
+    sequence = [];
+    const pool = shuffle(COMMANDS);
+    for (let i = 0; i < count; i++) {
+        sequence.push({
+            command: pool[i % pool.length],
+            // First command is always real, so there's something to do
+            isSimon: i === 0 || Math.random() > settings.trickChance,
+        });
     }
-}
+    expected = sequence.filter((item) => item.isSimon).map((item) => item.command);
 
-// ==========================================================
-// 5. Game Logic Functions
-// ==========================================================
-
-/**
- * Advances the game to the next round.
- */
-async function nextRound() {
-    currentRound++;
-    roundInfoSpan.textContent = currentRound;
-    scoreInfoSpan.textContent = score; // Update score display
-
-    currentCommandsInRound = [];
-    const settings = DIFFICULTY_SETTINGS[difficulty];
-    const numCommands = Math.floor(Math.random() * (settings.maxCommands - settings.minCommands + 1)) + settings.minCommands;
-
-    for (let i = 0; i < numCommands; i++) {
-        currentCommandsInRound.push(getRandomCommand());
-    }
-
-    await displayCommandsToSimon();
-}
-
-/**
- * Displays the "Simon Says" commands one by one to the player.
- */
-async function displayCommandsToSimon() {
-    currentGameState = GAME_STATES.SIMON_SAYS;
-    setControlsDisabled(true);
-    simonSaysDisplay.textContent = "Simon says...";
-    commandDisplay.textContent = "Pay attention!";
-    removeActionButton(); // Ensure action button is not present
-
+    setDisplay('Simon says...', 'Pay attention! 👀');
     resetTimerBar();
-    await delay(1000); // Short pause before showing commands
+    await delay(900);
+    if (token !== gameToken) return;
 
-    const settings = DIFFICULTY_SETTINGS[difficulty];
-
-    for (const cmd of currentCommandsInRound) {
-        simonSaysDisplay.textContent = "Simon says:";
-        commandDisplay.textContent = cmd;
-        startTimerAnimation(settings.commandDisplayTime);
-        await delay(settings.commandDisplayTime + settings.commandDelay); // Display time + small delay between commands
+    for (const { command, isSimon } of sequence) {
+        setDisplay(
+            isSimon ? 'Simon says:' : '⚠️ Just kidding —',
+            `${command.emoji} ${command.text}`,
+            !isSimon
+        );
+        beep(isSimon ? 660 : 330, 0.12);
+        startTimerBar(showTime);
+        await delay(showTime);
+        if (token !== gameToken) return;
+        setDisplay('', '');
         resetTimerBar();
-        simonSaysDisplay.textContent = "";
-        commandDisplay.textContent = "";
+        await delay(280);
+        if (token !== gameToken) return;
     }
 
-    // After commands are displayed, wait a bit then prompt action
-    simonSaysDisplay.textContent = "Your turn!";
-    await delay(500);
-    promptForAction();
+    promptForAction(token);
 }
 
-/**
- * Prompts the player to perform the action and starts the action timer.
- */
-function promptForAction() {
-    currentGameState = GAME_STATES.AWAITING_ACTION;
-    simonSaysDisplay.textContent = "Do the command!";
-    commandDisplay.textContent = "Click 'I did it!' when done.";
-    createActionButton(); // Add the action button
-    actionButton.disabled = false;
+function promptForAction(token) {
+    playerIndex = 0;
+    acceptingInput = true;
+    setDisplay('Your turn!', `Click the ${expected.length} real command${expected.length > 1 ? 's' : ''} in order!`);
+    updateProgress();
 
-    const settings = DIFFICULTY_SETTINGS[difficulty];
-    resetTimerBar();
-    startTimerAnimation(settings.actionTime);
+    // Buttons: every command shown (incl. tricks) + 2 distractors, shuffled
+    const shown = [...new Map(sequence.map((s) => [s.command.text, s.command])).values()];
+    const distractors = shuffle(COMMANDS.filter((c) => !shown.includes(c))).slice(0, 2);
+    const options = shuffle([...shown, ...distractors]);
 
-    // Set a timer for the player to click the button
-    actionTimer = setTimeout(() => {
-        // If timer runs out, it's game over
-        endGame(false, "Time's up!");
-    }, settings.actionTime);
+    const grid = $('action-grid');
+    grid.innerHTML = '';
+    options.forEach((command) => {
+        const button = document.createElement('button');
+        button.className = 'action-btn';
+        button.textContent = `${command.emoji} ${command.text}`;
+        button.addEventListener('click', () => handleActionClick(command, button, token));
+        grid.appendChild(button);
+    });
+
+    const settings = DIFFICULTY[$('difficulty').value];
+    const totalTime = settings.timePerAction * expected.length;
+    startTimerBar(totalTime);
+
+    // Timeout check tied to this round's token
+    setTimeout(() => {
+        if (token === gameToken && acceptingInput) {
+            loseLife("⏰ Time's up!", token);
+        }
+    }, totalTime);
 }
 
-/**
- * Handles the player's click on the "I did it!" button.
- */
-function handleActionButtonClick() {
-    if (currentGameState === GAME_STATES.AWAITING_ACTION) {
-        clearTimeout(actionTimer); // Stop the action timer
-        removeActionButton();
-        score++;
-        showFeedback("Correct! You remembered!", 'correct');
-        clearFeedback(); // Clear after feedback
-        nextRound(); // Go to the next round
+function updateProgress() {
+    $('progress-display').textContent =
+        '●'.repeat(playerIndex) + '○'.repeat(expected.length - playerIndex);
+}
+
+function handleActionClick(command, button, token) {
+    if (!acceptingInput || token !== gameToken) return;
+
+    if (command === expected[playerIndex]) {
+        button.classList.add('correct');
+        button.disabled = true;
+        beep(520 + playerIndex * 90, 0.12);
+        playerIndex++;
+        updateProgress();
+
+        if (playerIndex === expected.length) {
+            acceptingInput = false;
+            stopTimerBar();
+            const timeBonus = Math.max(Math.round((actionDeadline - Date.now()) / 500), 0);
+            const points = expected.length * 10 + timeBonus;
+            score += points;
+            updateInfo();
+            beep(880, 0.2);
+            showFeedback(`✅ Correct! +${points} points`, 'correct');
+            setDisplay('🎉 Well done!', 'Next round coming up...');
+            setTimeout(() => { if (token === gameToken) nextRound(token); }, 1300);
+        }
+    } else {
+        button.classList.add('wrong');
+        beep(160, 0.3, 'sawtooth');
+        const wasTrick = sequence.some((s) => s.command === command && !s.isSimon);
+        loseLife(
+            wasTrick
+                ? '🚫 Simon didn\'t say that one!'
+                : '❌ Wrong order!',
+            token
+        );
     }
 }
 
-/**
- * Ends the current game.
- * @param {boolean} win - True if the game ended successfully (not applicable here), false if lost.
- * @param {string} reason - The reason for the game ending.
- */
-function endGame(win, reason = "Game Over!") {
-    currentGameState = GAME_STATES.GAME_OVER;
-    clearTimeout(actionTimer);
-    clearTimeout(gameTimeout); // Clear any pending game loop timeouts
-    setControlsDisabled(false);
-    removeActionButton();
-
-    simonSaysDisplay.textContent = "Game Over!";
-    commandDisplay.textContent = `You scored ${score} rounds.`;
+function loseLife(reason, token) {
+    acceptingInput = false;
+    stopTimerBar();
+    lives--;
+    updateInfo();
     showFeedback(reason, 'wrong');
-    resetTimerBar(); // Reset timer visually
-    startGameButton.textContent = "Start New Game"; // Reset button text
+
+    if (lives <= 0) {
+        endGame();
+        return;
+    }
+    setDisplay('💔 Ouch!', `${lives} ${lives === 1 ? 'life' : 'lives'} left. Watch again...`);
+    $('action-grid').innerHTML = '';
+    round--; // replay the same round number
+    setTimeout(() => { if (token === gameToken) nextRound(token); }, 1600);
 }
 
-/**
- * Initializes a new game.
- */
-async function initializeGame() {
-    currentRound = 0;
+function endGame() {
+    playing = false;
+    gameToken++;
+    stopTimerBar();
+    $('action-grid').innerHTML = '';
+    $('progress-display').textContent = '';
+    $('start-game').hidden = false;
+    $('quit-game').hidden = true;
+    $('difficulty').disabled = false;
+
+    const best = Number(store.get('simonBest') || 0);
+    if (score > best) store.set('simonBest', String(score));
+
+    setDisplay('Game Over!', `Rounds survived: ${round} · Score: ${score}`);
+    showFeedback(score > best ? '🏆 New best score!' : `Best score: ${Math.max(best, score)}`, 'info');
+    beep(220, 0.4, 'triangle');
+    updateInfo();
+}
+
+function startGame() {
+    gameToken++;
+    const token = gameToken;
+    round = 0;
     score = 0;
-    currentCommandsInRound = [];
-    currentGameState = GAME_STATES.IDLE; // Set to idle before starting
-    difficulty = difficultySelect.value; // Get selected difficulty
-
-    setControlsDisabled(true); // Disable controls while game setup
-    startGameButton.textContent = "Starting..."; // Provide feedback
-    showFeedback("Get ready!", 'info');
-    clearFeedback();
-
-    simonSaysDisplay.textContent = "";
-    commandDisplay.textContent = "";
-
-    await delay(500); // Short delay before starting
-    nextRound();
+    lives = 3;
+    playing = true;
+    $('start-game').hidden = true;
+    $('quit-game').hidden = false;
+    $('difficulty').disabled = true;
+    updateInfo();
+    showFeedback('Get ready! Only obey "Simon says" 👀', 'info');
+    nextRound(token);
 }
 
-// ==========================================================
-// 6. Event Listeners
-// ==========================================================
-startGameButton.addEventListener('click', () => {
-    if (currentGameState === GAME_STATES.GAME_OVER || currentGameState === GAME_STATES.IDLE) {
-        initializeGame();
-    }
+// ---------- Controls ----------
+$('start-game').addEventListener('click', startGame);
+$('quit-game').addEventListener('click', endGame);
+
+$('sound-toggle').textContent = soundOn ? '🔊' : '🔇';
+$('sound-toggle').addEventListener('click', () => {
+    soundOn = !soundOn;
+    store.set('simonSound', String(soundOn));
+    $('sound-toggle').textContent = soundOn ? '🔊' : '🔇';
+    if (soundOn) beep(660, 0.1);
 });
 
-difficultySelect.addEventListener('change', (event) => {
-    // If a game is in progress, changing difficulty might not be desired
-    // For simplicity, we just update the 'difficulty' variable
-    difficulty = event.target.value;
-    if (currentGameState === GAME_STATES.GAME_OVER || currentGameState === GAME_STATES.IDLE) {
-        showFeedback(`Difficulty set to ${difficulty}!`, 'info');
-        clearFeedback();
-    }
-});
-
-// Initial display setup
-document.addEventListener('DOMContentLoaded', () => {
-    roundInfoSpan.textContent = currentRound;
-    scoreInfoSpan.textContent = score;
-    simonSaysDisplay.textContent = "Welcome!";
-    commandDisplay.textContent = "Click 'Start New Game' to play.";
-    showFeedback("Choose your difficulty!", 'info');
-    clearFeedback(); // Clear it after a few seconds
-    resetTimerBar(); // Ensure timer bar is reset on load
-});
+$('current-year').textContent = new Date().getFullYear();
+updateInfo();
+resetTimerBar();

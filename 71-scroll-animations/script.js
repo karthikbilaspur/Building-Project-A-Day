@@ -1,248 +1,217 @@
-// ==========================================================
-// Constants and Configuration
-// ==========================================================
-const SCROLL_ANIMATION_DURATION_MS = 800; // Time for section entry/exit animation (ms)
-const SCROLL_BEHAVIOR_DURATION_MS = 600; // Time for scrollIntoView smooth behavior (ms)
-const SCROLL_THROTTLE_DELAY_MS = 100; // How often scroll handler runs (ms)
-const SECTION_ACTIVATION_THRESHOLD = 0.6; // % of viewport height to consider section active (0.5 means half viewport)
+// ============================================================
+// Dynamic Scroll Experience — script.js
+// ============================================================
 
-// ==========================================================
-// Selectors and DOM Elements
-// ==========================================================
-const sections = Array.from(document.querySelectorAll('.section')); // Convert NodeList to Array
-const scrollIndicatorBar = document.querySelector('.scroll-indicator-bar'); // The inner, moving bar
-const customScrollbarThumb = document.querySelector('.custom-scrollbar-thumb'); // The custom thumb
-const lazyLoadButtons = Array.from(document.querySelectorAll('.lazy-load-button'));
+const sections = Array.from(document.querySelectorAll('.section'));
+const progressBar = document.querySelector('.scroll-indicator-bar');
+const progressWrap = document.querySelector('.scroll-indicator');
+const thumb = document.querySelector('.custom-scrollbar-thumb');
+const announcer = document.getElementById('aria-live-announcer');
 
-// ==========================================================
-// State Variables
-// ==========================================================
-let isScrolling = false; // Flag to prevent multiple scroll animations simultaneously
-let activeSectionIndex = -1; // Keep track of the currently active section
+let activeIndex = 0;
+let ticking = false;
 
-// ==========================================================
-// Utility Functions
-// ==========================================================
-
-// Throttles a function to run at most once per `delay` milliseconds
-function throttle(func, delay) {
-    let timeoutId;
-    let lastArgs;
-    let lastThis;
-
-    return function(...args) {
-        lastArgs = args;
-        lastThis = this;
-        if (!timeoutId) {
-            timeoutId = setTimeout(() => {
-                func.apply(lastThis, lastArgs);
-                timeoutId = null;
-                lastArgs = null;
-                lastThis = null;
-            }, delay);
-        }
-    };
+function announce(message) {
+    announcer.textContent = '';
+    // Re-setting after a tick makes screen readers re-announce
+    setTimeout(() => { announcer.textContent = message; }, 50);
 }
 
-// ==========================================================
-// Main Functionality
-// ==========================================================
+// ============================================================
+// Progress bar + custom scrollbar (rAF-throttled)
+// ============================================================
 
-/**
- * Updates which section is currently "active" based on scroll position.
- * Also updates the scroll indicator and custom scrollbar.
- */
-function updateScrollState() {
-    const scrollPosition = window.scrollY;
-    const viewportHeight = window.innerHeight;
-    const documentHeight = document.documentElement.scrollHeight; // Use documentElement for full height
+function updateScrollUI() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? window.scrollY / max : 0;
 
-    // --- Update Scroll Indicator Bar ---
-    const scrollProgress = scrollPosition / (documentHeight - viewportHeight);
-    if (scrollIndicatorBar) {
-        scrollIndicatorBar.style.width = `${scrollProgress * 100}%`;
+    progressBar.style.width = `${progress * 100}%`;
+    progressWrap.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+
+    // Thumb height proportional to visible fraction
+    const thumbHeight = Math.max(
+        48,
+        (window.innerHeight / document.documentElement.scrollHeight) * window.innerHeight
+    );
+    thumb.style.height = `${thumbHeight}px`;
+    thumb.style.transform =
+        `translateY(${progress * (window.innerHeight - thumbHeight)}px)`;
+
+    ticking = false;
+}
+
+window.addEventListener('scroll', () => {
+    if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScrollUI);
     }
+}, { passive: true });
 
-    // --- Update Custom Scrollbar Thumb Position ---
-    if (customScrollbarThumb) {
-        const thumbHeight = customScrollbarThumb.offsetHeight;
-        const scrollableHeight = documentHeight - viewportHeight;
-        const thumbTrackHeight = window.innerHeight - thumbHeight; // Total height thumb can move
-        const thumbPosition = (scrollPosition / scrollableHeight) * thumbTrackHeight;
-        customScrollbarThumb.style.transform = `translateY(${thumbPosition}px)`;
+window.addEventListener('resize', updateScrollUI);
+
+// Drag the thumb to scroll
+thumb.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    thumb.classList.add('dragging');
+    thumb.setPointerCapture(event.pointerId);
+
+    const startY = event.clientY;
+    const startScroll = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const track = window.innerHeight - thumb.offsetHeight;
+
+    function onMove(moveEvent) {
+        const ratio = (moveEvent.clientY - startY) / track;
+        window.scrollTo(0, startScroll + ratio * max);
     }
+    function onUp() {
+        thumb.classList.remove('dragging');
+        thumb.removeEventListener('pointermove', onMove);
+        thumb.removeEventListener('pointerup', onUp);
+    }
+    thumb.addEventListener('pointermove', onMove);
+    thumb.addEventListener('pointerup', onUp);
+});
 
-    // --- Determine Active Section ---
-    let newActiveSectionIndex = -1;
-    sections.forEach((section, index) => {
-        const sectionRect = section.getBoundingClientRect(); // Get position relative to viewport
-        // Check if section is within the activation threshold (e.g., more than 60% visible in viewport)
-        if (sectionRect.top < viewportHeight * SECTION_ACTIVATION_THRESHOLD &&
-            sectionRect.bottom > viewportHeight * (1 - SECTION_ACTIVATION_THRESHOLD)) {
-            newActiveSectionIndex = index;
-        }
+// ============================================================
+// Active section via IntersectionObserver
+// ============================================================
+
+const dotNav = document.getElementById('dot-nav');
+sections.forEach((section, index) => {
+    const dot = document.createElement('button');
+    dot.dataset.title = section.dataset.title;
+    dot.setAttribute('aria-label', `Go to ${section.dataset.title} section`);
+    dot.addEventListener('click', () => goToSection(index));
+    dotNav.appendChild(dot);
+});
+const dots = Array.from(dotNav.children);
+
+function setActive(index) {
+    if (index === activeIndex && sections[index].classList.contains('active')) return;
+    activeIndex = index;
+    sections.forEach((section, i) => {
+        section.classList.toggle('active', i === index);
+        if (i === index) section.setAttribute('aria-current', 'true');
+        else section.removeAttribute('aria-current');
     });
-
-    if (newActiveSectionIndex!== activeSectionIndex) {
-        // Deactivate old section
-        if (activeSectionIndex!== -1) {
-            sections[activeSectionIndex].classList.remove('active');
-            sections[activeSectionIndex].setAttribute('aria-current', 'false');
-        }
-        // Activate new section
-        if (newActiveSectionIndex!== -1) {
-            sections[newActiveSectionIndex].classList.add('active');
-            sections[newActiveSectionIndex].setAttribute('aria-current', 'true');
-        }
-        activeSectionIndex = newActiveSectionIndex;
-    }
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+    announce(`${sections[index].dataset.title} section, ${index + 1} of ${sections.length}`);
+    runCounters(sections[index]);
 }
 
-/**
- * Handles lazy loading an image for a section.
- */
-function handleLazyLoadButtonClick(event) {
-    const button = event.target;
-    const section = button.closest('.section'); // Use.closest for robust parent finding
-    if (!section || section.dataset.imageLoaded === 'true') return;
+const observer = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) setActive(sections.indexOf(entry.target));
+        });
+    },
+    { threshold: 0.55 }
+);
+sections.forEach((section) => observer.observe(section));
 
-    // Add a loading class for visual feedback
-    section.classList.add('loading-image');
-    button.disabled = true; // Disable button while loading
+// ============================================================
+// Animated counters (once per section)
+// ============================================================
 
-    const imageUrl = `https://picsum.photos/seed/${section.id}/2000/1000`; // Use section ID for unique image
+function runCounters(section) {
+    section.querySelectorAll('.counter:not(.done)').forEach((counter) => {
+        counter.classList.add('done');
+        const target = Number(counter.dataset.target);
+        const duration = 1400;
+        const start = performance.now();
+
+        function tick(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            counter.textContent = Math.round(target * eased).toLocaleString();
+            if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    });
+}
+
+// ============================================================
+// Lazy-load backgrounds (+ shuffle after load)
+// ============================================================
+
+function loadBackground(section, button, seedSuffix = '') {
+    button.disabled = true;
+    button.textContent = 'Loading…';
+
+    const url = `https://picsum.photos/seed/${section.id}${seedSuffix}/1920/1080`;
     const img = new Image();
-    img.src = imageUrl;
 
     img.onload = () => {
-        section.style.backgroundImage = `url(${imageUrl})`;
-        section.classList.remove('loading-image');
+        section.style.backgroundImage = `url(${url})`;
         section.classList.add('image-loaded');
-        section.dataset.imageLoaded = 'true';
-        button.remove(); // Remove button after image is loaded
-        // Inform screen readers
-        setTimeout(() => {
-             section.setAttribute('aria-live', 'polite');
-             section.setAttribute('aria-label', `Section ${section.id.split('-')[1]} background image loaded`);
-        }, 100);
+        button.disabled = false;
+        button.textContent = '🔀 Shuffle Background';
+        announce(`Background image loaded for ${section.dataset.title} section`);
     };
-
     img.onerror = () => {
-        console.error(`Failed to load image for ${section.id}: ${imageUrl}`);
-        section.classList.remove('loading-image');
-        button.disabled = false; // Re-enable button on error
-        button.textContent = 'Failed to load, try again?';
+        button.disabled = false;
+        button.textContent = 'Failed — try again';
     };
+    img.src = url;
 }
 
-/**
- * Handles keyboard navigation for scrolling between sections.
- */
-function handleKeyboardNavigation(event) {
-    if (isScrolling) return; // Prevent navigation during existing scroll
-
-    let targetSection = null;
-
-    if (event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' ') { // Space for PageDown-like behavior
-        const currentActiveIndex = activeSectionIndex === -1? 0 : activeSectionIndex; // Start from first if no active
-        targetSection = sections[currentActiveIndex + 1];
-        event.preventDefault(); // Prevent default browser scroll
-    } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
-        const currentActiveIndex = activeSectionIndex === -1? 0 : activeSectionIndex;
-        targetSection = sections[currentActiveIndex - 1];
-        event.preventDefault(); // Prevent default browser scroll
-    } else if (event.key === 'Home') {
-        targetSection = sections[0];
-        event.preventDefault();
-    } else if (event.key === 'End') {
-        targetSection = sections[sections.length - 1];
-        event.preventDefault();
-    }
-
-    if (targetSection) {
-        isScrolling = true;
-        targetSection.scrollIntoView({ behavior: 'smooth' });
-
-        // Reset isScrolling flag after animation duration
-        setTimeout(() => {
-            isScrolling = false;
-        }, SCROLL_BEHAVIOR_DURATION_MS);
-    }
-}
-
-/**
- * Toggles 'active' class on section click (mostly for debugging/demonstration).
- */
-function handleSectionClick(event) {
-    // This function might be removed if it's not a desired interactive feature
-    // For now, let's keep it simple: if a section is clicked, make it active
-    const clickedSection = event.target.closest('.section');
-    if (clickedSection && activeSectionIndex!== sections.indexOf(clickedSection)) {
-        // This will be handled by the scroll event once you scroll to it naturally
-        // Or if you want click to forcefully activate:
-        // sections[activeSectionIndex]?.classList.remove('active');
-        // clickedSection.classList.add('active');
-        // activeSectionIndex = sections.indexOf(clickedSection);
-        // updateScrollState(); // Force update scroll state immediately
-    }
-}
-
-/**
- * Initializes the page after DOM is loaded.
- */
-function initializePage() {
-    updateScrollState(); // Set initial active section and scroll indicator
-    // Add event listeners
-    window.addEventListener('scroll', throttle(updateScrollState, SCROLL_THROTTLE_DELAY_MS));
-    lazyLoadButtons.forEach((button) => {
-        button.addEventListener('click', handleLazyLoadButtonClick);
+sections.forEach((section) => {
+    const button = section.querySelector('.lazy-load-button');
+    let shuffles = 0;
+    button.addEventListener('click', () => {
+        shuffles++;
+        loadBackground(section, button, shuffles > 1 ? `-${shuffles}` : '');
     });
-    document.addEventListener('keydown', handleKeyboardNavigation);
+});
+
+document.getElementById('load-all').addEventListener('click', (event) => {
     sections.forEach((section) => {
-        section.addEventListener('click', handleSectionClick); // Keep for potential interaction
+        if (!section.classList.contains('image-loaded')) {
+            section.querySelector('.lazy-load-button').click();
+        }
     });
+    event.target.textContent = '🖼️ Backgrounds Loaded';
+});
 
-    // Optional: Auto-scroll to first section if not already at top
-    if (window.scrollY === 0 && sections.length > 0) {
-        sections[0].scrollIntoView({ behavior: 'auto' });
-    }
+// ============================================================
+// Navigation: keys, snap toggle, back to top
+// ============================================================
+
+function goToSection(index) {
+    const target = sections[Math.max(0, Math.min(index, sections.length - 1))];
+    target.scrollIntoView({ behavior: 'smooth' });
 }
 
-// ==========================================================
-// Event Listeners (DOM Load)
-// ==========================================================
-document.addEventListener('DOMContentLoaded', initializePage);
-
-// ==========================================================
-// Accessibility Features - Tab Navigation (Enhanced)
-// ==========================================================
-// This handles tab focusing between sections and buttons within them
 document.addEventListener('keydown', (event) => {
-    if (event.key === 'Tab') {
-        // Find all focusable elements within the current context
-        const focusableElements = document.querySelectorAll(
-            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        );
-        const firstFocusable = focusableElements[0];
-        const lastFocusable = focusableElements[focusableElements.length - 1];
+    // Never hijack keys while the user is on a button/input —
+    // Space/Enter must still activate focused controls
+    if (/BUTTON|INPUT|TEXTAREA|SELECT|A/.test(event.target.tagName)) return;
 
-        // If the shift key is held, tab backwards
-        if (event.shiftKey) {
-            if (document.activeElement === firstFocusable) {
-                lastFocusable.focus();
-                event.preventDefault();
-            }
-        } else { // Tab forwards
-            if (document.activeElement === lastFocusable) {
-                firstFocusable.focus();
-                event.preventDefault();
-            }
-        }
+    if (event.key === 'ArrowDown' || event.key === 'PageDown') {
+        event.preventDefault();
+        goToSection(activeIndex + 1);
+    } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
+        event.preventDefault();
+        goToSection(activeIndex - 1);
+    } else if (event.key === 'Home') {
+        event.preventDefault();
+        goToSection(0);
+    } else if (event.key === 'End') {
+        event.preventDefault();
+        goToSection(sections.length - 1);
     }
 });
 
-// Initial 'active' class for the first section without animation on load
-if (sections.length > 0) {
-    sections[0].classList.add('active');
-    sections[0].setAttribute('aria-current', 'true');
-}
+document.getElementById('snap-toggle').addEventListener('click', (event) => {
+    const on = document.documentElement.classList.toggle('snap');
+    event.target.textContent = on ? '🧲 Snap: On' : '🧲 Snap: Off';
+    event.target.setAttribute('aria-pressed', String(on));
+});
+
+document.getElementById('back-to-top').addEventListener('click', () => goToSection(0));
+
+// Init
+sections[0].classList.add('active');
+dots[0].classList.add('active');
+updateScrollUI();

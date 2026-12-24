@@ -1,0 +1,437 @@
+/* ============================================================
+   Super Soundboard Ultimate — styles.css
+   ============================================================ */
+
+:root {
+    --primary: #2ecc71;
+    --primary-dark: #27ae60;
+    --secondary: #f39c12;
+    --bg: #2c3e50;
+    --card: #34495e;
+    --text: #ecf0f1;
+    --muted: #bdc3c7;
+    --border: #4a627d;
+    --active: #3498db;
+    --danger: #e74c3c;
+    --warning: #f1c40f;
+    --font-body: 'Montserrat', sans-serif;
+    --font-heading: 'Press Start 2P', cursive;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    /* NOT flex: nav.js injects elements into body */
+    display: block;
+    overflow-x: hidden;
+}
+
+.soundboard-app {
+    background: var(--card);
+    border: 3px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    padding: 25px;
+    max-width: 1000px;
+    margin: 24px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.app-header {
+    text-align: center;
+}
+
+.app-header h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.2em, 4.5vw, 2.1em);
+    color: var(--primary);
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.app-header p {
+    color: var(--muted);
+    margin: 0;
+}
+
+/* ---------- Controls ---------- */
+.controls-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px 20px;
+    padding: 20px;
+    background: var(--bg);
+    border-radius: 10px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.controls-panel label {
+    color: var(--muted);
+    font-size: 0.92em;
+}
+
+.controls-panel select {
+    padding: 9px 30px 9px 10px;
+    margin-left: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.controls-panel select:focus {
+    outline: 2px solid var(--active);
+}
+
+.search-group {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 400px;
+}
+
+.search-group input {
+    width: 100%;
+    padding: 11px 38px 11px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+}
+
+.search-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.search-group .icon-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.icon-btn {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+    font-size: 0.95em;
+}
+
+.icon-btn:hover {
+    background: var(--border);
+}
+
+.icon-btn.muted {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.slider-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.slider-group input[type="range"] {
+    width: 110px;
+    accent-color: var(--active);
+    cursor: pointer;
+}
+
+.slider-group span {
+    min-width: 42px;
+    font-weight: 600;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.check input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.action-btn {
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    padding: 11px 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.15s ease, filter 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.action-btn:active {
+    transform: none;
+}
+
+.action-btn.record {
+    background: var(--active);
+}
+
+.action-btn.record.recording {
+    background: var(--danger);
+    animation: pulse-red 0.8s infinite alternate;
+}
+
+.action-btn.upload {
+    background: var(--secondary);
+}
+
+.action-btn.random {
+    background: #9b59b6;
+}
+
+.action-btn.stop {
+    background: var(--danger);
+}
+
+.action-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@keyframes pulse-red {
+    from {
+        box-shadow: 0 0 8px var(--danger);
+    }
+
+    to {
+        box-shadow: 0 0 22px var(--danger);
+    }
+}
+
+.status {
+    text-align: center;
+    color: var(--warning);
+    min-height: 1.4em;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ---------- Board ---------- */
+.sound-category {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.sound-category h2 {
+    font-family: var(--font-heading);
+    font-size: 1.05em;
+    color: var(--primary);
+    margin: 0 0 18px;
+    line-height: 1.6;
+}
+
+.sound-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sound-wrap {
+    position: relative;
+}
+
+.sound-button {
+    width: 100%;
+    min-height: 92px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: linear-gradient(160deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 14px 30px 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sound-button:hover {
+    transform: translateY(-2px);
+}
+
+.sound-button:active {
+    transform: scale(0.97);
+}
+
+.sound-button:focus-visible {
+    outline: 3px solid var(--active);
+    outline-offset: 2px;
+}
+
+.sound-button .emoji {
+    font-size: 1.9em;
+    line-height: 1;
+}
+
+.sound-button .key-hint {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    font-size: 0.7em;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    padding: 1px 6px;
+}
+
+.sound-button.playing {
+    border-color: var(--active);
+    animation: pulse 0.7s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        box-shadow: 0 0 10px var(--active);
+    }
+
+    to {
+        box-shadow: 0 0 24px var(--active);
+        transform: scale(1.03);
+    }
+}
+
+.sound-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 5px;
+    width: 0;
+    background: var(--warning);
+}
+
+.favorite-toggle,
+.delete-sound {
+    position: absolute;
+    top: 5px;
+    z-index: 2;
+    background: none;
+    border: none;
+    font-size: 1.05em;
+    cursor: pointer;
+    padding: 4px;
+    color: rgba(255, 255, 255, 0.55);
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.favorite-toggle {
+    right: 6px;
+}
+
+.delete-sound {
+    right: 34px;
+}
+
+.favorite-toggle:hover,
+.delete-sound:hover {
+    transform: scale(1.25);
+}
+
+.favorite-toggle.active {
+    color: var(--warning);
+}
+
+.delete-sound:hover {
+    color: var(--danger);
+}
+
+.no-results {
+    text-align: center;
+    color: var(--muted);
+    font-size: 1.1em;
+    padding: 34px;
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+}
+
+.app-footer {
+    text-align: center;
+    padding-top: 18px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.85em;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.app-footer p {
+    margin: 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 10px;
+    }
+
+    .soundboard-app {
+        padding: 16px;
+        margin: 12px auto;
+    }
+
+    .sound-grid {
+        grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    }
+
+    .search-group {
+        max-width: none;
+    }
+}

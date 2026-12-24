@@ -1,0 +1,513 @@
+/* ============================================================
+   Ultimate Timer — styles.css
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: #1a202c;
+    color: #e2e8f0;
+    margin: 0;
+    padding: 25px 16px;
+    /* NOT flex: nav.js injects elements into body */
+    display: block;
+    overflow-x: hidden;
+}
+
+.page-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.timer-card {
+    background: linear-gradient(145deg, #2d3748, #1a202c);
+    border: 1px solid #4a5568;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 0 5px rgba(66, 153, 225, 0.15);
+    padding: clamp(22px, 4vw, 36px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+}
+
+.timer-card:fullscreen {
+    border-radius: 0;
+    justify-content: center;
+    overflow-y: auto;
+    background: #1a202c;
+}
+
+.timer-card:fullscreen .app-title,
+.timer-card:fullscreen .timer-settings,
+.timer-card:fullscreen .presets,
+.timer-card:fullscreen .kbd-hint {
+    display: none;
+}
+
+.timer-card:fullscreen .ring-wrap {
+    width: min(70vmin, 560px);
+}
+
+.timer-card:fullscreen .timer-display {
+    font-size: clamp(3rem, 11vmin, 6rem);
+}
+
+.app-title {
+    color: #90cdf4;
+    font-size: clamp(1.8rem, 6vw, 2.3rem);
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 0 8px rgba(144, 205, 244, 0.3);
+}
+
+.brand-name {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: #a0aec0;
+    margin-top: 6px;
+}
+
+/* ---------- Top controls ---------- */
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.timer-mode-selector {
+    display: flex;
+    background: #1a202c;
+    border: 1px solid #4a5568;
+    border-radius: 99px;
+    padding: 4px;
+}
+
+.mode-btn {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 99px;
+    background: transparent;
+    color: #a0aec0;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.mode-btn[aria-pressed="true"] {
+    background: #4299e1;
+    color: #fff;
+}
+
+.utility-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #4a5568;
+    background: #1a202c;
+    color: #90cdf4;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-icon:hover {
+    transform: translateY(-2px);
+    border-color: #63b3ed;
+}
+
+/* ---------- Progress ring ---------- */
+.ring-wrap {
+    position: relative;
+    width: min(300px, 78vw);
+    aspect-ratio: 1;
+}
+
+.progress-ring {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ring-track,
+.ring-bar {
+    fill: none;
+    stroke-width: 12;
+}
+
+.ring-track {
+    stroke: rgba(160, 174, 192, 0.18);
+}
+
+.ring-bar {
+    stroke: #66ff66;
+    stroke-linecap: round;
+    /* circumference = 2 * pi * 118 ≈ 741.4 */
+    stroke-dasharray: 741.4;
+    stroke-dashoffset: 0;
+    transition: stroke 0.5s ease;
+    filter: drop-shadow(0 0 6px rgba(102, 255, 102, 0.55));
+}
+
+.ring-bar.warning {
+    stroke: #ecc94b;
+    filter: drop-shadow(0 0 6px rgba(236, 201, 75, 0.6));
+}
+
+.ring-bar.danger {
+    stroke: #f56565;
+    filter: drop-shadow(0 0 8px rgba(245, 101, 101, 0.8));
+    animation: dangerPulse 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes dangerPulse {
+    from {
+        opacity: 0.55;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 12%;
+}
+
+.timer-display {
+    font-family: 'Roboto Mono', monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(2.2rem, 10vw, 3.1rem);
+    font-weight: 700;
+    color: #66ff66;
+    text-shadow: 0 0 12px rgba(0, 255, 0, 0.45);
+    line-height: 1.1;
+}
+
+.timer-display.finished {
+    animation: finishedFlash 0.5s ease-in-out 6 alternate;
+}
+
+@keyframes finishedFlash {
+    from {
+        opacity: 0.25;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.timer-label-display {
+    color: #90cdf4;
+    font-size: 0.95rem;
+    min-height: 1.2em;
+}
+
+.countdown-message {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #f56565;
+    text-shadow: 0 0 8px rgba(245, 101, 101, 0.5);
+}
+
+/* ---------- Buttons ---------- */
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+.btn {
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+    filter: brightness(1.14);
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-start {
+    background: #48bb78;
+    box-shadow: 0 6px 16px rgba(72, 187, 120, 0.35);
+}
+
+.btn-pause {
+    background: #d69e2e;
+}
+
+.btn-reset {
+    background: #718096;
+}
+
+.btn-lap {
+    background: #805ad5;
+}
+
+.btn-add {
+    background: #319795;
+}
+
+.btn-set {
+    background: #4299e1;
+    width: 100%;
+}
+
+.kbd-hint {
+    color: #718096;
+    font-size: 0.82rem;
+    margin: -12px 0 0;
+}
+
+/* ---------- Presets ---------- */
+.presets {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+}
+
+.preset-btn {
+    font: inherit;
+    font-weight: 600;
+    padding: 9px 17px;
+    border-radius: 99px;
+    border: 1px solid #4a5568;
+    background: #2d3748;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.preset-btn:hover {
+    border-color: #66ff66;
+    color: #66ff66;
+    transform: translateY(-2px);
+}
+
+.preset-btn.active {
+    background: #276749;
+    border-color: #66ff66;
+    color: #fff;
+}
+
+/* ---------- Settings ---------- */
+.timer-settings {
+    background: rgba(26, 32, 44, 0.55);
+    border-radius: 14px;
+    padding: 24px;
+    width: 100%;
+    text-align: left;
+}
+
+.timer-settings h2 {
+    font-size: 1.15rem;
+    color: #90cdf4;
+    text-align: center;
+    margin: 0 0 20px;
+}
+
+.time-inputs {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.time-inputs .input-group {
+    text-align: center;
+}
+
+.time-inputs input {
+    width: 78px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 12px 6px;
+    border-radius: 10px;
+    border: 1px solid #4a5568;
+    background: #1a202c;
+    color: #66ff66;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.time-inputs input::-webkit-outer-spin-button,
+.time-inputs input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.time-inputs label {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #a0aec0;
+    margin-top: 7px;
+}
+
+.colon {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #4a5568;
+    padding-top: 12px;
+}
+
+.label-group {
+    margin-bottom: 16px;
+}
+
+.label-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #a0aec0;
+    margin-bottom: 8px;
+}
+
+.label-group input,
+.label-group select {
+    width: 100%;
+    font: inherit;
+    padding: 12px 14px;
+    border-radius: 9px;
+    border: 1px solid #4a5568;
+    background: #1a202c;
+    color: #e2e8f0;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #63b3ed;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.4);
+}
+
+input:disabled,
+select:disabled {
+    opacity: 0.5;
+}
+
+/* ---------- Laps ---------- */
+.laps {
+    width: 100%;
+    text-align: left;
+}
+
+.laps h2 {
+    font-size: 1.1rem;
+    color: #90cdf4;
+    margin: 0 0 14px;
+}
+
+#laps-list {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    counter-reset: lap;
+}
+
+#laps-list li {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Roboto Mono', monospace;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(26, 32, 44, 0.55);
+    margin-bottom: 7px;
+}
+
+#laps-list .lap-split {
+    color: #a0aec0;
+    font-size: 0.9rem;
+}
+
+#laps-list li.fastest {
+    outline: 1px solid #66ff66;
+    color: #66ff66;
+}
+
+#laps-list li.slowest {
+    outline: 1px solid #f56565;
+    color: #f56565;
+}
+
+#clear-laps-button {
+    width: 100%;
+    padding: 11px;
+    font-size: 0.95rem;
+}
+
+.site-footer {
+    text-align: center;
+    color: #a0aec0;
+    font-size: 0.9rem;
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid #4a5568;
+}
+
+@media (max-width: 480px) {
+    .timer-controls .btn {
+        flex: 1 1 40%;
+        padding: 13px 10px;
+    }
+
+    .time-inputs input {
+        width: 66px;
+        font-size: 1.3rem;
+    }
+
+    .top-controls {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ring-bar.danger,
+    .timer-display.finished {
+        animation: none;
+    }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insect Catch Game</title>
+  <meta name="description" content="Catch the insects before they take over! A fast, funny clicker game with timer, score and best score.">
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
+</head>
+<body>
+
+  <!-- Screen 1: Start -->
+  <section class="screen active" id="start-screen">
+    <h1>🐛 Insect Catch Game</h1>
+    <p>Catch the insects before they take over the screen.<br>
+       Warning: every catch spawns <strong>two more</strong> 😈</p>
+    <p class="best" id="best-score"></p>
+    <button class="btn btn-primary" id="play-btn">▶ Play Game</button>
+    <button id="theme-toggle" aria-label="Toggle dark mode">💡</button>
+  </section>
+
+  <!-- Screen 2: Choose insect -->
+  <section class="screen" id="choose-screen">
+    <h2>What is your "favourite" insect?</h2>
+    <div class="insect-grid" id="insect-grid"></div>
+  </section>
+
+  <!-- Screen 3: Game -->
+  <section class="screen game-screen" id="game-screen">
+    <div class="hud">
+      <p>⏱️ Time: <span id="time">00:00</span></p>
+      <p>🎯 Score: <span id="score">0</span></p>
+      <p>🐛 On screen: <span id="alive">0</span></p>
+      <button class="btn btn-small" id="pause-btn">⏸ Pause</button>
+      <button class="btn btn-small" id="quit-btn">✖ Quit</button>
+    </div>
+    <p class="annoyed" id="annoyed-message">Are you annoyed yet? 😏</p>
+    <div id="game-area"></div>
+  </section>
+
+  <!-- Screen 4: Game over -->
+  <section class="screen" id="over-screen">
+    <h2>😱 They took over!</h2>
+    <p class="final" id="final-stats"></p>
+    <p class="best" id="new-best"></p>
+    <div class="actions">
+      <button class="btn btn-primary" id="again-btn">↺ Play Again</button>
+      <button class="btn" id="change-insect-btn">🐞 Change Insect</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="current-year"></span> V.Karthik · KarthikCodingSolutions</p>
+  </footer>
+
+</body>
+</html>

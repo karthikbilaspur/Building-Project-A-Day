@@ -1,0 +1,380 @@
+/* ============================================================
+   Dynamic Scroll Experience — styles.css
+   ============================================================ */
+
+:root {
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --text: #22262e;
+    --muted: #5a6272;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html.snap {
+    scroll-snap-type: y mandatory;
+}
+
+body {
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    /* Firefox: hide native, we draw our own */
+}
+
+body::-webkit-scrollbar {
+    width: 0;
+}
+
+*:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Was used in HTML but never defined */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- Progress bar ---------- */
+.scroll-indicator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+}
+
+.scroll-indicator-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #007bff, #9b59b6, #e91e63);
+}
+
+/* ---------- Custom scrollbar (draggable) ---------- */
+.custom-scrollbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 10px;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.08);
+    z-index: 999;
+}
+
+.custom-scrollbar-thumb {
+    width: 100%;
+    min-height: 48px;
+    background: var(--primary);
+    border-radius: 5px;
+    cursor: grab;
+    touch-action: none;
+}
+
+.custom-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+.custom-scrollbar-thumb.dragging {
+    cursor: grabbing;
+    background: var(--primary-dark);
+}
+
+/* ---------- Dot nav + toolbar ---------- */
+.dot-nav {
+    position: fixed;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 998;
+}
+
+.dot-nav button {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    background: rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.25s ease, background 0.25s ease;
+    position: relative;
+}
+
+.dot-nav button.active {
+    background: #fff;
+    transform: scale(1.45);
+}
+
+.dot-nav button::after {
+    content: attr(data-title);
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.78em;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.dot-nav button:hover::after,
+.dot-nav button:focus-visible::after {
+    opacity: 1;
+}
+
+.toolbar {
+    position: fixed;
+    top: 16px;
+    right: 22px;
+    display: flex;
+    gap: 9px;
+    z-index: 998;
+}
+
+.toolbar button {
+    border: none;
+    padding: 9px 16px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(6px);
+    font-weight: 700;
+    font-size: 0.88em;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+}
+
+.toolbar button:hover {
+    transform: translateY(-2px);
+}
+
+/* ---------- Sections ---------- */
+.section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 56px;
+    text-align: center;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    scroll-snap-align: start;
+}
+
+.theme-blue {
+    background-image: linear-gradient(135deg, #dbeafe, #93c5fd);
+}
+
+.theme-purple {
+    background-image: linear-gradient(135deg, #ede9fe, #c4b5fd);
+}
+
+.theme-pink {
+    background-image: linear-gradient(135deg, #fce7f3, #f9a8d4);
+}
+
+.theme-green {
+    background-image: linear-gradient(135deg, #dcfce7, #86efac);
+}
+
+.theme-orange {
+    background-image: linear-gradient(135deg, #ffedd5, #fdba74);
+}
+
+/* Dark overlay once a photo loads, so text stays readable */
+.section.image-loaded::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 14, 24, 0.45);
+}
+
+/* Glass card */
+.card {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 44px 40px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.section.active .card {
+    opacity: 1;
+    transform: none;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.8em;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 14px;
+    border-radius: 99px;
+    margin-bottom: 16px;
+}
+
+.card h1,
+.card h2 {
+    font-size: clamp(2em, 5.5vw, 3.2em);
+    color: var(--primary-dark);
+    margin-bottom: 16px;
+    line-height: 1.15;
+}
+
+.card p {
+    font-size: 1.12em;
+    color: var(--muted);
+    margin-bottom: 26px;
+}
+
+.scroll-hint {
+    margin: 22px 0 0 !important;
+    font-size: 0.9em !important;
+    animation: bounce 1.8s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+/* ---------- Stats ---------- */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 38px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.stats div {
+    display: flex;
+    flex-direction: column;
+}
+
+.stats strong {
+    font-size: 2.3em;
+    color: var(--primary-dark);
+}
+
+.stats span {
+    color: var(--muted);
+    font-size: 0.88em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ---------- Buttons ---------- */
+.lazy-load-button,
+.back-to-top {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 13px 30px;
+    font-size: 1.05em;
+    font-weight: 700;
+    border-radius: 99px;
+    cursor: pointer;
+    box-shadow: 0 5px 16px rgba(0, 123, 255, 0.35);
+    transition: background 0.25s ease, transform 0.2s ease;
+    margin: 4px;
+}
+
+.lazy-load-button:hover:not(:disabled),
+.back-to-top:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.lazy-load-button:disabled {
+    background: #9db8d2;
+    cursor: progress;
+}
+
+.back-to-top {
+    background: #22262e;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .card {
+        transition: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .scroll-hint {
+        animation: none;
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .section {
+        padding: 60px 18px 60px 44px;
+    }
+
+    .card {
+        padding: 32px 22px;
+    }
+
+    .toolbar {
+        right: 16px;
+    }
+
+    .toolbar button {
+        padding: 8px 12px;
+        font-size: 0.8em;
+    }
+
+    .dot-nav {
+        left: 12px;
+    }
+}

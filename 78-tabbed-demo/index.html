@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabbed Demo</title>
+  <meta name="description" content="Accessible tabbed content with demo data: projects, skills, timeline and FAQ.">
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
+</head>
+<body>
+
+  <div class="page-wrap">
+    <header class="page-header">
+      <h1>🗂️ Tabbed Demo</h1>
+      <p>Click a tab, use <kbd>←</kbd> <kbd>→</kbd> arrow keys, or deep-link with <code>#projects</code> in the URL.</p>
+      <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </header>
+
+    <div class="tabs-card">
+      <div class="tab-list" role="tablist" aria-label="Demo content">
+        <button class="tab active" role="tab" id="tab-overview"
+                aria-selected="true" aria-controls="panel-overview" data-tab="overview">
+          📋 Overview
+        </button>
+        <button class="tab" role="tab" id="tab-projects"
+                aria-selected="false" aria-controls="panel-projects" data-tab="projects" tabindex="-1">
+          🚀 Projects <span class="tab-badge" id="projects-badge"></span>
+        </button>
+        <button class="tab" role="tab" id="tab-skills"
+                aria-selected="false" aria-controls="panel-skills" data-tab="skills" tabindex="-1">
+          🛠️ Skills
+        </button>
+        <button class="tab" role="tab" id="tab-timeline"
+                aria-selected="false" aria-controls="panel-timeline" data-tab="timeline" tabindex="-1">
+          🕐 Timeline
+        </button>
+        <button class="tab" role="tab" id="tab-faq"
+                aria-selected="false" aria-controls="panel-faq" data-tab="faq" tabindex="-1">
+          ❓ FAQ <span class="tab-badge" id="faq-badge"></span>
+        </button>
+        <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+      </div>
+
+      <!-- Overview -->
+      <section class="tab-panel active" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+        <div class="profile-row">
+          <div class="avatar">K</div>
+          <div>
+            <h2>V.Karthik</h2>
+            <p class="muted">KarthikCodingSolutions · 100 Days 100 Websites</p>
+          </div>
+        </div>
+        <p class="panel-text">Building one website a day — games, tools, calculators and UI experiments with HTML, CSS, JavaScript and Python. This page itself is one of them: every tab below is rendered from a demo data object in <code>script.js</code>.</p>
+        <div class="stat-grid" id="stat-grid"></div>
+      </section>
+
+      <!-- Projects -->
+      <section class="tab-panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" hidden>
+        <div class="panel-tools">
+          <input type="search" id="project-search" placeholder="🔍 Search projects…" aria-label="Search projects">
+          <select id="project-filter" aria-label="Filter by category">
+            <option value="all">All categories</option>
+          </select>
+          <select id="project-sort" aria-label="Sort projects">
+            <option value="day-desc">Newest first</option>
+            <option value="day-asc">Oldest first</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+        <div class="project-grid" id="project-grid"></div>
+        <p class="empty-state" id="projects-empty" hidden>No projects match. Try clearing the search.</p>
+      </section>
+
+      <!-- Skills -->
+      <section class="tab-panel" role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" hidden>
+        <div id="skills-list"></div>
+      </section>
+
+      <!-- Timeline -->
+      <section class="tab-panel" role="tabpanel" id="panel-timeline" aria-labelledby="tab-timeline" hidden>
+        <ol class="timeline" id="timeline-list"></ol>
+      </section>
+
+      <!-- FAQ -->
+      <section class="tab-panel" role="tabpanel" id="panel-faq" aria-labelledby="tab-faq" hidden>
+        <div id="faq-list"></div>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <p>&copy; <span id="current-year"></span> KarthikCodingSolutions</p>
+    </footer>
+  </div>
+
+</body>
+</html>

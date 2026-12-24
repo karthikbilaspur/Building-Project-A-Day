@@ -1,102 +1,107 @@
-/* --- CSS Variables for Global Theming --- */
+/* ============================================================
+   Dynamic Analog Clock — styles.css
+   Themes are CSS variables switched by html[data-theme]
+   ============================================================ */
+
 :root {
-    --bg-color: #f0f2f5; /* Light gray background */
+    --bg-color: #f0f2f5;
+    --panel-color: #ffffff;
     --primary-text-color: #333333;
     --secondary-text-color: #666666;
-    --accent-color: #007bff; /* Blue accent for buttons, links */
-    --analog-clock-face-color: #ffffff;
-    --analog-clock-border-color: #cccccc;
-    --hour-hand-color: var(--primary-text-color);
-    --minute-hand-color: var(--primary-text-color);
-    --second-hand-color: #dc3545; /* Red */
-    --center-point-color: var(--second-hand-color);
-    --digital-display-bg: #e9ecef;
-    --digital-time-color: var(--primary-text-color);
-    --digital-date-color: var(--secondary-text-color);
-    --button-bg-color: var(--accent-color);
-    --button-text-color: #ffffff;
+    --accent-color: #007bff;
+    --face-color: #ffffff;
+    --border-color: #cccccc;
+    --hand-color: #333333;
+    --second-hand-color: #dc3545;
+    --digital-bg: #e9ecef;
+    --digital-time-color: #333333;
+    --digital-date-color: #666666;
+    --header-bg: #212529;
+    --header-text: #f8f9fa;
     --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.1);
     --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.15);
-    --transition-duration-theme: 0.5s ease-in-out;
-    --transition-duration-hands: 0.2s ease-out; /* Smoother hand movement */
-    --font-family-body: 'Poppins', sans-serif;
-    --font-family-display: 'Poppins', monospace; /* Monospace for digital time */
 }
 
-/* --- Theme Specific Overrides --- */
-/* Dark Theme */
-html.dark {
+html[data-theme="dark"] {
     --bg-color: #2c3e50;
+    --panel-color: #34495e;
     --primary-text-color: #ecf0f1;
     --secondary-text-color: #bdc3c7;
     --accent-color: #3498db;
-    --analog-clock-face-color: #34495e;
-    --analog-clock-border-color: #2c3e50;
-    --hour-hand-color: var(--primary-text-color);
-    --minute-hand-color: var(--primary-text-color);
+    --face-color: #34495e;
+    --border-color: #22303f;
+    --hand-color: #ecf0f1;
     --second-hand-color: #e74c3c;
-    --center-point-color: var(--second-hand-color);
-    --digital-display-bg: #212121; /* Slightly darker */
-    --digital-time-color: #00ff00; /* Green LED effect */
+    --digital-bg: #212121;
+    --digital-time-color: #00ff00;
     --digital-date-color: #00cc00;
-    --button-bg-color: var(--accent-color);
+    --header-bg: #1a242f;
 }
 
-/* Custom Theme (example) */
-html.custom {
-    --bg-color: #fce4ec; /* Light pink */
-    --primary-text-color: #880e4f; /* Dark magenta */
-    --secondary-text-color: #ad1457;
-    --accent-color: #ec407a; /* Pink */
-    --analog-clock-face-color: #ffe0b2; /* Light orange */
-    --analog-clock-border-color: #ffcc80;
-    --hour-hand-color: var(--primary-text-color);
-    --minute-hand-color: var(--primary-text-color);
-    --second-hand-color: #d81b60; /* Dark pink */
-    --center-point-color: var(--second-hand-color);
-    --digital-display-bg: #f8bbd0;
-    --digital-time-color: #4a148c; /* Purple */
-    --digital-date-color: #7b1fa2;
-    --button-bg-color: var(--accent-color);
-}
-
-/* Vibrant Theme (example) */
-html.vibrant {
-    --bg-color: #4CAF50; /* Green */
-    --primary-text-color: #fff;
+html[data-theme="vibrant"] {
+    --bg-color: #4caf50;
+    --panel-color: #66bb6a;
+    --primary-text-color: #ffffff;
     --secondary-text-color: #e0f2f1;
-    --accent-color: #FFC107; /* Amber */
-    --analog-clock-face-color: #8BC34A; /* Light Green */
-    --analog-clock-border-color: #689F38;
-    --hour-hand-color: #fff;
-    --minute-hand-color: #fff;
-    --second-hand-color: #FF5722; /* Deep Orange */
-    --center-point-color: var(--second-hand-color);
-    --digital-display-bg: #2E7D32; /* Darker Green */
-    --digital-time-color: #FFECB3; /* Lighter Amber */
-    --digital-date-color: #FFD54F;
-    --button-bg-color: var(--accent-color);
+    --accent-color: #ffc107;
+    --face-color: #8bc34a;
+    --border-color: #689f38;
+    --hand-color: #ffffff;
+    --second-hand-color: #ff5722;
+    --digital-bg: #2e7d32;
+    --digital-time-color: #ffecb3;
+    --digital-date-color: #ffd54f;
+    --header-bg: #2e7d32;
 }
 
-/* --- Base Styles --- */
+html[data-theme="sunset"] {
+    --bg-color: #2b1055;
+    --panel-color: #3d1a6e;
+    --primary-text-color: #ffe8d6;
+    --secondary-text-color: #cdb4db;
+    --accent-color: #ff9e00;
+    --face-color: #451f7a;
+    --border-color: #ff6d00;
+    --hand-color: #ffe8d6;
+    --second-hand-color: #ff9e00;
+    --digital-bg: #1d0a3a;
+    --digital-time-color: #ffb703;
+    --digital-date-color: #fb8500;
+    --header-bg: #1d0a3a;
+}
+
+/* Custom theme values are set inline on <html> by JS */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
 body {
-    font-family: var(--font-family-body);
-    background-color: var(--bg-color);
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-color);
     color: var(--primary-text-color);
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
     margin: 0;
-    padding: 0;
-    transition: background-color var(--transition-duration-theme), color var(--transition-duration-theme);
+    /* NOT flex: nav.js injects elements into body */
+    display: block;
+    overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
 }
 
-/* --- Global Header --- */
+/* ---------- Header ---------- */
 .site-header {
-    background-color: var(--primary-text-color); /* Matches current primary text color */
-    color: var(--analog-clock-face-color); /* Matches current analog face color */
+    background: var(--header-bg);
+    color: var(--header-text);
     padding: 15px 0;
     box-shadow: var(--shadow-light);
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    transition: background-color 0.5s ease;
 }
 
 .header-container {
@@ -106,18 +111,18 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
 }
 
-.site-brand a {
-    font-family: var(--font-family-body);
-    font-size: 1.6rem;
+.site-brand {
+    font-size: 1.45rem;
     font-weight: 600;
-    color: inherit; /* Inherit from parent (header-container) */
+    color: var(--header-text);
     text-decoration: none;
-    transition: color var(--transition-duration-hands);
 }
 
-.site-brand a:hover {
+.site-brand span {
     color: var(--accent-color);
 }
 
@@ -127,16 +132,15 @@ body {
     padding: 0;
     display: flex;
     gap: 25px;
+    flex-wrap: wrap;
 }
 
 .main-nav a {
-    color: inherit; /* Inherit from parent */
+    color: var(--header-text);
     text-decoration: none;
-    font-weight: 400;
     font-size: 0.95rem;
     position: relative;
     padding-bottom: 5px;
-    transition: color var(--transition-duration-hands);
 }
 
 .main-nav a::after {
@@ -144,10 +148,10 @@ body {
     position: absolute;
     left: 0;
     bottom: 0;
-    width: 0%;
+    width: 0;
     height: 2px;
-    background-color: var(--accent-color);
-    transition: width var(--transition-duration-hands);
+    background: var(--accent-color);
+    transition: width 0.25s ease;
 }
 
 .main-nav a:hover {
@@ -158,389 +162,409 @@ body {
     width: 100%;
 }
 
-/* --- Main Content Section --- */
+/* ---------- Main / panels ---------- */
 .main-content {
-    flex-grow: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    box-sizing: border-box;
+    padding: 36px 20px 10px;
 }
 
-.clock-app-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
+.clock-app-section,
+.panel {
     max-width: 900px;
-    width: 100%;
-    margin: auto;
-    padding: 30px;
-    background-color: var(--analog-clock-face-color); /* Clock face color as section bg */
-    border-radius: 15px;
+    margin: 0 auto 34px;
+    background: var(--panel-color);
+    border-radius: 18px;
     box-shadow: var(--shadow-medium);
-    transition: background-color var(--transition-duration-theme);
+    padding: clamp(24px, 4vw, 40px);
+    text-align: center;
+    transition: background-color 0.5s ease;
+}
+
+.panel h2 {
+    margin: 0 0 8px;
+    font-size: 1.7rem;
+}
+
+.panel-hint {
+    color: var(--secondary-text-color);
+    margin: 0 0 22px;
+    font-size: 0.93rem;
 }
 
 .app-title {
-    font-size: 2.5rem;
+    font-size: clamp(1.9rem, 5vw, 2.5rem);
     font-weight: 700;
-    color: var(--primary-text-color);
-    margin-bottom: 10px;
-    text-align: center;
-    transition: color var(--transition-duration-theme);
+    margin: 0 0 6px;
 }
 
-.clock-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 25px;
-    position: relative; /* For preview wrapper positioning */
-    width: 100%;
-    max-width: 500px;
+.app-subtitle {
+    color: var(--secondary-text-color);
+    margin: 0 0 30px;
 }
 
-/* --- Analog Clock --- */
+/* ---------- Analog clock ---------- */
 .clock {
     position: relative;
-    width: 300px;
-    height: 300px;
+    width: min(340px, 82vw);
+    aspect-ratio: 1;
+    margin: 0 auto 30px;
     border-radius: 50%;
-    background-color: var(--analog-clock-face-color);
-    border: 5px solid var(--analog-clock-border-color);
-    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1), 0 0 0 5px var(--analog-clock-border-color);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: background-color var(--transition-duration-theme), border-color var(--transition-duration-theme), box-shadow var(--transition-duration-theme);
+    background: var(--face-color);
+    border: 6px solid var(--border-color);
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.12), var(--shadow-medium);
+    transition: background-color 0.5s ease, border-color 0.5s ease;
 }
 
-.center-point {
+.clock:fullscreen {
+    width: min(88vmin, 88vw);
+    margin: auto;
+}
+
+.tick {
     position: absolute;
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background-color: var(--center-point-color);
-    z-index: 10;
-    transition: background-color var(--transition-duration-theme);
+    left: 50%;
+    top: 50%;
+    width: 2px;
+    height: 9px;
+    margin-left: -1px;
+    background: var(--secondary-text-color);
+    border-radius: 2px;
+    transform-origin: center;
+    opacity: 0.65;
 }
 
+.tick.major {
+    width: 4px;
+    height: 16px;
+    margin-left: -2px;
+    background: var(--primary-text-color);
+    opacity: 1;
+}
+
+.numeral {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-weight: 600;
+    font-size: clamp(1rem, 4.5vw, 1.3rem);
+    color: var(--primary-text-color);
+    transition: opacity 0.3s ease, color 0.5s ease;
+    user-select: none;
+}
+
+.clock.hide-numerals .numeral {
+    opacity: 0;
+}
+
+/* Hands: anchored at center, rotate around their base.
+   JS sets only rotate(); translateX(-50%) stays in CSS. */
 .needle {
     position: absolute;
-    top: 50%;
     left: 50%;
-    transform-origin: 0% 100%; /* Rotate from bottom-center */
-    transform: translate(-50%, -100%) rotate(0deg); /* Initial position */
-    border-radius: 5px 5px 0 0; /* Rounded top */
-    z-index: 5;
-    transition: transform var(--transition-duration-hands); /* Smooth rotation */
+    bottom: 50%;
+    transform: translateX(-50%) rotate(0deg);
+    transform-origin: 50% 100%;
+    border-radius: 99px 99px 0 0;
+    transition: background-color 0.5s ease;
+    /* No transform transition: rAF drives smooth sweep, and a
+     transition causes the 59s -> 0s backwards spin. */
 }
 
 .needle.hour {
-    width: 8px;
-    height: 80px;
-    background-color: var(--hour-hand-color);
+    width: 9px;
+    height: 26%;
+    background: var(--hand-color);
     z-index: 7;
-    transition: transform var(--transition-duration-hands), background-color var(--transition-duration-theme);
 }
 
 .needle.minute {
     width: 6px;
-    height: 110px;
-    background-color: var(--minute-hand-color);
+    height: 37%;
+    background: var(--hand-color);
     z-index: 8;
-    transition: transform var(--transition-duration-hands), background-color var(--transition-duration-theme);
 }
 
 .needle.second {
-    width: 2px;
-    height: 120px;
-    background-color: var(--second-hand-color);
+    width: 2.5px;
+    height: 43%;
+    background: var(--second-hand-color);
     z-index: 9;
-    transition: transform var(--transition-duration-hands), background-color var(--transition-duration-theme);
 }
 
-/* Clock Marks */
-.mark {
+.needle.second::after {
+    /* Counterweight tail */
+    content: '';
     position: absolute;
-    background-color: var(--primary-text-color);
-    transition: background-color var(--transition-duration-theme);
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    width: 2.5px;
+    height: 34px;
+    background: var(--second-hand-color);
+    border-radius: 0 0 99px 99px;
 }
 
-.mark-12,.mark-3,.mark-6,.mark-9 {
-    width: 4px;
-    height: 15px;
+.center-point {
     position: absolute;
-    transform-origin: center;
-    background-color: var(--primary-text-color);
-    border-radius: 2px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--second-hand-color);
+    border: 3px solid var(--face-color);
+    z-index: 10;
+    transition: background-color 0.5s ease, border-color 0.5s ease;
 }
-.mark-12 { top: 10px; left: calc(50% - 2px); }
-.mark-3 { right: 10px; top: calc(50% - 7.5px); transform: rotate(90deg); }
-.mark-6 { bottom: 10px; left: calc(50% - 2px); }
-.mark-9 { left: 10px; top: calc(50% - 7.5px); transform: rotate(-90deg); }
 
-/* --- Digital Display --- */
+/* ---------- Digital display ---------- */
 .digital-display {
-    text-align: center;
-    background-color: var(--digital-display-bg);
-    padding: 15px 25px;
-    border-radius: 10px;
+    display: inline-block;
+    background: var(--digital-bg);
+    padding: 18px 34px;
+    border-radius: 14px;
     box-shadow: var(--shadow-light);
-    transition: background-color var(--transition-duration-theme);
+    transition: background-color 0.5s ease;
 }
 
-.time {
-    font-family: var(--font-family-display);
-    font-size: 3.5rem;
+.digital-display .time {
+    font-family: 'Poppins', monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(2.4rem, 8vw, 3.5rem);
     font-weight: 600;
+    line-height: 1.1;
     color: var(--digital-time-color);
-    margin: 0;
-    line-height: 1;
-    transition: color var(--transition-duration-theme);
+    transition: color 0.5s ease;
 }
 
-.date {
-    font-size: 1.1rem;
+.digital-display .time .ampm {
+    font-size: 0.42em;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-left: 8px;
+}
+
+.digital-display .date {
+    font-size: 1.08rem;
     color: var(--digital-date-color);
-    margin-top: 5px;
-    transition: color var(--transition-duration-theme);
+    transition: color 0.5s ease;
 }
 
-.gmt-offset {
-    font-size: 0.9rem;
+.digital-display .gmt-offset {
+    font-size: 0.88rem;
     color: var(--digital-date-color);
-    margin-top: 5px;
-    transition: color var(--transition-duration-theme);
+    opacity: 0.85;
 }
 
-/* --- Theme Switcher --- */
+/* ---------- Controls ---------- */
+.clock-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.control-btn {
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 99px;
+    border: 2px solid var(--border-color);
+    background: transparent;
+    color: var(--primary-text-color);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.control-btn:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.control-btn[aria-pressed="true"] {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #fff;
+}
+
+/* ---------- World clock ---------- */
+.world-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.city-card {
+    font: inherit;
+    text-align: left;
+    background: var(--digital-bg);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 18px;
+    cursor: pointer;
+    color: var(--primary-text-color);
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.5s ease;
+}
+
+.city-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-color);
+}
+
+.city-card.active {
+    border-color: var(--accent-color);
+    box-shadow: var(--shadow-light);
+}
+
+.city-card .city-name {
+    font-weight: 700;
+    font-size: 1.02rem;
+}
+
+.city-card .city-time {
+    font-size: 1.55rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--digital-time-color);
+    margin: 4px 0 2px;
+}
+
+.city-card .city-meta {
+    font-size: 0.83rem;
+    color: var(--secondary-text-color);
+}
+
+.city-card .day-night {
+    float: right;
+    font-size: 1.15rem;
+}
+
+/* ---------- Themes ---------- */
 .theme-switcher {
     display: flex;
-    gap: 10px;
-    margin-top: 20px;
-    flex-wrap: wrap;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .theme-btn {
-    background-color: var(--button-bg-color);
-    color: var(--button-text-color);
-    border: none;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 500;
+    font: inherit;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    background: transparent;
+    color: var(--primary-text-color);
     cursor: pointer;
-    box-shadow: var(--shadow-light);
-    transition: background-color var(--transition-duration-hands), transform 0.2s ease-out, box-shadow var(--transition-duration-hands);
-    outline: none; /* Remove default outline */
+    transition: all 0.25s ease;
 }
 
 .theme-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-medium);
-}
-
-.theme-btn:focus-visible { /* Custom focus state */
-    outline: 3px solid var(--accent-color);
-    outline-offset: 3px;
+    transform: translateY(-3px);
+    border-color: var(--accent-color);
 }
 
 .theme-btn[aria-pressed="true"] {
-    background-color: var(--accent-color); /* Highlight active button */
-    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
-    transform: none; /* No lift */
-    pointer-events: none; /* Prevent clicking active button */
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--accent-color) inset;
 }
 
-/* --- Custom Theme Options --- */
+.swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.18);
+}
+
+.swatch-light {
+    background: linear-gradient(135deg, #ffffff 50%, #007bff 50%);
+}
+
+.swatch-dark {
+    background: linear-gradient(135deg, #2c3e50 50%, #00ff00 50%);
+}
+
+.swatch-vibrant {
+    background: linear-gradient(135deg, #4caf50 50%, #ffc107 50%);
+}
+
+.swatch-sunset {
+    background: linear-gradient(135deg, #2b1055 50%, #ff9e00 50%);
+}
+
+.swatch-custom {
+    background: conic-gradient(#f44336, #ffeb3b, #4caf50, #2196f3, #9c27b0, #f44336);
+}
+
 .custom-theme-options {
-    margin-top: 25px;
-    padding: 20px;
-    border: 1px solid var(--analog-clock-border-color);
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    background-color: var(--analog-clock-face-color);
-    box-shadow: var(--shadow-light);
-    transition: background-color var(--transition-duration-theme), border-color var(--transition-duration-theme);
-    max-width: 300px;
-    width: 100%;
-}
-
-.custom-theme-options[aria-hidden="true"] {
-    display: none;
+    max-width: 380px;
+    margin: 28px auto 0;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    text-align: left;
 }
 
 .custom-theme-options h3 {
-    font-size: 1.2rem;
-    color: var(--primary-text-color);
-    margin-bottom: 10px;
-    transition: color var(--transition-duration-theme);
+    margin: 0 0 18px;
+    text-align: center;
 }
 
 .color-picker-group {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    color: var(--primary-text-color);
-    transition: color var(--transition-duration-theme);
-}
-
-.color-picker-group label {
-    font-weight: 400;
+    gap: 16px;
+    margin-bottom: 14px;
+    font-weight: 500;
 }
 
 .color-picker-group input[type="color"] {
-    width: 60px;
-    height: 30px;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-#apply-custom-colors, #reset-custom-colors {
-    width: 100%;
-    padding: 10px;
+    width: 64px;
+    height: 36px;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
-    border: none;
-    font-size: 0.95rem;
-    font-weight: 500;
+    padding: 2px;
+    background: transparent;
     cursor: pointer;
-    box-shadow: var(--shadow-light);
-    transition: background-color var(--transition-duration-hands), transform 0.2s ease-out;
-}
-
-#apply-custom-colors {
-    background-color: var(--accent-color);
-    color: #ffffff;
-}
-
-#apply-custom-colors:hover {
-    background-color: darken(var(--accent-color), 10%); /* This would require a preprocessor */
-    transform: translateY(-1px);
 }
 
 #reset-custom-colors {
-    background-color: var(--secondary-text-color);
-    color: #ffffff;
-    margin-top: 10px;
+    width: 100%;
+    font: inherit;
+    font-weight: 600;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent-color);
+    color: #fff;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: filter 0.2s ease, transform 0.2s ease;
 }
 
 #reset-custom-colors:hover {
-    background-color: darken(var(--secondary-text-color), 10%);
+    filter: brightness(0.88);
     transform: translateY(-1px);
 }
 
-/* --- Theme Preview --- */
-.theme-preview-wrapper {
-    margin-top: 30px;
-    padding: 20px;
-    background-color: var(--analog-clock-face-color);
-    border-radius: 10px;
-    box-shadow: var(--shadow-light);
+.custom-theme-options .panel-hint {
     text-align: center;
-    max-width: 250px;
-    transition: background-color var(--transition-duration-theme);
+    margin: 14px 0 0;
 }
 
-.theme-preview-wrapper[aria-hidden="true"] {
-    display: none;
-}
-
-.preview-title {
-    font-size: 1.2rem;
-    color: var(--primary-text-color);
-    margin-bottom: 15px;
-    transition: color var(--transition-duration-theme);
-}
-
-.theme-preview {
-    position: relative;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background-color: var(--analog-clock-face-color);
-    border: 3px solid var(--analog-clock-border-color);
-    margin: 15px auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: background-color var(--transition-duration-theme), border-color var(--transition-duration-theme);
-}
-
-.theme-preview-center-point {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--center-point-color);
-    z-index: 10;
-    transition: background-color var(--transition-duration-theme);
-}
-
-.theme-preview-needle {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform-origin: 0% 100%;
-    transform: translate(-50%, -100%) rotate(0deg);
-    border-radius: 3px 3px 0 0;
-    transition: background-color var(--transition-duration-theme);
-}
-
-.theme-preview-needle.hour {
-    width: 5px;
-    height: 40px;
-    background-color: var(--hour-hand-color);
-    z-index: 7;
-}
-
-.theme-preview-needle.minute {
-    width: 4px;
-    height: 60px;
-    background-color: var(--minute-hand-color);
-    z-index: 8;
-}
-
-.theme-preview-needle.second {
-    width: 1px;
-    height: 65px;
-    background-color: var(--second-hand-color);
-    z-index: 9;
-}
-
-.theme-preview-digital-display {
-    margin-top: 10px;
-    color: var(--digital-time-color);
-    font-family: var(--font-family-display);
-    transition: color var(--transition-duration-theme);
-}
-
-.theme-preview-time {
-    font-size: 1.2rem;
-    font-weight: 600;
-}
-
-.theme-preview-date {
-    font-size: 0.8rem;
-    color: var(--digital-date-color);
-}
-
-/* --- Global Footer --- */
+/* ---------- Footer ---------- */
 .site-footer {
-    background-color: var(--primary-text-color);
-    color: var(--analog-clock-face-color);
-    padding: 30px 20px;
-    font-size: 0.9rem;
-    box-shadow: var(--shadow-light);
-    margin-top: 40px;
-    transition: background-color var(--transition-duration-theme), color var(--transition-duration-theme);
+    background: var(--header-bg);
+    color: #adb5bd;
+    padding: 40px 20px 24px;
+    font-size: 0.92rem;
+    margin-top: 44px;
+    transition: background-color 0.5s ease;
 }
 
 .footer-container {
@@ -548,39 +572,31 @@ body {
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 30px;
-    padding-bottom: 20px; /* Space above bottom section */
+    gap: 32px;
 }
 
 .footer-brand a {
-    font-family: var(--font-family-body);
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     font-weight: 600;
-    color: var(--analog-clock-face-color);
+    color: var(--header-text);
     text-decoration: none;
-    transition: color var(--transition-duration-hands);
-    display: block; /* Ensures tagline is below */
+    display: block;
     margin-bottom: 5px;
 }
 
-.footer-brand a:hover {
+.footer-brand a span {
     color: var(--accent-color);
 }
 
-.footer-brand.tagline {
+.footer-brand .tagline {
     font-style: italic;
-    font-size: 0.85rem;
-    color: var(--secondary-text-color);
-    margin-top: 0;
-    transition: color var(--transition-duration-theme);
+    margin: 0;
 }
 
 .site-footer h4 {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--analog-clock-face-color);
-    margin-bottom: 15px;
-    transition: color var(--transition-duration-theme);
+    color: var(--header-text);
+    margin: 0 0 14px;
+    font-size: 1.02rem;
 }
 
 .site-footer ul {
@@ -589,190 +605,47 @@ body {
     padding: 0;
 }
 
-.site-footer ul li {
+.site-footer li {
     margin-bottom: 8px;
 }
 
 .site-footer a {
-    color: var(--secondary-text-color);
+    color: #adb5bd;
     text-decoration: none;
-    transition: color var(--transition-duration-hands);
 }
 
 .site-footer a:hover {
     color: var(--accent-color);
 }
 
-.social-icons {
-    display: flex;
-    gap: 12px;
-    margin-top: 10px;
-}
-
-.social-icons a {
-    color: var(--analog-clock-face-color);
-    transition: color var(--transition-duration-hands), transform 0.2s ease-out;
-}
-
-.social-icons a:hover {
-    color: var(--accent-color);
-    transform: translateY(-3px);
-}
-
-.social-icons svg {
-    width: 20px;
-    height: 20px;
-    vertical-align: middle;
-}
-
-.footer-contact p {
-    margin: 5px 0;
-}
-
-.footer-contact a {
-    display: inline-block; /* Ensure link spans text */
-}
-
 .footer-bottom {
     grid-column: 1 / -1;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    margin-top: 30px;
-    padding-top: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.8rem;
-    color: var(--secondary-text-color);
-    transition: color var(--transition-duration-theme);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 18px;
+    text-align: center;
+    font-size: 0.84rem;
 }
 
-.footer-bottom.copyright {
+.footer-bottom p {
     margin: 0;
-    flex-grow: 1; /* Allow it to take space */
 }
 
-.footer-bottom.privacy-terms {
-    display: flex;
-    gap: 15px;
-}
-
-.footer-bottom.privacy-terms a {
-    color: var(--secondary-text-color);
-}
-.footer-bottom.privacy-terms.separator {
-    color: var(--secondary-text-color);
-    opacity: 0.6;
-}
-
-/* --- Accessibility (Screen Reader Only) --- */
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-/* --- Responsive Adjustments --- */
-@media (max-width: 768px) {
-   .header-container {
-        flex-direction: column;
-        gap: 15px;
+@media (max-width: 640px) {
+    .header-container {
+        justify-content: center;
+        text-align: center;
     }
-   .main-nav ul {
-        gap: 15px;
-        flex-wrap: wrap;
+
+    .main-nav ul {
         justify-content: center;
     }
-   .app-title {
-        font-size: 2rem;
+
+    .digital-display {
+        padding: 14px 20px;
     }
-   .clock-container {
-        padding: 0 15px;
-    }
-   .digital-display {
-        padding: 10px 20px;
-    }
-   .time {
-        font-size: 3rem;
-    }
-   .date,.gmt-offset {
-        font-size: 0.9rem;
-    }
-   .theme-switcher {
-        flex-direction: column;
-        width: 100%;
-        max-width: 250px;
-    }
-   .theme-btn {
-        width: 100%;
-    }
-   .custom-theme-options {
-        padding: 15px;
-    }
-   .footer-container {
+
+    .footer-container {
         grid-template-columns: 1fr;
         text-align: center;
     }
-   .footer-brand,.footer-links,.social-links,.footer-contact {
-        align-items: center;
-    }
-   .footer-links ul,.social-icons {
-        justify-content: center;
-    }
-   .footer-bottom {
-        flex-direction: column;
-        gap: 10px;
-    }
-   .footer-bottom.privacy-terms {
-        gap: 10px;
-    }
 }
-
-@media (max-width: 480px) {
-   .site-brand a {
-        font-size: 1.4rem;
-    }
-   .main-nav a {
-        font-size: 0.85rem;
-    }
-   .clock {
-        width: 250px;
-        height: 250px;
-    }
-   .needle.hour { height: 65px; width: 7px; }
-   .needle.minute { height: 90px; width: 5px; }
-   .needle.second { height: 100px; width: 1.5px; }
-   .digital-display {
-        padding: 8px 15px;
-    }
-   .time {
-        font-size: 2.5rem;
-    }
-   .date,.gmt-offset {
-        font-size: 0.8rem;
-    }
-   .theme-btn {
-        padding: 8px 15px;
-        font-size: 0.9rem;
-    }
-   .site-footer {
-        padding: 20px 15px;
-    }
-   .footer-brand a {
-        font-size: 1.2rem;
-    }
-   .site-footer h4 {
-        font-size: 0.95rem;
-    }
-   .social-icons svg {
-        width: 18px;
-        height: 18px;
-    }
-}
-

@@ -1,0 +1,460 @@
+/* ============================================================
+   CSS Quiz Challenge — styles.css
+   ============================================================ */
+
+:root {
+    --primary: #007bff;
+    --secondary: #6c757d;
+    --success: #28a745;
+    --danger: #dc3545;
+    --warning: #ffc107;
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --text: #343a40;
+    --muted: #6c757d;
+    --border: #dee2e6;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body.dark-mode {
+    --bg: #161a22;
+    --card: #232833;
+    --text: #eeeeee;
+    --muted: #aaaaaa;
+    --border: #3a4152;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+header.quiz-header {
+    background: linear-gradient(135deg, var(--primary), #9b59b6);
+    color: #fff;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: clamp(1.3em, 4vw, 2em);
+}
+
+#theme-toggle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 1.3em;
+    cursor: pointer;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 28px 16px;
+}
+
+.card {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 14px;
+    padding: 34px;
+    max-width: 820px;
+    width: 100%;
+    text-align: center;
+}
+
+.card.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.best {
+    color: var(--muted);
+    font-weight: 600;
+    min-height: 1.4em;
+}
+
+.hint-text {
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
+kbd {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 1px 7px;
+    border-radius: 4px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.05em;
+    font-weight: 600;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-secondary {
+    background: var(--secondary);
+    color: #fff;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+}
+
+.actions.center {
+    justify-content: center;
+}
+
+/* ---------- Info bar / progress / timer ---------- */
+.quiz-info-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 700;
+}
+
+.quiz-info-bar p {
+    margin: 0;
+}
+
+#time-left.low {
+    color: var(--danger);
+}
+
+#streak {
+    color: #e67e22;
+}
+
+.progress-track,
+.timer-track {
+    height: 10px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 14px;
+}
+
+.timer-track {
+    height: 6px;
+    margin-top: 6px;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--primary), #9b59b6);
+    transition: width 0.4s ease;
+}
+
+#timer-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--success);
+    transition: width 1s linear, background 0.3s ease;
+}
+
+#timer-fill.low {
+    background: var(--danger);
+}
+
+/* ---------- Question / options ---------- */
+#current-question {
+    font-size: 1.5em;
+    margin: 26px 0 20px;
+    text-align: left;
+}
+
+.options-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    text-align: left;
+}
+
+.option-item {
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    font-size: 1.05em;
+    color: var(--text);
+    text-align: left;
+    font-family: inherit;
+    min-height: 52px;
+    transition: all 0.2s ease;
+}
+
+.option-item .key {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    border-radius: 6px;
+    background: var(--border);
+    font-size: 0.8em;
+    font-weight: 700;
+    margin-right: 10px;
+}
+
+.option-item:hover:not(:disabled) {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.option-item:disabled {
+    cursor: default;
+}
+
+.option-item.correct {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+    font-weight: 700;
+}
+
+.option-item.incorrect {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+    font-weight: 700;
+}
+
+.option-item.dim {
+    opacity: 0.55;
+}
+
+#feedback-area {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-top: 18px;
+    min-height: 1.5em;
+    text-align: left;
+}
+
+#feedback-area.correct-feedback {
+    color: var(--success);
+}
+
+#feedback-area.incorrect-feedback {
+    color: var(--danger);
+}
+
+#feedback-area small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+.hint-display {
+    background: var(--bg);
+    border: 1px dashed var(--warning);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 14px;
+    font-style: italic;
+    text-align: left;
+}
+
+/* ---------- Results / leaderboard / review ---------- */
+.score-ring {
+    width: 150px;
+    height: 150px;
+    margin: 20px auto;
+    border-radius: 50%;
+    border: 10px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-ring span {
+    font-size: 3em;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.score-ring small {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+#final-message {
+    font-size: 1.25em;
+    font-weight: 700;
+}
+
+#save-score-form {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+#player-name {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1em;
+    background: var(--bg);
+    color: var(--text);
+    min-width: 240px;
+}
+
+#leaderboard-list {
+    text-align: left;
+    max-width: 460px;
+    margin: 20px auto;
+    padding-left: 28px;
+}
+
+#leaderboard-list li {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+}
+
+#leaderboard-list li:first-child {
+    font-weight: 800;
+    color: #e67e22;
+}
+
+#review-list {
+    text-align: left;
+    margin-top: 24px;
+}
+
+.review-item {
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--danger);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+}
+
+.review-item.right {
+    border-left-color: var(--success);
+}
+
+.review-item p {
+    margin: 4px 0;
+}
+
+.review-item .muted {
+    color: var(--muted);
+    font-size: 0.92em;
+}
+
+/* ---------- Footer ---------- */
+footer.quiz-footer {
+    text-align: center;
+    padding: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.social-links a {
+    color: var(--muted);
+    font-size: 1.5em;
+    margin: 0 12px;
+    transition: color 0.2s ease;
+}
+
+.social-links a:hover {
+    color: var(--primary);
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .card {
+        padding: 22px;
+    }
+
+    .options-list {
+        grid-template-columns: 1fr;
+    }
+
+    #current-question {
+        font-size: 1.25em;
+    }
+
+    .actions .btn {
+        flex: 1;
+    }
+}

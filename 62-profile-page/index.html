@@ -1,111 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Karthik's Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Font Awesome for social icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karthik's Portfolio</title>
+  <meta name="description" content="Portfolio of V. Karthik — Python, JavaScript and computer-vision projects, including the 100 Days 100 Websites challenge.">
+  <meta name="author" content="V.Karthik">
+  <meta property="og:title" content="Karthik's Portfolio">
+  <meta property="og:description" content="Python · JavaScript · Computer Vision · 100+ web projects">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#blog">Blog</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <main>
-        <!-- Hero Section -->
-        <section id="hero" class="fade-in">
-            <h1>Karthik's Coding Page</h1>
-            <p>Welcome to my coding page! I'm Karthik, a passionate coder and programmer.</p>
-            <button class="animated-button">Learn More</button>
-        </section>
+  <header>
+    <nav>
+      <a class="logo" href="#hero">Karthik<span>.</span></a>
+      <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul id="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" aria-label="Toggle dark mode">💡</button>
+    </nav>
+    <div id="scroll-progress"></div>
+  </header>
 
-        <!-- About Section -->
-        <section id="about" class="section-padding">
-            <h2>About Karthik</h2>
-            <p>Karthik is a passionate coder and programmer with experience in programming languages such as Python, Java, and JavaScript.</p>
-            <p>He has a strong interest in building innovative solutions and is always looking to learn and improve his skills.</p>
-        </section>
+  <main>
 
-        <!-- Projects Section -->
-        <section id="projects" class="section-padding">
-            <h2>Karthik's Projects</h2>
-            <div class="project-grid">
-                <div class="project-card">
-                    <h3>Project 1</h3>
-                    <p>This is a sample project.</p>
-                    <a href="#" class="button">View Project</a>
-                </div>
-                <div class="project-card">
-                    <h3>Project 2</h3>
-                    <p>This is another sample project.</p>
-                    <a href="#" class="button">View Project</a>
-                </div>
-                <div class="project-card">
-                    <h3>Project 3</h3>
-                    <p>This is yet another sample project.</p>
-                    <a href="#" class="button">View Project</a>
-                </div>
-            </div>
-        </section>
+    <!-- Hero -->
+    <section id="hero">
+      <p class="hero-hi">👋 Hi, I'm</p>
+      <h1>V. Karthik</h1>
+      <p class="hero-role">I build <span id="typed"></span><span class="cursor">|</span></p>
+      <p class="hero-sub">Passionate coder working through 100 Days, 100 Websites — one project at a time.</p>
+      <div class="hero-buttons">
+        <button class="button" id="learn-more">Learn More</button>
+        <a class="button button-outline" href="#projects">View Projects</a>
+      </div>
+      <div class="stats">
+        <div><strong data-count="133">0</strong><span>Projects</span></div>
+        <div><strong data-count="100">0</strong><span>Days Challenge</span></div>
+        <div><strong data-count="6">0</strong><span>Languages</span></div>
+      </div>
+    </section>
 
-        <!-- Blog Section -->
-        <section id="blog" class="section-padding">
-            <h2>Karthik's Blog</h2>
-            <div class="blog-posts-container">
-                <article class="blog-post-card">
-                    <h3>Blog Post 1</h3>
-                    <p>This is a sample blog post. Read more about my coding adventures here.</p>
-                    <a href="#" class="button">Read More</a>
-                </article>
-                <article class="blog-post-card">
-                    <h3>Blog Post 2</h3>
-                    <p>This is another sample blog post, discussing new tech trends.</p>
-                    <a href="#" class="button">Read More</a>
-                </article>
-                <article class="blog-post-card">
-                    <h3>Blog Post 3</h3>
-                    <p>This is yet another sample blog post, sharing some useful tips.</p>
-                    <a href="#" class="button">Read More</a>
-                </article>
-            </div>
-        </section>
+    <!-- About -->
+    <section id="about" class="section reveal">
+      <h2>About Me</h2>
+      <p>I'm Karthik, a passionate coder and programmer with experience in Python, Java, and JavaScript.</p>
+      <p>I have a strong interest in building innovative solutions — from computer-vision tools with OpenCV and YOLO to gesture-controlled media players — and I'm always looking to learn and improve.</p>
+    </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="section-padding">
-            <h2>Contact Karthik</h2>
-            <form>
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name" required><br><br>
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required><br><br>
-                <label for="message">Message:</label>
-                <textarea id="message" name="message" rows="5" required></textarea><br><br>
-                <input type="submit" value="Send" class="button">
-            </form>
-            <div class="social-icons">
-                <a href="https://twitter.com/yourprofile" target="_blank" aria-label="Twitter" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
-                <a href="https://linkedin.com/in/yourprofile" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://github.com/yourprofile" target="_blank" aria-label="GitHub" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-                <!-- Add more social links as needed -->
-            </div>
-        </section>
-    </main>
+    <!-- Skills -->
+    <section id="skills" class="section reveal">
+      <h2>Skills</h2>
+      <div class="skill"><span>Python</span><div class="bar"><div data-level="90"></div></div></div>
+      <div class="skill"><span>JavaScript</span><div class="bar"><div data-level="85"></div></div></div>
+      <div class="skill"><span>HTML / CSS</span><div class="bar"><div data-level="88"></div></div></div>
+      <div class="skill"><span>OpenCV / YOLO</span><div class="bar"><div data-level="75"></div></div></div>
+      <div class="skill"><span>Java</span><div class="bar"><div data-level="70"></div></div></div>
+      <div class="tags">
+        <span>Git</span><span>REST APIs</span><span>Canvas</span><span>WebSockets</span><span>localStorage</span>
+      </div>
+    </section>
 
-    <footer>
-        <p>&copy; 2026 KarthikCodingSolutions. All Rights Reserved.</p>
-        <p>Made with ❤️ by Karthik</p>
-    </footer>
+    <!-- Projects -->
+    <section id="projects" class="section reveal">
+      <h2>Projects</h2>
+      <div class="filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="web">Web</button>
+        <button class="filter" data-filter="game">Games</button>
+        <button class="filter" data-filter="tool">Tools</button>
+      </div>
+      <div class="project-grid" id="project-grid"></div>
+    </section>
 
-    <script src="script.js"></script>
+    <!-- Blog -->
+    <section id="blog" class="section reveal">
+      <h2>Blog</h2>
+      <div class="project-grid">
+        <article class="card">
+          <h3>100 Days, 100 Websites</h3>
+          <p>What building a website every day taught me about consistency and shipping.</p>
+          <a href="#" class="button">Read More</a>
+        </article>
+        <article class="card">
+          <h3>Gesture Control with Hand Landmarks</h3>
+          <p>Play, pause and volume control for a media player — no mouse needed.</p>
+          <a href="#" class="button">Read More</a>
+        </article>
+        <article class="card">
+          <h3>Renumbering 133 Projects Without Losing Git History</h3>
+          <p>Flattening folders and renaming everything while keeping renames tracked.</p>
+          <a href="#" class="button">Read More</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section reveal">
+      <h2>Contact</h2>
+      <form id="contact-form" novalidate>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required placeholder="Your name">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required placeholder="Say hello..."></textarea>
+        <p id="form-status" role="alert"></p>
+        <button type="submit" class="button">Send Message</button>
+      </form>
+      <div class="social-icons">
+        <a href="https://github.com/KarthikCodingSolutions" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://twitter.com/yourprofile" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; <span id="current-year"></span> KarthikCodingSolutions. All Rights Reserved.</p>
+    <p>Made with ❤ by Karthik</p>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+
 </body>
 </html>

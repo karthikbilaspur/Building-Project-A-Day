@@ -1,45 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="styles.css" />
-    <title>My Project</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Starter — Karthik</title>
+  <meta name="description" content="A responsive, accessible starter template with navigation, form validation, dark mode and scroll effects.">
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section id="home">
-            <h1>Project Starter</h1>
-            <button id="myButton">Click Me!</button>
-        </section>
-        <section id="about">
-            <h1>About Us</h1>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
-        </section>
-        <section id="contact">
-            <h1>Contact Us</h1>
-            <form id="contactForm">
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name" required />
-                <br />
-                <br />
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required />
-                <br />
-                <br />
-                <input type="submit" value="Submit" />
-            </form>
-        </section>
-    </main>
-    <script src="script.js"></script>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header id="site-header">
+    <nav aria-label="Main navigation">
+      <a class="logo" href="#home">🚀 Starter</a>
+      <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" aria-label="Toggle dark mode">💡</button>
+    </nav>
+    <div id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+
+    <section id="home" class="reveal">
+      <h1>Project Starter</h1>
+      <p>A clean base for your next website — responsive, accessible, dark-mode ready.</p>
+      <button id="my-button" class="btn btn-primary">Click Me!</button>
+      <p class="hint">Clicked <strong id="click-count">0</strong> times</p>
+
+      <div class="accent-picker">
+        <span>Accent:</span>
+        <button class="swatch" data-accent="#007bff" style="background:#007bff" aria-label="Blue accent"></button>
+        <button class="swatch" data-accent="#28a745" style="background:#28a745" aria-label="Green accent"></button>
+        <button class="swatch" data-accent="#9b59b6" style="background:#9b59b6" aria-label="Purple accent"></button>
+        <button class="swatch" data-accent="#e67e22" style="background:#e67e22" aria-label="Orange accent"></button>
+        <button class="swatch" data-accent="#e91e63" style="background:#e91e63" aria-label="Pink accent"></button>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <h2>About</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+      <div class="feature-grid">
+        <article><span>📱</span><h3>Responsive</h3><p>Works on phone, tablet and desktop.</p></article>
+        <article><span>♿</span><h3>Accessible</h3><p>Skip link, ARIA labels, focus states, semantic HTML.</p></article>
+        <article><span>🌙</span><h3>Dark Mode</h3><p>Saved preference, respects your system theme.</p></article>
+        <article><span>🎨</span><h3>Themable</h3><p>One CSS variable recolors the whole page.</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <h2>Contact</h2>
+      <form id="contact-form" novalidate>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" required placeholder="Say hello..."></textarea>
+        <p id="form-status" role="alert"></p>
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© <span id="current-year"></span> V.Karthik · KarthikCodingSolutions</p>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>

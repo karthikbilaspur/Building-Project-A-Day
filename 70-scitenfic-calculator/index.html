@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator</title>
+  <meta name="description" content="Scientific calculator with trig, logs, factorials, memory, history, graphing and keyboard support.">
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <h1>🧮 Scientific Calculator</h1>
+    <button id="theme-toggle" aria-label="Toggle dark mode">💡</button>
+  </header>
+
+  <main>
+    <div class="calc">
+      <!-- Display -->
+      <div class="display">
+        <div class="display-top">
+          <span id="mode-indicator">DEG</span>
+          <span id="memory-indicator"></span>
+          <span id="expression"></span>
+        </div>
+        <div id="result" aria-live="polite">0</div>
+      </div>
+
+      <!-- Mode row -->
+      <div class="mode-row">
+        <button class="btn btn-mode" id="deg-rad-btn">DEG</button>
+        <button class="btn btn-mode" data-action="mc">MC</button>
+        <button class="btn btn-mode" data-action="mr">MR</button>
+        <button class="btn btn-mode" data-action="m-plus">M+</button>
+        <button class="btn btn-mode" data-action="m-minus">M−</button>
+        <button class="btn btn-mode" id="history-toggle">🕘</button>
+      </div>
+
+      <!-- Buttons rendered by script.js -->
+      <div class="keys" id="keys"></div>
+    </div>
+
+    <!-- Side panel: history + graph -->
+    <aside class="panel">
+      <section id="history-panel">
+        <div class="panel-head">
+          <h2>🕘 History</h2>
+          <button class="btn btn-small" id="clear-history">Clear</button>
+        </div>
+        <ul id="history-list"></ul>
+        <p class="hint" id="history-empty">No calculations yet. Click a result to reuse it.</p>
+      </section>
+
+      <section>
+        <h2>📈 Graph f(x)</h2>
+        <div class="graph-row">
+          <span>f(x) =</span>
+          <input type="text" id="graph-input" value="sin(x)" spellcheck="false">
+          <button class="btn btn-small" id="graph-btn">Plot</button>
+        </div>
+        <canvas id="graph" width="340" height="240"></canvas>
+        <p class="hint">Try <code>x^2</code>, <code>sin(x)*x</code>, <code>1/x</code>, <code>sqrt(x)</code></p>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="current-year"></span> V.Karthik · KarthikCodingSolutions · Keyboard supported: type, Enter, Esc, Backspace</p>
+  </footer>
+
+</body>
+</html>

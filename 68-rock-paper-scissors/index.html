@@ -1,35 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rock Paper Scissors</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissors Lizard Spock</title>
+  <meta name="description" content="Rock Paper Scissors Lizard Spock with match mode, streaks, history and a computer that learns your patterns.">
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <div class="game-container">
-        <h1>Rock Paper Scissors</h1>
-        <div class="scoreboard">
-            <p>Player Score: <span id="player-score">0</span></p>
-            <p>Computer Score: <span id="computer-score">0</span></p>
-        </div>
-        <div class="game-options">
-            <button id="rock-btn" class="game-btn" aria-label="Rock"><i class="fas fa-hand-rock"></i></button>
-            <button id="paper-btn" class="game-btn" aria-label="Paper"><i class="fas fa-hand-paper"></i></button>
-            <button id="scissors-btn" class="game-btn" aria-label="Scissors"><i class="fas fa-hand-scissors"></i></button>
-            <button id="lizard-btn" class="game-btn" aria-label="Lizard"><i class="fas fa-hand-lizard"></i></button>
-            <button id="spock-btn" class="game-btn" aria-label="Spock"><i class="fas fa-hand-spock"></i></button>
-        </div>
-        <div class="result-container">
-            <p id="result"></p>
-        </div>
-        <div class="game-stats">
-            <p>Games Played: <span id="games-played">0</span></p>
-            <p>Win Percentage: <span id="win-percentage">0%</span></p>
-        </div>
-        <button id="reset-btn" class="reset-btn">Reset Game</button>
+
+  <header>
+    <h1>✊ Rock Paper Scissors <span>Lizard Spock</span></h1>
+    <button id="theme-toggle" aria-label="Toggle dark mode">💡</button>
+  </header>
+
+  <main>
+    <!-- Settings -->
+    <div class="settings">
+      <label>Mode
+        <select id="mode-select">
+          <option value="rpsls" selected>🦎 Lizard Spock (5)</option>
+          <option value="classic">✊ Classic (3)</option>
+        </select>
+      </label>
+      <label>Match
+        <select id="match-select">
+          <option value="5" selected>First to 5</option>
+          <option value="10">First to 10</option>
+          <option value="0">Endless</option>
+        </select>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" id="smart-ai"> 🧠 Smart AI
+      </label>
     </div>
-    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js"></script>
-    <script src="script.js"></script>
+
+    <!-- Scoreboard -->
+    <div class="scoreboard">
+      <div class="score-card">
+        <span class="label">You</span>
+        <strong id="player-score">0</strong>
+        <span class="streak" id="player-streak"></span>
+      </div>
+      <div class="score-card vs">VS</div>
+      <div class="score-card">
+        <span class="label">Computer</span>
+        <strong id="computer-score">0</strong>
+        <span class="streak" id="computer-streak"></span>
+      </div>
+    </div>
+
+    <!-- Arena -->
+    <div class="arena">
+      <div class="hand" id="player-hand">✊</div>
+      <div class="hand mirrored" id="computer-hand">✊</div>
+    </div>
+    <p id="result" role="status" aria-live="polite">Pick your weapon!</p>
+    <p id="verb-line"></p>
+
+    <!-- Choices (rendered by JS) -->
+    <div class="game-options" id="game-options"></div>
+    <p class="hint">Keyboard: <kbd>R</kbd> <kbd>P</kbd> <kbd>S</kbd> <kbd>L</kbd> <kbd>V</kbd></p>
+
+    <!-- History + stats -->
+    <div class="history" id="history" aria-label="Round history"></div>
+    <div class="game-stats">
+      <p>Rounds: <strong id="games-played">0</strong></p>
+      <p>Ties: <strong id="ties">0</strong></p>
+      <p>Win %: <strong id="win-percentage">0%</strong></p>
+      <p>Matches won: <strong id="matches-won">0</strong></p>
+    </div>
+
+    <button id="reset-btn" class="btn">↺ Reset Match</button>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="current-year"></span> V.Karthik · KarthikCodingSolutions</p>
+  </footer>
+
+  <canvas id="confetti"></canvas>
+
 </body>
 </html>

@@ -1,27 +1,39 @@
-# Scientific Calculator
+# 🧮 Scientific Calculator
 
-A web-based scientific calculator built with HTML, CSS, and JavaScript.
-Features
-Basic arithmetic operations: addition, subtraction, multiplication, and division
-Trigonometric functions: sine, cosine, and tangent
-Exponential and logarithmic functions
-Square root calculation
-Memory recall and storage
-Error handling and input validation
-Technologies Used
-HTML5
-CSS3 (with SCSS)
-JavaScript (ES6+)
-Installation
-Clone the repository to your local machine.
-Open the index.html file in a web browser to view the calculator.
-Usage
-Enter numbers and operators using the keypad or keyboard.
-Use the memory recall and storage buttons to save and retrieve values.
-Click the "C" button to clear the display.
-Contributing
-Pull requests and issues are welcome!
-License
-This project is licensed under the MIT License.
-Author
-V.Karthik  
+A full scientific calculator with its own expression parser,
+history, memory and a function grapher.
+
+## ✨ Features
+
+- Real parser, no `eval()` — tokenizer + recursive descent, so
+  `2+3*4`, `2^3^2`, `3(4+1)`, `2pi` and `-5!` all behave correctly
+- Functions: sin/cos/tan + inverses, ln, log₁₀, √, x², xʸ, |x|,
+  eˣ, factorial, %, mod, constants π and e
+- DEG / RAD toggle, ANS key, memory (MC/MR/M+/M−)
+- History panel — last 30 calculations saved, click to reuse
+- Graph f(x) on canvas: `sin(x)`, `x^2`, `1/x` (asymptotes handled)
+- Smart editing: DEL removes a whole `sin(` at once; after `=`,
+  typing a number starts fresh, typing an operator continues from ANS
+- Keyboard: digits, operators, Enter, Backspace, Esc
+- Floating-point cleanup (`0.1+0.2 = 0.3`), scientific notation for
+  very large/small results, friendly error messages
+- Dark mode, responsive
+
+## 🚀 Run
+
+Open `index.html`. Keep the folder one level below the repo root so
+`../nav.css` and `../nav.js` resolve for previous/next navigation.
+
+## 🧪 Try these
+
+- `sin(30)` → 0.5 (DEG mode)
+- `2^10` → 1024
+- `5!` → 120
+- `sqrt(2)^2` → 2
+- Graph: `sin(x)*x`
+
+## 🛠 Tech
+
+HTML5 · CSS Grid · Vanilla JS (recursive-descent parser) · Canvas · localStorage
+
+Made with ❤️ by V.Karthik · KarthikCodingSolutions · MIT

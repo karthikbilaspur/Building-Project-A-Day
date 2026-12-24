@@ -1,114 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Ultimate Timer by arthiCodingSolutions</title>
-
-    <!-- SEO & General Meta Tags -->
-    <meta name="description" content="The ultimate online timer by arthiCodingSolutions: countdown/count-up, progress bar, notifications, local storage, full screen, sound control, and dynamic title updates.">
-    <meta name="eywords" content="timer, online timer, countdown, count-up, stopwatch, productivity tool, arthicodingsolutions, web app, custom timer, pomodoro, local storage, full screen, notification, sound control">
-    <meta name="author" content="arthiCodingSolutions">
-    <meta name="robots" content="index, follow">
-
-    <!-- Open Graph / Faceboo Meta Tags -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://yourwebsite.com/timer"> <!-- Replace with your actual URL -->
-    <meta property="og:title" content="Ultimate Timer by arthiCodingSolutions">
-    <meta property="og:description" content="The ultimate online timer by arthiCodingSolutions: countdown/count-up, progress bar, notifications, local storage, full screen, sound control, and dynamic title updates.">
-    <meta property="og:image" content="https://yourwebsite.com/timer-thumbnail.png"> <!-- Create a thumbnail image -->
-
-    <!-- Twitter Meta Tags -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://yourwebsite.com/timer"> <!-- Replace with your actual URL -->
-    <meta property="twitter:title" content="Ultimate Timer by arthiCodingSolutions">
-    <meta property="twitter:description" content="The ultimate online timer by arthiCodingSolutions: countdown/count-up, progress bar, notifications, local storage, full screen, sound control, and dynamic title updates.">
-    <meta property="twitter:image" content="https://yourwebsite.com/timer-thumbnail.png"> <!-- Create a thumbnail image -->
-
-    <!-- Favicons -->
-    <lin rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"> <!-- Create these favicon files -->
-    <lin rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <lin rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <lin rel="manifest" href="/site.webmanifest">
-    <lin rel="mas-icon" href="/safari-pinned-tab.svg" color="#2c3e50">
-    <meta name="msapplication-TileColor" content="#2b5797">
-
-    <!-- Google Fonts -->
-    <lin rel="preconnect" href="https://fonts.googleapis.com">
-    <lin rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <lin href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome for social icons -->
-    <lin rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
-    <!-- Your Styles -->
-    <lin rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultimate Timer | KarthikCodingSolutions</title>
+  <meta name="description" content="Countdown and count-up timer with progress ring, presets, laps, notifications and fullscreen.">
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <main>
-        <div class="timer-card" id="timer-card">
-            <h1 class="app-title">Ultimate Timer <span class="brand-name">by karthiCodingSolutions</span></h1>
 
-            <div class="top-controls">
-                <div class="timer-mode-selector">
-                    <label for="timer-mode">Mode:</label>
-                    <select id="timer-mode" title="Select timer mode: Countdown or Count-Up">
-                        <option value="countdown">Countdown</option>
-                        <option value="countup">Count-Up</option>
-                    </select>
-                </div>
-                <div class="utility-buttons">
-                    <button id="mute-button" class="btn-icon" title="Mute/Unmute alarm sound" aria-label="Mute/Unmute alarm sound"><i class="fas fa-volume-up"></i></button>
-                    <button id="fullscreen-button" class="btn-icon" title="Toggle Fullscreen" aria-label="Toggle Fullscreen"><i class="fas fa-expand"></i></button>
-                </div>
-            </div>
+  <main class="page-wrap">
+    <div class="timer-card" id="timer-card">
+      <h1 class="app-title">Ultimate Timer
+        <span class="brand-name">by KarthikCodingSolutions</span>
+      </h1>
 
-            <div class="timer-display-wrapper">
-                <div id="timer-display" class="timer-display" aria-live="polite">00:00:00</div>
-                <div class="progress-bar-container">
-                    <div class="progress-bar"></div>
-                </div>
-                <div id="countdown-message" class="countdown-message hidden" aria-live="assertive"></div>
-            </div>
-
-            <div class="timer-controls">
-                <button id="start-button" class="btn btn-start" aria-label="Start timer">Start</button>
-                <button id="pause-button" class="btn btn-pause hidden" aria-label="Pause timer">Pause</button>
-                <button id="stop-button" class="btn btn-stop" aria-label="Stop timer">Stop</button>
-                <button id="reset-button" class="btn btn-reset" aria-label="Reset timer">Reset</button>
-            </div>
-
-            <div class="timer-settings">
-                <h2>Set Custom Time</h2>
-                <div class="input-group">
-                    <label for="hours-input">Hours:</label>
-                    <input type="number" id="hours-input" value="0" min="0" max="99" aria-label="Set hours" title="Hours (0-99)" />
-                </div>
-                <div class="input-group">
-                    <label for="minutes-input">Minutes:</label>
-                    <input type="number" id="minutes-input" value="0" min="0" max="59" aria-label="Set minutes" title="Minutes (0-59)" />
-                </div>
-                <div class="input-group">
-                    <label for="seconds-input">Seconds:</label>
-                    <input type="number" id="seconds-input" value="0" min="0" max="59" aria-label="Set seconds" title="Seconds (0-59)" />
-                </div>
-                <button id="set-timer-button" class="btn btn-set" aria-label="Apply custom time">Set Timer</button>
-                <button id="clear-inputs-button" class="btn btn-clear-inputs" aria-label="Clear all input fields">Clear Inputs</button>
-            </div>
-            <audio id="alarm-sound" src="alarm.mp3" preload="auto" loop></audio> <!-- Create an alarm.mp3 file -->
+      <div class="top-controls">
+        <div class="timer-mode-selector" role="group" aria-label="Timer mode">
+          <button class="mode-btn" data-mode="countdown" aria-pressed="true">⏳ Countdown</button>
+          <button class="mode-btn" data-mode="countup" aria-pressed="false">⏱ Count-Up</button>
         </div>
-    </main>
+        <div class="utility-buttons">
+          <button id="mute-button" class="btn-icon" aria-label="Mute alarm" aria-pressed="false">🔊</button>
+          <button id="fullscreen-button" class="btn-icon" aria-label="Toggle fullscreen">⛶</button>
+        </div>
+      </div>
+
+      <div class="ring-wrap">
+        <svg class="progress-ring" viewBox="0 0 260 260" aria-hidden="true">
+          <circle class="ring-track" cx="130" cy="130" r="118"></circle>
+          <circle class="ring-bar" id="ring-bar" cx="130" cy="130" r="118"></circle>
+        </svg>
+        <div class="ring-center">
+          <div id="timer-display" class="timer-display">00:00:00</div>
+          <div id="timer-label-display" class="timer-label-display"></div>
+          <div id="countdown-message" class="countdown-message" aria-live="assertive" hidden></div>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button id="start-button" class="btn btn-start">▶ Start</button>
+        <button id="pause-button" class="btn btn-pause" hidden>⏸ Pause</button>
+        <button id="lap-button" class="btn btn-lap" hidden>🏁 Lap</button>
+        <button id="add-minute-button" class="btn btn-add" hidden>+1:00</button>
+        <button id="reset-button" class="btn btn-reset">↻ Reset</button>
+      </div>
+      <p class="kbd-hint">Space = start/pause · R = reset · L = lap</p>
+
+      <div class="presets" id="presets">
+        <button class="preset-btn" data-seconds="60">1m</button>
+        <button class="preset-btn" data-seconds="300">5m</button>
+        <button class="preset-btn" data-seconds="600">10m</button>
+        <button class="preset-btn" data-seconds="900">15m</button>
+        <button class="preset-btn" data-seconds="1500">🍅 25m</button>
+        <button class="preset-btn" data-seconds="2700">45m</button>
+        <button class="preset-btn" data-seconds="3600">1h</button>
+      </div>
+
+      <div class="timer-settings">
+        <h2>Set Custom Time</h2>
+        <div class="time-inputs">
+          <div class="input-group">
+            <input type="number" id="hours-input" value="0" min="0" max="99" aria-label="Hours">
+            <label for="hours-input">Hours</label>
+          </div>
+          <span class="colon">:</span>
+          <div class="input-group">
+            <input type="number" id="minutes-input" value="5" min="0" max="59" aria-label="Minutes">
+            <label for="minutes-input">Minutes</label>
+          </div>
+          <span class="colon">:</span>
+          <div class="input-group">
+            <input type="number" id="seconds-input" value="0" min="0" max="59" aria-label="Seconds">
+            <label for="seconds-input">Seconds</label>
+          </div>
+        </div>
+
+        <div class="input-group label-group">
+          <label for="timer-label">Label (optional)</label>
+          <input type="text" id="timer-label" placeholder="e.g. Focus session" maxlength="30">
+        </div>
+
+        <div class="input-group label-group">
+          <label for="alarm-sound-select">Alarm sound</label>
+          <select id="alarm-sound-select">
+            <option value="beep">🔔 Beep</option>
+            <option value="chime">🎵 Chime</option>
+            <option value="alarm">🚨 Alarm</option>
+            <option value="none">🔇 Silent</option>
+          </select>
+        </div>
+
+        <button id="set-timer-button" class="btn btn-set">Set Timer</button>
+      </div>
+
+      <section class="laps" id="laps-section" hidden>
+        <h2>🏁 Laps</h2>
+        <ol id="laps-list"></ol>
+        <button id="clear-laps-button" class="btn btn-reset">Clear laps</button>
+      </section>
+    </div>
 
     <footer class="site-footer">
-        <p>&copy; 2026 <span class="brand-name">karthiCodingSolutions</span>. All rights reserved.</p>
-        <div class="social-icons">
-            <a href="https://github.com/karthiCodingSolutions" target="_blank" aria-label="GitHub profile of arthiCodingSolutions" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/karthicodingsolutions" target="_blank" aria-label="LinkedIn profile of arthiCodingSolutions" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
-            <a href="https://twitter.com/karthiCodingSolutions" target="_blank" aria-label="Twitter profile of arthiCodingSolutions" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
-            <a href="mailto:contact@karthicodingsolutions.com" aria-label="Email arthiCodingSolutions" rel="noopener noreferrer"><i class="fas fa-envelope"></i></a>
-        </div>
+      <p>&copy; <span id="current-year"></span> <strong>KarthikCodingSolutions</strong>. All rights reserved.</p>
     </footer>
+  </main>
 
-    <script src="script.js"></script>
 </body>
 </html>

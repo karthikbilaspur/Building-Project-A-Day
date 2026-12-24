@@ -1,29 +1,36 @@
-# Snake Game
+# 🐍 Retro Snake Classic
 
-A classic Snake Game built with HTML, CSS, and JavaScript.
-Gameplay
-Use the arrow keys to control the snake's direction.
-Eat the red food pellets to grow the snake's length and increase your score.
-Avoid colliding with the wall or the snake's own body.
-Power-ups and obstacles will appear randomly to add challenge and variety to the gameplay.
-Features
-Responsive design for different screen sizes.
-Smooth animation using requestAnimationFrame().
-Power-up and obstacle spawning for added challenge.
-Score and level tracking.
-Technologies Used
-HTML5
-CSS3
-JavaScript (ES6+)
-Installation
-Clone the repository using git clone https://github.com/your-username/snake-game.git.
-Open the index.html file in a web browser to play the game.
-Contributing
-Contributions are welcome! If you'd like to report a bug or suggest a feature, please open an issue on the GitHub repository.
-License
-This project is licensed under the MIT License. See the LICENSE file for details.
-Acknowledgments
-Thanks to the Phaser community for inspiration and resources.
-Thanks to the GitHub community for providing a platform for open-source collaboration.
-Author
-V.Karthik  
+Classic Snake with levels, obstacles, power-ups and golden apples.
+Zero external assets — everything is canvas + WebAudio.
+
+## ✨ Features
+
+- Levels: speed up every 5 foods, shown in the HUD
+- ⭐ Golden apple: +5 points, appears randomly, vanishes in 6s (blinks)
+- Power-ups (8s each): 🛡️ Shield survives one crash,
+  ✖️ Double points, 🐌 Slow-mo — with live countdown
+- Obstacles 🔺 spawn over time (never right in front of you), toggleable
+- Options: Easy/Normal/Hard, wrap-walls mode, obstacles on/off
+- High score saved per difficulty
+- Direction queue: fast double-turns work, 180° suicide impossible
+- Controls: arrows/WASD, swipe, on-screen D-pad, P/Space pause,
+  auto-pause when tab hidden
+- Checkerboard board, gradient snake with eyes that look where
+  you're going, synthesized retro beeps (mutable)
+
+## 🚀 Run
+
+Open `index.html`. Keep the folder one level below the repo root so
+`../nav.css` and `../nav.js` resolve for previous/next navigation.
+
+## 🛠 Tech
+
+HTML5 Canvas · CSS · Vanilla JS · WebAudio · localStorage
+
+## Version History
+
+- 1.0.0: Asset-based version (crashed on first food — undefined constant)
+- 2.0.0: Asset-free rewrite, working power-ups, golden apples,
+  difficulty/wrap options, touch controls
+
+Made with ❤️ by V.Karthik · KarthikCodingSolutions · MIT

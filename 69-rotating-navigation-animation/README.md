@@ -1,35 +1,36 @@
-# Rotating Navigation
+# 🔄 Rotating Navigation
 
-A responsive and accessible navigation menu with a rotating animation.
-Features
-Responsive design for mobile and desktop devices
-Accessible navigation menu with ARIA attributes
-Rotating animation effect on navigation menu
-Simple and concise JavaScript code
-Improved browser support with Autoprefixer and fallbacks
-Technologies Used
-HTML5
-CSS3 (with Autoprefixer)
-JavaScript (ES6+)
-Installation
-Clone the repository to your local machine.
-Open the index.html file in a web browser to view the project.
-Usage
-Click the menu button to open the navigation menu.
-Click on a navigation link to navigate to the corresponding section.
-Click the close button to close the navigation menu.
-Accessibility Features
-ARIA attributes for screen reader support
-Keyboard navigation support
-High contrast colors for visually impaired users
-Browser Support
-Google Chrome (latest version)
-Mozilla Firefox (latest version)
-Safari (latest version)
-Microsoft Edge (latest version)
-Contributing
-Pull requests and issues are welcome!
-License
-This project is licensed under the MIT License.
-Author
-V.karthik
+The whole page swings around its top-left corner to reveal a menu
+hiding underneath.
+
+## ✨ Features
+
+- Rotating page + counter-rotating circle button (the classic effect)
+- 4 real pages — Home, About, Projects, Contact — nav switches
+  content instead of dead `#` links; deep-linkable via `#about` etc.
+- Staggered nav links sliding in one by one
+- Rotation angle slider (8°–35°) — see how the effect changes
+- Theme color swatches recolor the revealed background + circle, saved
+- Dark mode for the article page, saved
+- Esc key / click page to close, `aria-expanded`, focus moved into
+  the menu on open, visible focus outlines
+- `prefers-reduced-motion` respected — no rotation, menu becomes a
+  simple panel (instead of just showing a warning banner)
+- Working contact form with validation + toast
+
+## 🚀 Run
+
+Open `index.html`. Keep the folder one level below the repo root so
+`../nav.css` and `../nav.js` resolve for previous/next navigation.
+
+## 💡 How it works
+
+`.container { transform-origin: top left; }` +
+`.show-nav { transform: rotate(-20deg); }` swings the page.
+The body background must be dark — that's what gets revealed.
+
+## 🛠 Tech
+
+HTML5 · CSS transforms/transitions · Vanilla JS · Font Awesome · localStorage
+
+Made with ❤️ by V.Karthik · KarthikCodingSolutions · MIT

@@ -1,0 +1,410 @@
+/* ============================================================
+   Progress Steps — Build Your Profile Quest
+   ============================================================ */
+
+:root {
+    --bg: #f0f2f5;
+    --card: #ffffff;
+    --text: #222222;
+    --muted: #777777;
+    --border: #dddddd;
+    --accent: #3498db;
+    --accent-2: #9b59b6;
+    --success: #28a745;
+    --error: #dc3545;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body.dark-mode {
+    --bg: #161a22;
+    --card: #232833;
+    --text: #eeeeee;
+    --muted: #aaaaaa;
+    --border: #3a4152;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+header {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: clamp(1.4em, 4vw, 2em);
+}
+
+#theme-toggle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 1.3em;
+    cursor: pointer;
+}
+
+main {
+    width: 100%;
+    max-width: 640px;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Progress steps ---------- */
+.progress-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+#percent-label {
+    color: var(--accent);
+}
+
+.progress-container {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 34px;
+}
+
+/* Track line behind the circles */
+.progress-container::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 4px;
+    transform: translateY(-50%);
+    background: var(--border);
+    z-index: 0;
+}
+
+.progress-bar {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 4px;
+    width: 0;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width 0.5s ease;
+    z-index: 1;
+}
+
+.step-circle {
+    position: relative;
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 3px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 1.15em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+}
+
+.step-circle small {
+    position: absolute;
+    top: 52px;
+    font-size: 0.68em;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.step-circle.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: scale(1.15);
+    box-shadow: 0 0 0 5px rgba(52, 152, 219, 0.18);
+}
+
+.step-circle.done {
+    border-color: var(--success);
+    background: var(--success);
+    color: #fff;
+    cursor: pointer;
+}
+
+.step-circle.done:hover {
+    transform: scale(1.12);
+}
+
+/* ---------- Panels ---------- */
+.step-panel {
+    display: none;
+    animation: fadeSlide 0.4s ease;
+}
+
+.step-panel.active {
+    display: block;
+}
+
+.step-panel h2 {
+    margin-top: 8px;
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 16px 0 8px;
+}
+
+input[type="text"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1em;
+    background: var(--bg);
+    color: var(--text);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
+.center {
+    text-align: center;
+}
+
+kbd {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 1px 7px;
+    border-radius: 4px;
+}
+
+/* ---------- Skill chips ---------- */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chip {
+    padding: 9px 16px;
+    border: 2px solid var(--border);
+    border-radius: 99px;
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.95em;
+    transition: all 0.2s ease;
+}
+
+.chip:hover {
+    transform: translateY(-2px);
+}
+
+.chip.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* ---------- Goal cards ---------- */
+.goal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 14px;
+}
+
+.goal {
+    padding: 20px 12px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.2s ease;
+}
+
+.goal .emoji {
+    display: block;
+    font-size: 2em;
+    margin-bottom: 8px;
+}
+
+.goal:hover {
+    transform: translateY(-3px);
+}
+
+.goal.selected {
+    border-color: var(--accent-2);
+    box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.25);
+    font-weight: 700;
+}
+
+/* ---------- Profile card ---------- */
+.profile-card {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 18px;
+}
+
+.profile-card h3 {
+    margin: 0 0 4px;
+    font-size: 1.7em;
+}
+
+.profile-card p {
+    margin: 6px 0;
+    opacity: 0.95;
+}
+
+.profile-card .card-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.profile-card .card-skills span {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+/* ---------- Controls ---------- */
+#error-message {
+    color: var(--error);
+    font-weight: 600;
+    text-align: center;
+    min-height: 1.4em;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: var(--border);
+    color: var(--text);
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--muted);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    width: 100%;
+}
+
+footer {
+    color: var(--muted);
+    margin-top: 22px;
+    font-size: 0.9em;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 20px;
+    }
+
+    .step-circle {
+        width: 38px;
+        height: 38px;
+        font-size: 1em;
+    }
+
+    .step-circle small {
+        display: none;
+    }
+
+    .btn {
+        padding: 11px 16px;
+    }
+}

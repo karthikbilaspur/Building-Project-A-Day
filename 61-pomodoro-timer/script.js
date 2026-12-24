@@ -1,279 +1,375 @@
-// Get elements
-const countdownDisplay = document.getElementById('countdown-display');
-const daysElement = document.getElementById('days');
-const hoursElement = document.getElementById('hours');
-const minutesElement = document.getElementById('minutes');
-const secondsElement = document.getElementById('seconds');
-const messageDisplay = document.getElementById('message-display');
+// ============================================================
+// Karthik's Advanced Countdown Timer — script.js (v2.1)
+// ============================================================
 
-const deadlineInput = document.getElementById('deadline');
-const startButton = document.getElementById('start-button');
-const stopButton = document.getElementById('stop-button');
-const resetButton = document.getElementById('reset-button');
-const errorMessageElement = document.getElementById('error-message');
+const $ = (id) => document.getElementById(id);
 
-const fontSizeInput = document.getElementById('font-size');
-const fontSizeValueSpan = document.getElementById('font-size-value');
-const fontColorInput = document.getElementById('font-color');
-const backgroundColorInput = document.getElementById('background-color');
-const saveSettingsButton = document.getElementById('save-settings-button');
+const els = {
+  days: $('days'),
+  hours: $('hours'),
+  minutes: $('minutes'),
+  seconds: $('seconds'),
+  message: $('message-display'),
+  deadline: $('deadline'),
+  error: $('error-message'),
+  status: $('status'),
+  progressBar: $('progress-bar'),
+  eventName: $('event-name'),
+};
 
-const themeToggle = document.getElementById('theme-toggle');
-const themeToggleIcon = themeToggle.querySelector('.icon');
+// ---------- State ----------
+let deadline = null;          // Date the countdown ends
+let totalMs = 0;              // Full duration, for the progress bar
+let intervalId = null;        // setInterval handle, null when stopped
+let pausedRemaining = null;   // ms left when paused, null otherwise
+let lastSecond = null;        // to trigger the tick animation once/sec
+let confettiFrame = null;
 
-// Global variables for countdown
-let deadlineDate;
-let countdownInterval;
+// ---------- Storage (safe: private mode can throw) ----------
+const store = {
+  get(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* ignore */ }
+  },
+  remove(key) {
+    try { localStorage.removeItem(key); } catch { /* ignore */ }
+  },
+};
 
-// --- Utility Functions ---
+// ---------- Helpers ----------
+const pad = (n) => String(n).padStart(2, '0');
 
-// Function to set default deadline date (3 days from now)
-function setDefaultDeadline() {
-    const now = new Date();
-    now.setDate(now.getDate() + 3); // Default to 3 days from now
-    now.setHours(12, 0, 0, 0); // Default to 12:00 PM
-    const year = now.getFullYear();
-    const month = (now.getMonth() + 1).toString().padStart(2, '0');
-    const day = now.getDate().toString().padStart(2, '0');
-    const hours = now.getHours().toString().padStart(2, '0');
-    const minutes = now.getMinutes().toString().padStart(2, '0');
-    deadlineInput.value = `${year}-${month}-${day}T${hours}:${minutes}`;
-    deadlineDate = new Date(deadlineInput.value);
+/** Format a Date for <input type="datetime-local"> (local time). */
+function toLocalInputValue(date) {
+  return (
+    `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
+    `T${pad(date.getHours())}:${pad(date.getMinutes())}`
+  );
 }
 
-// Function to validate deadline date
-function validateDeadlineDate(date) {
-    const nowDate = new Date();
-    // Check if the date is valid (not "Invalid Date") and is in the future
-    if (isNaN(date.getTime()) || date.getTime() <= nowDate.getTime()) {
-        return false;
+function showMessage(text) {
+  els.error.textContent = text;
+  clearTimeout(showMessage.timer);
+  showMessage.timer = setTimeout(() => { els.error.textContent = ''; }, 4000);
+}
+
+function setDeadline(date) {
+  deadline = date;
+  els.deadline.value = toLocalInputValue(date);
+  totalMs = Math.max(1, date - Date.now());
+  pausedRemaining = null;
+}
+
+// ---------- Rendering ----------
+function render(remainingMs) {
+  const days = Math.floor(remainingMs / 86_400_000);
+  const hours = Math.floor(remainingMs / 3_600_000) % 24;
+  const minutes = Math.floor(remainingMs / 60_000) % 60;
+  const seconds = Math.floor(remainingMs / 1_000) % 60;
+
+  els.days.textContent = pad(days);
+  els.hours.textContent = pad(hours);
+  els.minutes.textContent = pad(minutes);
+  els.seconds.textContent = pad(seconds);
+
+  // Pop animation on the seconds card, once per second
+  if (seconds !== lastSecond) {
+    lastSecond = seconds;
+    const card = els.seconds.parentElement;
+    card.classList.remove('tick');
+    void card.offsetWidth; // restart the CSS animation
+    card.classList.add('tick');
+  }
+
+  const percent = Math.max(0, Math.min(100, (remainingMs / totalMs) * 100));
+  els.progressBar.style.width = `${percent}%`;
+
+  const name = els.eventName.value.trim();
+  els.status.textContent =
+    `${name ? name + ' · ' : ''}Ends ${deadline.toLocaleString()}`;
+
+  document.title = `${pad(days)}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)} — Countdown`;
+}
+
+// ---------- Countdown control ----------
+function tick() {
+  const remaining = deadline - Date.now();
+  if (remaining <= 0) {
+    finish();
+    return;
+  }
+  render(remaining);
+}
+
+function start() {
+  if (pausedRemaining !== null) {
+    // Resume: keep the original totalMs so the progress bar stays honest
+    deadline = new Date(Date.now() + pausedRemaining);
+    pausedRemaining = null;
+  } else {
+    const chosen = new Date(els.deadline.value);
+    if (Number.isNaN(chosen.getTime()) || chosen <= Date.now()) {
+      showMessage('Please enter a future date and time.');
+      return;
     }
-    return true;
+    deadline = chosen;
+    totalMs = deadline - Date.now();
+  }
+
+  els.message.style.display = 'none';
+  stop();
+  tick();
+  intervalId = setInterval(tick, 250);
+
+  store.set('countdownDeadline', deadline.toISOString());
+  store.set('countdownName', els.eventName.value);
 }
 
-// Function to display an error message
-function showErrorMessage(message) {
-    errorMessageElement.textContent = message;
-    errorMessageElement.style.display = 'block';
-    // Clear after some time, or when a valid action is taken
-    setTimeout(() => {
-        errorMessageElement.textContent = '';
-        errorMessageElement.style.display = 'none';
-    }, 5000);
+function stop() {
+  clearInterval(intervalId);
+  intervalId = null;
 }
 
-// --- Countdown Logic ---
-
-// Function to update countdown display
-function updateCountdown() {
-    const nowDate = new Date();
-    const timeRemaining = deadlineDate.getTime() - nowDate.getTime();
-
-    if (timeRemaining <= 0) {
-        clearInterval(countdownInterval);
-        countdownInterval = null; // Clear the interval reference
-        countdownDisplay.style.display = 'none'; // Hide time units
-        messageDisplay.textContent = 'TIME IS UP!';
-        messageDisplay.style.display = 'block'; // Show message
-        daysElement.textContent = '00';
-        hoursElement.textContent = '00';
-        minutesElement.textContent = '00';
-        secondsElement.textContent = '00';
-        return; // Exit function
-    }
-
-    const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
-
-    daysElement.textContent = days.toString().padStart(2, '0');
-    hoursElement.textContent = hours.toString().padStart(2, '0');
-    minutesElement.textContent = minutes.toString().padStart(2, '0');
-    secondsElement.textContent = seconds.toString().padStart(2, '0');
-
-    // Ensure countdown display is visible if it was hidden
-    if (countdownDisplay.style.display === 'none') {
-        countdownDisplay.style.display = 'flex';
-        messageDisplay.style.display = 'none';
-        messageDisplay.textContent = '';
-    }
-    errorMessageElement.textContent = ''; // Clear error message when counting
+function pause() {
+  if (!intervalId) {
+    showMessage('Countdown is not running.');
+    return;
+  }
+  pausedRemaining = Math.max(0, deadline - Date.now());
+  stop();
+  els.status.textContent = '⏸ Paused — press Start / Space to resume';
 }
 
-// --- Settings and Theme Logic ---
+function reset() {
+  stop();
+  pausedRemaining = null;
+  els.message.style.display = 'none';
 
-// Function to apply settings
-function applySettings() {
-    const fontSize = fontSizeInput.value;
-    const fontColor = fontColorInput.value;
-    const backgroundColor = backgroundColorInput.value;
+  const fallback = new Date();
+  fallback.setDate(fallback.getDate() + 3);
+  fallback.setHours(12, 0, 0, 0);
 
-    // Apply font size to the countdown numbers
-    document.querySelectorAll('.countdown-time').forEach(el => {
-        el.style.fontSize = fontSize + 'px';
+  setDeadline(fallback);
+  render(deadline - Date.now());
+  document.title = "Karthik's Advanced Countdown Timer";
+}
+
+function finish() {
+  stop();
+  render(0);
+  els.message.textContent = '🎉 TIME IS UP!';
+  els.message.style.display = 'block';
+  els.status.textContent = 'Finished at ' + new Date().toLocaleString();
+  document.title = '🎉 TIME IS UP!';
+
+  if ($('sound-toggle').checked) beep();
+  confetti();
+}
+
+// ---------- Sound & confetti ----------
+let audioContext = null;
+
+function beep() {
+  try {
+    audioContext ??= new (window.AudioContext || window.webkitAudioContext)();
+    audioContext.resume();
+
+    [523, 659, 784].forEach((frequency, i) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.frequency.value = frequency;
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(audioContext.currentTime + i * 0.18);
+      oscillator.stop(audioContext.currentTime + i * 0.18 + 0.16);
     });
-    fontSizeValueSpan.textContent = `${fontSize}px`; // Update span next to slider
-
-    // Apply font color to all countdown text and message
-    document.querySelectorAll('.countdown-text, .countdown-time, .message-display').forEach(el => {
-        el.style.color = fontColor;
-    });
-
-    // Apply background color to body (only if it's a custom setting, not theme-based)
-    // For custom background, we bypass the CSS variable for body background
-    // If the user wants to use a custom color, it overrides the theme
-    document.body.style.setProperty('--background-color', backgroundColor);
-    // Also update the card background to match or contrast if desired
-    document.querySelector('main').style.setProperty('--card-background', getContrastingColor(backgroundColor));
-    document.querySelectorAll('.countdown-number').forEach(el => {
-        el.style.setProperty('background-color', getLighterDarkerColor(backgroundColor, 20)); // Example: make it slightly different
-    });
-
-    // Save settings to local storage
-    localStorage.setItem('countdownFontSize', fontSize);
-    localStorage.setItem('countdownFontColor', fontColor);
-    localStorage.setItem('countdownBackgroundColor', backgroundColor);
-
-    showErrorMessage('Settings applied and saved!', false); // Provide feedback
+  } catch {
+    // Sound is optional — never break the timer over it
+  }
 }
 
-// Helper to get a slightly different color for cards/numbers based on chosen background
-function getContrastingColor(hex) {
-    // Function to calculate luminosity to determine if a color is light or dark
-    const c = hex.substring(1);      // strip #
-    const rgb = parseInt(c, 16);   // convert rrggbb to decimal
-    const r = (rgb >> 16) & 0xff;  // extract red
-    const g = (rgb >>  8) & 0xff;  // extract green
-    const b = (rgb >>  0) & 0xff;  // extract blue
+function confetti() {
+  const canvas = $('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
 
-    const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b; // per ITU-R BT.709
+  cancelAnimationFrame(confettiFrame); // don't stack animations
 
-    if (luma < 100) { // If dark background, use a lighter card color
-        return '#444'; // Darker grey card
-    } else { // If light background, use a white/light grey card color
-        return '#f0f0f0'; // Lighter grey card
+  const pieces = Array.from({ length: 150 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * (canvas.height / 2),
+    speed: 2 + Math.random() * 4,
+    size: 5 + Math.random() * 7,
+    hue: Math.random() * 360,
+  }));
+
+  let frame = 0;
+  (function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const piece of pieces) {
+      piece.y += piece.speed;
+      ctx.fillStyle = `hsl(${piece.hue}, 90%, 60%)`;
+      ctx.fillRect(piece.x, piece.y, piece.size, piece.size * 0.6);
     }
+    frame += 1;
+    if (frame < 180) {
+      confettiFrame = requestAnimationFrame(animate);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  })();
 }
 
-function getLighterDarkerColor(hex, percent) {
-    var f=parseInt(hex.slice(1),16),t=percent<0?0:255,p=percent<0?p*-1:p,R=f>>16,G=(f>>8)&0x00ff,B=f&0x0000ff;
-    return "#"+(0x1000000+(Math.round((t-R)*p)+R)*0x10000+(Math.round((t-G)*p)+G)*0x100+(Math.round((t-B)*p)+B)).toString(16).slice(1);
+// ---------- Settings ----------
+function applySettings(save = true) {
+  const fontSize = $('font-size').value;
+
+  document.querySelectorAll('.countdown-time').forEach((el) => {
+    el.style.fontSize = `${fontSize}px`;
+    el.style.color = $('font-color').value;
+  });
+  $('font-size-value').textContent = `${fontSize}px`;
+
+  // Custom background only in light mode, so it can't break dark mode
+  if (!document.body.classList.contains('dark-mode')) {
+    document.documentElement.style.setProperty('--bg', $('background-color').value);
+  }
+
+  if (save) {
+    store.set('cdSettings', JSON.stringify({
+      fontSize,
+      fontColor: $('font-color').value,
+      background: $('background-color').value,
+      sound: $('sound-toggle').checked,
+    }));
+    showMessage('✅ Settings applied and saved');
+  }
 }
 
-// Load saved settings from local storage on page load
 function loadSettings() {
-    const savedFontSize = localStorage.getItem('countdownFontSize');
-    const savedFontColor = localStorage.getItem('countdownFontColor');
-    const savedBackgroundColor = localStorage.getItem('countdownBackgroundColor');
-
-    if (savedFontSize) {
-        fontSizeInput.value = savedFontSize;
-    }
-    if (savedFontColor) {
-        fontColorInput.value = savedFontColor;
-    }
-    if (savedBackgroundColor) {
-        backgroundColorInput.value = savedBackgroundColor;
-    }
-    applySettings(); // Apply loaded settings
+  try {
+    const saved = JSON.parse(store.get('cdSettings'));
+    if (!saved) return;
+    $('font-size').value = saved.fontSize;
+    $('font-color').value = saved.fontColor;
+    $('background-color').value = saved.background;
+    $('sound-toggle').checked = saved.sound !== false;
+    applySettings(false);
+  } catch {
+    // Corrupt saved settings — fall back to defaults
+  }
 }
 
-// Theme toggle function
+// ---------- Theme ----------
+function setTheme(dark) {
+  document.body.classList.toggle('dark-mode', dark);
+  document.querySelector('#theme-toggle .icon').textContent = dark ? '🌙' : '💡';
+  document.documentElement.style.removeProperty('--bg');
+  if (!dark) applySettings(false); // restore custom background in light mode
+}
+
 function toggleTheme() {
-    document.body.classList.toggle('dark-mode');
-    const isDarkMode = document.body.classList.contains('dark-mode');
-    localStorage.setItem('darkMode', isDarkMode);
-    themeToggleIcon.textContent = isDarkMode ? '🌙' : '💡'; // Change icon based on theme
+  const dark = !document.body.classList.contains('dark-mode');
+  store.set('darkMode', String(dark));
+  setTheme(dark);
 }
 
-// --- Event Listeners ---
+// ---------- Events ----------
+$('start-button').addEventListener('click', start);
+$('stop-button').addEventListener('click', pause);
+$('reset-button').addEventListener('click', reset);
+$('theme-toggle').addEventListener('click', toggleTheme);
+$('save-settings-button').addEventListener('click', () => applySettings());
 
-startButton.addEventListener('click', () => {
-    // Clear any existing interval to prevent multiple timers
-    if (countdownInterval) {
-        clearInterval(countdownInterval);
-    }
-
-    deadlineDate = new Date(deadlineInput.value);
-    if (!validateDeadlineDate(deadlineDate)) {
-        showErrorMessage('Please enter a future date and time for the deadline.');
-        countdownDisplay.style.display = 'none'; // Hide numbers
-        messageDisplay.style.display = 'block'; // Show message
-        messageDisplay.textContent = 'Invalid Deadline'; // Display specific error in message area
-        return;
-    }
-    errorMessageElement.textContent = ''; // Clear error message
-
-    // Ensure countdown display is visible before starting
-    countdownDisplay.style.display = 'flex';
-    messageDisplay.style.display = 'none';
-    messageDisplay.textContent = '';
-
-    updateCountdown(); // Call immediately to avoid initial delay
-    countdownInterval = setInterval(updateCountdown, 1000);
+$('clear-settings-button').addEventListener('click', () => {
+  store.remove('cdSettings');
+  location.reload();
 });
 
-stopButton.addEventListener('click', () => {
-    if (countdownInterval) {
-        clearInterval(countdownInterval);
-        countdownInterval = null; // Clear the interval reference
-        messageDisplay.textContent = 'Timer Paused';
-        messageDisplay.style.display = 'block';
-        countdownDisplay.style.display = 'none';
-    } else {
-        showErrorMessage('Countdown is not running.');
-    }
+$('font-size').addEventListener('input', (event) => {
+  $('font-size-value').textContent = `${event.target.value}px`;
 });
 
-resetButton.addEventListener('click', () => {
-    clearInterval(countdownInterval);
-    countdownInterval = null; // Clear the interval reference
-    setDefaultDeadline(); // Reset input to default future date
-    deadlineDate = new Date(deadlineInput.value); // Set deadlineDate based on new input value
-
-    errorMessageElement.textContent = '';
-    messageDisplay.textContent = '';
-    countdownDisplay.style.display = 'flex'; // Ensure numbers are visible
-    messageDisplay.style.display = 'none'; // Hide message
-
-    // Re-validate and start if the new default is valid
-    if (validateDeadlineDate(deadlineDate)) {
-        updateCountdown();
-        countdownInterval = setInterval(updateCountdown, 1000);
-    } else {
-        // If somehow the default isn't valid (unlikely for setDefaultDeadline), show an error
-        showErrorMessage('Could not reset to a valid future deadline.');
-    }
+// Editing the date while paused cancels the pause,
+// so Start uses the new date instead of resuming the old one
+els.deadline.addEventListener('change', () => {
+  pausedRemaining = null;
 });
 
-saveSettingsButton.addEventListener('click', applySettings);
-
-// Update font size value display when slider moves
-fontSizeInput.addEventListener('input', () => {
-    fontSizeValueSpan.textContent = `${fontSizeInput.value}px`;
+els.eventName.addEventListener('input', () => {
+  store.set('countdownName', els.eventName.value);
 });
 
-themeToggle.addEventListener('click', toggleTheme);
-
-// --- Initial Setup on Page Load ---
-
-document.addEventListener('DOMContentLoaded', () => {
-    // Set current year in footer
-    document.getElementById('current-year').textContent = new Date().getFullYear();
-
-    // Initialize theme based on localStorage or system preference
-    const prefersDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const savedDarkMode = localStorage.getItem('darkMode');
-
-    if (savedDarkMode === 'true' || (savedDarkMode === null && prefersDarkMode)) {
-        document.body.classList.add('dark-mode');
-        themeToggleIcon.textContent = '🌙';
-    } else {
-        themeToggleIcon.textContent = '💡';
-    }
-
-    setDefaultDeadline(); // Set default date
-    loadSettings(); // Load and apply saved settings
-    updateCountdown(); // Display initial countdown state
+// Presets: +10 min / +1 hour / +1 day / +7 days
+document.querySelectorAll('[data-mins]').forEach((button) => {
+  button.addEventListener('click', () => {
+    setDeadline(new Date(Date.now() + Number(button.dataset.mins) * 60_000));
+    start();
+  });
 });
+
+$('preset-newyear').addEventListener('click', () => {
+  els.eventName.value = 'New Year 🎆';
+  setDeadline(new Date(new Date().getFullYear() + 1, 0, 1));
+  start();
+});
+
+$('share-button').addEventListener('click', async () => {
+  const chosen = new Date(els.deadline.value);
+  if (Number.isNaN(chosen.getTime())) {
+    showMessage('Set a valid deadline first, then share.');
+    return;
+  }
+
+  const url = new URL(location.href);
+  url.searchParams.set('to', chosen.toISOString());
+  if (els.eventName.value.trim()) {
+    url.searchParams.set('name', els.eventName.value.trim());
+  }
+
+  try {
+    await navigator.clipboard.writeText(url.toString());
+    showMessage('🔗 Share link copied!');
+  } catch {
+    prompt('Copy your link:', url.toString());
+  }
+});
+
+// Keyboard: Space = start/pause, R = reset, T = theme
+document.addEventListener('keydown', (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+
+  if (event.code === 'Space') {
+    event.preventDefault(); // also stops a focused button re-clicking
+    if (intervalId) pause(); else start();
+  } else if (event.key === 'r' || event.key === 'R') {
+    reset();
+  } else if (event.key === 't' || event.key === 'T') {
+    toggleTheme();
+  }
+});
+
+// ---------- Init ----------
+// Priority: share-link params > saved deadline > default (+3 days)
+$('current-year').textContent = new Date().getFullYear();
+
+const params = new URLSearchParams(location.search);
+const savedTheme = store.get('darkMode');
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+setTheme(savedTheme === 'true' || (savedTheme === null && prefersDark));
+
+els.eventName.value = params.get('name') || store.get('countdownName') || '';
+
+const initial = params.get('to') || store.get('countdownDeadline');
+if (initial && new Date(initial) > Date.now()) {
+  setDeadline(new Date(initial));
+  start();
+} else {
+  reset();
+}
+
+loadSettings();

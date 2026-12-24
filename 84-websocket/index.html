@@ -1,68 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Real-time collaborative drawing and chat app using WebSockets. Draw together, chat live, multiple users supported.">
-    <meta name="keywords" content="websocket, canvas, drawing, chat, realtime, collaborative, multiplayer">
-    <meta name="author" content="KarthikCodingSolutions">
-    <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Collaborative Draw + Chat">
-    <meta property="og:description" content="Draw and chat together in real-time with friends">
-    <meta property="og:type" content="website">
-    <title>Collaborative Draw + Chat | Real-time Canvas</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebSocket Tester | KarthikCodingSolutions</title>
+  <meta name="description" content="Connect to any WebSocket server, send messages, measure latency and inspect traffic live.">
+  <meta name="author" content="V.Karthik">
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <h1>Collaborative Draw + Chat</h1>
 
-    <div class="app-container">
-        <div class="drawing-section">
-            <div class="canvas-wrapper">
-                <canvas id="drawing-canvas" width="800" height="500"></canvas>
-                <canvas id="cursor-canvas" width="800" height="500"></canvas>
-            </div>
-            <div class="toolbar">
-                <button id="clear-canvas-btn">Clear Canvas</button>
-                <button id="eraser-btn">Eraser</button>
-                <button id="undo-btn">Undo</button>
-                <input type="color" id="color-picker" value="#000000" title="Brush Color">
-                <input type="range" id="brush-size-slider" min="1" max="50" value="5" title="Brush Size">
-                <span id="brush-size-display">Size: 5</span>
-            </div>
+  <main class="page-wrap">
+    <header class="app-header">
+      <h1>🔌 WebSocket Tester
+        <span class="brand-name">by KarthikCodingSolutions</span>
+      </h1>
+      <div class="status-pill" id="status-pill">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Disconnected</span>
+      </div>
+    </header>
+
+    <!-- Connection -->
+    <section class="panel">
+      <div class="connect-row">
+        <select id="preset-select" aria-label="Preset servers">
+          <option value="wss://echo.websocket.events">Echo server (websocket.events)</option>
+          <option value="wss://ws.postman-echo.com/raw">Postman Echo</option>
+          <option value="wss://stream.【entity-binance¦canonical_name=Binance】.com:9443/ws/btcusdt@trade">【entity-Binance¦canonical_name=Binance】 BTC live trades</option>
+          <option value="custom">Custom URL…</option>
+        </select>
+      </div>
+      <div class="connect-row">
+        <input type="text" id="url-input" value="wss://echo.websocket.events"
+               placeholder="ws://localhost:8080" spellcheck="false" aria-label="WebSocket URL">
+        <button id="connect-btn" class="btn btn-connect">Connect</button>
+      </div>
+      <label class="checkbox-label">
+        <input type="checkbox" id="auto-reconnect" checked>
+        Auto-reconnect if the connection drops
+      </label>
+
+      <div class="stats-grid">
+        <div class="stat"><span class="stat-value" id="stat-sent">0</span><span class="stat-label">Sent</span></div>
+        <div class="stat"><span class="stat-value" id="stat-received">0</span><span class="stat-label">Received</span></div>
+        <div class="stat"><span class="stat-value" id="stat-latency">—</span><span class="stat-label">Latency</span></div>
+        <div class="stat"><span class="stat-value" id="stat-uptime">00:00</span><span class="stat-label">Uptime</span></div>
+      </div>
+    </section>
+
+    <!-- Send -->
+    <section class="panel">
+      <h2>📤 Send Message</h2>
+      <div class="quick-messages">
+        <button class="chip" data-message="Hello, WebSocket! 👋">Hello 👋</button>
+        <button class="chip" data-message='{"type":"ping","ts":0}'>JSON ping</button>
+        <button class="chip" data-message='{"action":"subscribe","channel":"updates"}'>Subscribe</button>
+        <button class="chip" id="ping-btn">⚡ Measure latency</button>
+      </div>
+      <textarea id="message-input" rows="3" placeholder="Type a message… (Ctrl + Enter to send)"
+                spellcheck="false">Hello, WebSocket! 👋</textarea>
+      <div class="send-row">
+        <span class="hint" id="send-hint">Connect first, then send.</span>
+        <button id="send-btn" class="btn btn-send" disabled>Send ➤</button>
+      </div>
+    </section>
+
+    <!-- Log -->
+    <section class="panel">
+      <div class="log-header">
+        <h2>📜 Traffic Log</h2>
+        <div class="log-actions">
+          <label class="checkbox-label">
+            <input type="checkbox" id="pause-log"> Pause
+          </label>
+          <button id="copy-log-btn" class="btn-small">📋 Copy</button>
+          <button id="clear-log-btn" class="btn-small">🗑 Clear</button>
         </div>
+      </div>
+      <div class="log" id="log" aria-live="polite">
+        <p class="log-empty" id="log-empty">No traffic yet. Connect to a server to begin.</p>
+      </div>
+    </section>
 
-        <div class="chat-section">
-            <div class="user-list">
-                <h3>Online: <span id="user-count">0</span></h3>
-                <ul id="user-list"></ul>
-            </div>
-            <div class="chat-container">
-                <div class="chat-log">
-                    <ul id="chat-log-list"></ul>
-                </div>
-                <div class="chat-input-area">
-                    <input type="text" id="chat-input" placeholder="Type a message..." maxlength="200">
-                    <button id="send-button">Send</button>
-                </div>
-                <button id="clear-chat-btn">Clear Chat</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="username-modal" class="modal">
-        <div class="modal-content">
-            <h2>Pick a username</h2>
-            <input type="text" id="username-input" placeholder="Enter username" maxlength="16">
-            <button id="join-btn">Join</button>
-        </div>
-    </div>
-
-    <footer>
-        <p>&copy; 2026 <a href="#" target="_blank">KarthikCodingSolutions</a>. All rights reserved.</p>
+    <footer class="site-footer">
+      <p>&copy; <span id="current-year"></span> <strong>KarthikCodingSolutions</strong>. All rights reserved.</p>
     </footer>
+  </main>
 
-    <script src="script.js"></script>
 </body>
 </html>

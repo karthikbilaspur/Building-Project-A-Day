@@ -1,0 +1,542 @@
+/* ============================================================
+   Tic Tac Toe — styles.css
+   ============================================================ */
+
+:root {
+    --bg: #1a202c;
+    --panel: #2d3748;
+    --panel-deep: #1a202c;
+    --text: #e2e8f0;
+    --muted: #a0aec0;
+    --border: #4a5568;
+    --neon: #66ff66;
+    --x-color: #f56565;
+    --o-color: #63b3ed;
+    --accent: #90cdf4;
+    --cell-bg: #1a202c;
+    --cell-hover: #243044;
+}
+
+body.light-mode {
+    --bg: #eef2f7;
+    --panel: #ffffff;
+    --panel-deep: #eef2f7;
+    --text: #22262e;
+    --muted: #68707d;
+    --border: #d5dbe5;
+    --neon: #1d9e4b;
+    --x-color: #e53e3e;
+    --o-color: #2b6cb0;
+    --accent: #2b6cb0;
+    --cell-bg: #f4f7fb;
+    --cell-hover: #e2eaf5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 25px 16px;
+    /* NOT flex: nav.js injects elements into body */
+    display: block;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.page-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.game-wrapper {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 0 0 5px rgba(102, 255, 102, 0.08);
+    padding: clamp(20px, 4vw, 38px);
+    text-align: center;
+    transition: background 0.3s ease;
+}
+
+.game-title {
+    font-family: 'Press Start 2P', monospace;
+    color: var(--neon);
+    font-size: clamp(1.4rem, 5.5vw, 2.6rem);
+    line-height: 1.35;
+    margin: 0 0 28px;
+    text-shadow: 0 0 12px rgba(0, 255, 0, 0.35);
+}
+
+.brand-name {
+    display: block;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 10px;
+    text-shadow: none;
+}
+
+#theme-toggle {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--panel-deep);
+    font-size: 1.15rem;
+    cursor: pointer;
+}
+
+/* ---------- Setup ---------- */
+.game-setup-panel {
+    background: var(--panel-deep);
+    border-radius: 14px;
+    padding: clamp(20px, 4vw, 30px);
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: left;
+    transition: background 0.3s ease;
+}
+
+.setup-heading {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1rem;
+    color: var(--neon);
+    text-align: center;
+    margin: 0 0 26px;
+    line-height: 1.6;
+}
+
+.input-group {
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.input-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.input-row .input-group {
+    min-width: 160px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    padding: 12px 15px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+}
+
+.input-group input:disabled {
+    opacity: 0.55;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #63b3ed;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.4);
+}
+
+.setup-tip {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin: -6px 0 18px;
+    line-height: 1.55;
+}
+
+#start-game-button {
+    width: 100%;
+    font: inherit;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #48bb78;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#start-game-button:hover {
+    background: #38a169;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(72, 187, 120, 0.4);
+}
+
+/* ---------- Game header ---------- */
+#player-names {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.85rem, 3.5vw, 1.3rem);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.player-x {
+    color: var(--x-color);
+}
+
+.player-o {
+    color: var(--o-color);
+}
+
+.vs {
+    color: var(--muted);
+    font-size: 0.65em;
+}
+
+#display-player1,
+#display-player2 {
+    padding: 6px 14px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    transition: all 0.25s ease;
+    opacity: 0.55;
+}
+
+#display-player1.is-current-turn {
+    opacity: 1;
+    border-color: var(--x-color);
+    text-shadow: 0 0 10px var(--x-color);
+}
+
+#display-player2.is-current-turn {
+    opacity: 1;
+    border-color: var(--o-color);
+    text-shadow: 0 0 10px var(--o-color);
+}
+
+.score-board {
+    display: inline-flex;
+    gap: clamp(16px, 5vw, 34px);
+    background: var(--panel-deep);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 24px;
+    margin-bottom: 18px;
+}
+
+.player-score {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.82rem;
+}
+
+.player-x-score {
+    color: var(--x-color);
+}
+
+.player-o-score {
+    color: var(--o-color);
+}
+
+.draws-score {
+    color: var(--muted);
+}
+
+#current-turn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.75rem, 3vw, 1rem);
+    color: #ed8936;
+    min-height: 1.7em;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* ---------- Board ---------- */
+#board {
+    display: grid;
+    gap: 8px;
+    width: min(480px, 88vw);
+    margin: 0 auto;
+    padding: 12px;
+    background: var(--panel-deep);
+    border: 3px solid var(--neon);
+    border-radius: 14px;
+    box-shadow: 0 0 18px rgba(0, 255, 0, 0.25);
+}
+
+.cell {
+    aspect-ratio: 1;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--cell-bg);
+    font-family: 'Press Start 2P', monospace;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 0.15s ease, transform 0.15s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.cell:not(.filled):hover {
+    background: var(--cell-hover);
+    transform: scale(1.04);
+}
+
+.cell.filled {
+    cursor: default;
+}
+
+.cell .mark {
+    animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cell.mark-x {
+    color: var(--x-color);
+    text-shadow: 0 0 12px rgba(245, 101, 101, 0.6);
+}
+
+.cell.mark-o {
+    color: var(--o-color);
+    text-shadow: 0 0 12px rgba(99, 179, 237, 0.6);
+}
+
+/* Ghost preview of whose mark goes here */
+.cell .ghost {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+#board.turn-x .cell:not(.filled):hover .ghost {
+    opacity: 0.3;
+    color: var(--x-color);
+}
+
+#board.turn-o .cell:not(.filled):hover .ghost {
+    opacity: 0.3;
+    color: var(--o-color);
+}
+
+#board.ai-thinking .cell {
+    pointer-events: none;
+}
+
+.cell.winning {
+    background: rgba(102, 255, 102, 0.18);
+    border-color: var(--neon);
+    animation: winPulse 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.2) rotate(-14deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes winPulse {
+    from {
+        box-shadow: 0 0 4px rgba(102, 255, 102, 0.3);
+    }
+
+    to {
+        box-shadow: 0 0 20px rgba(102, 255, 102, 0.75);
+    }
+}
+
+#status-message {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.85rem;
+    color: #ecc94b;
+    min-height: 1.8em;
+    line-height: 1.8;
+    margin: 20px 0 6px;
+}
+
+/* ---------- Buttons ---------- */
+.game-controls,
+.modal-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.game-controls button,
+.modal-buttons button {
+    font: inherit;
+    font-weight: 700;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.game-controls button:hover:not(:disabled),
+.modal-buttons button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+.game-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-play-again {
+    background: #4299e1;
+    color: #fff;
+}
+
+.btn-restart {
+    background: #ed8936;
+    color: #fff;
+}
+
+.btn-back {
+    background: #a0aec0;
+    color: #2d3748;
+}
+
+.btn-undo {
+    background: #805ad5;
+    color: #fff;
+}
+
+.btn-new-game {
+    background: #e53e3e;
+    color: #fff;
+}
+
+/* ---------- Modal ---------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 18px;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-content {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 38px 34px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 0 5px rgba(237, 137, 49, 0.25);
+    animation: fadeInScale 0.3s ease-out;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.82);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-emoji {
+    font-size: 3.4rem;
+    margin-bottom: 10px;
+}
+
+#modal-message {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(1rem, 4.5vw, 1.45rem);
+    line-height: 1.7;
+    color: #ecc94b;
+    margin: 0 0 12px;
+}
+
+.modal-score {
+    color: var(--muted);
+    font-weight: 700;
+    margin: 0;
+}
+
+#confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1100;
+}
+
+.site-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 14px 10px;
+    }
+
+    .game-controls button,
+    .modal-buttons button {
+        flex: 1 1 42%;
+        padding: 12px 10px;
+    }
+
+    #board {
+        gap: 5px;
+        padding: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cell .mark,
+    .cell.winning,
+    .modal-content {
+        animation: none;
+    }
+}

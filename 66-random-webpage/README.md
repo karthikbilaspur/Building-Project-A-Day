@@ -1,30 +1,30 @@
-# Random Webpage
+# 🎲 Random Webpage — Color Playground
 
-A simple webpage created using HTML, CSS, and JavaScript.
-Features:
-Responsive design for optimal viewing on different devices
-Interactive elements, including a button to change the background color
-A contact form to get in touch
-A dark mode toggle for improved readability
-Accessibility features, including alt text for images and ARIA attributes
-Technologies Used:
-HTML5
-CSS3
-JavaScript (ES6+)
-No external libraries or frameworks
-Installation:
-Clone the repository using git clone https://github.com/your-username/your-repo-name.git
-Open the index.html file in a web browser to view the webpage
-Usage:
-Click the "Change Background Color" button to change the background color of the webpage
-Fill out the contact form to get in touch
-Toggle the dark mode switch to enable or disable dark mode
-Contributing:
-Fork the repository and create a new branch for your changes
-Make your changes and commit them with a descriptive commit message
-Open a pull request to merge your changes into the main branch
-License:
-This project is licensed under the MIT License. See the LICENSE file for details.
-Acknowledgments:
-Thanks to [Your Name] for creating this project
-Thanks to [Other Contributors] for their contributions to this project
+A random webpage with a real random color palette generator.
+
+## ✨ Features
+
+- Harmonious palettes — 5 colors generated from one base hue
+  (not 5 clashing random RGB values), shown as expandable swatches
+- Lock colors 🔒 and re-roll only the rest
+- Click any color to copy its hex, or copy the whole palette
+- Gradient mode paints the page background from the palette;
+  first color becomes the live `--accent` theme color
+- Palette history — click any past palette to restore it
+- Spacebar generates a new palette
+- Random image via picsum.photos (replaces the broken `image.jpg`)
+- Auto black/white text on swatches for readability (contrast check)
+- Dark mode (button added — its absence previously crashed the
+  whole script), mobile menu, scroll-spy, form validation, toasts
+
+## 🚀 Run
+
+Open `index.html`. Keep the folder one level below the repo root so
+`../nav.css` and `../nav.js` resolve for previous/next navigation.
+Note: the random image needs internet (picsum.photos).
+
+## 🛠 Tech
+
+HTML5 · CSS variables + Flexbox/Grid · Vanilla JS · Clipboard API · localStorage
+
+Made with ❤️ by V.Karthik · KarthikCodingSolutions · MIT

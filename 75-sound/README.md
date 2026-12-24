@@ -1,29 +1,38 @@
-# Soundboard
+# 🎤 Super Soundboard Ultimate
 
-A web-based soundboard application that allows users to play different sounds.
-Features
-Play different sounds, such as applause, boos, and cheering
-Keyboard navigation using arrow keys and Enter key
-Loading state indicator for sounds
-Accessible design with ARIA attributes
-Responsive design using CSS Grid and Flexbox
-Technologies Used
-HTML5
-CSS3 (using Sass for customization)
-JavaScript (using modern features and error handling)
-Installation
-Clone the repository using git clone https://github.com/your-username/soundboard.git.
-Open the index.html file in a web browser to use the soundboard.
-Usage
-Click on a sound button to play the corresponding sound.
-Use the arrow keys to navigate between sound buttons.
-Press the Enter key to play the currently selected sound.
-Contributing
-Contributions are welcome! If you'd like to report a bug or suggest a feature, please open an issue on the GitHub repository.
-License
-This project is licensed under the MIT License. See the LICENSE file for details.
-Acknowledgments
-Thanks to the GitHub community for providing a platform for open-source collaboration.
-Thanks to the Scss community for providing a powerful CSS preprocessor.
-Author
-V.karthik
+A soundboard where every sound is synthesized live with WebAudio —
+no mp3 files to load, lose, or 404.
+
+## ✨ Features
+
+- 31 built-in sounds across Crowd 👏, Bells 🔔, Effects 💥,
+  Alerts 🚨, Animals 🐱 and Funny 🤡 — applause is 90 randomized
+  noise claps, boing is a decaying spring-wobble oscillator, etc.
+- 🎙️ Record your own sounds or ⬆️ upload audio files —
+  saved as base64 in localStorage, so they survive reloads
+  (delete with 🗑)
+- ⭐ Favorites section pinned on top, persisted
+- Search, category filter, sort (A–Z / Z–A)
+- Volume + mute, speed 0.5x–2x, loop — all persisted
+- 🎲 Random sound, ⏹ Stop All, click a playing sound to stop it
+- Keys 1–9 trigger the first nine visible sounds (hint badges shown)
+- Progress bar on playing buttons
+
+## 🚀 Run
+
+Open `index.html`. Keep the folder one level below the repo root so
+`../nav.css` and `../nav.js` resolve for previous/next navigation.
+Recording needs mic permission (localhost or HTTPS).
+
+## 🛠 Tech
+
+HTML5 · CSS Grid · Vanilla JS · WebAudio synthesis · MediaRecorder · localStorage
+
+## Version History
+
+- 1.0.0: Loaded 24 mp3s from assets/audio (missing), recordings
+  stored as blob URLs (lost on reload)
+- 2.0.0: Fully synthesized sounds, persistent recordings/uploads,
+  favorites, random, keyboard hints
+
+Made with ❤️ by V.Karthik · KarthikCodingSolutions · MIT
