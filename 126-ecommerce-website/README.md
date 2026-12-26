@@ -1,6 +1,6 @@
 # Ecommerce Website
 
-Project: `126-ecommerce-webstie`
+Project: `126-ecommerce-website`
 Stack: HTML5, CSS3 and vanilla JavaScript only.
 
 ## Overview
