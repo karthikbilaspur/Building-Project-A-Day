@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A browser-based scientific calculator with safe expression parsing, memory, history and unit conversion.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Scientific Calculator | Project 124</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 124</div>
+    <h1>Scientific Calculator</h1>
+    <p>A browser-based scientific calculator with safe expression parsing, memory, history and unit conversion.</p>
+  </header>
+  <main class="page" id="app"><div class="grid grid-2"><section class="panel stack"><div class="row between"><h2 class="section-title">Calculator</h2><button class="btn secondary" id="clear">Clear</button></div><input id="display" aria-label="Calculator expression" placeholder="e.g. sin(30) + sqrt(16)" style="font:600 1.2rem monospace"><div class="grid grid-4" id="calc-keys"></div><div class="row"><button class="btn" id="calculate">Calculate</button><button class="btn secondary" id="copy">Copy result</button></div><p id="result" class="notice">Angles are in degrees. Use explicit parentheses.</p></section><aside class="panel stack"><h2 class="section-title">Functions</h2><p class="muted">+, −, ×, ÷, powers, parentheses, π, e, sin, cos, tan, sqrt, log, ln, abs and factorial.</p><h3 class="section-title">History</h3><ol id="history" class="muted"></ol><h3 class="section-title">Memory</h3><div class="row"><button class="btn secondary" id="memory-save">M+</button><button class="btn secondary" id="memory-recall">MR</button><button class="btn secondary" id="memory-clear">MC</button></div></aside></div></main>
+  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+</body>
+</html>

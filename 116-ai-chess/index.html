@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A chess game with full legal rules, check and checkmate detection, castling, en passant, promotion, captured pieces, move history and an optional AI opponent.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Chess | Project 116</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 116</div>
+    <h1>Chess</h1>
+    <p>Full legal chess with check, checkmate, castling, en passant and promotion. Play a friend locally or challenge the built-in AI.</p>
+  </header>
+
+  <nav id="project-nav"
+       data-project="116"
+       data-title="Chess"
+       data-prev="../115-snake-game/index.html"
+       data-prev-title="115 · Snake Game"
+       data-next="../117-sudoku/index.html"
+       data-next-title="117 · Sudoku"
+       aria-label="Project navigation"></nav>
+
+  <main class="page" id="app">
+    <div class="grid grid-2">
+      <section class="panel">
+        <div class="row between">
+          <h2 class="section-title">Chess board</h2>
+          <button class="btn secondary" id="new">New game</button>
+        </div>
+        <p id="turn" class="muted">White to move</p>
+        <div id="chess" class="game-board" role="grid" aria-label="Chess board"></div>
+        <p id="chess-status" class="notice">Select a piece, then a destination square.</p>
+        <div class="row">
+          <button class="btn secondary" id="undo">Undo</button>
+          <button class="btn secondary" id="flip">Flip board</button>
+          <button class="btn ghost" id="hints">Hints: on</button>
+        </div>
+      </section>
+
+      <aside class="panel stack">
+        <div>
+          <h2 class="section-title">Game mode</h2>
+          <div class="field">
+            <label for="mode">Opponent</label>
+            <select id="mode">
+              <option value="ai" selected>Vs AI</option>
+              <option value="2p">2 players (local)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="side">Play as</label>
+            <select id="side">
+              <option value="w" selected>White</option>
+              <option value="b">Black</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="level">AI difficulty</label>
+            <select id="level">
+              <option value="1">Easy (depth 1)</option>
+              <option value="2" selected>Medium (depth 2)</option>
+              <option value="3">Hard (depth 3)</option>
+            </select>
+          </div>
+          <p class="small muted">Changing mode, side or difficulty starts a new game. The AI uses minimax search with alpha-beta pruning and piece-square tables, running entirely in your browser.</p>
+        </div>
+
+        <div>
+          <h3 class="section-title">Captured pieces</h3>
+          <p>White captured: <span id="capw">—</span> <strong id="diffw"></strong></p>
+          <p>Black captured: <span id="capb">—</span> <strong id="diffb"></strong></p>
+        </div>
+
+        <div>
+          <h3 class="section-title">Move history</h3>
+          <ol id="moves" class="muted chess-moves"></ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="promotion" class="promo-overlay" hidden>
+    <div class="panel promo-box">
+      <h2 class="section-title">Promote pawn to</h2>
+      <div class="row" id="promo-choices"></div>
+    </div>
+  </div>
+
+  <footer class="footer"> 2026 AI Chess Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+</body>
+</html>

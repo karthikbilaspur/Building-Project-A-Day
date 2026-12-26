@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guess a randomly selected word, use hints, track wins and play again.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Hangman | Project 118</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 118</div>
+    <h1>Hangman</h1>
+    <p>Guess a randomly selected word, use hints, track wins and play again.</p>
+  </header>
+  <main class="page" id="app"><div class="grid grid-2"><section class="panel stack"><div class="row between"><span class="badge">Word puzzle</span><button class="btn secondary" id="new">New word</button></div><div id="word" class="row" style="justify-content:center;font:700 2rem Arial,Helvetica,sans-serif;letter-spacing:.2em;min-height:65px"></div><div class="row"><input id="letter" maxlength="1" placeholder="A" style="max-width:90px;text-transform:uppercase"><button class="btn" id="guess">Guess letter</button><button class="btn secondary" id="hint">Hint</button></div><div id="letters" class="muted"></div><p id="status" class="notice">You have 6 attempts. Good luck!</p></section><aside class="panel stack"><h2 class="section-title">Your game</h2><div class="stat">Attempts left<strong id="tries">6</strong></div><div class="stat">Wins<strong id="wins">0</strong></div><div class="stat">Word category<strong id="category">General</strong></div></aside></div></main>
+  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+</body>
+</html>

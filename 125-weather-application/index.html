@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search current weather and a multi-day forecast using the free Open-Meteo geocoding and forecast APIs.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Weather Application | Project 125</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 125</div>
+    <h1>Weather Application</h1>
+    <p>Search current weather and a multi-day forecast using the free Open-Meteo geocoding and forecast APIs.</p>
+  </header>
+  <main class="page" id="app"><section class="panel stack"><div class="toolbar"><input id="city" placeholder="Search a city, e.g. Bengaluru"><button class="btn" id="search">Get weather</button><button class="btn secondary" id="locate">Use my location</button></div><p id="status" class="notice">Search for a city to see its weather. This project uses Open-Meteo and does not need an API key.</p><div id="current" class="grid grid-3"></div><h2 class="section-title">7-day forecast</h2><div id="forecast" class="grid grid-4"></div></section></main>
+  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+</body>
+</html>

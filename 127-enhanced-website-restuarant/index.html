@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a restaurant menu, filter dishes, customize quantities and place a local demo order.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Restaurant Website | Project 127</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 127</div>
+    <h1>Restaurant Website</h1>
+    <p>Explore a restaurant menu, filter dishes, customize quantities and place a local demo order.</p>
+  </header>
+  <main class="page" id="app"><div class="grid grid-2"><section class="panel"><div class="toolbar"><input id="search" placeholder="Find a dish…"><select id="category"><option value="all">All dishes</option><option>Starters</option><option>Main course</option><option>Desserts</option><option>Drinks</option></select></div><div id="menu" class="grid" style="margin-top:16px"></div></section><aside class="panel stack"><h2 class="section-title">Your order</h2><div id="order">No dishes selected.</div><p class="row between"><strong>Total</strong><strong id="total">₹0</strong></p><button class="btn" id="place">Place demo order</button><p id="status" class="muted small">Orders are stored only in this browser session.</p></aside></div></main>
+  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+</body>
+</html>

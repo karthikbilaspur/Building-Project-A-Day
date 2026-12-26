@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A classic falling-block puzzle with rotation, line clears, levels, keyboard controls and saved high score.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Tetris | Project 123</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 123</div>
+    <h1>Tetris</h1>
+    <p>A classic falling-block puzzle with rotation, line clears, levels, keyboard controls and saved high score.</p>
+  </header>
+  <main class="page" id="app"><div class="grid grid-2"><section class="panel stack"><div class="row between"><h2 class="section-title">Tetris</h2><button class="btn" id="start">Start / Restart</button></div><div class="canvas-wrap"><canvas id="tetris" width="300" height="600"></canvas></div><div class="row"><span class="stat">Score<strong id="score">0</strong></span><span class="stat">Lines<strong id="lines">0</strong></span><span class="stat">Level<strong id="level">1</strong></span></div></section><aside class="panel"><h2 class="section-title">Controls</h2><p><span class="key">←</span> <span class="key">→</span> move</p><p><span class="key">↓</span> soft drop · <span class="key">↑</span> rotate · <span class="key">Space</span> hard drop</p><p id="status" class="notice">Press Start / Restart to play.</p></aside></div></main>
+  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+</body>
+</html>

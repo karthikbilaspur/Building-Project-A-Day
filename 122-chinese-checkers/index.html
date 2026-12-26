@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simplified local two-player peg-jumping board game with move validation and turn tracking.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Chinese Checkers | Project 122</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 122</div>
+    <h1>Chinese Checkers</h1>
+    <p>A simplified local two-player peg-jumping board game with move validation and turn tracking.</p>
+  </header>
+  <main class="page" id="app"><div class="grid grid-2"><section class="panel"><div class="row between"><h2 class="section-title">Peg board</h2><button class="btn secondary" id="reset">Reset board</button></div><p id="turn" class="muted">Player 1's turn · select a peg</p><div id="pegs" class="game-board" style="grid-template-columns:repeat(7,1fr);max-width:420px"></div><p id="status" class="notice">Jump over an adjacent peg into an empty hole to capture it.</p></section><aside class="panel"><h2 class="section-title">Game rules</h2><p class="muted">This is a compact two-player peg-jumping adaptation inspired by Chinese Checkers. Select your own peg, then jump over one adjacent peg into an empty hole. The jumped peg is removed.</p><p>Player 1 captured: <strong id="p1">0</strong></p><p>Player 2 captured: <strong id="p2">0</strong></p></aside></div></main>
+  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse all 30 NBA teams by conference and division, search teams and inspect team details.">
+  <meta name="theme-color" content="#0b1020">
+  <title>NBA Teams Explorer | Project 130</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 130</div>
+    <h1>NBA Teams Explorer</h1>
+    <p>Browse all 30 NBA teams by conference and division, search teams and inspect team details.</p>
+  </header>
+  <main class="page" id="app"><section class="panel stack"><div class="toolbar"><input id="search" placeholder="Search team or city…"><select id="conference"><option value="all">All conferences</option><option>Eastern</option><option>Western</option></select><select id="division"><option value="all">All divisions</option><option>Atlantic</option><option>Central</option><option>Southeast</option><option>Northwest</option><option>Pacific</option><option>Southwest</option></select></div><div id="teams" class="grid grid-3"></div><div class="panel" id="team-detail"><p class="muted">Select a team to view its details.</p></div></section></main>
+  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+</body>
+</html>

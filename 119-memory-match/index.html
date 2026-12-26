@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A responsive card-matching game with difficulty levels, timer, move counter and best scores.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Memory Match | Project 119</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 119</div>
+    <h1>Memory Match</h1>
+    <p>A responsive card-matching game with difficulty levels, timer, move counter and best scores.</p>
+  </header>
+  <main class="page" id="app"><div class="grid grid-2"><section class="panel"><div class="row between"><h2 class="section-title">Memory board</h2><button class="btn secondary" id="restart">Restart</button></div><div class="toolbar"><label class="small">Difficulty <select id="difficulty"><option value="8">Easy · 8 pairs</option><option value="12" selected>Medium · 12 pairs</option><option value="18">Hard · 18 pairs</option></select></label></div><div class="row"><span class="stat">Moves<strong id="moves">0</strong></span><span class="stat">Matches<strong id="matches">0</strong></span><span class="stat">Time<strong id="timer">0:00</strong></span></div><div id="memory" class="grid grid-4" style="margin-top:18px"></div><p id="status" class="notice">Flip two cards to find matching pairs.</p></section><aside class="panel"><h2 class="section-title">Best scores</h2><ol id="best" class="muted"></ol><p class="muted small">Best times are saved in this browser.</p></aside></div></main>
+  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+</body>
+</html>

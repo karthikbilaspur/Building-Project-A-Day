@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A polished Tic Tac Toe game with human-vs-human and unbeatable computer play, score tracking, and settings.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Tic Tac Toe | Project 112</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 112</div>
+    <h1>❌ Tic Tac Toe ⭕</h1>
+    <p>A polished Tic Tac Toe game with human-vs-human and unbeatable computer play, score tracking, and settings.</p>
+    <span id="streak-badge" class="badge">🏆 X: 0 · Draws: 0 · O: 0</span>
+  </header>
+
+  <main class="page" id="app">
+    <div class="grid grid-2">
+      <section class="panel">
+        <div class="row between">
+          <div>
+            <h2 class="section-title">Game board</h2>
+            <p class="muted small" id="status">X to move</p>
+          </div>
+          <button class="btn secondary" id="reset">🔄 New game</button>
+        </div>
+
+        <div class="toolbar">
+          <label class="small">Mode
+            <select id="mode">
+              <option value="ai">Play computer</option>
+              <option value="local">Two players</option>
+            </select>
+          </label>
+          <label class="small">Board
+            <select id="size">
+              <option value="3">3 × 3</option>
+              <option value="4">4 × 4</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="board" class="game-board"></div>
+        <p id="result" class="notice" aria-live="polite">Choose a square to begin.</p>
+      </section>
+
+      <aside class="panel stack">
+        <div class="row between">
+          <h2 class="section-title">Scoreboard</h2>
+          <button class="btn ghost" id="reset-score">Reset scores</button>
+        </div>
+        <div class="grid grid-3">
+          <div class="stat"><span class="muted small">X</span><strong id="sx">0</strong></div>
+          <div class="stat"><span class="muted small">Draws</span><strong id="sd">0</strong></div>
+          <div class="stat"><span class="muted small">O</span><strong id="so">0</strong></div>
+        </div>
+        <h3 class="section-title">How to play</h3>
+        <p class="muted">Get a complete row, column or diagonal. On 3 × 3 the computer plays perfectly with Minimax — the best you can get is a draw. On 4 × 4 it plays tactically, but it can be beaten.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Tic Tac Toe. Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required. 🔒</p>
+  </footer>
+</body>
+</html>

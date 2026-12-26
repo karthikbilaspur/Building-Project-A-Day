@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play Rock Paper Scissors against an adaptive computer opponent that learns your patterns, track results and review your match history.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Rock Paper Scissors | Project 114</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 114</div>
+    <h1>✊ Rock Paper Scissors ✌️</h1>
+    <p>Play against a computer opponent that learns your patterns, track results and review your match history.</p>
+    <span id="streak-badge" class="badge">🔥 Streak: 0 · Best: 0</span>
+  </header>
+
+  <main class="page" id="app">
+    <div class="grid grid-2">
+      <section class="panel stack">
+        <div class="row between">
+          <label class="small mode-label">Opponent
+            <select id="mode">
+              <option value="adaptive">🧠 Adaptive AI</option>
+              <option value="random">🎲 Random</option>
+            </select>
+          </label>
+          <button class="btn secondary" id="reset">Reset record</button>
+        </div>
+
+        <div class="grid grid-3" id="choices">
+          <button class="btn choice" data-choice="rock"><span class="choice-emoji">✊</span>Rock<kbd>R</kbd></button>
+          <button class="btn choice" data-choice="paper"><span class="choice-emoji">✋</span>Paper<kbd>P</kbd></button>
+          <button class="btn choice" data-choice="scissors"><span class="choice-emoji">✌️</span>Scissors<kbd>S</kbd></button>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="stat"><span class="muted small">You chose</span><strong id="you">—</strong></div>
+          <div class="stat"><span class="muted small">Computer chose</span><strong id="cpu">—</strong></div>
+        </div>
+
+        <div class="notice" id="outcome" aria-live="polite">Choose rock, paper or scissors.</div>
+        <p class="muted small" id="ai-note"></p>
+      </section>
+
+      <aside class="panel stack">
+        <h2 class="section-title">Your record</h2>
+        <div class="grid grid-3">
+          <div class="stat"><span class="muted small">Wins</span><strong id="wins">0</strong></div>
+          <div class="stat"><span class="muted small">Losses</span><strong id="losses">0</strong></div>
+          <div class="stat"><span class="muted small">Draws</span><strong id="draws">0</strong></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="stat"><span class="muted small">Win rate</span><strong id="win-rate">—</strong></div>
+          <div class="stat"><span class="muted small">Rounds</span><strong id="rounds">0</strong></div>
+        </div>
+        <h3 class="section-title">Recent rounds</h3>
+        <ol id="history" class="history muted"></ol>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Rock Paper Scissors. Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required. 🔒</p>
+  </footer>
+</body>
+</html>

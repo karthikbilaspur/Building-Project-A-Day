@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A canvas Snake game with keyboard and touch controls, speed levels, bonus food, saved high score and a BFS autopilot.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Snake Game | Project 115</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 115</div>
+    <h1>Snake Game</h1>
+    <p>A canvas Snake game with keyboard and touch controls, increasing speed, bonus food, saved high score and a pathfinding autopilot.</p>
+  </header>
+
+  <nav id="project-nav"
+       data-project="115"
+       data-title="Snake Game"
+       data-prev="../114-rock-paper-scissors/index.html"
+       data-prev-title="114 · Rock Paper Scissors"
+       data-next="../116-ches-using-ai/index.html"
+       data-next-title="116 · Chess"
+       aria-label="Project navigation"></nav>
+
+  <main class="page" id="app">
+    <div class="grid grid-2">
+      <section class="panel stack">
+        <div class="row between">
+          <span class="badge">Canvas arcade</span>
+          <div class="row">
+            <button class="btn secondary" id="pause">Pause</button>
+            <button class="btn" id="start">Start / Restart</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="game" width="600" height="420" aria-label="Snake game board" tabindex="0">
+            Your browser does not support canvas.
+          </canvas>
+        </div>
+
+        <p class="muted small">Move with arrow keys or WASD, swipe on the board, or use the D-pad. Eat the red food, grab the gold bonus before it disappears, and avoid your tail.</p>
+
+        <div class="row">
+          <span class="stat">Score <strong id="score">0</strong></span>
+          <span class="stat">Best <strong id="best">0</strong></span>
+          <span class="stat">Length <strong id="length">3</strong></span>
+          <span class="stat">Time <strong id="time">0:00</strong></span>
+        </div>
+
+        <div class="dpad" aria-label="Direction controls">
+          <span></span>
+          <button class="btn secondary" data-dir="up" aria-label="Up">↑</button>
+          <span></span>
+          <button class="btn secondary" data-dir="left" aria-label="Left">←</button>
+          <button class="btn secondary" data-dir="down" aria-label="Down">↓</button>
+          <button class="btn secondary" data-dir="right" aria-label="Right">→</button>
+        </div>
+      </section>
+
+      <aside class="panel stack">
+        <div>
+          <h2 class="section-title">Controls</h2>
+          <p><span class="key">↑</span> <span class="key">←</span> <span class="key">↓</span> <span class="key">→</span>
+             <span class="key">W</span> <span class="key">A</span> <span class="key">S</span> <span class="key">D</span>
+             <span class="key">Space</span> pause</p>
+        </div>
+
+        <div class="field">
+          <label for="speed">Starting speed</label>
+          <select id="speed">
+            <option value="160">Slow</option>
+            <option value="115" selected>Normal</option>
+            <option value="80">Fast</option>
+            <option value="55">Insane</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="walls">Walls</label>
+          <select id="walls">
+            <option value="solid" selected>Solid (game over)</option>
+            <option value="wrap">Wrap around</option>
+          </select>
+        </div>
+
+        <div>
+          <button class="btn secondary" id="auto">Autopilot: off</button>
+          <p class="muted small">Autopilot uses breadth-first search to find a path to the food, then checks it can still reach its own tail before committing. If not, it follows its tail to stay alive. It is a pathfinding algorithm, not a trained AI model.</p>
+        </div>
+
+        <p id="status" class="notice">Press Start to play.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">2026 AI Snake Game Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+</body>
+</html>

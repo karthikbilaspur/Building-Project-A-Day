@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Upload local photos, preview them in a responsive gallery, search captions and favourite images.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Photo Gallery | Project 133</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 133</div>
+    <h1>Photo Gallery</h1>
+    <p>Upload local photos, preview them in a responsive gallery, search captions and favourite images.</p>
+  </header>
+  <main class="page" id="app"><section class="panel stack"><div class="row between"><div><h2 class="section-title">Your gallery</h2><p class="muted small">Images stay in this browser session; nothing is uploaded to a server.</p></div><label class="btn">Add photos<input id="upload" type="file" accept="image/*" multiple hidden></label></div><div class="toolbar"><input id="search" placeholder="Search captions…"><select id="filter"><option value="all">All photos</option><option value="favourites">Favourites</option></select></div><div id="gallery" class="gallery"><div class="empty">Choose photos to build your gallery.</div></div></section></main>
+  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+</body>
+</html>

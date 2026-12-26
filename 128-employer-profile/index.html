@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal portfolio landing page with about, skills, projects, contact links and a responsive layout.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Karthik Profile | Project 128</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 128</div>
+    <h1>Karthik Profile</h1>
+    <p>A personal portfolio landing page with about, skills, projects, contact links and a responsive layout.</p>
+  </header>
+  <main class="page" id="app"><section class="panel stack"><div class="grid grid-2"><div><span class="badge">Portfolio · Frontend Developer</span><h2 style="font:700 clamp(2rem,5vw,3.5rem) Arial,Helvetica,sans-serif;margin:12px 0">Hi, I'm <span style="color:var(--accent)">Karthik</span>.</h2><p class="muted">I build clean, accessible and responsive web experiences with HTML, CSS and JavaScript.</p><div class="row"><a class="btn" href="#projects">View projects</a><a class="btn secondary" href="#contact">Contact me</a></div></div><div class="panel" style="display:grid;place-items:center;text-align:center"><div style="font-size:5rem">👨‍💻</div><p class="muted">Replace this illustration with your profile photo in a future update.</p></div></div><div id="about"><h2 class="section-title">About</h2><p class="muted">I'm interested in building practical web applications, solving problems and continuously improving my development skills.</p></div><div><h2 class="section-title">Skills</h2><div class="row"><span class="badge">HTML5</span><span class="badge">CSS3</span><span class="badge">JavaScript</span><span class="badge">Responsive Design</span><span class="badge">Git</span></div></div><div id="projects"><h2 class="section-title">Selected projects</h2><div class="grid grid-3" id="portfolio-projects"></div></div><div id="contact"><h2 class="section-title">Contact</h2><form id="contact-form" class="grid grid-2"><input required placeholder="Your name"><input required type="email" placeholder="Your email"><textarea required placeholder="Your message" style="grid-column:1/-1"></textarea><button class="btn" type="submit">Prepare email</button></form><p id="contact-status" class="muted small">The form opens your email application; it does not send data to a server.</p></div></section></main>
+  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+</body>
+</html>

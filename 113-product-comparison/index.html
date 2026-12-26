@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse a sample product catalogue, filter products, compare up to 3 items side by side and inspect specifications.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Product Comparison | Project 113</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 113</div>
+    <h1>🛍️ Product Comparison</h1>
+    <p>Browse a sample product catalogue, filter products, and compare up to 3 items side by side.</p>
+    <span id="compare-badge" class="badge">⚖️ 0 of 3 selected</span>
+  </header>
+
+  <main class="page" id="app">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search products or specs…" aria-label="Search products">
+      <select id="category" aria-label="Filter by category">
+        <option value="all">All categories</option>
+        <option>Electronics</option>
+        <option>Home</option>
+        <option>Fitness</option>
+      </select>
+      <select id="sort" aria-label="Sort products">
+        <option value="featured">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Rating: Highest</option>
+      </select>
+      <button class="btn secondary" id="clear-compare">Clear comparison</button>
+    </div>
+
+    <div class="row between">
+      <p class="muted" id="compare-count">Select up to 3 products to compare.</p>
+      <button class="btn" id="compare">Compare selected</button>
+    </div>
+
+    <div id="products" class="grid grid-3"></div>
+
+    <section class="panel" id="comparison">
+      <h2 class="section-title">Comparison</h2>
+      <p class="muted">Choose products above, then compare their specifications here.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Product Comparison. Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required. 🔒</p>
+  </footer>
+</body>
+</html>

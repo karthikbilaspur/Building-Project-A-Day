@@ -110,7 +110,11 @@ const PROJECTS = [
   { folder: '109-receipe-website', title: 'Receipe Website' },
   { folder: '110-crowd-funding', title: 'Crowd Funding' },
   { folder: '111-mood-journal', title: 'Mood Journal' },
-
+  { folder: '112-tic-tac-toe-website', title: 'Tic Tac Toe Website' },
+  { folder: '113-product-comparison', title: 'Product Comparison' },
+  { folder: '114-ai-rock-paper-scissors', title: 'AI Rock Paper Scissors' },
+  { folder: '115-ai-snake-game', titie: 'AI Snake Game' },
+  { folder: '116-ai-chess', title: 'AI Chess' },
 ];
 
 (function () {

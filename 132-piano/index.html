@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play piano notes with mouse or keyboard using the Web Audio API, record a short phrase and replay it.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Virtual Piano | Project 132</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 132</div>
+    <h1>Virtual Piano</h1>
+    <p>Play piano notes with mouse or keyboard using the Web Audio API, record a short phrase and replay it.</p>
+  </header>
+  <main class="page" id="app"><section class="panel stack"><div class="row between"><div><h2 class="section-title">Play the keys</h2><p class="muted small">Click a key or use A W S E D F T G Y H U J K for notes.</p></div><div class="toolbar"><button class="btn secondary" id="record">Start recording</button><button class="btn secondary" id="play">Play recording</button><button class="btn ghost" id="clear">Clear</button></div></div><div id="piano" class="piano"></div><p id="status" class="notice">Audio is generated locally with the Web Audio API.</p><div class="row"><label class="small">Volume <input id="volume" class="range" type="range" min="0" max="1" step=".05" value=".35"></label><label class="small">Waveform <select id="wave"><option>sine</option><option>triangle</option><option>square</option><option>sawtooth</option></select></label></div></section></main>
+  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+</body>
+</html>
