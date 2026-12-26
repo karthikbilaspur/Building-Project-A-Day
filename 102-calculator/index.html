@@ -1,51 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scientific Calculator</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
     <div class="calculator">
+        <div class="top-row">
+            <h1>🧮 Scientific Calculator</h1>
+            <button id="theme-toggle" title="Toggle dark mode">🌙</button>
+        </div>
+
+        <div id="expression" aria-live="polite"></div>
         <label for="display" class="visually-hidden">Calculator Display</label>
         <input type="text" id="display" disabled placeholder="0" title="Calculator Display">
-        <div class="buttons">
-            <button id="clear">C</button>
-            <button id="backspace">DEL</button>
-            <button id="percent">%</button>
-            <button id="divide">/</button>
-            <button id="seven">7</button>
-            <button id="eight">8</button>
-            <button id="nine">9</button>
-            <button id="multiply">*</button>
-            <button id="four">4</button>
-            <button id="five">5</button>
-            <button id="six">6</button>
-            <button id="subtract">-</button>
-            <button id="one">1</button>
-            <button id="two">2</button>
-            <button id="three">3</button>
-            <button id="add">+</button>
-            <button id="zero">0</button>
-            <button id="decimal">.</button>
-            <button id="equals">=</button>
-            <button id="sin">sin</button>
-            <button id="cos">cos</button>
-            <button id="tan">tan</button>
-            <button id="log">log</button>
-            <button id="sqrt">sqrt</button>
-            <button id="exp">exp</button>
-            <button id="ln">ln</button>
-            <button id="memory-store">MS</button>
-            <button id="memory-recall">MR</button>
-            <button id="history">HIST</button>
+
+        <div class="mode-row">
+            <button id="angle-toggle">DEG</button>
+            <span id="memory-indicator"></span>
+            <button data-action="mc">MC</button>
+            <button data-action="mr">MR</button>
+            <button data-action="ms">MS</button>
+            <button data-action="mplus">M+</button>
         </div>
+
+        <div class="buttons">
+            <button data-action="clear" class="danger">C</button>
+            <button data-action="backspace" class="danger">DEL</button>
+            <button data-insert="%">%</button>
+            <button data-insert="/" class="operator">÷</button>
+
+            <button data-fn="sin">sin</button>
+            <button data-fn="cos">cos</button>
+            <button data-fn="tan">tan</button>
+            <button data-insert="*" class="operator">×</button>
+
+            <button data-fn="log">log</button>
+            <button data-fn="ln">ln</button>
+            <button data-fn="sqrt">√</button>
+            <button data-insert="-" class="operator">−</button>
+
+            <button data-insert="7">7</button>
+            <button data-insert="8">8</button>
+            <button data-insert="9">9</button>
+            <button data-insert="+" class="operator">+</button>
+
+            <button data-insert="4">4</button>
+            <button data-insert="5">5</button>
+            <button data-insert="6">6</button>
+            <button data-insert="^" class="operator">xʸ</button>
+
+            <button data-insert="1">1</button>
+            <button data-insert="2">2</button>
+            <button data-insert="3">3</button>
+            <button data-insert="(" class="operator">(</button>
+
+            <button data-insert="0">0</button>
+            <button data-insert=".">.</button>
+            <button data-insert="π">π</button>
+            <button data-insert=")" class="operator">)</button>
+
+            <button data-fn="exp">exp</button>
+            <button data-insert="e">e</button>
+            <button data-action="negate">+/−</button>
+            <button data-action="equals" class="equals">=</button>
+        </div>
+
         <div class="history">
-            <h2>History</h2>
+            <div class="history-head">
+                <h2>History</h2>
+                <button id="clear-history">Clear</button>
+            </div>
             <ul id="history-list"></ul>
+            <p class="history-empty">No calculations yet. Click a result to reuse it.</p>
         </div>
     </div>
-    <script src="script.js"></script>
 </body>
 </html>

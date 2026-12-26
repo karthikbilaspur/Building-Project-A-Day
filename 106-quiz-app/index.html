@@ -1,24 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz App</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App — HTML Quiz</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Quiz App</h1>
-    </header>
-    <main>
-        <section class="quiz-container">
-            <div id="question-container"></div>
-            <div id="answer-container"></div>
-            <button id="submit-btn">Submit</button>
-            <button id="next-btn">Next</button>
-            <div id="result-container"></div>
-        </section>
-    </main>
-    <script src="script.js"></script>
+  <header><h1>🧠 Quiz App</h1></header>
+
+  <main>
+    <section class="quiz-container">
+
+      <!-- Start screen -->
+      <div id="start-screen">
+        <h2>HTML Quiz</h2>
+        <p>Pick a level. Answers are shuffled, you get 60 seconds per question, and each answer locks once clicked.</p>
+        <div class="level-grid">
+          <button class="level-btn" data-level="easy">🟢 Easy<small>10 questions · basics</small></button>
+          <button class="level-btn" data-level="middle">🟡 Middle<small>10 questions · semantic HTML</small></button>
+          <button class="level-btn" data-level="hard">🔴 Hard<small>11 questions · advanced elements</small></button>
+          <button class="level-btn" data-level="all">🏆 All Levels<small>31 questions · full challenge</small></button>
+        </div>
+        <p id="best-score"></p>
+      </div>
+
+      <!-- Quiz screen -->
+      <div id="quiz-screen" style="display:none;">
+        <div class="quiz-top">
+          <span id="progress-text"></span>
+          <span id="score-text"></span>
+          <span id="timer">⏱️ 60</span>
+        </div>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <div id="question-container"></div>
+        <div id="answer-container"></div>
+        <p id="feedback"></p>
+        <button id="next-btn">Next →</button>
+      </div>
+
+      <!-- Result screen -->
+      <div id="result-container" style="display:none;"></div>
+
+    </section>
+  </main>
+
+  <footer><p>&copy; 2026 Quiz App. How well do you know HTML? 🧠</p></footer>
 </body>
 </html>

@@ -1,72 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurant Website</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — Restaurant</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#menu">Menu</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="#blog">Blog</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section id="home">
-            <h1>Welcome to our restaurant!</h1>
-            <p>We serve delicious food and drinks in a cozy atmosphere.</p>
-            <button>Make a Reservation</button>
-        </section>
-        <section id="menu">
-            <h1>Our Menu</h1>
-            <ul>
-                <li>Pizza</li>
-                <li>Burger</li>
-                <li>Salad</li>
-                <li>Soup</li>
-            </ul>
-        </section>
-        <section id="about">
-            <h1>About Us</h1>
-            <p>We are a family-owned restaurant that has been serving the community for over 10 years.</p>
-        </section>
-        <section id="contact">
-            <h1>Get in Touch</h1>
-            <p>Phone: 555-555-5555</p>
-            <p>Email: [info@restaurant.com](mailto:info@restaurant.com)</p>
-            <p>Address: 123 Main St, Anytown, USA</p>
-        </section>
-        <section id="blog">
-            <h1>Our Blog</h1>
-            <ul>
-                <li>
-                    <h2>Blog Post 1</h2>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
-                    <form>
-                        <label for="name">Name:</label>
-                        <input type="text" id="name" name="name"><br><br>
-                        <label for="comment">Comment:</label>
-                        <textarea id="comment" name="comment"></textarea><br><br>
-                        <input type="submit" value="Submit">
-                    </form>
-                    <div class="comments">
-                        <h3>Comments:</h3>
-                        <ul>
-                            <!-- comments will be displayed here -->
-                        </ul>
-                    </div>
-                </li>
-                <!-- other blog posts -->
-            </ul>
-        </section>
-    </main>
-    <script src="script.js"></script>
+  <header>
+    <a class="logo" href="#home">🍽️ Table</a>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button id="reserve-nav-btn">Reserve</button>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h1>Welcome to Table!</h1>
+      <p>Delicious food and drinks in a cozy atmosphere — family-owned in Bengaluru since 2015.</p>
+      <div class="hero-btns">
+        <button id="reserve-btn">📅 Make a Reservation</button>
+        <a href="#menu" class="btn-outline">View Menu</a>
+      </div>
+      <div class="hero-stats">
+        <span>⭐ 4.8 rating</span><span>🍽️ 40+ dishes</span><span>👨‍👩‍👧 Family owned</span>
+      </div>
+    </section>
+
+    <section id="menu">
+      <h2>Our Menu</h2>
+      <div class="menu-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="veg">🟢 Veg</button>
+        <button class="filter-btn" data-filter="nonveg">🔴 Non-Veg</button>
+        <button class="filter-btn" data-filter="dessert">🍰 Desserts</button>
+      </div>
+      <div id="menu-grid" class="menu-grid"></div>
+    </section>
+
+    <section id="about">
+      <h2>About Us</h2>
+      <p>We are a family-owned restaurant that has been serving the community for over 10 years. Every recipe comes from our grandmother's kitchen notebook — slow-cooked curries, hand-rolled breads, and desserts made fresh each morning.</p>
+      <div class="about-grid">
+        <div class="about-card">👩‍🍳<strong>Home Recipes</strong><small>Three generations of family cooking</small></div>
+        <div class="about-card">🥬<strong>Fresh Daily</strong><small>Vegetables from KR Market every morning</small></div>
+        <div class="about-card">❤️<strong>Made With Love</strong><small>No shortcuts, no frozen shortcuts either</small></div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <h2>Our Blog</h2>
+      <div id="blog-posts"></div>
+    </section>
+
+    <section id="contact">
+      <h2>Get in Touch</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>📞 <a href="tel:+1234567890">+1234567890</a></p>
+          <p>✉️ <a href="mailto:hello@table.in">hello@table.in</a></p>
+          <p>📍 12, XY,Road, </p>
+          <p>🕐 Open daily, 9 AM – 11 PM</p>
+        </div>
+        <form id="contact-form">
+          <input type="text" id="contact-name" placeholder="Your name" required>
+          <input type="email" id="contact-email" placeholder="Your email" required>
+          <textarea id="contact-message" placeholder="Your message…" rows="4" required></textarea>
+          <button type="submit">Send Message</button>
+          <p id="contact-msg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reservation Modal -->
+  <div class="modal" id="reserve-modal">
+    <div class="modal-box">
+      <span class="close">&times;</span>
+      <h3>📅 Reserve a Table</h3>
+      <form id="reserve-form">
+        <input type="text" id="res-name" placeholder="Your name" required>
+        <input type="tel" id="res-phone" placeholder="Phone (10 digits)" maxlength="10" required>
+        <div class="form-row">
+          <input type="date" id="res-date" required>
+          <select id="res-time" required>
+            <option value="">Time</option>
+            <option>12:00 PM</option><option>1:00 PM</option><option>7:00 PM</option>
+            <option>8:00 PM</option><option>9:00 PM</option>
+          </select>
+          <select id="res-guests" required>
+            <option value="">Guests</option>
+            <option>1</option><option>2</option><option>3</option>
+            <option>4</option><option>5</option><option>6+</option>
+          </select>
+        </div>
+        <button type="submit">Confirm Reservation</button>
+        <p id="reserve-msg"></p>
+      </form>
+    </div>
+  </div>
+
+  <footer><p>&copy; 2026 Table, Bengaluru. Cooked with love 🍽️</p></footer>
 </body>
 </html>

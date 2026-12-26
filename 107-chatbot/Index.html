@@ -1,43 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurant Chatbot</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Chatbot</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Restaurant Chatbot</h1>
-    </header>
-    <main>
-        <section class="chat-container">
-            <div id="chat-box">
-                <p id="welcome-message">Welcome to our restaurant! How can I assist you today?</p>
-            </div>
-            <input id="user-input" type="text" placeholder="Type your message here...">
-            <button id="send-btn">Send</button>
-            <button id="order-btn">Place Order</button>
-            <button id="pay-btn">Pay Now</button>
-            <label for="language-select">Choose language:</label>
-            <select id="language-select">
-                <option value="en">English</option>
-                <option value="ar">Arabic</option>
-                <option value="fr">French</option>
-                <option value="de">German</option>
-                <option value="hi">Hindi</option>
-                <option value="id">Indonesian</option>
-                <option value="it">Italian</option>
-                <option value="pt">Portuguese</option>
-                <option value="es">Spanish</option>
-                <option value="tl">Tagalog</option>
-                <option value="th">Thai</option>
-                <option value="vi">Vietnamese</option>
-            </select>
-        </section>
-    </main>
-    <script src="script.js"></script>
+  <header><h1>🤖 Restaurant Chatbot</h1></header>
 
-    
+  <main>
+    <section class="chat-container">
+      <div class="chat-head">
+        <span class="avatar">🍽️</span>
+        <div><strong>RestroBot</strong><small><span class="dot"></span> Online · replies instantly</small></div>
+        <label class="lang-label">🌐
+          <select id="language-select" aria-label="Choose language">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="ar">Arabic</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="chat-box"></div>
+
+      <div class="quick-replies">
+        <button class="chip" data-msg="menu">📋 Menu</button>
+        <button class="chip" data-msg="I want 2 pizza">🍕 2 Pizza</button>
+        <button class="chip" data-msg="my order">🛒 My Order</button>
+        <button class="chip" data-msg="bill">🧾 Bill</button>
+        <button class="chip" data-msg="timings">🕐 Timings</button>
+        <button class="chip" data-msg="help">❓ Help</button>
+      </div>
+
+      <form id="chat-form">
+        <input id="user-input" type="text" placeholder="Type your message… try '2 burgers and a pizza'" autocomplete="off">
+        <button id="send-btn" type="submit">Send ➤</button>
+      </form>
+
+      <div class="action-row">
+        <button id="order-btn">🛒 Place Order</button>
+        <button id="pay-btn">💳 Pay Now</button>
+        <button id="clear-btn">🗑️ Clear Chat</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>&copy; 2026 Restaurant Chatbot. Hungry? Just ask 🤖</p></footer>
 </body>
 </html>

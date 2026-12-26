@@ -1,266 +1,174 @@
 const display = document.getElementById('display');
-const buttons = document.querySelectorAll('button');
+const expressionEl = document.getElementById('expression');
 const historyList = document.getElementById('history-list');
 
-let currentNumber = '';
-let previousNumber = '';
-let operation = '';
-let memory = '';
-let history = [];
+let expr = '';            // what user typed, e.g. "2+3*sin(90)"
+let justEvaluated = false;
+let angleMode = 'DEG';    // or 'RAD'
+let memory = null;
+let history = JSON.parse(localStorage.getItem('calc-history') || '[]');
 
-// Add event listeners to buttons
-buttons.forEach(button => {
-    button.addEventListener('click', () => {
-        const value = button.textContent;
-
-        // Handle number buttons
-        if (!isNaN(value)) {
-            currentNumber += value;
-            display.value = currentNumber;
-        }
-
-        // Handle operator buttons
-        else if (['+', '-', '*', '/'].includes(value)) {
-            previousNumber = currentNumber;
-            operation = value;
-            currentNumber = '';
-        }
-
-        // Handle equals button
-else if (value === '=') {
-    const result = calculateResult();
-    display.value = result;
-    history.push(`${previousNumber} ${operation} ${currentNumber} = ${result}`);
-    historyList.innerHTML = history.map(item => `<li>${item}</li>`).join('');
-    currentNumber = result.toString();
-    previousNumber = '';
-    operation = '';
+function render() {
+    display.value = expr || '0';
+    document.getElementById('memory-indicator').textContent =
+        memory !== null ? `M = ${format(memory)}` : '';
 }
 
-// Handle clear button
-else if (value === 'C') {
-    currentNumber = '';
-    previousNumber = '';
-    operation = '';
-    memory = '';
-    history = [];
-    display.value = '';
-    historyList.innerHTML = '';
+function format(n) {
+    if (!isFinite(n)) return 'Error';
+    // Trim floating point noise: 0.1+0.2 -> 0.3
+    return String(Math.round(n * 1e10) / 1e10);
 }
 
-// Handle backspace button
-else if (value === 'DEL') {
-    currentNumber = currentNumber.slice(0, -1);
-    display.value = currentNumber;
-}
-
-// Handle percent button
-else if (value === '%') {
-    currentNumber = (parseFloat(currentNumber) / 100).toString();
-    display.value = currentNumber;
-}
-
-// Handle sin, cos, tan buttons
-else if (['sin', 'cos', 'tan'].includes(value)) {
-    const result = calculateTrigonometricResult(value, currentNumber);
-    display.value = result;
-    history.push(`${value}(${currentNumber}) = ${result}`);
-    historyList.innerHTML = history.map(item => `<li>${item}</li>`).join('');
-    currentNumber = result.toString();
-}
-
-// Handle log, sqrt buttons
-else if (['log', 'sqrt'].includes(value)) {
-    const result = calculateLogSqrtResult(value, currentNumber);
-    display.value = result;
-    history.push(`${value}(${currentNumber}) = ${result}`);
-    historyList.innerHTML = history.map(item => `<li>${item}</li>`).join('');
-    currentNumber = result.toString();
-}
-
-// Handle exp, ln buttons
-else if (['exp', 'ln'].includes(value)) {
-    const result = calculateExpLnResult(value, currentNumber);
-    display.value = result;
-    history.push(`${value}(${currentNumber}) = ${result}`);
-    historyList.innerHTML = history.map(item => `<li>${item}</li>`).join('');
-    currentNumber = result.toString();
-}
-
-// Handle memory store button
-else if (value === 'MS') {
-    memory = currentNumber;
-    display.value = 'Memory stored';
-}
-
-// Handle memory recall button
-else if (value === 'MR') {
-    currentNumber = memory;
-    display.value = currentNumber;
-}
-
-// Handle history button
-else if (value === 'HIST') {
-    historyList.innerHTML = history.map(item => `<li>${item}</li>`).join('');
-}
-    });
-});
-
-// Calculate result of basic arithmetic operations
-function calculateResult() {
-    let result;
-    switch (operation) {
-        case '+':
-            result = parseFloat(previousNumber) + parseFloat(currentNumber);
-            break;
-        case '-':
-            result = parseFloat(previousNumber) - parseFloat(currentNumber);
-            break;
-        case '*':
-            result = parseFloat(previousNumber) * parseFloat(currentNumber);
-            break;
-        case '/':
-            result = parseFloat(previousNumber) / parseFloat(currentNumber);
-            break;
-        default:
-            result = 0;
+function insert(text) {
+    if (justEvaluated && /[0-9.πe(]/.test(text)) expr = ''; // start fresh after =
+    justEvaluated = false;
+    // Prevent two decimals in the same number
+    if (text === '.') {
+        const lastNumber = expr.split(/[^0-9.]/).pop();
+        if (lastNumber.includes('.')) return;
     }
-    return result.toString();
+    expr += text;
+    render();
 }
 
-// Calculate result of trigonometric operations
-function calculateTrigonometricResult(operation, number) {
-    let result;
-    switch (operation) {
-        case 'sin':
-            result = Math.sin(parseFloat(number));
-            break;
-        case 'cos':
-            result = Math.cos(parseFloat(number));
-            break;
-        case 'tan':
-            result = Math.tan(parseFloat(number));
-            break;
-        default:
-            result = 0;
+function insertFn(fn) {
+    if (justEvaluated) expr = '';
+    justEvaluated = false;
+    expr += fn + '(';
+    render();
+}
+
+// Safe evaluation: only allow digits, operators, and known functions
+function evaluate(input) {
+    let js = input
+        .replace(/π/g, 'Math.PI')
+        .replace(/\be\b/g, 'Math.E')
+        .replace(/\^/g, '**')
+        .replace(/%/g, '/100')
+        .replace(/sin\(/g, angleMode === 'DEG' ? 'sinDeg(' : 'Math.sin(')
+        .replace(/cos\(/g, angleMode === 'DEG' ? 'cosDeg(' : 'Math.cos(')
+        .replace(/tan\(/g, angleMode === 'DEG' ? 'tanDeg(' : 'Math.tan(')
+        .replace(/log\(/g, 'Math.log10(')   // base 10
+        .replace(/ln\(/g, 'Math.log(')      // natural log
+        .replace(/sqrt\(/g, 'Math.sqrt(')
+        .replace(/exp\(/g, 'Math.exp(');
+
+    // Implicit multiplication: 2π, 2(3+4), )( 
+    js = js.replace(/(\d|\)|Math\.PI|Math\.E)(\(|Math\.PI|Math\.E|sinDeg|cosDeg|tanDeg|Math\.)/g, '$1*$2');
+
+    if (!/^[0-9+\-*/().\s*]*$/.test(js.replace(/Math\.(PI|E|sin|cos|tan|log10|log|sqrt|exp)|sinDeg|cosDeg|tanDeg/g, ''))) {
+        throw new Error('Invalid expression');
     }
-    return result.toString();
+
+    const sinDeg = x => Math.sin(x * Math.PI / 180);
+    const cosDeg = x => Math.cos(x * Math.PI / 180);
+    const tanDeg = x => Math.tan(x * Math.PI / 180);
+
+    const result = Function('sinDeg', 'cosDeg', 'tanDeg', `"use strict"; return (${js})`)(sinDeg, cosDeg, tanDeg);
+    if (typeof result !== 'number' || isNaN(result) || !isFinite(result)) throw new Error('Math error');
+    return result;
 }
 
-// Calculate result of log and sqrt operations
-function calculateLogSqrtResult(operation, number) {
-    let result;
-    switch (operation) {
-        case 'log':
-            result = Math.log(parseFloat(number));
-            break;
-        case 'sqrt':
-            result = Math.sqrt(parseFloat(number));
-            break;
-        default:
-            result = 0;
+function equals() {
+    if (!expr) return;
+    try {
+        const result = evaluate(expr);
+        expressionEl.textContent = expr + ' =';
+        history.unshift({ expr, result: format(result) });
+        history = history.slice(0, 20);
+        localStorage.setItem('calc-history', JSON.stringify(history));
+        renderHistory();
+        expr = format(result);
+        justEvaluated = true;
+    } catch {
+        expressionEl.textContent = expr;
+        expr = '';
+        display.value = 'Error';
+        justEvaluated = true;
+        return;
     }
-    return result.toString();
+    render();
 }
 
-// Calculate result of exp and ln operations
-function calculateExpLnResult(operation, number) {
-    let result;
-    switch (operation) {
-        case 'exp':
-            result = Math.exp(parseFloat(number));
-            break;
-        case 'ln':
-            result = Math.log(parseFloat(number));
-            break;
-        default:
-            result = 0;
-    }
-    return result.toString();
+function renderHistory() {
+    historyList.innerHTML = history.map((h, i) =>
+        `<li data-index="${i}"><span>${h.expr}</span><span class="result">= ${h.result}</span></li>`
+    ).join('');
+    document.querySelector('.history-empty').style.display = history.length ? 'none' : 'block';
 }
 
-// Calculate result of exp and ln operations
-function calculateExpLnResult(operation, number) {
-    let result;
-    switch (operation) {
-        case 'exp':
-            result = Math.exp(parseFloat(number));
-            break;
-        case 'ln':
-            result = Math.log(parseFloat(number));
-            break;
-        default:
-            result = 0;
-    }
-    return result.toString();
-}
-
-// Add event listener to history list
+// Click history item to reuse its result
 historyList.addEventListener('click', (e) => {
-    if (e.target.tagName === 'LI') {
-        const historyItem = e.target.textContent;
-        const [num1, operator, num2, equals, result] = historyItem.split(' ');
-        currentNumber = result;
-        display.value = currentNumber;
+    const li = e.target.closest('li');
+    if (!li) return;
+    expr = history[Number(li.dataset.index)].result;
+    justEvaluated = false;
+    render();
+});
+
+document.getElementById('clear-history').addEventListener('click', () => {
+    history = [];
+    localStorage.removeItem('calc-history');
+    renderHistory();
+});
+
+// All calculator buttons via delegation
+document.querySelector('.calculator').addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+
+    if (btn.dataset.insert) insert(btn.dataset.insert);
+    else if (btn.dataset.fn) insertFn(btn.dataset.fn);
+    else if (btn.dataset.action === 'equals') equals();
+    else if (btn.dataset.action === 'clear') {
+        expr = ''; expressionEl.textContent = ''; justEvaluated = false; render();
+        // NOTE: C no longer wipes memory/history
+    }
+    else if (btn.dataset.action === 'backspace') {
+        expr = expr.slice(0, -1); justEvaluated = false; render();
+    }
+    else if (btn.dataset.action === 'negate') {
+        if (expr) { expr = expr.startsWith('-(') ? expr.slice(2, -1) : `-(${expr})`; render(); }
+    }
+    else if (btn.dataset.action === 'ms') {
+        try { memory = evaluate(expr || '0'); } catch { memory = null; }
+        render();
+    }
+    else if (btn.dataset.action === 'mr') {
+        if (memory !== null) insert(format(memory));
+    }
+    else if (btn.dataset.action === 'mc') { memory = null; render(); }
+    else if (btn.dataset.action === 'mplus') {
+        try { memory = (memory || 0) + evaluate(expr || '0'); } catch { }
+        render();
     }
 });
 
-// Add keyboard event listener
-document.addEventListener('keydown', (e) => {
-    switch (e.key) {
-        case '0':
-        case '1':
-        case '2':
-        case '3':
-        case '4':
-        case '5':
-        case '6':
-        case '7':
-        case '8':
-        case '9':
-            currentNumber += e.key;
-            display.value = currentNumber;
-            break;
-        case '+':
-        case '-':
-        case '*':
-        case '/':
-            previousNumber = currentNumber;
-            operation = e.key;
-            currentNumber = '';
-            break;
-        case '=':
-            const result = calculateResult();
-            display.value = result;
-            history.push(`${previousNumber} ${operation} ${currentNumber} = ${result}`);
-            historyList.innerHTML = history.map(item => `<li>${item}</li>`).join('');
-            currentNumber = result.toString();
-            previousNumber = '';
-            operation = '';
-            break;
-        case 'Enter':
-            const enterResult = calculateResult();
-            display.value = enterResult;
-            history.push(`${previousNumber} ${operation} ${currentNumber} = ${enterResult}`);
-            historyList.innerHTML = history.map(item => `<li>${item}</li>`).join('');
-            currentNumber = enterResult.toString();
-            previousNumber = '';
-            operation = '';
-            break;
-        case 'Backspace':
-            currentNumber = currentNumber.slice(0, -1);
-            display.value = currentNumber;
-            break;
-        case 'Escape':
-            currentNumber = '';
-            previousNumber = '';
-            operation = '';
-            memory = '';
-            history = [];
-            display.value = '';
-            historyList.innerHTML = '';
-            break;
-        default:
-            break;
-    }
+// DEG / RAD toggle
+document.getElementById('angle-toggle').addEventListener('click', (e) => {
+    angleMode = angleMode === 'DEG' ? 'RAD' : 'DEG';
+    e.target.textContent = angleMode;
 });
+
+// Dark mode toggle, saved
+const themeBtn = document.getElementById('theme-toggle');
+function applyTheme(dark) {
+    document.body.classList.toggle('dark-mode', dark);
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+    localStorage.setItem('calc-theme', dark ? 'dark' : 'light');
+}
+applyTheme(localStorage.getItem('calc-theme') === 'dark' ||
+    (!localStorage.getItem('calc-theme') && matchMedia('(prefers-color-scheme: dark)').matches));
+themeBtn.addEventListener('click', () => applyTheme(!document.body.classList.contains('dark-mode')));
+
+// Keyboard support
+document.addEventListener('keydown', (e) => {
+    if (/^[0-9.+\-*/()%^]$/.test(e.key)) insert(e.key);
+    else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); equals(); }
+    else if (e.key === 'Backspace') { expr = expr.slice(0, -1); render(); }
+    else if (e.key === 'Escape') { expr = ''; expressionEl.textContent = ''; render(); }
+});
+
+render();
+renderHistory();

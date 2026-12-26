@@ -1,58 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ecommerce Website</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="favicon.ico">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecommerce Website</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
     <header>
         <nav aria-label="Main navigation">
             <ul>
-                <li><a href="#" aria-label="Home page">Home</a></li>
-                <li><a href="#" aria-label="Products page">Products</a></li>
-                <li><a href="#" aria-label="Cart page">Cart</a></li>
+                <li><a href="#" class="logo">🛍️ ShopKart</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#cart">Cart <span id="cart-badge">0</span></a></li>
             </ul>
         </nav>
     </header>
+
     <main>
-        <section class="products">
-            <h2>Products</h2>
-            <div class="product-grid" aria-label="Product grid">
-                <!-- Product 1 -->
-                <div class="product">
-                    <img src="product1.jpg" alt="Product 1" loading="lazy">
-                    <h3>Product 1</h3>
-                    <p>$10.99</p>
-                    <button class="add-to-cart" aria-label="Add Product 1 to cart" data-product-id="1">Add to Cart</button>
-                </div>
-                <!-- Product 2 -->
-                <div class="product">
-                    <img src="product2.jpg" alt="Product 2" loading="lazy">
-                    <h3>Product 2</h3>
-                    <p>$9.99</p>
-                    <button class="add-to-cart" aria-label="Add Product 2 to cart" data-product-id="2">Add to Cart</button>
-                </div>
-                <!-- Product 3 -->
-                <div class="product">
-                    <img src="product3.jpg" alt="Product 3" loading="lazy">
-                    <h3>Product 3</h3>
-                    <p>$12.99</p>
-                    <button class="add-to-cart" aria-label="Add Product 3 to cart" data-product-id="3">Add to Cart</button>
-                </div>
-            </div>
+        <section class="hero">
+            <h1>🛍️ ShopKart</h1>
+            <p>Everyday essentials at honest prices. Use code <strong>WELCOME10</strong> for 10% off!</p>
         </section>
-        <section class="cart">
-            <h2>Cart</h2>
-            <div class="cart-items" aria-label="Cart items">
-                <!-- Cart items will be displayed here -->
+
+        <section class="products" id="products">
+            <h2>Products</h2>
+            <div class="toolbar">
+                <input type="text" id="search-input" placeholder="🔍 Search products...">
+                <select id="sort-select" aria-label="Sort products">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                </select>
             </div>
-            <p>Total: $0.00</p>
+            <div class="product-grid" aria-label="Product grid"></div>
+            <p class="no-results" style="display:none;">No products match your search.</p>
+        </section>
+
+        <section class="cart" id="cart">
+            <h2>🛒 Your Cart</h2>
+            <div class="cart-items" aria-label="Cart items"></div>
+            <p class="cart-empty">Your cart is empty. Add something you like!</p>
+
+            <div class="promo-row">
+                <input type="text" id="promo-input" placeholder="Promo code (try WELCOME10)">
+                <button id="promo-btn">Apply</button>
+            </div>
+            <p id="promo-msg"></p>
+
+            <div class="totals">
+                <p><span>Subtotal</span><span id="subtotal">$0.00</span></p>
+                <p id="discount-row" style="display:none;"><span>Discount (10%)</span><span id="discount">-$0.00</span></p>
+                <p><span>Delivery</span><span id="delivery">FREE</span></p>
+                <p class="grand-total"><span>Total</span><span id="total-price">$0.00</span></p>
+            </div>
+
             <button class="checkout" aria-label="Checkout">Checkout</button>
         </section>
     </main>
-    <script src="script.js"></script>
+
+    <!-- Order Success Modal -->
+    <div class="modal" id="order-modal">
+        <div class="modal-box">
+            <div class="modal-emoji">🎉</div>
+            <h3>Order Placed!</h3>
+            <p id="order-summary"></p>
+            <button id="order-close">Continue Shopping</button>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <footer>
+        <p>&copy; 2026 ShopKart. Happy shopping 🛍️</p>
+        <div class="social-links">
+            <a href="#" target="_blank" title="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+    </footer>
 </body>
 </html>

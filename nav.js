@@ -99,7 +99,18 @@ const PROJECTS = [
   { folder: '98-infinite-scrolling', title: 'Infinite Scrolling' },
   { folder: '99-product-landing-page', tite: 'Product Landing Page' },
   { folder: '100-formwave', title: 'formwave' },
-  { folder: '101-soundbound', title: 'SoundBound' }
+  { folder: '101-soundbound', title: 'SoundBound' },
+  { folder: '102-calculator', title: 'Calculator' },
+  { folder: '103-ecommerce-website', title: 'Ecommerce Website' },
+  { folder: '104-todo-list', tite: 'ToDo List' },
+  { folder: '105-weather-app', title: 'Weather App' },
+  { folder: '106-quiz-app', title: 'Quiz App' },
+  { folder: '107-chatbot', title: 'ChatBot' },
+  { folder: '108-blog-website', title: 'Blog Website ' },
+  { folder: '109-receipe-website', title: 'Receipe Website' },
+  { folder: '110-crowd-funding', title: 'Crowd Funding' },
+  { folder: '111-mood-journal', title: 'Mood Journal' },
+
 ];
 
 (function () {

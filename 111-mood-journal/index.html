@@ -1,50 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mood Journal</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Journal</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Mood Journal</h1>
-    </header>
-    <main>
-        <section class="journal-container">
-            <h2>Today's Entry</h2>
-            <form>
-                <label for="mood">Mood:</label>
-                <select id="mood" name="mood">
-                    <option value="happy">Happy</option>
-                    <option value="sad">Sad</option>
-                    <option value="angry">Angry</option>
-                    <option value="neutral">Neutral</option>
-                </select><br><br>
-                <label for="entry">Entry:</label>
-                <textarea id="entry" name="entry"></textarea><br><br>
-                <label for="tags">Tags:</label>
-                <input type="text" id="tags" name="tags"><br><br>
-                <input type="submit" value="Save Entry">
-            </form>
-            <ul class="entry-list">
-                <!-- entry list will be displayed here -->
-            </ul>
-            <button class="delete-button">Delete All Entries</button>
-        </section>
-        <section class="stats-container">
-            <h2>Mood Stats</h2>
-            <p>Happiness Level: <span class="happiness-level">0</span></p>
-            <p>Sadness Level: <span class="sadness-level">0</span></p>
-            <p>Anger Level: <span class="anger-level">0</span></p>
-            <p>Neutrality Level: <span class="neutrality-level">0</span></p>
-        </section>
-        <section class="chart-container">
-            <h2>Mood Chart</h2>
-            <canvas id="mood-chart"></canvas>
-        </section>
-    </main>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="script.js"></script>
+  <header>
+    <h1>📔 Mood Journal</h1>
+    <span id="streak-badge">🔥 0 day streak</span>
+  </header>
+
+  <main>
+    <section class="journal-container">
+      <h2>Today's Entry</h2>
+      <p class="today-label" id="today-label"></p>
+      <form id="entry-form">
+        <label>How are you feeling?</label>
+        <div class="mood-picker" id="mood-picker"></div>
+
+        <label for="intensity">Intensity: <strong id="intensity-label">5</strong>/10</label>
+        <input type="range" id="intensity" min="1" max="10" value="5">
+
+        <label for="entry">Entry:</label>
+        <textarea id="entry" rows="4" placeholder="What happened today? What are you grateful for?"></textarea>
+
+        <label for="tags">Tags <small>(comma separated)</small>:</label>
+        <input type="text" id="tags" placeholder="work, family, gym, weather">
+        <div class="tag-suggestions" id="tag-suggestions"></div>
+
+        <button type="submit" class="save-btn">💾 Save Entry</button>
+        <p id="form-msg"></p>
+      </form>
+    </section>
+
+    <section class="stats-container">
+      <h2>Mood Stats</h2>
+      <div class="stats-grid" id="stats-grid"></div>
+      <p class="insight" id="insight"></p>
+    </section>
+
+    <section class="chart-container">
+      <h2>Last 28 Days</h2>
+      <div class="heatmap" id="heatmap"></div>
+      <div class="heatmap-legend" id="heatmap-legend"></div>
+      <h2 style="margin-top:28px;">Mood Chart</h2>
+      <div class="chart-wrap"><canvas id="mood-chart"></canvas></div>
+    </section>
+
+    <section class="journal-container">
+      <h2>Your Entries</h2>
+      <div class="toolbar">
+        <input type="text" id="search-input" placeholder="🔍 Search entries or tags…">
+        <div class="filters" id="filters"></div>
+      </div>
+      <ul class="entry-list" id="entry-list"></ul>
+      <p id="empty-msg"></p>
+      <div class="danger-row">
+        <button class="sample-btn" id="sample-btn">✨ Load Sample Week</button>
+        <button class="delete-button" id="delete-all-btn">🗑️ Delete All Entries</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>&copy; 2025 Mood Journal. Your entries stay in your browser 🔒</p></footer>
 </body>
 </html>
+

@@ -1,164 +1,194 @@
-// script.js
-
-// Get the todo list ul element
 const todoListUl = document.getElementById('todo-list-ul');
-
-// Get the add todo form element
 const addTodoForm = document.getElementById('add-todo-form');
-
-// Get the todo input element
 const todoInput = document.getElementById('todo-input');
-
-// Get the clear todo button element
-const clearTodoBtn = document.getElementById('clear-todo-btn');
-
-// Get the sort todo button element
-const sortTodoBtn = document.getElementById('sort-todo-btn');
-
-// Get the login button element
 const loginBtn = document.getElementById('login-btn');
-
-// Get the logout button element
 const logoutBtn = document.getElementById('logout-btn');
+const loginModal = document.getElementById('login-modal');
 
-// Initialize an empty todo list array
-let todoList = [];
+let todoList = [];   // [{ id, text, done, priority }]
+let currentUser = localStorage.getItem('doitnow-user') || null;
+let currentFilter = 'all';
+let editingId = null;
 
-// Initialize a variable to store the current user
-let currentUser = null;
-
-// Function to add a todo item to the list
-function addTodoItem(todoItem) {
-    todoList.push(todoItem);
-    displayTodoList();
-    saveTodoList();
-}
-
-// Function to display the todo list
-function displayTodoList() {
-    todoListUl.innerHTML = '';
-    todoList.forEach((todoItem, index) => {
-        const todoListItem = document.createElement('li');
-        todoListItem.innerHTML = `
-            <span>${todoItem}</span>
-            <button class="edit-btn" data-index="${index}">Edit</button>
-            <button class="delete-btn" data-index="${index}">Delete</button>
-        `;
-        todoListUl.appendChild(todoListItem);
-    });
-}
-
-// Function to clear the todo list
-function clearTodoList() {
-    todoList = [];
-    displayTodoList();
-    saveTodoList();
-}
-
-// Function to sort the todo list
-function sortTodoList() {
-    todoList.sort();
-    displayTodoList();
-    saveTodoList();
-}
-
-// Function to edit a todo item
-function editTodoItem(index, newTodoItem) {
-    todoList[index] = newTodoItem;
-    displayTodoList();
-    saveTodoList();
-}
-
-// Function to delete a todo item
-function deleteTodoItem(index) {
-    todoList.splice(index, 1);
-    displayTodoList();
-    saveTodoList();
-}
-
-// Function to login
-function login() {
-    const username = prompt('Enter your username:');
-    const password = prompt('Enter your password:');
-    if (username === 'admin' && password === 'password') {
-        currentUser = username;
-        loginBtn.style.display = 'none';
-        logoutBtn.style.display = 'inline-block';
-    } else {
-        alert('Invalid username or password');
-    }
-}
-
-// Function to logout
-function logout() {
-    currentUser = null;
-    loginBtn.style.display = 'inline-block';
-    logoutBtn.style.display = 'none';
-}
-
-// Function to save todo list to local storage
-function saveTodoList() {
-    const encryptedTodoList = encrypt(todoList);
-    localStorage.setItem('todoList', encryptedTodoList);
-}
-
-// Function to load todo list from local storage
-function loadTodoList() {
-    const encryptedTodoList = localStorage.getItem('todoList');
-    if (encryptedTodoList) {
-        const decryptedTodoList = decrypt(encryptedTodoList);
-        todoList = decryptedTodoList;
-        displayTodoList();
-    }
-}
-
-// Function to encrypt data
+// --- Encoding (NOT encryption - btoa is easily reversible) ---
+// encodeURIComponent first so emoji/Unicode don't crash btoa
 function encrypt(data) {
-    const encryptedData = btoa(JSON.stringify(data));
-    return encryptedData;
+    return btoa(encodeURIComponent(JSON.stringify(data)));
+}
+function decrypt(encoded) {
+    return JSON.parse(decodeURIComponent(atob(encoded)));
 }
 
-// Function to decrypt data
-function decrypt(encryptedData) {
-    const decryptedData = JSON.parse(atob(encryptedData));
-    return decryptedData;
+function storageKey() {
+    return `todoList-${currentUser || 'guest'}`;
+}
+function saveTodoList() {
+    localStorage.setItem(storageKey(), encrypt(todoList));
+}
+function loadTodoList() {
+    try {
+        const saved = localStorage.getItem(storageKey());
+        todoList = saved ? decrypt(saved) : [];
+        // Migrate old format (array of plain strings)
+        todoList = todoList.map(t => typeof t === 'string'
+            ? { id: Date.now() + Math.random(), text: t, done: false, priority: 'medium' }
+            : t);
+    } catch {
+        todoList = [];
+    }
+    displayTodoList();
 }
 
-// Add event listener to the add todo form
+// Escape user text before putting it in innerHTML (prevents XSS)
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+function displayTodoList() {
+    const visible = todoList.filter(t =>
+        currentFilter === 'all' ? true :
+            currentFilter === 'done' ? t.done : !t.done
+    );
+
+    todoListUl.innerHTML = visible.map(todo => `
+        <li class="${todo.done ? 'done' : ''}" data-id="${todo.id}">
+            <input type="checkbox" class="toggle-done" ${todo.done ? 'checked' : ''} aria-label="Mark done">
+            ${editingId === todo.id
+            ? `<input type="text" class="edit-input" value="${escapeHtml(todo.text)}">`
+            : `<span class="task-text">${escapeHtml(todo.text)}</span>`}
+            <span class="priority-badge priority-${todo.priority}">${todo.priority.toUpperCase()}</span>
+            <button class="edit-btn">${editingId === todo.id ? 'Save' : 'Edit'}</button>
+            <button class="delete-btn">Delete</button>
+        </li>`).join('');
+
+    document.querySelector('.empty-msg').style.display = visible.length ? 'none' : 'block';
+
+    const done = todoList.filter(t => t.done).length;
+    document.getElementById('stats').textContent =
+        todoList.length ? `${done} of ${todoList.length} tasks completed` : 'No tasks yet';
+    document.getElementById('progress-fill').style.width =
+        todoList.length ? `${(done / todoList.length) * 100}%` : '0';
+
+    const editInput = document.querySelector('.edit-input');
+    if (editInput) { editInput.focus(); editInput.select(); }
+}
+
+function addTodoItem(text, priority) {
+    todoList.push({ id: Date.now(), text, done: false, priority });
+    saveTodoList();
+    displayTodoList();
+}
+
+// Add task
 addTodoForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    const todoItem = todoInput.value.trim();
-    if (todoItem) {
-        addTodoItem(todoItem);
-        todoInput.value = '';
-    }
+    const text = todoInput.value.trim();
+    if (!text) return;
+    addTodoItem(text, document.getElementById('priority-select').value);
+    todoInput.value = '';
+    todoInput.focus();
 });
 
-// Add event listener to the clear todo button
-clearTodoBtn.addEventListener('click', clearTodoList);
-
-// Add event listener to the sort todo button
-sortTodoBtn.addEventListener('click', sortTodoList);
-
-// Add event listener to the login button
-loginBtn.addEventListener('click', login);
-
-// Add event listener to the logout button
-logoutBtn.addEventListener('click', logout);
-
-// Add event listener to the todo list ul element
+// Task actions via delegation
 todoListUl.addEventListener('click', (event) => {
+    const li = event.target.closest('li');
+    if (!li) return;
+    const id = Number(li.dataset.id);
+    const todo = todoList.find(t => t.id === id);
+
+    if (event.target.classList.contains('toggle-done')) {
+        todo.done = event.target.checked;
+        saveTodoList(); displayTodoList();
+    }
+    if (event.target.classList.contains('delete-btn')) {
+        todoList = todoList.filter(t => t.id !== id);
+        saveTodoList(); displayTodoList();
+    }
     if (event.target.classList.contains('edit-btn')) {
-        const index = parseInt(event.target.dataset.index);
-        const newTodoItem = prompt('Enter new todo item:');
-        if (newTodoItem) {
-            editTodoItem(index, newTodoItem);
+        if (editingId === id) {
+            const newText = li.querySelector('.edit-input').value.trim();
+            if (newText) todo.text = newText;
+            editingId = null;
+            saveTodoList();
+        } else {
+            editingId = id;
         }
-    } else if (event.target.classList.contains('delete-btn')) {
-        const index = parseInt(event.target.dataset.index);
-        deleteTodoItem(index);
+        displayTodoList();
     }
 });
 
-// Load todo list from local storage
+// Enter saves edit, Esc cancels
+todoListUl.addEventListener('keydown', (event) => {
+    if (!event.target.classList.contains('edit-input')) return;
+    if (event.key === 'Enter') event.target.closest('li').querySelector('.edit-btn').click();
+    if (event.key === 'Escape') { editingId = null; displayTodoList(); }
+});
+
+// Filters
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        displayTodoList();
+    });
+});
+
+// Sort / clear
+document.getElementById('sort-todo-btn').addEventListener('click', () => {
+    todoList.sort((a, b) => a.text.localeCompare(b.text));
+    saveTodoList(); displayTodoList();
+});
+document.getElementById('clear-done-btn').addEventListener('click', () => {
+    todoList = todoList.filter(t => !t.done);
+    saveTodoList(); displayTodoList();
+});
+document.getElementById('clear-todo-btn').addEventListener('click', () => {
+    if (todoList.length && confirm('Delete ALL tasks?')) {
+        todoList = [];
+        saveTodoList(); displayTodoList();
+    }
+});
+
+// --- Auth (demo only - never hardcode passwords in real apps) ---
+function updateAuthUI() {
+    loginBtn.style.display = currentUser ? 'none' : 'inline-block';
+    logoutBtn.style.display = currentUser ? 'inline-block' : 'none';
+    document.getElementById('user-label').textContent =
+        currentUser ? `👤 ${currentUser}` : '👤 Guest';
+}
+
+loginBtn.addEventListener('click', () => { loginModal.style.display = 'block'; });
+document.querySelector('.close').addEventListener('click', () => { loginModal.style.display = 'none'; });
+window.addEventListener('click', (e) => {
+    if (e.target === loginModal) loginModal.style.display = 'none';
+});
+
+document.getElementById('login-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value;
+    if (username === 'admin' && password === 'password') {
+        currentUser = username;
+        localStorage.setItem('doitnow-user', username);
+        loginModal.style.display = 'none';
+        document.getElementById('login-msg').textContent = '';
+        e.target.reset();
+        updateAuthUI();
+        loadTodoList(); // switch to this user's list
+    } else {
+        document.getElementById('login-msg').textContent = '❌ Invalid username or password';
+    }
+});
+
+logoutBtn.addEventListener('click', () => {
+    currentUser = null;
+    localStorage.removeItem('doitnow-user');
+    updateAuthUI();
+    loadTodoList(); // back to guest list
+});
+
+updateAuthUI();
 loadTodoList();

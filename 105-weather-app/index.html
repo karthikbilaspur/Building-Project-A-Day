@@ -1,73 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather App</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
     <header>
-        <h1>Weather App</h1>
+        <h1>🌤️ Weather App</h1>
         <nav>
             <ul>
                 <li><a href="#" id="current-weather-btn" class="active">Current Weather</a></li>
                 <li><a href="#" id="weather-forecast-btn">Weather Forecast</a></li>
-                <li><a href="#" id="settings-btn">Settings</a></li>
+                <li><a href="#" id="settings-btn" aria-controls="settings-section" aria-expanded="false">Settings</a></li>
             </ul>
         </nav>
     </header>
+
     <main>
         <section class="weather-container">
             <form id="weather-form">
-                <input type="text" id="city-input" placeholder="Enter city name">
-                <button id="get-weather-btn" type="submit" class="waves-effect waves-light btn">Get Weather</button>
+                <input type="text" id="city-input" placeholder="Enter city name… e.g. Bengaluru" autocomplete="off">
+                <button id="get-weather-btn" type="submit">Get Weather</button>
+                <button id="locate-btn" type="button" title="Use my location">📍</button>
             </form>
-            <div id="weather-data"></div>
-            <div id="weather-forecast"></div>
-            <div id="error-message"></div>
-            <div id="loading-indicator">
-                <div class="preloader-wrapper big active">
-                    <div class="spinner-layer spinner-blue">
-                        <div class="circle-clipper left">
-                            <div class="circle"></div>
-                        </div>
-                        <div class="gap-patch">
-                            <div class="circle"></div>
-                        </div>
-                        <div class="circle-clipper right">
-                            <div class="circle"></div>
-                        </div>
-                    </div>
-                </div>
+            <div class="quick-cities">
+                <button class="chip" data-city="Bengaluru">Bengaluru</button>
+                <button class="chip" data-city="Mysuru">Mysuru</button>
+                <button class="chip" data-city="Mumbai">Mumbai</button>
+                <button class="chip" data-city="Delhi">Delhi</button>
+                <button class="chip" data-city="Chennai">Chennai</button>
             </div>
+
+            <div id="loading-indicator"><div class="spinner"></div><p>Loading weather…</p></div>
+            <div id="error-message"></div>
+            <div id="weather-data"></div>
+            <div id="weather-forecast" style="display:none;"></div>
         </section>
-        <section id="settings-section" class="hide">
-            <h2>Settings</h2>
+
+        <section id="settings-section" style="display:none;">
+            <h2>⚙️ Settings</h2>
             <form id="settings-form">
-                <label>
+                <label class="setting-row">
+                    <span>🌙 Dark Mode</span>
                     <input type="checkbox" id="dark-mode-checkbox">
-                    <span>Dark Mode</span>
                 </label>
-                <label>
-                    <input type="radio" id="theme-1-radio" name="theme" checked>
-                    <span>Theme 1</span>
-                </label>
-                <label>
-                    <input type="radio" id="theme-2-radio" name="theme">
-                    <span>Theme 2</span>
-                </label>
-                <label>
+                <label class="setting-row">
+                    <span>◐ High Contrast Mode</span>
                     <input type="checkbox" id="high-contrast-checkbox">
-                    <span>High Contrast Mode</span>
                 </label>
-                <button id="save-settings-btn" type="submit" class="waves-effect waves-light btn">Save Settings</button>
+                <div class="setting-row">
+                    <span>🌡️ Temperature Unit</span>
+                    <span>
+                        <label><input type="radio" name="unit" value="celsius" checked> °C</label>
+                        <label><input type="radio" name="unit" value="fahrenheit"> °F</label>
+                    </span>
+                </div>
+                <div class="setting-row">
+                    <span>🎨 Theme</span>
+                    <span>
+                        <label><input type="radio" name="theme" value="blue" checked> Ocean</label>
+                        <label><input type="radio" name="theme" value="green"> Forest</label>
+                        <label><input type="radio" name="theme" value="purple"> Sunset</label>
+                    </span>
+                </div>
+                <button id="save-settings-btn" type="submit">Save Settings</button>
+                <p id="settings-msg"></p>
             </form>
         </section>
     </main>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-    <script src="script.js"></script>
+
+    <footer>
+        <p>Weather data by <a href="https://open-meteo.com" target="_blank">Open-Meteo</a> — free, no API key.</p>
+    </footer>
 </body>
 </html>

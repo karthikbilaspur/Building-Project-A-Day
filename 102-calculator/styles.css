@@ -1,100 +1,212 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Montserrat', Arial, sans-serif;
     background-color: #f0f0f0;
+    margin: 0;
+    padding: 20px 12px 70px;
+    transition: background-color 0.3s ease;
 }
 
 .calculator {
-    width: 300px;
-    margin: 50px auto;
+    width: 380px;
+    max-width: 100%;
+    margin: 30px auto;
     background-color: #fff;
-    padding: 20px;
-    border: 1px solid #ddd;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-row h1 {
+    font-size: 19px;
+    margin: 0;
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+#expression {
+    min-height: 22px;
+    text-align: right;
+    color: #888;
+    font-size: 15px;
+    padding: 10px 4px 0;
+    word-break: break-all;
 }
 
 #display {
     width: 100%;
-    height: 40px;
-    font-size: 24px;
+    height: 58px;
+    font-size: 30px;
+    font-family: inherit;
+    font-weight: 700;
     text-align: right;
-    padding: 10px;
+    padding: 10px 14px;
     border: none;
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    background: #f4f8f4;
+    color: inherit;
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.08);
+}
+
+.mode-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.mode-row button {
+    padding: 7px 13px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    border: none;
+    border-radius: 16px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    cursor: pointer;
+}
+
+.mode-row button:hover {
+    background: #c8e6c9;
+}
+
+#memory-indicator {
+    flex: 1;
+    font-size: 13px;
+    color: #888;
 }
 
 .buttons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    grid-gap: 10px;
-    margin-top: 20px;
+    gap: 10px;
+    margin-top: 14px;
 }
 
-button {
-    height: 40px;
-    font-size: 18px;
+.buttons button {
+    height: 50px;
+    font-size: 17px;
+    font-family: inherit;
+    font-weight: 700;
     border: none;
-    border-radius: 5px;
+    border-radius: 10px;
+    background-color: #eef3ee;
+    color: #222;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.buttons button:hover {
+    background-color: #dfe9df;
+}
+
+.buttons button:active {
+    transform: scale(0.94);
+}
+
+.buttons .operator {
+    background-color: #fff3e0;
+    color: #e65100;
+}
+
+.buttons .operator:hover {
+    background-color: #ffe0b2;
+}
+
+.buttons .danger {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.buttons .danger:hover {
+    background-color: #ffcdd2;
+}
+
+.buttons .equals {
     background-color: #4CAF50;
     color: #fff;
-    cursor: pointer;
+    font-size: 22px;
 }
 
-button:hover {
+.buttons .equals:hover {
     background-color: #3e8e41;
 }
 
 .history {
-    margin-top: 20px;
+    margin-top: 22px;
+}
+
+.history-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-head h2 {
+    font-size: 16px;
+    margin: 0;
+}
+
+#clear-history {
+    background: none;
+    border: none;
+    color: #c62828;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
 }
 
 #history-list {
     list-style: none;
     padding: 0;
-    margin: 0;
+    margin: 8px 0 0;
+    max-height: 180px;
+    overflow-y: auto;
 }
 
 #history-list li {
-    padding: 10px;
-    border-bottom: 1px solid #ddd;
+    padding: 9px 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
 }
 
-#history-list li:last-child {
-    border-bottom: none;
-}
-/* Add a class to toggle between dark and light modes */
-.dark-mode {
-    background-color: #333;
-    color: #fff;
+#history-list li:hover {
+    background: #f4f8f4;
 }
 
-.dark-mode button {
-    background-color: #444;
-    color: #fff;
+#history-list .result {
+    font-weight: 700;
+    color: #2e7d32;
 }
 
-.dark-mode #display {
-    background-color: #444;
-    color: #fff;
+.history-empty {
+    color: #999;
+    font-size: 13px;
+    text-align: center;
 }
 
-/* Add a media query to switch to dark mode based on the user's system preferences */
-@media (prefers-color-scheme: dark) {
-    body {
-        background-color: #333;
-        color: #fff;
-    }
-    button {
-        background-color: #444;
-        color: #fff;
-    }
-    #display {
-        background-color: #444;
-        color: #fff;
-    }
-}
-
-/* Add a class to hide content from screen readers */
+.visually-hidden,
 .sr-only {
     position: absolute;
     width: 1px;
@@ -106,71 +218,69 @@ button:hover {
     border: 0;
 }
 
-/* Add a class to toggle high contrast mode */
-.high-contrast-mode {
-    background-color: #000;
+/* Dark mode (toggle button + saved preference) */
+body.dark-mode {
+    background-color: #1a1a1a;
+}
+
+body.dark-mode .calculator {
+    background-color: #2b2b2b;
     color: #fff;
 }
 
-.high-contrast-mode button {
-    background-color: #fff;
-    color: #000;
+body.dark-mode #display {
+    background-color: #3a3a3a;
+    color: #fff;
 }
 
-.high-contrast-mode #display {
-    background-color: #fff;
-    color: #000;
+body.dark-mode #expression {
+    color: #aaa;
 }
 
-/* Add media queries to improve responsive design */
-@media (max-width: 768px) {
-    .calculator {
-        width: 100%;
-        padding: 20px;
-    }
-    .buttons {
-        grid-template-columns: repeat(3, 1fr);
-    }
+body.dark-mode .buttons button {
+    background-color: #3d3d3d;
+    color: #fff;
+}
+
+body.dark-mode .buttons button:hover {
+    background-color: #4d4d4d;
+}
+
+body.dark-mode .buttons .operator {
+    background-color: #4e342e;
+    color: #ffb74d;
+}
+
+body.dark-mode .buttons .danger {
+    background-color: #4a2020;
+    color: #ef9a9a;
+}
+
+body.dark-mode .mode-row button {
+    background: #33473a;
+    color: #a5d6a7;
+}
+
+body.dark-mode #history-list li {
+    border-bottom-color: #444;
+}
+
+body.dark-mode #history-list li:hover {
+    background: #383838;
 }
 
 @media (max-width: 480px) {
     .calculator {
-        padding: 10px;
+        padding: 16px;
+        margin-top: 10px;
     }
-    .buttons {
-        grid-template-columns: repeat(2, 1fr);
+
+    .buttons button {
+        height: 46px;
+        font-size: 15px;
     }
-}
 
-/* Add animations and transitions to improve user experience */
-button {
-    transition: background-color 0.2s ease-in-out;
-}
-
-button:hover {
-    background-color: #555;
-}
-
-#display {
-    transition: background-color 0.2s ease-in-out;
-}
-
-/* Add other enhancements to improve user experience */
-.calculator {
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
-.buttons {
-    gap: 10px;
-}
-
-button {
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-#display {
-    font-size: 24px;
-    text-align: right;
-    padding: 10px;
+    #display {
+        font-size: 24px;
+    }
 }
