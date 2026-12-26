@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A canvas arcade shooter with keyboard controls, alien waves, score, lives and increasing difficulty.">
+  <meta name="description" content="A canvas arcade shooter with keyboard and touch controls, alien waves, shields, a mystery UFO, score, lives and increasing difficulty.">
   <meta name="theme-color" content="#0b1020">
   <title>Space Invaders | Project 120</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
   <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -15,7 +17,79 @@
     <h1>Space Invaders</h1>
     <p>A canvas arcade shooter with keyboard controls, alien waves, score, lives and increasing difficulty.</p>
   </header>
-  <main class="page" id="app"><div class="grid grid-2"><section class="panel stack"><div class="row between"><span class="badge">Arcade shooter</span><button class="btn" id="start">Start game</button></div><div class="canvas-wrap"><canvas id="space" width="600" height="440"></canvas></div><div class="row"><span class="stat">Score<strong id="score">0</strong></span><span class="stat">Lives<strong id="lives">3</strong></span><span class="stat">Wave<strong id="wave">1</strong></span></div></section><aside class="panel"><h2 class="section-title">Controls</h2><p><span class="key">←</span> <span class="key">→</span> move · <span class="key">Space</span> shoot</p><p class="muted">Clear the alien formation before it reaches your ship. Each new wave moves faster.</p><p id="status" class="notice">Press Start game.</p></aside></div></main>
-  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+
+  <nav id="project-nav"
+       data-project="120"
+       data-title="Space Invaders"
+       data-prev="../119-memory-match/index.html"
+       data-prev-title="119 · Memory Match"
+       data-next="../121-match-3-game/index.html"
+       data-next-title="121 · Match 3 Game"
+       aria-label="Project navigation"></nav>
+
+  <main class="page" id="app">
+    <div class="grid grid-2">
+      <section class="panel stack">
+        <div class="row between">
+          <span class="badge">Arcade shooter</span>
+          <div class="row">
+            <button class="btn secondary" id="pause" disabled>Pause</button>
+            <button class="btn secondary" id="sound">Sound: on</button>
+            <button class="btn" id="start">Start game</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="space" width="600" height="440" aria-label="Space Invaders game canvas"></canvas>
+        </div>
+
+        <div class="touch-controls" aria-label="Touch controls">
+          <button class="btn secondary" id="touch-left" aria-label="Move left">◀</button>
+          <button class="btn" id="touch-fire" aria-label="Shoot">● FIRE</button>
+          <button class="btn secondary" id="touch-right" aria-label="Move right">▶</button>
+        </div>
+
+        <div class="row">
+          <span class="stat">Score<strong id="score">0</strong></span>
+          <span class="stat">Lives<strong id="lives">3</strong></span>
+          <span class="stat">Wave<strong id="wave">1</strong></span>
+          <span class="stat">Aliens left<strong id="remaining">40</strong></span>
+        </div>
+      </section>
+
+      <aside class="panel stack">
+        <div>
+          <h2 class="section-title">Controls</h2>
+          <p><span class="key">←</span> <span class="key">→</span> or <span class="key">A</span> <span class="key">D</span> move</p>
+          <p><span class="key">Space</span> shoot · <span class="key">P</span> pause</p>
+          <p class="muted small">On touch screens, drag on the canvas to move and tap to shoot, or use the buttons below the canvas.</p>
+        </div>
+
+        <div>
+          <h2 class="section-title">Scoring</h2>
+          <p class="muted small">
+            Top row alien · 30 points<br>
+            Middle rows · 20 points<br>
+            Bottom rows · 10 points<br>
+            Mystery UFO · 100 to 300 points<br>
+            Extra life every 1000 points
+          </p>
+          <p class="muted">Clear the alien formation before it reaches your shields. Aliens shoot back, move faster as their numbers fall, and each new wave starts lower and faster.</p>
+        </div>
+
+        <div>
+          <h2 class="section-title">Best</h2>
+          <div class="row">
+            <span class="stat">High score<strong id="best">0</strong></span>
+            <span class="stat">Best wave<strong id="best-wave">1</strong></span>
+          </div>
+        </div>
+
+        <p id="status" class="notice">Press Start game.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">2026 Space Invaders Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
 </body>
 </html>

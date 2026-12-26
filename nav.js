@@ -115,6 +115,16 @@ const PROJECTS = [
   { folder: '114-ai-rock-paper-scissors', title: 'AI Rock Paper Scissors' },
   { folder: '115-ai-snake-game', titie: 'AI Snake Game' },
   { folder: '116-ai-chess', title: 'AI Chess' },
+  { folder: '117-sudoku-solver', title: 'Sudoku Solver' },
+  { folder: '118-hangaman', title: 'Hangaman' },
+  { folder: '119-memory-match', title: 'Memory Match' },
+  { folder: '120-space-invaders', title: 'Space Invaders' },
+  { folder: '121-match-3-game', tite: 'Match 3 Game' },
+  { folder: '122-chinese-checkers', title: 'Chinese Checkers' },
+  { folder: '123-tetris', title: 'Tetris' },
+  { folder: '124-scientific-calculator', title: 'Scientific Calculator' },
+  { folder: '125-weather-application', title: 'Weather Application' },
+  { folder: '126-ecommerce-website', title: 'Ecommerce Website' },
 ];
 
 (function () {

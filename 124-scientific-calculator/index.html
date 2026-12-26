@@ -6,16 +6,80 @@
   <meta name="description" content="A browser-based scientific calculator with safe expression parsing, memory, history and unit conversion.">
   <meta name="theme-color" content="#0b1020">
   <title>Scientific Calculator | Project 124</title>
+  <link rel="stylesheet" href="../nav.css">
   <link rel="stylesheet" href="styles.css">
+  <script src="../nav.js" defer></script>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body data-project="124" data-prev="../123-tetris/index.html" data-next="../125-weather-dashboard/index.html">
   <header class="site-header">
     <div class="eyebrow">Vanilla Web Project · 124</div>
     <h1>Scientific Calculator</h1>
     <p>A browser-based scientific calculator with safe expression parsing, memory, history and unit conversion.</p>
   </header>
-  <main class="page" id="app"><div class="grid grid-2"><section class="panel stack"><div class="row between"><h2 class="section-title">Calculator</h2><button class="btn secondary" id="clear">Clear</button></div><input id="display" aria-label="Calculator expression" placeholder="e.g. sin(30) + sqrt(16)" style="font:600 1.2rem monospace"><div class="grid grid-4" id="calc-keys"></div><div class="row"><button class="btn" id="calculate">Calculate</button><button class="btn secondary" id="copy">Copy result</button></div><p id="result" class="notice">Angles are in degrees. Use explicit parentheses.</p></section><aside class="panel stack"><h2 class="section-title">Functions</h2><p class="muted">+, −, ×, ÷, powers, parentheses, π, e, sin, cos, tan, sqrt, log, ln, abs and factorial.</p><h3 class="section-title">History</h3><ol id="history" class="muted"></ol><h3 class="section-title">Memory</h3><div class="row"><button class="btn secondary" id="memory-save">M+</button><button class="btn secondary" id="memory-recall">MR</button><button class="btn secondary" id="memory-clear">MC</button></div></aside></div></main>
-  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+
+  <main class="page" id="app">
+    <div class="grid grid-2">
+      <section class="panel stack">
+        <div class="row between">
+          <h2 class="section-title">Calculator</h2>
+          <div class="row">
+            <button class="btn secondary" id="angle-mode" title="Toggle degrees / radians">DEG</button>
+            <button class="btn secondary" id="clear">Clear</button>
+          </div>
+        </div>
+
+        <input id="display" aria-label="Calculator expression" placeholder="e.g. sin(30) + sqrt(16)" autocomplete="off" spellcheck="false">
+        <div class="grid grid-5" id="calc-keys"></div>
+
+        <div class="row">
+          <button class="btn" id="calculate">Calculate</button>
+          <button class="btn secondary" id="copy">Copy result</button>
+        </div>
+
+        <p id="result" class="notice">Angles are in degrees. Implicit multiplication works: try 2π or 3(4+1).</p>
+      </section>
+
+      <aside class="panel stack">
+        <div>
+          <h2 class="section-title">Functions</h2>
+          <p class="muted">+, −, ×, ÷, powers, parentheses, π, e, sin, cos, tan, sqrt, log, ln, abs, factorial (!) and ans for the last result.</p>
+        </div>
+
+        <div>
+          <div class="row between">
+            <h3 class="section-title">History</h3>
+            <button class="btn ghost small" id="clear-history">Clear history</button>
+          </div>
+          <ol id="history" class="muted history"></ol>
+          <p class="muted small">Click a history entry to reuse its expression.</p>
+        </div>
+
+        <div>
+          <h3 class="section-title">Memory</h3>
+          <div class="row">
+            <button class="btn secondary" id="memory-add">M+</button>
+            <button class="btn secondary" id="memory-subtract">M−</button>
+            <button class="btn secondary" id="memory-recall">MR</button>
+            <button class="btn secondary" id="memory-clear">MC</button>
+            <span class="stat">Memory<strong id="memory-value">0</strong></span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="section-title">Unit converter</h3>
+          <div class="converter">
+            <input id="convert-value" type="number" value="1" aria-label="Value to convert">
+            <select id="convert-from" aria-label="Convert from"></select>
+            <span aria-hidden="true">→</span>
+            <select id="convert-to" aria-label="Convert to"></select>
+          </div>
+          <p id="convert-result" class="notice"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">2026 Scientific Calculator Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
 </body>
 </html>

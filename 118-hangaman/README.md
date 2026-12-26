@@ -1,33 +1,38 @@
 # Hangman
 
-**Project:** `118-hangaman`  
-**Stack:** HTML5, CSS3 and vanilla JavaScript only.
+Project: `118-hangaman`
+Stack: HTML5, CSS3 and vanilla JavaScript only.
 
 ## Overview
 
-Guess a randomly selected word, use hints, track wins and play again.
+Guess the hidden word letter by letter before the drawing is complete.
+48 words across 8 categories, each with a clue.
+
+## Features
+
+- SVG gallows that draws one part per wrong guess, scaled to difficulty
+- On-screen keyboard with correct / wrong states, plus physical keyboard
+- Category picker and three difficulties (8 / 6 / 5 attempts)
+- Clue for every word, hint reveals a letter at the cost of one attempt
+- Guess the whole word from the input box
+- Words never repeat until the selected pool is exhausted
+- Wins, losses, win rate, streak and best streak saved in localStorage
+- Previous / next navigation through shared `../nav.js` and `../nav.css`
 
 ## Files
 
-- `index.html` — semantic page structure and controls.
-- `styles.css` — responsive styling and layout.
-- `script.js` — application state, rendering and interactions.
-- `output-images/` — intentionally empty folder reserved for screenshots and output images.
+- `index.html` — semantic page structure, SVG drawing and controls.
+- `styles.css` — Hangman-only responsive styling.
+- `script.js` — word bank, game state, rendering and stats.
+- `output-images/` — reserved for screenshots.
 
 ## Run locally
 
-1. Extract the project folder.
-2. Open `index.html` in a modern browser.
-3. For browser APIs that require a secure context (such as geolocation, clipboard or some media features), run a local static server, for example `python -m http.server 8000`, then visit `http://localhost:8000`.
+Open `index.html` in a modern browser, or run `python -m http.server 8000`
+and visit `http://localhost:8000` so the shared nav files load correctly.
 
 ## Notes and limitations
 
-- No React, Vue, TypeScript, Redux, Bootstrap, Tailwind, Express, GraphQL, Webpack or other application framework is used.
-- The project has no package installation or build step.
-- Browser storage is local to this browser and device. Clearing site data may remove saved scores, settings or cart contents.
-- Features that inherently require a trusted backend (secure accounts, real payments, shared multiplayer, cloud uploads and central databases) are not represented as secure production features. Any demo data is labelled in the interface.
-- External data or browser APIs, where used, require an internet connection and may be subject to provider availability and browser permissions.
-
-## Customization
-
-Edit the content in `index.html`, presentation in `styles.css`, and behavior in `script.js`. Add screenshots to `output-images/` when ready.
+- No framework, package installation or build step.
+- The word bank is built into `script.js`; add entries to `WORDS` to expand it.
+- Stats are local to this browser.

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A responsive storefront with product search, category filters, cart persistence and a demo checkout.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Ecommerce Website | Project 126</title>
+  <link rel="stylesheet" href="../nav.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../nav.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-project="126" data-prev="../125-weather-application/index.html" data-next="../127-enhanced-website-restuarant/index.html">
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 126</div>
+    <h1>Ecommerce Website</h1>
+    <p>A responsive storefront with product search, category filters, cart persistence and a demo checkout.</p>
+  </header>
+
+  <main class="page" id="app">
+    <div class="toolbar">
+      <input id="search" placeholder="Search products…" aria-label="Search products">
+      <select id="category" aria-label="Category"></select>
+      <select id="sort" aria-label="Sort products">
+        <option value="featured">Featured</option>
+        <option value="price-low">Price: low to high</option>
+        <option value="price-high">Price: high to low</option>
+        <option value="rating">Top rated</option>
+        <option value="name">Name A–Z</option>
+      </select>
+      <button class="btn secondary" id="cart-toggle">Cart (<span id="cart-count">0</span>)</button>
+    </div>
+
+    <p id="result-count" class="muted small"></p>
+    <div class="grid grid-3" id="shop"></div>
+
+    <section class="panel" id="cart">
+      <div class="row between">
+        <h2 class="section-title">Your cart</h2>
+        <div class="row">
+          <button class="btn ghost" id="clear-cart">Clear cart</button>
+          <button class="btn" id="checkout">Demo checkout</button>
+        </div>
+      </div>
+
+      <div id="cart-items" class="muted">Your cart is empty.</div>
+
+      <div class="toolbar promo">
+        <input id="promo" placeholder="Promo code (try DEMO10)" aria-label="Promo code">
+        <button class="btn secondary" id="apply-promo">Apply</button>
+      </div>
+
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="subtotal">₹0</dd></div>
+        <div><dt>Discount</dt><dd id="discount">−₹0</dd></div>
+        <div><dt>Delivery</dt><dd id="delivery">₹0</dd></div>
+        <div class="grand"><dt>Total</dt><dd id="total">₹0</dd></div>
+      </dl>
+
+      <p id="checkout-status" class="small muted">Demo only — no payment is collected. Delivery is free on orders above ₹999, otherwise ₹79.</p>
+    </section>
+  </main>
+
+  <footer class="footer">2026 Ecommerce Website Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+</body>
+</html>

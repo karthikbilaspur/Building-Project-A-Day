@@ -3,19 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Guess a randomly selected word, use hints, track wins and play again.">
+  <meta name="description" content="Guess the hidden word letter by letter before the drawing is complete. Categories, clues, difficulty levels, streaks and saved stats.">
   <meta name="theme-color" content="#0b1020">
   <title>Hangman | Project 118</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
   <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="eyebrow">Vanilla Web Project · 118</div>
     <h1>Hangman</h1>
-    <p>Guess a randomly selected word, use hints, track wins and play again.</p>
+    <p>Guess the hidden word letter by letter before the drawing is complete. Pick a category and difficulty, use clues, and build your streak.</p>
   </header>
-  <main class="page" id="app"><div class="grid grid-2"><section class="panel stack"><div class="row between"><span class="badge">Word puzzle</span><button class="btn secondary" id="new">New word</button></div><div id="word" class="row" style="justify-content:center;font:700 2rem Arial,Helvetica,sans-serif;letter-spacing:.2em;min-height:65px"></div><div class="row"><input id="letter" maxlength="1" placeholder="A" style="max-width:90px;text-transform:uppercase"><button class="btn" id="guess">Guess letter</button><button class="btn secondary" id="hint">Hint</button></div><div id="letters" class="muted"></div><p id="status" class="notice">You have 6 attempts. Good luck!</p></section><aside class="panel stack"><h2 class="section-title">Your game</h2><div class="stat">Attempts left<strong id="tries">6</strong></div><div class="stat">Wins<strong id="wins">0</strong></div><div class="stat">Word category<strong id="category">General</strong></div></aside></div></main>
-  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+
+  <nav id="project-nav"
+       data-project="118"
+       data-title="Hangman"
+       data-prev="../117-sudoku-solver/index.html"
+       data-prev-title="117 · Sudoku Solver"
+       data-next="../119-memory-match/index.html"
+       data-next-title="119 · Memory Match"
+       aria-label="Project navigation"></nav>
+
+  <main class="page" id="app">
+    <div class="grid grid-2">
+      <section class="panel stack">
+        <div class="row between">
+          <span class="badge">Word puzzle</span>
+          <button class="btn secondary" id="new">New word</button>
+        </div>
+
+        <svg id="gallows" viewBox="0 0 220 220" role="img" aria-label="Hangman drawing">
+          <line x1="20" y1="205" x2="120" y2="205" class="frame"/>
+          <line x1="45" y1="205" x2="45" y2="20" class="frame"/>
+          <line x1="45" y1="20" x2="145" y2="20" class="frame"/>
+          <line x1="45" y1="55" x2="80" y2="20" class="frame"/>
+          <line x1="145" y1="20" x2="145" y2="48" class="part" data-part="0"/>
+          <circle cx="145" cy="66" r="18" class="part" data-part="1"/>
+          <line x1="145" y1="84" x2="145" y2="135" class="part" data-part="2"/>
+          <line x1="145" y1="98" x2="118" y2="120" class="part" data-part="3"/>
+          <line x1="145" y1="98" x2="172" y2="120" class="part" data-part="4"/>
+          <line x1="145" y1="135" x2="122" y2="172" class="part" data-part="5"/>
+          <line x1="145" y1="135" x2="168" y2="172" class="part" data-part="6"/>
+          <circle cx="138" cy="62" r="2.5" class="part face" data-part="7"/>
+          <circle cx="152" cy="62" r="2.5" class="part face" data-part="7"/>
+          <path d="M136 76 Q145 69 154 76" class="part" data-part="7"/>
+        </svg>
+
+        <div id="word" aria-label="Hidden word"></div>
+        <p class="muted" id="clue"></p>
+
+        <div id="keyboard" aria-label="Letter keyboard"></div>
+
+        <div class="row">
+          <input id="letter" maxlength="20" placeholder="Letter or full word" autocomplete="off">
+          <button class="btn" id="guess">Guess</button>
+          <button class="btn secondary" id="hint">Hint (−1 attempt)</button>
+        </div>
+
+        <p id="status" class="notice">You have 6 attempts. Good luck!</p>
+      </section>
+
+      <aside class="panel stack">
+        <div class="field">
+          <label for="category-select">Category</label>
+          <select id="category-select">
+            <option value="all" selected>All categories</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="easy">Easy · 8 attempts, shorter words</option>
+            <option value="normal" selected>Normal · 6 attempts</option>
+            <option value="hard">Hard · 5 attempts, longer words</option>
+          </select>
+        </div>
+
+        <div>
+          <h2 class="section-title">Your game</h2>
+          <div class="row">
+            <span class="stat">Attempts left<strong id="tries">6</strong></span>
+            <span class="stat">Category<strong id="category">General</strong></span>
+            <span class="stat">Time<strong id="time">0:00</strong></span>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="section-title">All-time stats</h2>
+          <div class="row">
+            <span class="stat">Wins<strong id="wins">0</strong></span>
+            <span class="stat">Losses<strong id="losses">0</strong></span>
+            <span class="stat">Win rate<strong id="winrate">—</strong></span>
+            <span class="stat">Streak<strong id="streak">0</strong></span>
+            <span class="stat">Best streak<strong id="best-streak">0</strong></span>
+          </div>
+          <p class="small muted">Words do not repeat until every word in the selected category has been used. A hint reveals one letter and costs one attempt. Guessing the full word wrong also costs one attempt.</p>
+          <button class="btn ghost" id="reset-stats">Reset stats</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">2026 Hangman Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
 </body>
 </html>

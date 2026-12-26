@@ -3,19 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A responsive card-matching game with difficulty levels, timer, move counter and best scores.">
+  <meta name="description" content="A responsive card-matching game with difficulty levels, themes, timer, move counter, accuracy, streaks and best scores.">
   <meta name="theme-color" content="#0b1020">
   <title>Memory Match | Project 119</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css">
   <script src="script.js" defer></script>
+  <script src="../nav.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="eyebrow">Vanilla Web Project · 119</div>
     <h1>Memory Match</h1>
-    <p>A responsive card-matching game with difficulty levels, timer, move counter and best scores.</p>
+    <p>A responsive card-matching game with difficulty levels, themes, timer, move counter and best scores.</p>
   </header>
-  <main class="page" id="app"><div class="grid grid-2"><section class="panel"><div class="row between"><h2 class="section-title">Memory board</h2><button class="btn secondary" id="restart">Restart</button></div><div class="toolbar"><label class="small">Difficulty <select id="difficulty"><option value="8">Easy · 8 pairs</option><option value="12" selected>Medium · 12 pairs</option><option value="18">Hard · 18 pairs</option></select></label></div><div class="row"><span class="stat">Moves<strong id="moves">0</strong></span><span class="stat">Matches<strong id="matches">0</strong></span><span class="stat">Time<strong id="timer">0:00</strong></span></div><div id="memory" class="grid grid-4" style="margin-top:18px"></div><p id="status" class="notice">Flip two cards to find matching pairs.</p></section><aside class="panel"><h2 class="section-title">Best scores</h2><ol id="best" class="muted"></ol><p class="muted small">Best times are saved in this browser.</p></aside></div></main>
-  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+
+  <nav id="project-nav"
+       data-project="119"
+       data-title="Memory Match"
+       data-prev="../118-hangaman/index.html"
+       data-prev-title="118 · Hangman"
+       data-next="../120-space-invaders/index.html"
+       data-next-title="120 · Space Invaders"
+       aria-label="Project navigation"></nav>
+
+  <main class="page" id="app">
+    <div class="grid grid-2">
+      <section class="panel stack">
+        <div class="row between">
+          <h2 class="section-title">Memory board</h2>
+          <div class="row">
+            <button class="btn secondary" id="peek">Peek</button>
+            <button class="btn secondary" id="pause">Pause</button>
+            <button class="btn secondary" id="restart">Restart</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="field grow">Difficulty
+            <select id="difficulty">
+              <option value="8">Easy · 8 pairs</option>
+              <option value="12" selected>Medium · 12 pairs</option>
+              <option value="18">Hard · 18 pairs</option>
+            </select>
+          </label>
+          <label class="field grow">Theme
+            <select id="theme">
+              <option value="fruits" selected>Fruits</option>
+              <option value="animals">Animals</option>
+              <option value="space">Space</option>
+              <option value="faces">Faces</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <span class="stat">Moves<strong id="moves">0</strong></span>
+          <span class="stat">Matches<strong id="matches">0 / 12</strong></span>
+          <span class="stat">Time<strong id="timer">0:00</strong></span>
+          <span class="stat">Accuracy<strong id="accuracy">—</strong></span>
+          <span class="stat">Streak<strong id="streak">0</strong></span>
+          <span class="stat">Score<strong id="score">0</strong></span>
+        </div>
+
+        <div id="memory" aria-label="Memory card board"></div>
+        <p id="status" class="notice">Flip two cards to find matching pairs. Timer starts on your first flip.</p>
+      </section>
+
+      <aside class="panel stack">
+        <div>
+          <h2 class="section-title">Best scores</h2>
+          <p class="muted small" id="best-label">Medium · 12 pairs</p>
+          <ol id="best" class="best-list"></ol>
+          <p class="muted small">Best scores are saved per difficulty in this browser, ranked by fastest time, then fewest moves.</p>
+          <button class="btn ghost" id="clear-best">Clear best scores</button>
+        </div>
+        <div>
+          <h2 class="section-title">How scoring works</h2>
+          <p class="muted small">Each match earns 100 points plus a streak bonus of 25 per consecutive match. A wrong pair costs 10 points. Peek reveals every card for 2 seconds and adds 3 moves. Perfect game is finishing in exactly as many moves as there are pairs.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">2026 Memory Match Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
 </body>
 </html>

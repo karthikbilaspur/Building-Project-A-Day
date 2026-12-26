@@ -1,33 +1,41 @@
 # Space Invaders
 
-**Project:** `120-space-invaders`  
-**Stack:** HTML5, CSS3 and vanilla JavaScript only.
+Project: `120-space-invaders`
+Stack: HTML5, CSS3 and vanilla JavaScript only.
 
 ## Overview
 
-A canvas arcade shooter with keyboard controls, alien waves, score, lives and increasing difficulty.
+A canvas arcade shooter with keyboard and touch controls, alien waves,
+shields, a mystery UFO, score, lives and increasing difficulty.
+
+## Features
+
+- Formation marches side to side and drops at each edge
+- Speed increases as aliens are destroyed and with every wave
+- Aliens shoot back from the lowest alien in a column
+- Three destructible shields that block shots from both sides
+- Three pixel-sprite alien types worth 30 / 20 / 10 points
+- Mystery UFO worth 100 to 300 points, extra life every 1000 points
+- Starfield, explosion particles, screen shake, respawn invincibility
+- Pause with P, Web Audio sound effects with mute
+- Touch drag to move, tap to shoot, plus on-screen buttons
+- High score and best wave saved in localStorage
+- Previous / next navigation through shared `../nav.js` and `../nav.css`
 
 ## Files
 
-- `index.html` — semantic page structure and controls.
-- `styles.css` — responsive styling and layout.
-- `script.js` — application state, rendering and interactions.
-- `output-images/` — intentionally empty folder reserved for screenshots and output images.
+- `index.html` — semantic page structure, canvas and controls.
+- `styles.css` — Space Invaders only responsive styling.
+- `script.js` — game loop, sprites, collision, sound and saved bests.
+- `output-images/` — reserved for screenshots.
 
 ## Run locally
 
-1. Extract the project folder.
-2. Open `index.html` in a modern browser.
-3. For browser APIs that require a secure context (such as geolocation, clipboard or some media features), run a local static server, for example `python -m http.server 8000`, then visit `http://localhost:8000`.
+Open `index.html` in a modern browser, or run `python -m http.server 8000`
+and visit `http://localhost:8000` so the shared nav files load correctly.
 
 ## Notes and limitations
 
-- No React, Vue, TypeScript, Redux, Bootstrap, Tailwind, Express, GraphQL, Webpack or other application framework is used.
-- The project has no package installation or build step.
-- Browser storage is local to this browser and device. Clearing site data may remove saved scores, settings or cart contents.
-- Features that inherently require a trusted backend (secure accounts, real payments, shared multiplayer, cloud uploads and central databases) are not represented as secure production features. Any demo data is labelled in the interface.
-- External data or browser APIs, where used, require an internet connection and may be subject to provider availability and browser permissions.
-
-## Customization
-
-Edit the content in `index.html`, presentation in `styles.css`, and behavior in `script.js`. Add screenshots to `output-images/` when ready.
+- No framework, package installation or build step.
+- Sound starts after the first user interaction, as browsers require.
+- High score is local to this browser and device.
