@@ -90,3 +90,12 @@ section{padding:40px 20px;margin:20px 10px}
 html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important}
 }
+
+
+/* Mobile overflow fix */
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (max-width: 600px) {
+  .benefit-item, .benefit-item.reverse { flex-wrap: nowrap; align-items: stretch; }
+  .benefit-visual, .benefit-text { flex: none; width: 100%; }
+}

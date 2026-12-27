@@ -284,3 +284,13 @@ footer {
         flex-direction: column;
     }
 }
+
+/* Mobile overflow fix */
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (max-width: 600px) {
+  .versus { flex-direction: column; }
+  .laptop-card { width: 100%; overflow-wrap: anywhere; }
+  .table-wrap { max-width: 100%; overflow-x: auto; }
+  .laptop-comparison { min-width: 0; }
+}

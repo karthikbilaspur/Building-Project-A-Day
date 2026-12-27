@@ -867,3 +867,11 @@ body {
         scroll-behavior: auto;
     }
 }
+
+
+/* Mobile overflow fix */
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (max-width: 600px) {
+  .form-row input { min-width: 0; max-width: 100%; }
+}

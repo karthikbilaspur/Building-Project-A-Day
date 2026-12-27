@@ -399,3 +399,11 @@ footer {
         align-items: center
     }
 }
+
+/* Mobile overflow fix */
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (max-width: 600px) {
+  .game-section { width: 100%; max-width: 532px; }
+  .canvas-wrapper { width: 100%; }
+}

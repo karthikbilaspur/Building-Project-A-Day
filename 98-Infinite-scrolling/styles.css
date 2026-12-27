@@ -304,3 +304,10 @@ footer {
         font-size: 21px;
     }
 }
+
+/* Mobile overflow fix */
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (max-width: 600px) {
+  .logo { max-width: 100%; overflow-wrap: anywhere; }
+}

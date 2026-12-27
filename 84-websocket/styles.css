@@ -482,3 +482,10 @@ body {
         animation: none;
     }
 }
+
+/* Mobile overflow fix */
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (max-width: 600px) {
+  .connect-row select { max-width: 100%; }
+}
