@@ -6,16 +6,57 @@
   <meta name="description" content="Explore a restaurant menu, filter dishes, customize quantities and place a local demo order.">
   <meta name="theme-color" content="#0b1020">
   <title>Restaurant Website | Project 127</title>
+  <link rel="stylesheet" href="../nav.css">
   <link rel="stylesheet" href="styles.css">
+  <script src="../nav.js" defer></script>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body data-project="127">
   <header class="site-header">
     <div class="eyebrow">Vanilla Web Project · 127</div>
     <h1>Restaurant Website</h1>
     <p>Explore a restaurant menu, filter dishes, customize quantities and place a local demo order.</p>
   </header>
-  <main class="page" id="app"><div class="grid grid-2"><section class="panel"><div class="toolbar"><input id="search" placeholder="Find a dish…"><select id="category"><option value="all">All dishes</option><option>Starters</option><option>Main course</option><option>Desserts</option><option>Drinks</option></select></div><div id="menu" class="grid" style="margin-top:16px"></div></section><aside class="panel stack"><h2 class="section-title">Your order</h2><div id="order">No dishes selected.</div><p class="row between"><strong>Total</strong><strong id="total">₹0</strong></p><button class="btn" id="place">Place demo order</button><p id="status" class="muted small">Orders are stored only in this browser session.</p></aside></div></main>
-  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+
+  <main class="page" id="app">
+    <div class="grid grid-2">
+      <section class="panel">
+        <div class="toolbar">
+          <input id="search" placeholder="Find a dish…" aria-label="Search dishes">
+          <select id="category" aria-label="Category"></select>
+          <label class="check">
+            <input type="checkbox" id="veg-only"> Veg only
+          </label>
+        </div>
+        <p id="result-count" class="muted small"></p>
+        <div id="menu" class="grid"></div>
+      </section>
+
+      <aside class="panel stack">
+        <div class="row between">
+          <h2 class="section-title">Your order</h2>
+          <button class="btn ghost" id="clear-order">Clear</button>
+        </div>
+
+        <div id="order">No dishes selected.</div>
+
+        <dl class="totals">
+          <div><dt>Subtotal</dt><dd id="subtotal">₹0</dd></div>
+          <div><dt>GST (5%)</dt><dd id="tax">₹0</dd></div>
+          <div class="grand"><dt>Total</dt><dd id="total">₹0</dd></div>
+        </dl>
+
+        <button class="btn" id="place">Place demo order</button>
+        <p id="status" class="muted small">Demo only — no payment is taken and no restaurant is notified. Your order is saved in this browser.</p>
+
+        <div>
+          <h3 class="section-title">Previous orders</h3>
+          <ul id="history" class="muted small history"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">2026 Enhanced Website Restuarant Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
 </body>
 </html>

@@ -6,16 +6,62 @@
   <meta name="description" content="Upload local photos, preview them in a responsive gallery, search captions and favourite images.">
   <meta name="theme-color" content="#0b1020">
   <title>Photo Gallery | Project 133</title>
+  <link rel="stylesheet" href="../nav.css">
   <link rel="stylesheet" href="styles.css">
+  <script src="../nav.js" defer></script>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body data-project="133">
   <header class="site-header">
     <div class="eyebrow">Vanilla Web Project · 133</div>
     <h1>Photo Gallery</h1>
     <p>Upload local photos, preview them in a responsive gallery, search captions and favourite images.</p>
   </header>
-  <main class="page" id="app"><section class="panel stack"><div class="row between"><div><h2 class="section-title">Your gallery</h2><p class="muted small">Images stay in this browser session; nothing is uploaded to a server.</p></div><label class="btn">Add photos<input id="upload" type="file" accept="image/*" multiple hidden></label></div><div class="toolbar"><input id="search" placeholder="Search captions…"><select id="filter"><option value="all">All photos</option><option value="favourites">Favourites</option></select></div><div id="gallery" class="gallery"><div class="empty">Choose photos to build your gallery.</div></div></section></main>
-  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+
+  <main class="page" id="app">
+    <section class="panel stack" id="drop-zone">
+      <div class="row between">
+        <div>
+          <h2 class="section-title">Your gallery</h2>
+          <p class="muted small">Images stay in this browser session; nothing is uploaded to a server. Drag photos here, or paste with Ctrl+V.</p>
+        </div>
+        <div class="toolbar">
+          <label class="btn">Add photos
+            <input id="upload" type="file" accept="image/*" multiple hidden>
+          </label>
+          <button class="btn ghost" id="clear-all">Clear all</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="search" placeholder="Search captions…" aria-label="Search captions">
+        <select id="filter" aria-label="Filter photos">
+          <option value="all">All photos</option>
+          <option value="favourites">Favourites</option>
+        </select>
+        <select id="sort" aria-label="Sort photos">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="name">Name A to Z</option>
+          <option value="size">Largest first</option>
+        </select>
+      </div>
+
+      <p id="status" class="muted small" aria-live="polite"></p>
+      <div id="gallery" class="gallery"></div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-btn close" id="lightbox-close" aria-label="Close viewer">✕</button>
+    <button class="lightbox-btn prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-btn next" id="lightbox-next" aria-label="Next photo">›</button>
+  </div>
+
+  <footer class="footer"> 2026 Photo Gallery. Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
 </body>
 </html>

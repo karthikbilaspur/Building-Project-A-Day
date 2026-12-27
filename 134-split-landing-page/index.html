@@ -6,16 +6,107 @@
   <meta name="description" content="A responsive split-screen product landing page with hover emphasis and clear calls to action.">
   <meta name="theme-color" content="#0b1020">
   <title>Split Landing Page | Project 134</title>
+  <link rel="stylesheet" href="../nav.css">
   <link rel="stylesheet" href="styles.css">
+  <script src="../nav.js" defer></script>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body data-project="134">
   <header class="site-header">
     <div class="eyebrow">Vanilla Web Project · 134</div>
     <h1>Split Landing Page</h1>
     <p>A responsive split-screen product landing page with hover emphasis and clear calls to action.</p>
   </header>
-  <main class="page" id="app"><section class="panel stack"><div class="split-hero"><div class="split-side"><span class="eyebrow">Next generation entertainment</span><h2>PlayStation 6</h2><p>Imagine what's next with immersive worlds, fast performance and bold design.</p><a class="btn" href="#ps6">Discover concept</a></div><div class="split-side"><span class="eyebrow">Power your play</span><h2>PlayStation 7</h2><p>A future-facing concept for connected play and new creative possibilities.</p><a class="btn secondary" href="#ps7">Explore concept</a></div></div><div class="grid grid-2"><article class="card" id="ps6"><h2>PS6 concept</h2><p class="muted">A fictional product concept page. Replace with verified product information when available.</p></article><article class="card" id="ps7"><h2>PS7 concept</h2><p class="muted">A fictional future concept, not an official product announcement.</p></article></div></section></main>
-  <footer class="footer">Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
+
+  <main class="page" id="app">
+    <section class="panel stack">
+      <div class="split-hero" id="split-hero">
+        <div class="split-side left" data-side="ps6">
+          <span class="eyebrow">Next generation entertainment</span>
+          <h2>PlayStation 6</h2>
+          <p>Imagine what's next with immersive worlds, fast performance and bold design.</p>
+          <div class="row">
+            <a class="btn" href="#ps6">Discover concept</a>
+            <button class="btn ghost vote" data-vote="ps6">I'd pick PS6</button>
+          </div>
+        </div>
+
+        <div class="split-divider" aria-hidden="true"><span>VS</span></div>
+
+        <div class="split-side right" data-side="ps7">
+          <span class="eyebrow">Power your play</span>
+          <h2>PlayStation 7</h2>
+          <p>A future-facing concept for connected play and new creative possibilities.</p>
+          <div class="row">
+            <a class="btn secondary" href="#ps7">Explore concept</a>
+            <button class="btn ghost vote" data-vote="ps7">I'd pick PS7</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vote-bar" aria-live="polite">
+        <div class="vote-track">
+          <div class="vote-fill left" id="vote-ps6"></div>
+          <div class="vote-fill right" id="vote-ps7"></div>
+        </div>
+        <p class="muted small" id="vote-status">Tap a side to expand it, then vote for the concept you would pick.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card" id="ps6">
+          <span class="badge">Fictional concept</span>
+          <h2>PS6 concept</h2>
+          <p class="muted">A fictional product concept page. Replace with verified product information when available.</p>
+          <ul class="feature-list">
+            <li>Immersive worlds with faster loading</li>
+            <li>Bold, compact console design</li>
+            <li>Next generation controller feedback</li>
+          </ul>
+        </article>
+
+        <article class="card" id="ps7">
+          <span class="badge">Fictional concept</span>
+          <h2>PS7 concept</h2>
+          <p class="muted">A fictional future concept, not an official product announcement.</p>
+          <ul class="feature-list">
+            <li>Connected play across devices</li>
+            <li>Creator tools built into the system</li>
+            <li>Cloud saves and instant resume</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="muted small">Imagined comparison. Every value below is fictional and for layout practice only.</caption>
+          <thead>
+            <tr><th scope="col">Feature</th><th scope="col">PS6 concept</th><th scope="col">PS7 concept</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Focus</th><td>Performance</td><td>Connected play</td></tr>
+            <tr><th scope="row">Loading</th><td>Very fast</td><td>Instant resume</td></tr>
+            <tr><th scope="row">Design</th><td>Bold and compact</td><td>Minimal and modular</td></tr>
+            <tr><th scope="row">Creator tools</th><td>Basic capture</td><td>Built-in studio</td></tr>
+            <tr><th scope="row">Status</th><td colspan="2">Not announced. No official information exists.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <form class="notify" id="notify-form" novalidate>
+        <div>
+          <h2 class="section-title">Get concept updates</h2>
+          <p class="muted small">Demo form. Your email is stored only in this browser, nothing is sent.</p>
+        </div>
+        <div class="toolbar">
+          <input id="notify-email" type="email" placeholder="you@example.com"
+                 aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Notify me</button>
+        </div>
+        <p class="muted small" id="notify-status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">2026 Split Landing Page. Built with semantic HTML, custom CSS and vanilla JavaScript. No framework or build step required.</footer>
 </body>
 </html>

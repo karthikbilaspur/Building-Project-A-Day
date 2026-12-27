@@ -1,33 +1,42 @@
 # Karthik Tours and Travels
 
-**Project:** `129-karthik-tours-and-travels`  
-**Stack:** HTML5, CSS3 and vanilla JavaScript only.
+Project: `129-karthik-tours-and-travels`
+Stack: HTML5, CSS3 and vanilla JavaScript only.
 
 ## Overview
 
 Explore destination cards, search and filter trips, save favourites and open map searches.
 
+## Features
+
+- Search across destination name, location and trip type
+- Region and trip-type filters generated from the destination data
+- Sorting by price, duration and rating
+- Duration, rating, best season and estimated price on every card
+- Favourites saved in `localStorage`, with a favourites-only view
+- Shortlist panel totalling estimated cost and days
+- Map links opening a 【entity-Google Maps¦canonical_name=Google Maps】 location search
+
 ## Files
 
 - `index.html` — semantic page structure and controls.
-- `styles.css` — responsive styling and layout.
-- `script.js` — application state, rendering and interactions.
+- `styles.css` — travel-only styling, cleaned of unused shared rules.
+- `script.js` — destination data, filtering, sorting and shortlist.
+- `../nav.css`, `../nav.js` — shared previous/next project navigation.
 - `output-images/` — intentionally empty folder reserved for screenshots and output images.
 
 ## Run locally
 
-1. Extract the project folder.
-2. Open `index.html` in a modern browser.
-3. For browser APIs that require a secure context (such as geolocation, clipboard or some media features), run a local static server, for example `python -m http.server 8000`, then visit `http://localhost:8000`.
+1. Open `index.html` in a modern browser, or
+2. Run a local static server, for example `python -m http.server 8000`, then visit `http://localhost:8000`.
 
 ## Notes and limitations
 
-- No React, Vue, TypeScript, Redux, Bootstrap, Tailwind, Express, GraphQL, Webpack or other application framework is used.
-- The project has no package installation or build step.
-- Browser storage is local to this browser and device. Clearing site data may remove saved scores, settings or cart contents.
-- Features that inherently require a trusted backend (secure accounts, real payments, shared multiplayer, cloud uploads and central databases) are not represented as secure production features. Any demo data is labelled in the interface.
-- External data or browser APIs, where used, require an internet connection and may be subject to provider availability and browser permissions.
+- No framework or build step is used.
+- Destinations, prices, ratings and seasons are sample content. No booking, availability check or payment is processed.
+- Favourites are stored locally; clearing site data removes them.
+- Map links require an internet connection.
 
 ## Customization
 
-Edit the content in `index.html`, presentation in `styles.css`, and behavior in `script.js`. Add screenshots to `output-images/` when ready.
+Edit the `PLACES` array in `script.js`; region and type filters update automatically. Add screenshots to `output-images/` when ready.
