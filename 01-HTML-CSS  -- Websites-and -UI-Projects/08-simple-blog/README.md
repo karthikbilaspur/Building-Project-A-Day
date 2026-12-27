@@ -1,7 +1,3 @@
-
-# `19-simple-blog/README.md`
-
-```markdown
 # Simple Blog
 
 A simple blog layout with a searchable, category-filterable post table and sidebar.
@@ -15,7 +11,7 @@ Open `index.html` in a browser, or visit the deployed version from the main proj
 ## Getting Started
 
 1. Keep `index.html`, `styles.css`, and `script.js` in the same folder.
-2. Keep `../nav.css` and `../nav.js` in the parent folder for previous/next navigation.
+2. Keep `../../nav.css` and `../../nav.js` in the repo root for previous/next navigation, home button, and footer.
 3. Open `index.html` in your web browser.
 
 ## Features
@@ -25,16 +21,48 @@ Open `index.html` in a browser, or visit the deployed version from the main proj
 - Category filter buttons: All, CSS, JavaScript, Design
 - Search and category filters work together
 - "No posts found" message when nothing matches
-- Result count: Showing X of Y posts
+- Result count message, for example: Showing 6 posts
 - Responsive layout: sidebar stacks below posts on mobile
-- Share links: Facebook, X, LinkedIn, WhatsApp
+- Table scrolls horizontally on small screens instead of breaking layout
 
 ## How It Works
 
-Posts are stored as objects in `script.js` and rendered into the table:
+Posts are stored as arrays in `script.js` in this order:
+`[title, author, date, category]`
 
 ```javascript
 const posts = [
-  { title: "CSS Grid Basics", author: "V.Karthik", date: "2026-12-01", category: "CSS" },
-  { title: "JavaScript DOM Tips", author: "V.Karthik", date: "2026-12-05", category: "JavaScript" }
+  ['Getting Started with CSS Grid', 'John Doe', '2026-01-01', 'CSS'],
+  ['JavaScript DOM Basics', 'Jane Doe', '2026-01-15', 'JavaScript'],
+  ['Flexbox vs Grid', 'John Doe', '2026-02-02', 'CSS'],
+  ['LocalStorage Explained', 'Priya Sharma', '2026-02-20', 'JavaScript'],
+  ['Responsive Design Tips', 'Jane Doe', '2026-03-05', 'Design'],
+  ['Building a Coin Game', 'V.Karthik', '2026-03-18', 'JavaScript']
 ];
+```
+
+Category buttons are generated automatically from the posts, so adding a post with a new category adds its button too. Every render re-applies both the selected category and the current search text.
+
+## Tech Stack
+
+- HTML5
+- CSS3: Grid layout, responsive breakpoints
+- Vanilla JavaScript: array filtering, DOM rendering, event delegation
+
+## Project Structure
+
+```text
+19-simple-blog/
+├── index.html
+├── styles.css
+├── script.js
+├── README.md
+└── output-images/
+    └── image-1.png
+```
+
+## Author
+
+V.Karthik
+
+Part of the Building a Project a Day challenge.

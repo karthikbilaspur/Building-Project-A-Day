@@ -1,6 +1,6 @@
-# 🗺️ Dynamic Journey: The Explorer's Quest
+# 🗺 Dynamic Journey: The Explorer's Quest
 
-Project **27** from my 100 Days 100 Websites challenge.
+Project **10** from my 100 Days 100 Websites challenge.
 
 A small arcade game. Move the explorer, collect gems,
 dodge rocks and the chasing slime, and use power-ups
@@ -39,8 +39,7 @@ Game ends when health reaches 0.
 - Sound on/off toggle
 - Dark mode and larger font toggle
 - Touch controls for mobile
-- Share links for Facebook, X, LinkedIn, and WhatsApp
-- Previous / Next project navigation via shared `nav.js` and `nav.css`
+- Previous / Next project navigation via shared `../../nav.js` and `../../nav.css`
 - Responsive layout with collapsible sidebar on mobile
 
 ## How It Works
@@ -60,3 +59,14 @@ function distance(a, b) {
   const dy = (a.y - b.y) * 1.6;
   return Math.hypot(dx, dy);
 }
+```
+
+## Tech Stack
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+
+## Author
+
+V.Karthik

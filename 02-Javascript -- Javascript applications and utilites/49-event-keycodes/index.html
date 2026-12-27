@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Event KeyCodes</title>
   <meta name="description" content="Press any key to see its key, code, keyCode, location and modifiers">
-  <link rel="stylesheet" href="../nav.css">
+  <link rel="stylesheet" href="../../nav.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-project="29-event-keycodes">
+<body>
   <header>
     <h1>⌨️ Event KeyCodes</h1>
     <p>Press any key. Click a card's × to remove it.</p>
@@ -29,11 +29,9 @@
   <main id="key-container" class="key-container" aria-live="polite">
     <div class="initial-message">Press any key to see its key code information!</div>
   </main>
+<div id="toast" role="status" aria-live="polite"></div>
 
-  <footer>© <span id="year"></span> KarthikCoding</footer>
-  <div id="toast" role="status" aria-live="polite"></div>
-
-  <script src="../nav.js"></script>
+  <script src="../../nav.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

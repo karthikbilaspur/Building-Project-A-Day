@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dynamic Journey: The Explorer's Quest</title>
   <meta name="description" content="Collect gems, dodge rocks and slimes, use power-ups">
-  <link rel="stylesheet" href="../nav.css">
+  <link rel="stylesheet" href="../../nav.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-project="27-dynamic-journey">
+<body>
   <header>
-    <button id="menuBtn" aria-label="Menu">☰</button>
-    <h1>🗺️ Dynamic Journey</h1>
+    <button type="button" id="menuBtn" aria-label="Menu">☰</button>
+    <h1>🗺 Dynamic Journey</h1>
     <div>
-      <button id="fontBtn">A+</button>
-      <button id="themeBtn">🌙</button>
+      <button type="button" id="fontBtn">A+</button>
+      <button type="button" id="themeBtn">🌙</button>
     </div>
   </header>
 
@@ -23,18 +23,20 @@
       <a href="#demo">Game</a>
       <a href="#stats">Stats</a>
       <a href="#how">How</a>
-      <a href="#share">Share</a>
     </aside>
 
     <main>
       <section class="card" id="demo">
         <div class="hud">
           <span>⭐ Score: <b id="score">0</b></span>
-          <span>❤️ <b id="health">100</b>%</span>
+          <span>❤ <b id="health">100</b>%</span>
           <span>⚡ <b id="powerCount">0</b></span>
           <span>🏆 <b id="high">0</b></span>
         </div>
-        <div class="healthbar"><div id="healthFill"></div></div>
+
+        <div class="healthbar">
+          <div id="healthFill"></div>
+        </div>
 
         <div id="area">
           <div id="explorer" class="entity">🧭</div>
@@ -43,36 +45,54 @@
           <div id="power" class="entity">🔵</div>
           <div id="slime" class="entity">🟣</div>
           <div id="msg"></div>
+
           <div id="overlay">
             <h2 id="overlayTitle">Welcome, Explorer!</h2>
-            <p id="overlayText">Arrow keys / WASD / touch buttons to move.<br>
-            Collect 💎 +10, collect 🔵 for power-up, press P to activate.<br>
-            Avoid 🪨 -5 and 🟣 slime -10.</p>
-            <button id="startBtn">Start Adventure</button>
+            <p id="overlayText">
+              Arrow keys / WASD / touch buttons to move.<br>
+              Collect 💎 +10, collect 🔵 for power-up, press P to activate.<br>
+              Avoid 🪨 -5 and 🟣 slime -10.
+            </p>
+            <button type="button" id="startBtn">Start Adventure</button>
           </div>
         </div>
 
         <div class="row">
-          <button id="pauseBtn">⏸ Pause</button>
-          <button id="envBtn">🏔️ New Environment</button>
-          <button id="powerBtn">⚡ Activate Power-up</button>
-          <button id="soundBtn">🔊 Sound</button>
+          <button type="button" id="pauseBtn">⏸ Pause</button>
+          <button type="button" id="envBtn">🏔 New Environment</button>
+          <button type="button" id="powerBtn">⚡ Activate Power-up</button>
+          <button type="button" id="soundBtn">🔊 Sound</button>
         </div>
 
         <div class="pad" aria-label="Touch controls">
-          <span></span><button data-dir="up">↑</button><span></span>
-          <button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button>
+          <span></span>
+          <button type="button" data-dir="up">↑</button>
+          <span></span>
+          <button type="button" data-dir="left">←</button>
+          <button type="button" data-dir="down">↓</button>
+          <button type="button" data-dir="right">→</button>
         </div>
       </section>
 
       <section class="stats" id="stats">
-        <div><b id="sScore">0</b><span>Score</span></div>
-        <div><b id="sGems">0</b><span>Gems</span></div>
-        <div><b id="sHigh">0</b><span>High score</span></div>
+        <div>
+          <b id="sScore">0</b>
+          <span>Score</span>
+        </div>
+        <div>
+          <b id="sGems">0</b>
+          <span>Gems</span>
+        </div>
+        <div>
+          <b id="sHigh">0</b>
+          <span>High score</span>
+        </div>
       </section>
 
       <section class="card" id="how">
-        <button class="acc" aria-expanded="false">How it works ▾</button>
+        <button type="button" class="acc" aria-expanded="false">
+          How it works ▾
+        </button>
         <div class="panel" hidden>
           Positions are kept in JS variables in percent, never read back
           from style, so nothing can become NaN. The slime chases you
@@ -80,19 +100,12 @@
           Esc pauses. High score is saved in localStorage.
         </div>
       </section>
-
-      <section class="card" id="share">
-        <h2>Share</h2>
-        <div class="row" id="shareRow"></div>
-      </section>
-
-      <footer>© <span id="year"></span> KarthikCoding</footer>
     </main>
   </div>
 
-  <button id="topBtn">↑</button>
   <div id="toast"></div>
-  <script src="../nav.js"></script>
+
+  <script src="../../nav.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
