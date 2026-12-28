@@ -1,33 +1,85 @@
-const modal = document.getElementById('learn-modal');
+// Soko — AI Launch · script.js
+const $ = (id) => document.getElementById(id);
+const modal = $('learn-modal');
+const modalBox = modal.querySelector('.modal-box');
+let lastFocused = null;
 
-// Learn More opens the features modal
-document.querySelector('.learn-more-btn').addEventListener('click', () => {
-    modal.style.display = 'block';
-    console.log('Learn more button clicked!');
-});
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch { /* ignore */ } },
+};
 
-function closeModal() { modal.style.display = 'none'; }
-document.querySelector('.close').addEventListener('click', closeModal);
-window.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-});
+// ---------- Modal ----------
+function openModal() {
+  lastFocused = document.activeElement;
+  modal.hidden = false;
+  $('close-btn').focus();
+  // If they already signed up, say so instead of asking again
+  const saved = store.get('soko-notify-email');
+  if (saved) setMsg(`✅ You're already on the list, ${saved}!`);
+}
+
+function closeModal() {
+  if (modal.hidden) return;
+  modal.hidden = true;
+  if (lastFocused) lastFocused.focus(); // return focus to Learn More
+}
+
+$('learn-more-btn').addEventListener('click', openModal);
+$('close-btn').addEventListener('click', closeModal);
+modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
+  if (modal.hidden) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Tab') {
+    // Keep Tab focus inside the modal
+    const focusables = modalBox.querySelectorAll('button, input, a[href]');
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    }
+  }
 });
 
-// Notify-me form (demo - saves to localStorage)
-document.getElementById('notify-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const email = document.getElementById('notify-email').value.trim();
-    localStorage.setItem('soko-notify-email', email);
-    document.getElementById('notify-msg').textContent = `✅ You're on the list, ${email}!`;
-    console.log(`Notify signup: ${email}`);
-    e.target.reset();
+// ---------- Notify form (demo — saves to localStorage) ----------
+function setMsg(text, isError = false) {
+  const msg = $('notify-msg');
+  msg.textContent = text;
+  msg.classList.toggle('error', isError);
+}
+
+$('notify-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = $('notify-email');
+  const email = input.value.trim();
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    input.classList.add('invalid');
+    setMsg('⚠ Please enter a valid email address.', true);
+    input.focus();
+    return;
+  }
+  input.classList.remove('invalid');
+
+  if (store.get('soko-notify-email') === email) {
+    setMsg(`✅ You're already on the list, ${email}!`);
+  } else {
+    store.set('soko-notify-email', email);
+    setMsg(`✅ You're on the list, ${email}!`);
+  }
+  e.target.reset();
 });
 
-// Social links
-document.querySelectorAll('.social-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        console.log(`Social link clicked: ${link.title}`);
-    });
+$('notify-email').addEventListener('input', (e) =>
+  e.target.classList.remove('invalid'));
+
+// ---------- Social links (placeholder hrefs — no dead-tab jump) ----------
+document.querySelectorAll('.social-links a').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    if (link.getAttribute('href') === '#') e.preventDefault();
+  });
 });

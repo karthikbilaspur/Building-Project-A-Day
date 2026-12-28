@@ -1,23 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dynamic Splitscreen Experience | KarthikCodingSolutions</title>
-  <meta name="description" content="Hover to explore visionary solutions or join the community. Dynamic splitscreen landing page.">
+  <title>
+    Dynamic Splitscreen Experience | KarthikCodingSolutions
+  </title>
+  <meta name="description"
+    content="Hover to explore visionary solutions or join the community. Dynamic splitscreen landing page.">
   <meta name="author" content="V.Karthik">
   <meta name="theme-color" content="#1a2a3a">
   <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../../nav.css">
-  <script src="script.js" defer></script>
-  <script src="../../nav.js" defer></script>
-</head>
-<body>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
 
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
   <div class="progress-bar" aria-hidden="true">
     <div class="progress-bar-fill" id="progress-fill"></div>
   </div>
@@ -27,8 +32,13 @@
       <div class="side-content">
         <span class="side-icon">🚀</span>
         <h1 class="animate-in">Our Visionary Solutions</h1>
-        <p class="animate-in delay-1">We craft bespoke digital experiences that elevate your brand and engage your audience effectively.</p>
-        <button id="learn-more-button" class="cta-btn animate-in delay-2">Explore Services</button>
+        <p class="animate-in delay-1">
+          We craft bespoke digital experiences that elevate your
+          brand and engage your audience effectively.
+        </p>
+        <button id="learn-more-button" class="cta-btn animate-in delay-2" type="button">
+          Explore Services
+        </button>
         <ul class="side-highlights animate-in delay-2">
           <li>🌐 Web Apps</li>
           <li>🎮 Games</li>
@@ -37,76 +47,116 @@
       </div>
     </section>
 
-    <div class="split-divider" aria-hidden="true"><span>◆</span></div>
+    <div class="split-divider" aria-hidden="true">
+      <span>◆</span>
+    </div>
 
     <section class="side right-side" data-side="right" aria-label="Join our community">
       <div class="side-content">
         <span class="side-icon">💌</span>
-        <p class="side-heading animate-in" role="heading" aria-level="2">Join Our Exclusive Community</p>
-        <p class="animate-in delay-1">Get early access to insights, special offers, and events. Be part of our growing network.</p>
-        <button id="sign-up-button" class="cta-btn animate-in delay-2">Subscribe Now</button>
+        <h2 class="side-heading animate-in">
+          Join Our Exclusive Community
+        </h2>
+        <p class="animate-in delay-1">
+          Get early access to insights, special offers, and
+          events. Be part of our growing network.
+        </p>
+        <button id="sign-up-button" class="cta-btn animate-in delay-2" type="button">
+          Subscribe Now
+        </button>
         <p class="subscriber-count animate-in delay-2" id="subscriber-count"></p>
       </div>
     </section>
   </main>
 
-  <!-- Services modal -->
-  <div id="services-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="services-title">
+  <div id="services-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="services-title" hidden>
     <div class="modal-content wide">
-      <button class="close-button" data-close aria-label="Close services">&times;</button>
+      <button class="close-button" type="button" data-close aria-label="Close services">
+        &times;
+      </button>
       <h2 id="services-title">🚀 Our Services</h2>
+
       <div class="services-grid">
         <article class="service-card">
           <span>🌐</span>
           <h3>Web Development</h3>
-          <p>Fast, responsive websites and web apps with HTML, CSS and JavaScript.</p>
+          <p>
+            Fast, responsive websites and web apps with HTML,
+            CSS and JavaScript.
+          </p>
         </article>
         <article class="service-card">
           <span>🎮</span>
           <h3>Browser Games</h3>
-          <p>Canvas games with levels, power-ups, sound and touch controls.</p>
+          <p>
+            Canvas games with levels, power-ups, sound and
+            touch controls.
+          </p>
         </article>
         <article class="service-card">
           <span>🐍</span>
           <h3>Python Tools</h3>
-          <p>Automation, computer vision with OpenCV/YOLO, and utility suites.</p>
+          <p>
+            Automation, computer vision with OpenCV/YOLO, and
+            utility suites.
+          </p>
         </article>
         <article class="service-card">
           <span>🎨</span>
           <h3>UI Experiences</h3>
-          <p>Interactive landing pages, animations and micro-interactions.</p>
+          <p>
+            Interactive landing pages, animations and
+            micro-interactions.
+          </p>
         </article>
       </div>
-      <button class="cta-btn dark" id="services-subscribe">Join the Community Instead</button>
+
+      <button class="cta-btn dark" id="services-subscribe" type="button">
+        Join the Community Instead
+      </button>
     </div>
   </div>
 
-  <!-- Signup modal -->
-  <div id="signup-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+  <div id="signup-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="signup-title" hidden>
     <div class="modal-content">
-      <button class="close-button" data-close aria-label="Close signup form">&times;</button>
-      <h2 id="signup-title">💌 Subscribe to Our Newsletter</h2>
+      <button class="close-button" type="button" data-close aria-label="Close signup form">
+        &times;
+      </button>
+      <h2 id="signup-title">
+        💌 Subscribe to Our Newsletter
+      </h2>
+
       <form id="signup-form" novalidate>
         <div class="form-group">
           <label for="name-input">Name</label>
           <input type="text" id="name-input" autocomplete="name" placeholder="Your Name">
           <div class="error-message" id="name-error"></div>
         </div>
+
         <div class="form-group">
           <label for="email-input">Email</label>
           <input type="email" id="email-input" autocomplete="email" placeholder="you@example.com">
           <div class="error-message" id="email-error"></div>
         </div>
+
         <label class="check-label">
           <input type="checkbox" id="weekly-digest" checked>
           Also send the weekly project digest
         </label>
-        <button type="submit" id="modal-submit-button" class="cta-btn dark full">Submit</button>
+
+        <button type="submit" id="modal-submit-button" class="cta-btn dark full">
+          Submit
+        </button>
       </form>
+
       <div id="signup-feedback" class="feedback-message" aria-live="polite"></div>
     </div>
   </div>
 
   <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
 </body>
+
 </html>

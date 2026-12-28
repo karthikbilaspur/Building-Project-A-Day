@@ -1,55 +1,55 @@
-
-# 🦙 Soko
+# 🦙 Soko — AI Launch
 
 A launch landing page for Soko — revolutionizing the way you experience AI.
+Part of the Building-Projects-A-Day series by V.Karthik.
 
 ## ✨ Features
 
 - Full-screen blurred gradient background (pure CSS, no image file needed)
-- Centered hero overlay with logo, heading, tagline, and call-to-action button
+- Centered hero overlay with floating logo, heading, tagline, and CTA button
 - Learn More modal with 4 feature cards and an email notify form
-- Email signup saved to `localStorage`
-- Social media links with Font Awesome icons and hover animations
-- Fade-up entrance animation and responsive text with `clamp()`
-- Footer with copyright information
-- Previous / Next project navigation via shared `../nav.js` and `../nav.css`
+- Accessible modal: `role="dialog"`, focus trap, focus returns to the
+  Learn More button on close, Esc / backdrop / × to dismiss
+- Email validation with inline error state; signup saved to `localStorage`
+  and recognized on return visits ("You're already on the list")
+- Social links with Font Awesome icons and hover animations
+- Fade-up entrance animation, responsive text with `clamp()`,
+  `prefers-reduced-motion` support
 
-## 🛠️ Technologies Used
+## 🛠 Technologies Used
 
-- HTML5
-- CSS3 (Gradients, Blur Filter, Keyframe Animations, Grid)
-- JavaScript (Vanilla JS, Event Listeners, localStorage)
-- Google Fonts (Montserrat)
-- Font Awesome 6.2.1
+- HTML5, CSS3 (gradients, blur filter, keyframe animations, grid)
+- Vanilla JavaScript (event listeners, localStorage)
+- Google Fonts (Montserrat), Font Awesome 6.2.1
 
 ## 📁 Project Structure
 
-soko-launch/
-├── index.html    # Hero overlay, modal, footer
-├── styles.css    # Background, overlay, modal, animations
-├── script.js     # Modal open/close, notify form, social clicks
-└── README.md     # Project documentation
+30-soko-launch/
+├── index.html # Hero overlay + modal
+├── styles.css # Background, overlay, modal, animations
+├── script.js # Modal, focus trap, notify form
+└── README.md
 
-> Also uses shared parent files `../nav.css` and `../nav.js` for previous/next project navigation.
+Also uses shared `../../nav.css` and `../../nav.js` for previous/next
+project navigation and the site footer — remove those two lines from
+`index.html` if using the project standalone.
 
 ## 🚀 Installation
 
-1. Clone the repository to your local machine
-2. Open `index.html` in a web browser, or use VS Code Live Server
+Open `index.html` in a browser, or use VS Code Live Server.
 
-## 🖼️ Using Your Own Background Image
+## 🖼 Using Your Own Background Image
 
-The background is a CSS gradient by default so the page works without any image files. To use a photo:
+The background is a CSS gradient by default. To use a photo:
 
 1. Add `llama5-background.jpg` to this folder
 2. In `styles.css`, uncomment the `background-image` lines inside `.background`
 
 ## 🎮 Usage
 
-- Click Learn More to open the features modal
-- Enter your email and click Notify Me to join the launch list
-- Close the modal with the `×`, clicking outside it, or pressing `Esc`
-- Hover the social icons to see the lift animation
+- Click **Learn More** to open the features modal
+- Enter your email and click **Notify Me** to join the launch list
+- Close the modal with `×`, clicking outside it, or pressing `Esc`
 
 ## 🔮 Future Improvements
 
@@ -61,7 +61,7 @@ The background is a CSS gradient by default so the page works without any image 
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+MIT License.
 
 ## 🙏 Acknowledgments
 
@@ -71,3 +71,4 @@ This project is licensed under the MIT License.
 ## 👨‍💻 Author
 
 V. Karthik — Built as part of the 100 Days 100 Websites challenge.
+© 2026 V.Karthik. All Rights Reserved.

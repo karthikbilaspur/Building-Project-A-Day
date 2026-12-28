@@ -1,36 +1,35 @@
-# 🔍 Search Bar
+# 29 - Smart Search Bar
 
-A search app built with HTML, Bootstrap 4, CSS, and Vanilla JavaScript. Search and filter restaurants by name, cuisine, location, and minimum rating, with a details popup for each place.
+Live search bar with suggestions, keyboard navigation, recent searches,
+and highlighted results. Part of the Building-Projects-A-Day series by V.Karthik.
 
-## ✨ Features
+## Features
 
-24 lines hidden
-restaurant-finder/
-├── index.html # Navbar, search form, results grid, modal, footer
-├── styles.css # Search box, cards, stars, modal, responsive styles
-├── script.js # Restaurant data, search/filter logic, modal
-└── README.md # Project documentation
+- Live filtering as you type (debounced, 160ms) with relevance ranking:
+  title prefix > title match > tag > category > description
+- Suggestions dropdown with highlighted matches
+- Full keyboard support: ↑ / ↓ to navigate, Enter to pick, Esc to close,
+  `/` anywhere on the page to focus the search box
+- Recent searches saved in localStorage (shown on focus, individually
+  removable, clear-all option)
+- Category filter chips (All / UI / Forms / API / Tools / Games)
+- Matched text highlighted in both suggestions and result cards
+- Result count, empty state, clear button, toast feedback
+- Dark mode with saved preference, ARIA combobox semantics
 
-Code
+## Tech
 
-> Also uses shared parent files `../nav.css` and `../nav.js` for previous/next project navigation.
+- HTML, CSS, vanilla JavaScript — no dependencies
+- Search data lives in the `ITEMS` array in `script.js`;
+  swap it for a `fetch()` call to search a real API
 
-## 🚀 How to Run
+## Usage
 
-10 lines hidden
-A restaurant is shown only if it passes all four checks. Empty search / "All" options pass everything.
+Open `index.html` in a browser and start typing — try "clock", "otp" or "game".
+Note: the page links `../../nav.css` and `../../nav.js` for series navigation —
+remove those two lines if using the project standalone.
 
-🔌 Connecting a Real API
-Replace the local restaurants array in script.js with:
+## Author
 
-JavaScript
-const res = await fetch("https://your-api.com/restaurants");
-const restaurants = await res.json();
-displayResults(restaurants);
-Each restaurant object needs: id, name, cuisine, location, rating, description, address, phone.
-
-👨‍💻 Author
-V. Karthik — Built as part of the 100 Days 100 Websites challenge.
-
-📄 License
-MIT License
+V.Karthik — KarthikCodingSolutions
+© 2026 V.Karthik. All Rights Reserved.

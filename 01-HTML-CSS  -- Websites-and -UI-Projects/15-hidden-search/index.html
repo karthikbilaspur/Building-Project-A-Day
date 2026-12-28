@@ -1,38 +1,49 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Expandable product search interface demo.">
-  <title> Hidden Search</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hidden Search</title>
+  <meta
+    name="description"
+    content="Click the search icon to expand the hidden search box and filter projects."
+  >
+
   <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="shell">
-    <header class="row head">
-      <div>
-        <span class="eyebrow">Project 39 · Search UI</span>
-        <h1>Discover products</h1>
-        <p>Search the sample catalogue.</p>
-      </div>
-      <button id="open-search" aria-expanded="false" aria-controls="search-panel">⌕ Search</button>
-    </header>
+  <main>
+    <h1>Hidden Search</h1>
+    <p class="subtitle">Click the search icon to expand</p>
 
-    <section id="search-panel" class="panel search-panel" hidden>
-      <label for="search">Search products</label>
-      <div class="row">
-        <input id="search" type="search" placeholder="Try “headphones” or “desk”">
-        <button id="clear" class="secondary" type="button">Clear</button>
-      </div>
-    </section>
+    <div class="search" id="search">
+      <label class="visually-hidden" for="search-input">
+        Search projects
+      </label>
+      <input
+        type="search"
+        id="search-input"
+        class="input"
+        placeholder="Search projects..."
+        autocomplete="off"
+      >
+      <button
+        type="button"
+        class="search-btn"
+        id="search-btn"
+        aria-label="Open search"
+        aria-expanded="false"
+      >
+        🔍
+      </button>
+    </div>
 
-    <p id="count" class="muted small"></p>
-    <section id="products" class="products" aria-live="polite"></section>
+    <p class="result-count" id="result-count" role="status"></p>
+    <ul class="results" id="results"></ul>
   </main>
 
-  <script src="script.js" defer></script>
   <script src="../../nav.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>

@@ -1,35 +1,60 @@
-# ◆ Dynamic Splitscreen Experience
+# Dynamic Splitscreen Experience
 
-A splitscreen landing page where the side you hover (or tap)
-expands — services on the left, community signup on the right.
+23 Hover to explore visionary solutions or join the community. The hovered side expands, the other shrinks and dims.
 
-## ✨ Features
+![Preview](output-images/image-1.png)
 
-- Animated split: hovered/focused side grows to ~72%, the other
-  dims; center divider diamond tracks the seam
-- Tap-to-expand on mobile (stacked layout), keyboard-focus aware
-- Services modal: 4 service cards, cross-link into signup
-- Signup modal: validation, simulated async submit with progress
-  bar, subscribers saved in localStorage with duplicate-email
-  detection and a live "X people have joined" counter
-- Accessible modals: Esc to close, click-outside, focus trap,
-  focus returns to the button that opened it
-- Toast notifications (no `alert()` anywhere), floating icons,
-  staggered entrance animations, `prefers-reduced-motion` support
+## Features
 
-## 🚀 Run
+- Split screen: hovered or focused side grows to 1.7fr, other shrinks to 0.65fr
+- Center divider with diamond badge that tracks the split
+- Tap to expand on touch devices, stacked layout on mobile
+- Services modal with 4 service cards
+- Newsletter signup modal with validation
+- Subscribers persisted in `localStorage` with duplicate detection
+- Live subscriber count on the community side
+- Weekly digest opt-in checkbox
+- Progress bar during signup, toast on success
+- Modals: Escape to close, click outside, focus trap, focus returns to opener
+- Entrance animations, floating icons, reduced-motion support
+- Previous / Next navigation and footer via shared `../../nav.js` and `../../nav.css`
 
-Open `index.html`. Keep the folder one level below the repo root so
-`../nav.css` and `../nav.js` resolve for previous/next navigation.
+## How It Works
 
-## 🛠 Tech
+```css
+.split-screen.hover-left .left-side { flex: 1.7; }
+.split-screen.hover-left .right-side { flex: 0.65; }
+```
 
-HTML5 · CSS flex transitions · Vanilla JS · localStorage
+JavaScript only toggles `hover-left` / `hover-right` classes. CSS transitions animate the flex change and divider position.
 
-## Version History
+## Getting Started
 
-- 1.0.0: Static split, footer clipped by overflow:hidden, alert() UX
-- 2.0.0: Expanding split, services panel, persistent subscribers,
-  focus-trapped modals, toasts
+1. Keep `index.html`, `styles.css`, and `script.js` in the same folder.
+2. Keep `../../nav.css` and `../../nav.js` in the repo root.
+3. Open `index.html` in your browser.
 
-Made with ❤️ by V.Karthik · KarthikCodingSolutions · MIT
+## Tech Stack
+
+- HTML5
+- CSS3: Flexbox, Grid, custom properties, transitions
+- Vanilla JavaScript: `localStorage`
+- Google Fonts: Montserrat, Poppins
+
+## Project Structure
+
+```text
+23-dynamic-splitscreen/
+├── index.html
+├── styles.css
+├── script.js
+├── README.md
+└── output-images/
+    └── image-1.png
+```
+
+## Author
+
+V.Karthik
+
+Part of the Building a Project a Day challenge.

@@ -4,11 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dynamic Cards - Explore Nature &amp; City Adventures</title>
-  <meta name="description" content="Dynamic expanding cards featuring Nature and City adventures. Filter, search, and switch grid/list views.">
+  <meta
+    name="description"
+    content="Dynamic expanding cards featuring Nature and City adventures. Filter, search, and switch grid/list views."
+  >
   <meta property="og:title" content="Dynamic Expanding Cards">
-  <meta property="og:description" content="Explore Nature and City adventures with expanding cards.">
+  <meta
+    property="og:description"
+    content="Explore Nature and City adventures with expanding cards."
+  >
   <meta property="og:type" content="website">
   <meta property="og:image" content="project-images/hero.jpg">
+
   <link rel="stylesheet" href="../../nav.css">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -29,64 +36,160 @@
   <main class="main-content">
     <section id="home" class="hero-section">
       <h1>Welcome to Dynamic Card Showcase!</h1>
-      <p>Discover beautiful places and vibrant cities through interactive expanding cards.</p>
+      <p>
+        Discover beautiful places and vibrant cities through
+        interactive expanding cards.
+      </p>
       <a href="#card-section" class="action-button">Start Exploring</a>
     </section>
 
     <section id="card-section" aria-labelledby="card-section-heading">
-      <h2 id="card-section-heading" class="section-heading">Explore Destinations</h2>
+      <h2 id="card-section-heading" class="section-heading">
+        Explore Destinations
+      </h2>
+
       <div class="controls-container">
         <div class="filter-group">
-          <label class="visually-hidden" for="category-filter">Filter by Category</label>
+          <label class="visually-hidden" for="category-filter">
+            Filter by Category
+          </label>
           <select id="category-filter">
             <option value="all">All Categories</option>
             <option value="nature">Nature</option>
             <option value="city">City</option>
           </select>
-          <label class="visually-hidden" for="search-input">Search cards</label>
-          <input type="search" id="search-input" placeholder="Search cards...">
+
+          <label class="visually-hidden" for="search-input">
+            Search cards
+          </label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search cards..."
+          >
+
           <button id="resetBtn" type="button">Reset</button>
         </div>
+
         <div class="view-toggle" role="group" aria-label="View mode">
-          <button id="grid-view-btn" class="view-btn active" type="button" aria-pressed="true">▦ Grid</button>
-          <button id="list-view-btn" class="view-btn" type="button" aria-pressed="false">☰ List</button>
+          <button
+            id="grid-view-btn"
+            class="view-btn active"
+            type="button"
+            aria-pressed="true"
+          >
+            ▦ Grid
+          </button>
+          <button
+            id="list-view-btn"
+            class="view-btn"
+            type="button"
+            aria-pressed="false"
+          >
+            ☰ List
+          </button>
         </div>
       </div>
-      <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
-      <div class="carousel-container grid-view" id="carousel-container"></div>
+
+      <p
+        id="result-count"
+        class="result-count"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <div
+        class="carousel-container grid-view"
+        id="carousel-container"
+      ></div>
     </section>
 
     <section id="features-section" class="info-section">
       <h2 class="section-heading">Key Features</h2>
+
       <div class="feature-list">
-        <div class="feature-item"><h3>Expanding Cards</h3><p>Click a card title or image to reveal details. Only one card expands at a time.</p></div>
-        <div class="feature-item"><h3>Filter &amp; Search</h3><p>Category filter plus live search across title, excerpt, details and features.</p></div>
-        <div class="feature-item"><h3>Grid / List</h3><p>Switch layouts; your choice, category and theme are saved.</p></div>
-        <div class="feature-item"><h3>Direct Links</h3><p>Share <code>?category=nature</code> or <code>#card=nature-1</code> to open a specific card.</p></div>
+        <div class="feature-item">
+          <h3>Expanding Cards</h3>
+          <p>
+            Click a card title to reveal details.
+            Only one card expands at a time.
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <h3>Filter &amp; Search</h3>
+          <p>
+            Category filter plus live search across title,
+            excerpt, details and features.
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <h3>Grid / List</h3>
+          <p>
+            Switch layouts; your choice, category and theme are saved.
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <h3>Direct Links</h3>
+          <p>
+            Share <code>?category=nature</code> or
+            <code>#card=nature-1</code> to open a specific card.
+          </p>
+        </div>
       </div>
     </section>
 
     <section id="about-section" class="info-section">
       <h2 class="section-heading">About This Project</h2>
-      <p>A vanilla HTML, CSS and JavaScript expanding-cards demo. Cards are rendered from a data array in <code>script.js</code>, images are local files in <code>project-images/</code>, and no framework or external image service is needed.</p>
+      <p>
+        A vanilla HTML, CSS and JavaScript expanding-cards demo.
+        Cards are rendered from a data array in <code>script.js</code>,
+        images are local files in <code>project-images/</code>, and no
+        framework or external image service is needed.
+      </p>
     </section>
 
     <section id="contact-section" class="info-section">
       <h2 class="section-heading">Get in Touch</h2>
+
       <form class="contact-form" id="contact-form">
         <label for="name">Your Name</label>
-        <input type="text" id="name" name="name" autocomplete="name" required>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          autocomplete="name"
+          required
+        >
+
         <label for="email">Your Email</label>
-        <input type="email" id="email" name="email" autocomplete="email" required>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          autocomplete="email"
+          required
+        >
+
         <label for="message">Message</label>
-        <textarea id="message" name="message" rows="5" required></textarea>
-        <button type="submit" class="action-button">Send Message</button>
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          required
+        ></textarea>
+
+        <button type="submit" class="action-button">
+          Send Message
+        </button>
       </form>
     </section>
-
   </main>
 
   <div id="toast" role="status" aria-live="polite"></div>
+
   <script src="../../nav.js"></script>
   <script src="script.js"></script>
 </body>

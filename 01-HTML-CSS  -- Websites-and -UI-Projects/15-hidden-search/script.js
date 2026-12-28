@@ -1,88 +1,102 @@
-const catalogue = [
-  ["Wireless headphones", "Audio", "Comfortable over-ear headphones for everyday listening."],
-  ["Desk lamp", "Home", "Adjustable warm-light desk lamp."],
-  ["Travel backpack", "Accessories", "Lightweight backpack with practical compartments."],
-  ["Mechanical keyboard", "Tech", "Compact keyboard with tactile switches."],
-  ["Ceramic mug", "Home", "Simple everyday ceramic coffee mug."],
-  ["Bluetooth speaker", "Audio", "Portable speaker for music on the go."]
+const projects = [
+  'Hybrid Menu',
+  'Super Awesome Product',
+  'Background Slider',
+  'Content Placeholder',
+  'Dynamic Image Gallery',
+  'Portfolio Website',
+  'Simple Blog',
+  'Responsive Dashboard',
+  'Dynamic Journey',
+  'Expanding Cards',
+  'FAQ Accordion',
+  'Customer Feedback',
+  'HTML Form',
+  'Hidden Search'
 ];
 
-const panel = document.querySelector("#search-panel");
-const openButton = document.querySelector("#open-search");
-const input = document.querySelector("#search");
-const products = document.querySelector("#products");
-const count = document.querySelector("#count");
+const search = document.getElementById('search');
+const searchBtn = document.getElementById('search-btn');
+const input = document.getElementById('search-input');
+const results = document.getElementById('results');
+const resultCount = document.getElementById('result-count');
 
-let timer;
-
-function render(query = "") {
-  const term = query.trim().toLowerCase();
-  const filtered = catalogue.filter(item =>
-    item.join(" ").toLowerCase().includes(term)
+function render(query = '') {
+  const list = projects.filter((project) =>
+    project.toLowerCase().includes(query.toLowerCase())
   );
 
-  products.replaceChildren();
-  count.textContent = `Showing ${filtered.length} of ${catalogue.length} products`;
+  results.replaceChildren();
 
-  if (!filtered.length) {
-    const empty = document.createElement("p");
-    empty.className = "empty";
-    empty.textContent = "No products match your search.";
-    products.append(empty);
-    return;
+  if (list.length === 0) {
+    const item = document.createElement('li');
+    item.className = 'no-results';
+    item.textContent = 'No projects found.';
+    results.append(item);
+  } else {
+    list.forEach((project) => {
+      const item = document.createElement('li');
+      item.textContent = project;
+      results.append(item);
+    });
   }
 
-  filtered.forEach(([name, category, description]) => {
-    const card = document.createElement("article");
-    card.className = "product panel";
-
-    const title = document.createElement("h2");
-    const tag = document.createElement("span");
-    const text = document.createElement("p");
-
-    title.textContent = name;
-    tag.className = "tag";
-    tag.textContent = category;
-    text.textContent = description;
-
-    card.append(tag, title, text);
-    products.append(card);
-  });
+  resultCount.textContent =
+    `Showing ${list.length} of ${projects.length} projects`;
 }
 
-openButton.addEventListener("click", () => {
-  const opening = panel.hidden;
-  panel.hidden = !opening;
-  openButton.setAttribute("aria-expanded", String(opening));
-  openButton.textContent = opening ? "Close search" : "⌕ Search";
+function openSearch() {
+  search.classList.add('active');
+  searchBtn.setAttribute('aria-expanded', 'true');
+  searchBtn.setAttribute('aria-label', 'Close search');
+  input.focus();
+}
 
-  if (opening) {
-    input.focus();
+function closeSearch() {
+  search.classList.remove('active');
+  searchBtn.setAttribute('aria-expanded', 'false');
+  searchBtn.setAttribute('aria-label', 'Open search');
+  input.value = '';
+  render();
+}
+
+searchBtn.addEventListener('click', () => {
+  if (search.classList.contains('active')) {
+    closeSearch();
   } else {
-    input.value = "";
-    render();
+    openSearch();
   }
 });
 
-input.addEventListener("input", () => {
-  clearTimeout(timer);
-  timer = setTimeout(() => render(input.value), 250);
+input.addEventListener('input', () => {
+  render(input.value.trim());
 });
 
-document.querySelector("#clear").addEventListener("click", () => {
-  input.value = "";
-  render();
-  input.focus();
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && search.classList.contains('active')) {
+    closeSearch();
+    searchBtn.focus();
+  }
+
+  // Press / anywhere to open search, like many real websites
+  if (
+    event.key === '/' &&
+    !search.classList.contains('active') &&
+    document.activeElement.tagName !== 'INPUT'
+  ) {
+    event.preventDefault();
+    openSearch();
+  }
 });
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && !panel.hidden) {
-    panel.hidden = true;
-    openButton.setAttribute("aria-expanded", "false");
-    openButton.textContent = "⌕ Search";
-    input.value = "";
-    render();
-    openButton.focus();
+// Click outside closes it, only when empty so typing is not lost
+document.addEventListener('click', (event) => {
+  if (
+    search.classList.contains('active') &&
+    !search.contains(event.target) &&
+    !input.value.trim()
+  ) {
+    closeSearch();
   }
 });
 

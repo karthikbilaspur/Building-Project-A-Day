@@ -1,113 +1,276 @@
-// Local data - swap this array for a real API fetch() later
-const restaurants = [
-    { id: 1, name: "Bella Italia", cuisine: "Italian", location: "Mumbai", rating: 4.8, emoji: "🍝", description: "Authentic Italian pasta, wood-fired pizza and tiramisu.", address: "Bandra West, Mumbai", phone: "+91 98XXX XXXXX" },
-    { id: 2, name: "Dragon Wok", cuisine: "Chinese", location: "Mumbai", rating: 4.2, emoji: "🥡", description: "Hakka noodles, dimsums and spicy Sichuan specials.", address: "Andheri West, Mumbai", phone: "+91 98XXX XXXXX" },
-    { id: 3, name: "Spice Route", cuisine: "Indian", location: "Mumbai", rating: 3.9, emoji: "🍛", description: "North Indian curries, tandoor and biryani.", address: "Powai, Mumbai", phone: "+91 98XXX XXXXX" },
-    { id: 4, name: "Pasta La Vista", cuisine: "Italian", location: "Delhi", rating: 4.5, emoji: "🍕", description: "Handmade pasta and Neapolitan pizza in the capital.", address: "Hauz Khas, Delhi", phone: "+91 98XXX XXXXX" },
-    { id: 5, name: "Ming's Kitchen", cuisine: "Chinese", location: "Delhi", rating: 3.6, emoji: "🥟", description: "Momos, manchurian and Chinese street-food favourites.", address: "Connaught Place, Delhi", phone: "+91 98XXX XXXXX" },
-    { id: 6, name: "Punjabi Tadka", cuisine: "Indian", location: "Delhi", rating: 4.7, emoji: "🫓", description: "Butter chicken, dal makhani and hot butter naan.", address: "Karol Bagh, Delhi", phone: "+91 98XXX XXXXX" },
-    { id: 7, name: "Olive Grove", cuisine: "Italian", location: "Bangalore", rating: 4.4, emoji: "🫒", description: "Italian cafe with risotto, lasagna and gelato.", address: "Indiranagar, Bangalore", phone: "+91 98XXX XXXXX" },
-    { id: 8, name: "Wok & Roll", cuisine: "Chinese", location: "Bangalore", rating: 4.1, emoji: "🍜", description: "Pan-Asian bowls, ramen and bubble tea.", address: "Koramangala, Bangalore", phone: "+91 98XXX XXXXX" },
-    { id: 9, name: "Dosa Plaza", cuisine: "Indian", location: "Bangalore", rating: 4.6, emoji: "🥞", description: "Crispy dosas, idli-vada and filter coffee.", address: "Jayanagar, Bangalore", phone: "+91 98XXX XXXXX" },
-    { id: 10, name: "Mysuru Masala", cuisine: "Indian", location: "Mysuru", rating: 4.9, emoji: "🍽️", description: "Mysore masala dosa, bisibelebath and local thali.", address: "Devaraja Market Road, Mysuru", phone: "+91 98XXX XXXXX" },
-    { id: 11, name: "Little Italy Mysuru", cuisine: "Italian", location: "Mysuru", rating: 3.8, emoji: "🧀", description: "Pizzas, garlic bread and creamy white-sauce pasta.", address: "Gokulam, Mysuru", phone: "+91 98XXX XXXXX" },
-    { id: 12, name: "Chopstick House", cuisine: "Chinese", location: "Mysuru", rating: 4.3, emoji: "🥢", description: "Fried rice, noodles and hot garlic chicken.", address: "VV Mohalla, Mysuru", phone: "+91 98XXX XXXXX" }
+// Smart Search Bar — script.js
+const $ = (id) => document.getElementById(id);
+
+const store = {
+  get(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v === null ? fallback : JSON.parse(v);
+    } catch { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
+  },
+};
+
+// ---------- Data: swap with your own list / API ----------
+const ITEMS = [
+  { icon: '🕐', title: 'Dynamic Analog Clock', category: 'UI', tags: ['time', 'timezone', 'theme'], desc: 'Smooth-sweep clock with world timezones and custom colors.' },
+  { icon: '🛡', title: 'Ultimate Verification', category: 'Forms', tags: ['otp', 'login', 'security'], desc: 'OTP portal with expiry countdown, attempt limits and resend cooldown.' },
+  { icon: '💬', title: 'Client Success Stories', category: 'UI', tags: ['testimonials', 'carousel', 'reviews'], desc: 'Flip-card testimonial carousel with autoplay and swipe.' },
+  { icon: '🌦', title: 'Weather Application', category: 'API', tags: ['forecast', 'open-meteo', 'city'], desc: 'Live weather and forecast using the Open-Meteo API.' },
+  { icon: '🛒', title: 'Ecommerce Website', category: 'API', tags: ['shop', 'cart', 'products'], desc: 'Storefront with search, category filters and cart persistence.' },
+  { icon: '🧮', title: 'Calculator', category: 'Tools', tags: ['math', 'arithmetic'], desc: 'Keyboard-friendly calculator with history.' },
+  { icon: '✅', title: 'Todo List', category: 'Tools', tags: ['tasks', 'productivity', 'crud'], desc: 'Task manager with filters and localStorage persistence.' },
+  { icon: '🎲', title: 'Dice Roller', category: 'Games', tags: ['random', 'fun'], desc: 'Roll dice with animation and roll history.' },
+  { icon: '🐍', title: 'Snake Game', category: 'Games', tags: ['canvas', 'arcade'], desc: 'Classic snake on canvas with score and levels.' },
+  { icon: '📝', title: 'Notes App', category: 'Tools', tags: ['markdown', 'crud', 'storage'], desc: 'Create, edit and search notes, saved locally.' },
+  { icon: '🔐', title: 'Password Generator', category: 'Tools', tags: ['security', 'random'], desc: 'Strong passwords with length and character options.' },
+  { icon: '🎨', title: 'Drawing Canvas', category: 'UI', tags: ['canvas', 'paint', 'colors'], desc: 'Draw with brush sizes, colors and PNG export.' },
 ];
 
-const resultsEl = document.getElementById('search-results');
-const countEl = document.getElementById('result-count');
-const modal = document.getElementById('restaurant-modal');
+const CATEGORIES = ['All', ...new Set(ITEMS.map((i) => i.category))];
+let activeCategory = 'All';
+let activeSuggestion = -1;
+let currentSuggestions = []; // [{type:'item'|'recent', label, item?}]
 
-function stars(rating) {
-    const full = Math.round(rating);
-    return '★'.repeat(full) + '☆'.repeat(5 - full);
+// ---------- Helpers ----------
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+}[c]));
+
+function highlight(text, query) {
+  const safe = escapeHtml(text);
+  if (!query) return safe;
+  const pattern = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig');
+  return safe.replace(pattern, '<mark>$1</mark>');
 }
 
-function displayResults(list) {
-    countEl.textContent = `(${list.length} found)`;
-    if (list.length === 0) {
-        resultsEl.innerHTML = '<p class="no-results">No restaurants match your search. Try resetting the filters.</p>';
-        return;
-    }
-    resultsEl.innerHTML = list.map(r => `
-        <div class="col-md-4 col-sm-6">
-            <div class="card">
-                <div class="card-emoji">${r.emoji}</div>
-                <div class="card-body">
-                    <h5 class="card-title">${r.name}</h5>
-                    <p>
-                        <span class="badge badge-cuisine">${r.cuisine}</span>
-                        <span class="badge badge-secondary">📍 ${r.location}</span>
-                    </p>
-                    <p class="card-text">${r.description}</p>
-                    <p class="card-text"><span class="stars">${stars(r.rating)}</span> ${r.rating}/5</p>
-                    <button class="btn btn-primary view-details" data-id="${r.id}">View Details</button>
-                </div>
-            </div>
-        </div>
-    `).join('');
+let toastTimer;
+function showToast(msg) {
+  const toast = $('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
 }
 
-function search() {
-    const query = document.getElementById('search-input').value.trim().toLowerCase();
-    const cuisine = document.getElementById('cuisine-select').value;
-    const location = document.getElementById('location-select').value;
-    const rating = document.querySelector('input[name="rating"]:checked').value;
+const debounce = (fn, ms) => {
+  let t;
+  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+};
 
-    const filtered = restaurants.filter(r => {
-        const matchesQuery = !query ||
-            r.name.toLowerCase().includes(query) ||
-            r.cuisine.toLowerCase().includes(query) ||
-            r.location.toLowerCase().includes(query);
-        const matchesCuisine = !cuisine || r.cuisine === cuisine;
-        const matchesLocation = !location || r.location === location;
-        const matchesRating = rating === 'all' || r.rating >= parseFloat(rating);
-        return matchesQuery && matchesCuisine && matchesLocation && matchesRating;
+// ---------- Search logic ----------
+function search(query) {
+  const q = query.trim().toLowerCase();
+  return ITEMS
+    .filter((i) => activeCategory === 'All' || i.category === activeCategory)
+    .map((item) => {
+      if (!q) return { item, score: 1 };
+      const title = item.title.toLowerCase();
+      let score = 0;
+      if (title.startsWith(q)) score += 10;
+      else if (title.includes(q)) score += 6;
+      if (item.category.toLowerCase().includes(q)) score += 3;
+      if (item.tags.some((t) => t.includes(q))) score += 4;
+      if (item.desc.toLowerCase().includes(q)) score += 2;
+      return { item, score };
+    })
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map((r) => r.item);
+}
+
+// ---------- Render results ----------
+function renderResults() {
+  const query = $('search-input').value;
+  const results = search(query);
+
+  $('results-grid').innerHTML = results.map((item) => `
+    <article class="result-card" tabindex="0" data-title="${escapeHtml(item.title)}">
+      <div class="r-icon">${item.icon}</div>
+      <h3>${highlight(item.title, query.trim())}</h3>
+      <p>${highlight(item.desc, query.trim())}</p>
+      <span class="tag">${escapeHtml(item.category)}</span>
+      ${item.tags.map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}
+    </article>`).join('');
+
+  $('empty-state').hidden = results.length > 0;
+  $('empty-query').textContent = query.trim();
+  $('result-count').textContent = query.trim()
+    ? `${results.length} result${results.length === 1 ? '' : 's'} for "${query.trim()}"`
+    : `Showing all ${results.length} projects`;
+
+  document.querySelectorAll('.result-card').forEach((card) => {
+    const open = () => showToast(`🚀 Opening ${card.dataset.title}…`);
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter') open(); });
+  });
+}
+
+// ---------- Category filters ----------
+$('filter-row').innerHTML = CATEGORIES.map((cat) =>
+  `<button class="filter-chip${cat === 'All' ? ' active' : ''}" data-cat="${cat}">${cat}</button>`
+).join('');
+
+document.querySelectorAll('.filter-chip').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    activeCategory = chip.dataset.cat;
+    document.querySelectorAll('.filter-chip').forEach((c) =>
+      c.classList.toggle('active', c === chip));
+    renderResults();
+    renderSuggestions();
+  });
+});
+
+// ---------- Recent searches ----------
+const getRecents = () => store.get('recentSearches', []);
+function saveRecent(term) {
+  const clean = term.trim();
+  if (clean.length < 2) return;
+  const recents = [clean, ...getRecents().filter(
+    (r) => r.toLowerCase() !== clean.toLowerCase())].slice(0, 6);
+  store.set('recentSearches', recents);
+}
+
+// ---------- Suggestions dropdown ----------
+function renderSuggestions() {
+  const query = $('search-input').value.trim();
+  const box = $('suggestions');
+  activeSuggestion = -1;
+
+  if (!query) {
+    const recents = getRecents();
+    if (!recents.length) { box.hidden = true; $('search-input').setAttribute('aria-expanded', 'false'); return; }
+    currentSuggestions = recents.map((r) => ({ type: 'recent', label: r }));
+    box.innerHTML = `
+      <li class="suggestions-head">Recent searches
+        <button type="button" id="clear-recents">Clear all</button></li>
+      ${recents.map((r, i) => `
+        <li class="suggestion" role="option" data-index="${i}">
+          <span class="s-icon">🕘</span>
+          <span class="s-text">${escapeHtml(r)}</span>
+          <button type="button" class="s-remove" data-remove="${escapeHtml(r)}" aria-label="Remove ${escapeHtml(r)}">✕</button>
+        </li>`).join('')}`;
+  } else {
+    const matches = search(query).slice(0, 6);
+    if (!matches.length) { box.hidden = true; $('search-input').setAttribute('aria-expanded', 'false'); return; }
+    currentSuggestions = matches.map((item) => ({ type: 'item', label: item.title, item }));
+    box.innerHTML = matches.map((item, i) => `
+      <li class="suggestion" role="option" data-index="${i}">
+        <span class="s-icon">${item.icon}</span>
+        <span class="s-text">${highlight(item.title, query)}</span>
+        <span class="s-cat">${escapeHtml(item.category)}</span>
+      </li>`).join('');
+  }
+
+  box.hidden = false;
+  $('search-input').setAttribute('aria-expanded', 'true');
+
+  box.querySelectorAll('.suggestion').forEach((el) => {
+    el.addEventListener('mousedown', (e) => {
+      if (e.target.classList.contains('s-remove')) return;
+      e.preventDefault(); // keep focus in input
+      pickSuggestion(Number(el.dataset.index));
     });
-
-    displayResults(filtered);
+  });
+  box.querySelectorAll('.s-remove').forEach((btn) => {
+    btn.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      store.set('recentSearches', getRecents().filter((r) => r !== btn.dataset.remove));
+      renderSuggestions();
+    });
+  });
+  const clearAll = $('clear-recents');
+  if (clearAll) clearAll.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    store.set('recentSearches', []);
+    renderSuggestions();
+  });
 }
 
-// Search on submit + live as you type/change filters
-document.getElementById('search-form').addEventListener('submit', (e) => {
+function pickSuggestion(index) {
+  const picked = currentSuggestions[index];
+  if (!picked) return;
+  $('search-input').value = picked.label;
+  $('clear-btn').hidden = false;
+  saveRecent(picked.label);
+  $('suggestions').hidden = true;
+  renderResults();
+  if (picked.type === 'item') showToast(`🚀 Opening ${picked.label}…`);
+}
+
+function setActiveSuggestion(index) {
+  const items = $('suggestions').querySelectorAll('.suggestion');
+  if (!items.length) return;
+  activeSuggestion = (index + items.length) % items.length;
+  items.forEach((el, i) => el.classList.toggle('active', i === activeSuggestion));
+  items[activeSuggestion].scrollIntoView({ block: 'nearest' });
+}
+
+// ---------- Input events ----------
+const input = $('search-input');
+const debouncedRender = debounce(() => { renderResults(); renderSuggestions(); }, 160);
+
+input.addEventListener('input', () => {
+  $('clear-btn').hidden = input.value === '';
+  debouncedRender();
+});
+input.addEventListener('focus', renderSuggestions);
+input.addEventListener('blur', () => setTimeout(() => { $('suggestions').hidden = true; }, 120));
+
+input.addEventListener('keydown', (e) => {
+  const open = !$('suggestions').hidden;
+  if (e.key === 'ArrowDown' && open) { e.preventDefault(); setActiveSuggestion(activeSuggestion + 1); }
+  else if (e.key === 'ArrowUp' && open) { e.preventDefault(); setActiveSuggestion(activeSuggestion - 1); }
+  else if (e.key === 'Enter') {
+    if (open && activeSuggestion >= 0) pickSuggestion(activeSuggestion);
+    else submitSearch();
+  } else if (e.key === 'Escape') {
+    $('suggestions').hidden = true;
+    input.blur();
+  }
+});
+
+function submitSearch() {
+  saveRecent(input.value);
+  $('suggestions').hidden = true;
+  renderResults();
+  const count = search(input.value).length;
+  showToast(count ? `🔍 ${count} result${count === 1 ? '' : 's'} found` : '😕 No results found');
+}
+
+$('search-btn').addEventListener('click', submitSearch);
+$('clear-btn').addEventListener('click', () => {
+  input.value = '';
+  $('clear-btn').hidden = true;
+  renderResults();
+  input.focus();
+  renderSuggestions();
+});
+
+// Press "/" anywhere to jump to search
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) {
     e.preventDefault();
-    search();
-});
-document.getElementById('search-input').addEventListener('input', search);
-document.getElementById('cuisine-select').addEventListener('change', search);
-document.getElementById('location-select').addEventListener('change', search);
-document.querySelectorAll('input[name="rating"]').forEach(r => r.addEventListener('change', search));
-
-// Reset clears filters AND shows all again
-document.getElementById('reset-btn').addEventListener('click', () => {
-    setTimeout(() => displayResults(restaurants), 0);
+    input.focus();
+    input.select();
+  }
 });
 
-// View Details via delegation (no inline onclick)
-resultsEl.addEventListener('click', (e) => {
-    const btn = e.target.closest('.view-details');
-    if (!btn) return;
-    const r = restaurants.find(item => item.id === Number(btn.dataset.id));
-    if (!r) return;
-    document.getElementById('modal-emoji').textContent = r.emoji;
-    document.getElementById('modal-name').textContent = r.name;
-    document.getElementById('modal-meta').textContent = `${r.cuisine} • ${r.location}`;
-    document.getElementById('modal-description').textContent = r.description;
-    document.getElementById('modal-rating').innerHTML = `<span class="stars">${stars(r.rating)}</span> ${r.rating}/5`;
-    document.getElementById('modal-address').textContent = `📍 ${r.address}`;
-    document.getElementById('modal-phone').textContent = `📞 ${r.phone}`;
-    modal.style.display = 'block';
+// ---------- Dark mode + init ----------
+function setTheme(dark) {
+  document.body.classList.toggle('dark-mode', dark);
+  $('theme-toggle').textContent = dark ? '☀' : '🌙';
+}
+const savedTheme = store.get('darkMode', null);
+setTheme(savedTheme === true ||
+  (savedTheme === null && window.matchMedia('(prefers-color-scheme: dark)').matches));
+$('theme-toggle').addEventListener('click', () => {
+  const dark = !document.body.classList.contains('dark-mode');
+  store.set('darkMode', dark);
+  setTheme(dark);
 });
 
-function closeModal() { modal.style.display = 'none'; }
-document.querySelector('.close').addEventListener('click', closeModal);
-document.getElementById('modal-close-btn').addEventListener('click', closeModal);
-window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-
-// Mobile nav toggle without Bootstrap JS
-document.getElementById('nav-toggler').addEventListener('click', () => {
-    document.getElementById('navbarSupportedContent').classList.toggle('show');
-});
-
-// Show all restaurants on page load
-displayResults(restaurants);
+renderResults();

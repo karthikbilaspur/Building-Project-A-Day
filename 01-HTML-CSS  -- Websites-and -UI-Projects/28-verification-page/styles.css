@@ -1,9 +1,6 @@
-/* ============================================================
-   Ultimate Verification — styles.css
-   ============================================================ */
-
+/* Ultimate Verification — styles.css */
 * {
-    box-sizing: border-box;
+    box-sizing: border-box
 }
 
 body {
@@ -12,32 +9,31 @@ body {
     color: #e2e8f0;
     margin: 0;
     padding: 25px 16px;
-    /* NOT flex: nav.js injects elements into body */
     display: block;
-    overflow-x: hidden;
+    overflow-x: hidden
 }
 
 .page-wrap {
     max-width: 520px;
-    margin: 0 auto;
+    margin: 0 auto
 }
 
 .verification-card {
     background: linear-gradient(145deg, #2d3748, #1a202c);
     border: 1px solid #4a5568;
     border-radius: 18px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 0 5px rgba(66, 153, 225, 0.15);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .5), 0 0 0 5px rgba(66, 153, 225, .15);
     padding: clamp(24px, 4vw, 38px);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 18px;
-    text-align: center;
+    text-align: center
 }
 
 .shield-icon {
     font-size: 3rem;
-    line-height: 1;
+    line-height: 1
 }
 
 .app-title {
@@ -45,29 +41,28 @@ body {
     font-size: clamp(1.7rem, 6vw, 2.2rem);
     font-weight: 700;
     margin: 0;
-    text-shadow: 0 0 8px rgba(144, 205, 244, 0.3);
+    text-shadow: 0 0 8px rgba(144, 205, 244, .3)
 }
 
 .brand-name {
     display: block;
-    font-size: 0.85rem;
+    font-size: .85rem;
     font-weight: 300;
     letter-spacing: 2px;
     color: #a0aec0;
-    margin-top: 6px;
+    margin-top: 6px
 }
 
 .instruction-text {
     color: #a0aec0;
     line-height: 1.6;
-    margin: 0;
+    margin: 0
 }
 
 .instruction-text strong {
-    color: #e2e8f0;
+    color: #e2e8f0
 }
 
-/* ---------- Simulated inbox ---------- */
 .inbox {
     width: 100%;
     text-align: left;
@@ -76,18 +71,18 @@ body {
     border: 1px solid #ecc94b;
     border-radius: 12px;
     padding: 16px 18px;
-    animation: slideDown 0.4s ease-out;
+    animation: slideDown .4s ease-out
 }
 
 @keyframes slideDown {
     from {
         opacity: 0;
-        transform: translateY(-14px);
+        transform: translateY(-14px)
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: none
     }
 }
 
@@ -95,85 +90,83 @@ body {
     display: flex;
     justify-content: space-between;
     font-weight: 700;
-    font-size: 0.9rem;
-    margin-bottom: 8px;
+    font-size: .9rem;
+    margin-bottom: 8px
 }
 
 .inbox-time {
     font-weight: 400;
     color: #8a7a45;
-    font-size: 0.82rem;
+    font-size: .82rem
 }
 
 .inbox-body {
     margin: 0 0 12px;
     line-height: 1.6;
-    font-size: 0.95rem;
+    font-size: .95rem
 }
 
 .inbox-body strong {
     font-family: 'Roboto Mono', monospace;
     font-size: 1.25rem;
     letter-spacing: 3px;
-    background: rgba(236, 201, 75, 0.35);
+    background: rgba(236, 201, 75, .35);
     padding: 2px 8px;
-    border-radius: 6px;
+    border-radius: 6px
 }
 
 .btn-copy {
     font: inherit;
-    font-size: 0.88rem;
+    font-size: .88rem;
     font-weight: 700;
     padding: 8px 16px;
     border: 1px solid #d69e2e;
     border-radius: 8px;
     background: transparent;
     color: #744210;
-    cursor: pointer;
-    transition: background 0.2s ease;
+    cursor: pointer
 }
 
 .btn-copy:hover {
-    background: rgba(236, 201, 75, 0.3);
+    background: rgba(236, 201, 75, .3)
 }
 
-/* ---------- Code inputs ---------- */
 #verification-form {
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 18px;
+    gap: 18px
 }
 
 .code-input-group {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: clamp(6px, 2vw, 11px);
+    gap: clamp(6px, 2vw, 11px)
 }
 
 .code-input-group.shake {
-    animation: shake 0.45s ease;
+    animation: shake .45s ease
 }
 
 @keyframes shake {
 
     0%,
     100% {
-        transform: translateX(0);
+        transform: none
     }
 
     15%,
     45%,
     75% {
-        transform: translateX(-8px);
+        transform: translateX(-8px)
     }
 
     30%,
     60%,
     90% {
-        transform: translateX(8px);
+        transform: translateX(8px)
     }
 }
 
@@ -189,28 +182,28 @@ body {
     font-weight: 700;
     text-align: center;
     caret-color: #63b3ed;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    transition: border-color .2s, box-shadow .2s, background .2s, transform .2s
 }
 
 .code-digit-input:focus {
     outline: none;
     border-color: #63b3ed;
-    box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.35);
-    transform: translateY(-2px);
+    box-shadow: 0 0 0 4px rgba(66, 153, 225, .35);
+    transform: translateY(-2px)
 }
 
 .code-digit-input.filled {
     border-color: #48bb78;
-    background: rgba(72, 187, 120, 0.1);
+    background: rgba(72, 187, 120, .1)
 }
 
 .code-digit-input.input-error {
     border-color: #e53e3e;
-    box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.35);
+    box-shadow: 0 0 0 3px rgba(229, 62, 62, .35)
 }
 
 .code-digit-input:disabled {
-    opacity: 0.45;
+    opacity: .45
 }
 
 .code-separator {
@@ -218,21 +211,20 @@ body {
     height: 3px;
     border-radius: 3px;
     background: #4a5568;
-    flex-shrink: 0;
+    flex-shrink: 0
 }
 
-/* ---------- Expiry + attempts ---------- */
 .expiry {
     width: 100%;
-    max-width: 380px;
+    max-width: 380px
 }
 
 .expiry-bar-track {
     height: 7px;
     border-radius: 99px;
-    background: rgba(160, 174, 192, 0.2);
+    background: rgba(160, 174, 192, .2);
     overflow: hidden;
-    margin-bottom: 9px;
+    margin-bottom: 9px
 }
 
 .expiry-bar {
@@ -240,40 +232,44 @@ body {
     width: 100%;
     border-radius: 99px;
     background: #48bb78;
-    transition: width 1s linear, background 0.5s ease;
+    transition: width .3s linear, background .5s
 }
 
 .expiry-bar.warning {
-    background: #ecc94b;
+    background: #ecc94b
 }
 
 .expiry-bar.danger {
-    background: #f56565;
+    background: #f56565
 }
 
 .countdown-timer {
     color: #a0aec0;
-    font-size: 0.92rem;
-    margin: 0;
+    font-size: .92rem;
+    margin: 0
 }
 
-.countdown-timer span {
+#timer-value {
     font-family: 'Roboto Mono', monospace;
     font-weight: 700;
-    color: #e2e8f0;
+    color: #e2e8f0
 }
 
 .countdown-timer.expired {
     color: #f56565;
-    font-weight: 700;
+    font-weight: 700
+}
+
+.countdown-timer.expired #timer-value {
+    display: none
 }
 
 .attempts {
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 0.85rem;
-    color: #a0aec0;
+    font-size: .85rem;
+    color: #a0aec0
 }
 
 .attempt-dot {
@@ -281,15 +277,14 @@ body {
     height: 11px;
     border-radius: 50%;
     background: #48bb78;
-    transition: background 0.3s ease, transform 0.3s ease;
+    transition: all .3s
 }
 
 .attempt-dot.used {
     background: #4a5568;
-    transform: scale(0.8);
+    transform: scale(.8)
 }
 
-/* ---------- Buttons / messages ---------- */
 .btn {
     font: inherit;
     font-size: 1.05rem;
@@ -303,48 +298,48 @@ body {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    transition: filter .2s, transform .15s, box-shadow .2s
 }
 
 .btn:hover:not(:disabled) {
     filter: brightness(1.14);
-    transform: translateY(-2px);
+    transform: translateY(-2px)
 }
 
 .btn:disabled {
     background: #4a5568;
     cursor: not-allowed;
-    opacity: 0.75;
+    opacity: .75
 }
 
 .btn-verify {
     background: #4299e1;
     width: 100%;
-    max-width: 320px;
+    max-width: 320px
 }
 
 .btn-verify:not(:disabled) {
-    box-shadow: 0 8px 18px rgba(66, 153, 225, 0.35);
+    box-shadow: 0 8px 18px rgba(66, 153, 225, .35)
 }
 
 .btn-resend {
     background: #ed8936;
     padding: 12px 26px;
-    font-size: 0.98rem;
+    font-size: .98rem
 }
 
 .spinner {
     width: 19px;
     height: 19px;
     border-radius: 50%;
-    border: 3px solid rgba(255, 255, 255, 0.35);
+    border: 3px solid rgba(255, 255, 255, .35);
     border-top-color: #fff;
-    animation: spin 0.8s linear infinite;
+    animation: spin .8s linear infinite
 }
 
 @keyframes spin {
     to {
-        transform: rotate(360deg);
+        transform: rotate(360deg)
     }
 }
 
@@ -352,79 +347,78 @@ body {
     width: 100%;
     min-height: 44px;
     display: flex;
-    align-items: center;
+    align-items: center
 }
 
 .message {
     width: 100%;
     padding: 12px 16px;
     border-radius: 10px;
-    font-size: 0.93rem;
+    font-size: .93rem;
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.5
 }
 
 .message.error {
-    background: rgba(245, 101, 101, 0.16);
+    background: rgba(245, 101, 101, .16);
     color: #feb2b2;
-    border: 1px solid #e53e3e;
+    border: 1px solid #e53e3e
 }
 
 .message.success {
-    background: rgba(72, 187, 120, 0.16);
+    background: rgba(72, 187, 120, .16);
     color: #9ae6b4;
-    border: 1px solid #48bb78;
+    border: 1px solid #48bb78
 }
 
 .message.info {
-    background: rgba(66, 153, 225, 0.16);
+    background: rgba(66, 153, 225, .16);
     color: #90cdf4;
-    border: 1px solid #4299e1;
+    border: 1px solid #4299e1
 }
 
 .resend-section {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 11px;
+    gap: 11px
 }
 
 .resend-section p {
     margin: 0;
     color: #a0aec0;
-    font-size: 0.95rem;
+    font-size: .95rem
 }
 
 .resend-cooldown {
-    font-size: 0.85rem;
-    color: #718096;
+    font-size: .85rem;
+    color: #718096
 }
 
 .additional-options {
-    font-size: 0.92rem;
-    color: #a0aec0;
+    font-size: .92rem;
+    color: #a0aec0
 }
 
 .additional-options a {
     color: #63b3ed;
-    text-decoration: none;
+    text-decoration: none
 }
 
 .additional-options a:hover {
     text-decoration: underline;
-    color: #90cdf4;
+    color: #90cdf4
 }
 
-/* ---------- Success ---------- */
 .success-state {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 14px
 }
 
 .success-state[hidden] {
-    display: none;
+    display: none
 }
 
 .success-check {
@@ -438,47 +432,38 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 0 10px rgba(72, 187, 120, 0.2), 0 12px 26px rgba(72, 187, 120, 0.4);
-    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 0 10px rgba(72, 187, 120, .2), 0 12px 26px rgba(72, 187, 120, .4);
+    animation: popIn .5s cubic-bezier(.34, 1.56, .64, 1)
 }
 
 @keyframes popIn {
     from {
-        transform: scale(0.2);
-        opacity: 0;
+        transform: scale(.2);
+        opacity: 0
     }
 
     to {
         transform: scale(1);
-        opacity: 1;
+        opacity: 1
     }
 }
 
 .success-state h2 {
     color: #9ae6b4;
     margin: 0;
-    font-size: 1.7rem;
+    font-size: 1.7rem
 }
 
 .success-state p {
     color: #a0aec0;
-    margin: 0;
+    margin: 0
 }
 
-.site-footer {
-    text-align: center;
-    color: #a0aec0;
-    font-size: 0.9rem;
-    margin-top: 34px;
-    padding-top: 20px;
-    border-top: 1px solid #4a5568;
-}
-
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion:reduce) {
 
     .code-input-group.shake,
     .success-check,
     .inbox {
-        animation: none;
+        animation: none
     }
 }

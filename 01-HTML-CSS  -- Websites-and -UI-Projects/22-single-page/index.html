@@ -1,80 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Secure Auth Portal</title>
-  <meta name="description" content="Login, registration and 2FA demo with hashed passwords, lockout protection and persistent accounts.">
+  <meta name="description"
+    content="Login, registration and 2FA demo with hashed passwords, lockout protection and persistent accounts.">
   <meta name="author" content="V.Karthik">
   <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../../nav.css">
-  <script src="script.js" defer></script>
-  <script src="../../nav.js" defer></script>
-</head>
-<body>
 
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
   <div class="auth-wrapper">
-    <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    <button id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      🌙
+    </button>
+
     <h1 class="portal-title">🔐 Secure Auth Portal</h1>
 
     <div class="auth-card" id="auth-card">
       <div class="auth-header" role="tablist">
-        <button class="auth-tab active" data-action="login" role="tab">Login</button>
-        <button class="auth-tab" data-action="register" role="tab">Register</button>
+        <button class="auth-tab active" type="button" data-action="login" role="tab" aria-selected="true">
+          Login
+        </button>
+        <button class="auth-tab" type="button" data-action="register" role="tab" aria-selected="false">
+          Register
+        </button>
       </div>
 
-      <!-- Login -->
       <form id="login-form" class="auth-form active" novalidate>
         <h2>Welcome Back!</h2>
+
         <div class="demo-hint">
-          Demo account: <code>demo@karthik.dev</code> / <code>Demo@1234</code> (2FA on)
+          Demo account:
+          <code>demo@karthik.dev</code> /
+          <code>Demo@1234</code> (2FA on)
           <button type="button" id="fill-demo">Autofill</button>
         </div>
+
         <div class="form-group">
           <label for="login-email">Email</label>
           <input type="email" id="login-email" required autocomplete="email" placeholder="you@example.com">
           <div class="error-message" id="login-email-error"></div>
         </div>
+
         <div class="form-group password-group">
           <label for="login-password">Password</label>
-          <input type="password" id="login-password" required autocomplete="current-password" placeholder="Your password">
-          <button type="button" class="password-toggle" data-target="login-password" aria-label="Show password"><i class="far fa-eye"></i></button>
+          <input type="password" id="login-password" required autocomplete="current-password"
+            placeholder="Your password">
+          <button type="button" class="password-toggle" data-target="login-password" aria-label="Show password">
+            <i class="far fa-eye" aria-hidden="true"></i>
+          </button>
           <div class="error-message" id="login-password-error"></div>
         </div>
+
         <div class="form-row">
-          <label class="checkbox-label"><input type="checkbox" id="remember-me"> Remember me</label>
-          <a href="#" id="forgot-password" class="auth-link">Forgot Password?</a>
+          <label class="checkbox-label">
+            <input type="checkbox" id="remember-me">
+            Remember me
+          </label>
+          <a href="#" id="forgot-password" class="auth-link">
+            Forgot Password?
+          </a>
         </div>
+
         <button type="submit" class="submit-btn" id="login-submit-btn">
           <span class="btn-text">Login</span>
-          <span class="spinner hidden"><i class="fas fa-spinner fa-spin"></i></span>
+          <span class="spinner hidden">
+            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+          </span>
         </button>
+
         <div class="auth-message" id="login-message" aria-live="polite"></div>
       </form>
 
-      <!-- Register -->
       <form id="register-form" class="auth-form" novalidate>
         <h2>Create Account</h2>
+
         <div class="form-group">
           <label for="register-username">Username</label>
           <input type="text" id="register-username" required autocomplete="username" placeholder="e.g. karthik_7">
           <div class="error-message" id="register-username-error"></div>
         </div>
+
         <div class="form-group">
           <label for="register-email">Email</label>
           <input type="email" id="register-email" required autocomplete="email" placeholder="you@example.com">
           <div class="error-message" id="register-email-error"></div>
         </div>
+
         <div class="form-group password-group">
           <label for="register-password">Password</label>
-          <input type="password" id="register-password" required autocomplete="new-password" placeholder="8+ chars, upper, lower, number, symbol">
-          <button type="button" class="password-toggle" data-target="register-password" aria-label="Show password"><i class="far fa-eye"></i></button>
+          <input type="password" id="register-password" required autocomplete="new-password"
+            placeholder="8+ chars, upper, lower, number, symbol">
+          <button type="button" class="password-toggle" data-target="register-password" aria-label="Show password">
+            <i class="far fa-eye" aria-hidden="true"></i>
+          </button>
           <div class="error-message" id="register-password-error"></div>
+
           <div class="password-strength">
             <div class="strength-bar-segment"></div>
             <div class="strength-bar-segment"></div>
@@ -82,6 +113,7 @@
             <div class="strength-bar-segment"></div>
           </div>
           <p class="strength-text" id="password-strength-text"></p>
+
           <ul class="password-rules" id="password-rules">
             <li data-rule="length">8+ characters</li>
             <li data-rule="upper">Uppercase letter</li>
@@ -90,80 +122,134 @@
             <li data-rule="special">Special character</li>
           </ul>
         </div>
+
         <div class="form-group password-group">
-          <label for="register-confirm-password">Confirm Password</label>
-          <input type="password" id="register-confirm-password" required autocomplete="new-password" placeholder="Repeat password">
-          <button type="button" class="password-toggle" data-target="register-confirm-password" aria-label="Show password"><i class="far fa-eye"></i></button>
+          <label for="register-confirm-password">
+            Confirm Password
+          </label>
+          <input type="password" id="register-confirm-password" required autocomplete="new-password"
+            placeholder="Repeat password">
+          <button type="button" class="password-toggle" data-target="register-confirm-password"
+            aria-label="Show password">
+            <i class="far fa-eye" aria-hidden="true"></i>
+          </button>
           <div class="error-message" id="register-confirm-password-error"></div>
         </div>
+
         <label class="checkbox-label">
-          <input type="checkbox" id="register-2fa"> Enable two-factor authentication (2FA)
+          <input type="checkbox" id="register-2fa">
+          Enable two-factor authentication (2FA)
         </label>
+
         <button type="submit" class="submit-btn" id="register-submit-btn">
           <span class="btn-text">Register</span>
-          <span class="spinner hidden"><i class="fas fa-spinner fa-spin"></i></span>
+          <span class="spinner hidden">
+            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+          </span>
         </button>
+
         <div class="auth-message" id="register-message" aria-live="polite"></div>
       </form>
 
-      <!-- Forgot password -->
       <form id="forgot-form" class="auth-form" novalidate>
         <h2>Reset Password</h2>
-        <p class="form-info">Enter your account email and a new password.</p>
+        <p class="form-info">
+          Enter your account email and a new password.
+        </p>
+
         <div class="form-group">
           <label for="forgot-email">Email</label>
           <input type="email" id="forgot-email" required autocomplete="email">
           <div class="error-message" id="forgot-email-error"></div>
         </div>
+
         <div class="form-group password-group">
           <label for="forgot-password-input">New Password</label>
           <input type="password" id="forgot-password-input" required autocomplete="new-password">
-          <button type="button" class="password-toggle" data-target="forgot-password-input" aria-label="Show password"><i class="far fa-eye"></i></button>
+          <button type="button" class="password-toggle" data-target="forgot-password-input" aria-label="Show password">
+            <i class="far fa-eye" aria-hidden="true"></i>
+          </button>
           <div class="error-message" id="forgot-password-error"></div>
         </div>
+
         <button type="submit" class="submit-btn" id="forgot-submit-btn">
           <span class="btn-text">Reset Password</span>
-          <span class="spinner hidden"><i class="fas fa-spinner fa-spin"></i></span>
+          <span class="spinner hidden">
+            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+          </span>
         </button>
-        <a href="#" id="back-to-login" class="auth-link center">← Back to Login</a>
+
+        <a href="#" id="back-to-login" class="auth-link center">
+          ← Back to Login
+        </a>
+
         <div class="auth-message" id="forgot-message" aria-live="polite"></div>
       </form>
 
-      <!-- 2FA -->
       <form id="twofa-form" class="auth-form" novalidate>
-        <h2>🛡️ Two-Factor Authentication</h2>
-        <p class="form-info">Enter the 6-digit code. It expires in <strong id="twofa-countdown">2:00</strong>.</p>
+        <h2>🛡 Two-Factor Authentication</h2>
+        <p class="form-info">
+          Enter the 6-digit code. It expires in
+          <strong id="twofa-countdown">2:00</strong>.
+        </p>
+
         <div class="demo-code" id="demo-code"></div>
+
         <div class="form-group">
           <label for="twofa-code">Verification Code</label>
-          <input type="text" id="twofa-code" required inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••">
+          <input type="text" id="twofa-code" required inputmode="numeric" maxlength="6" autocomplete="one-time-code"
+            placeholder="••••••">
           <div class="error-message" id="twofa-code-error"></div>
         </div>
+
         <button type="submit" class="submit-btn" id="twofa-submit-btn">
           <span class="btn-text">Verify Code</span>
-          <span class="spinner hidden"><i class="fas fa-spinner fa-spin"></i></span>
+          <span class="spinner hidden">
+            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+          </span>
         </button>
-        <button type="button" class="resend-code-btn" id="resend-twofa-code">Resend Code</button>
+
+        <button type="button" class="resend-code-btn" id="resend-twofa-code">
+          Resend Code
+        </button>
+
         <div class="auth-message" id="twofa-message" aria-live="polite"></div>
       </form>
     </div>
 
-    <!-- Dashboard -->
     <div class="dashboard-card hidden" id="dashboard-card">
       <div class="avatar" id="dashboard-avatar">K</div>
       <h2>Welcome, <span id="dashboard-username"></span>!</h2>
       <p id="dashboard-email"></p>
-      <div class="dashboard-stats">
-        <div><strong id="stat-member-since">—</strong><span>Member since</span></div>
-        <div><strong id="stat-logins">0</strong><span>Logins</span></div>
-        <div><strong id="stat-2fa">Off</strong><span>2FA</span></div>
-      </div>
-      <label class="checkbox-label center">
-        <input type="checkbox" id="dashboard-2fa-toggle"> Two-factor authentication
-      </label>
-      <button id="logout-btn" class="submit-btn">Logout</button>
-    </div>
-</div>
 
+      <div class="dashboard-stats">
+        <div>
+          <strong id="stat-member-since">—</strong>
+          <span>Member since</span>
+        </div>
+        <div>
+          <strong id="stat-logins">0</strong>
+          <span>Logins</span>
+        </div>
+        <div>
+          <strong id="stat-2fa">Off</strong>
+          <span>2FA</span>
+        </div>
+      </div>
+
+      <label class="checkbox-label center">
+        <input type="checkbox" id="dashboard-2fa-toggle">
+        Two-factor authentication
+      </label>
+
+      <button id="logout-btn" class="submit-btn" type="button">
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
 </body>
+
 </html>

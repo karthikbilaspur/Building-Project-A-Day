@@ -1,7 +1,3 @@
-/* ============================================================
-   Secure Auth Portal — styles.css
-   ============================================================ */
-
 :root {
     --primary: #4caf50;
     --primary-dark: #3e8e41;
@@ -36,12 +32,10 @@ body.dark-mode {
 
 body {
     margin: 0;
-    padding: 20px;
+    padding: 20px 20px 108px;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
-    /* NOT flex: nav.js injects elements into body */
-    display: block;
     overflow-x: hidden;
     transition: background 0.3s ease, color 0.3s ease;
 }
@@ -82,7 +76,6 @@ body {
     transition: background 0.3s ease;
 }
 
-/* ---------- Tabs ---------- */
 .auth-header {
     display: flex;
     margin-bottom: 24px;
@@ -108,17 +101,16 @@ body {
     border-bottom-color: var(--primary);
 }
 
-/* ---------- Forms ---------- */
 .auth-form {
     display: none;
-    animation: fadeIn 0.4s ease-out;
+    animation: fade-in 0.4s ease-out;
 }
 
 .auth-form.active {
     display: block;
 }
 
-@keyframes fadeIn {
+@keyframes fade-in {
     from {
         opacity: 0;
         transform: translateY(10px);
@@ -191,7 +183,8 @@ body {
     font-size: 1em;
     background: var(--input-bg);
     color: var(--text);
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .form-group input:focus {
@@ -233,7 +226,6 @@ body {
     color: var(--primary);
 }
 
-/* ---------- Strength meter ---------- */
 .password-strength {
     display: flex;
     gap: 4px;
@@ -279,7 +271,6 @@ body {
     content: '✓ ';
 }
 
-/* ---------- Rows / checkboxes / links ---------- */
 .form-row {
     display: flex;
     justify-content: space-between;
@@ -322,7 +313,6 @@ body {
     margin-top: 14px;
 }
 
-/* ---------- Buttons / messages ---------- */
 .submit-btn {
     width: 100%;
     padding: 14px;
@@ -377,7 +367,6 @@ body {
     border: 1px solid var(--error);
 }
 
-/* ---------- 2FA ---------- */
 #twofa-form {
     text-align: center;
 }
@@ -423,7 +412,6 @@ body {
     cursor: not-allowed;
 }
 
-/* ---------- Dashboard ---------- */
 .dashboard-card {
     text-align: center;
 }
@@ -433,7 +421,9 @@ body {
     height: 84px;
     margin: 0 auto 16px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    background: linear-gradient(135deg,
+            var(--primary),
+            var(--secondary));
     color: #fff;
     font-size: 2.4em;
     font-weight: 700;
@@ -484,23 +474,13 @@ body {
     margin: 8px auto 0;
 }
 
-/* ---------- Footer ---------- */
-.app-footer {
-    margin-top: 32px;
-    padding-top: 20px;
-    border-top: 1px dashed var(--border);
-    font-size: 0.85em;
-    color: var(--muted);
-    line-height: 1.6;
-}
-
 .hidden {
     display: none !important;
 }
 
 @media (max-width: 500px) {
     body {
-        padding: 12px;
+        padding: 12px 12px 100px;
     }
 
     .auth-card,
@@ -514,5 +494,15 @@ body {
 
     .password-rules {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }

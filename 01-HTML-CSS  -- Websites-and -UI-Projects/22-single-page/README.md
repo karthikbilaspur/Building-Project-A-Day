@@ -1,36 +1,70 @@
-# 🔐 Secure Auth Portal
+# Secure Auth Portal
 
-Login, registration, password reset and 2FA — front-end demo
-with persistent accounts.
+22 Login, registration, password reset, and 2FA demo. Accounts persist in `localStorage` with salted SHA-256 password hashes.
 
-## ✨ Features
+![Preview](output-images/image-1.png)
 
-- Accounts persist in localStorage (refresh-safe, Remember Me works)
-- Salted SHA-256 password hashing via WebCrypto — no plain text
-- Demo account seeded: `demo@karthik.dev` / `Demo@1234` (2FA on),
-  one-click autofill
-- Real 2FA: random 6-digit code (shown in demo box), 2-minute
-  expiry with countdown, 3 attempts, resend with 30s cooldown
-- Brute-force lockout: 5 failed logins = 30s lock
-- Password strength meter + live rule checklist (✓/○)
-- Forgot password reset flow (doesn't reveal if email exists)
-- Dashboard: avatar, member-since, login count, 2FA on/off toggle
-- Session expiry (1 day, or 7 with Remember Me), dark mode,
-  keyboard-accessible password toggles
+## Demo Account
 
-## ⚠️ Disclaimer
+- Email: `demo@karthik.dev`
+- Password: `Demo@1234`
+- 2FA is on, the code is shown on screen in demo mode.
 
-Front-end demo only. Real authentication needs a server with
-bcrypt/argon2, HTTPS and httpOnly cookies. Never reuse a real
-password here.
+## Features
 
-## 🚀 Run
+- Login / Register tabs
+- Passwords stored as salt + SHA-256 hash, never plain text
+- Password strength meter with live rule checklist
+- Show / hide password toggles
+- Lockout: 5 failed logins locks the account for 30 seconds
+- 2FA: 6-digit code, 2-minute expiry, 3 attempts, resend with 30s cooldown
+- Forgot password reset that does not reveal whether an account exists
+- Remember me: 7-day session in `localStorage`, otherwise 1-day `sessionStorage`
+- Session restored on page load
+- Dashboard with avatar, member-since, login count, and 2FA toggle
+- Dark mode saved in `localStorage`, defaults to system preference
+- Previous / Next navigation and footer via shared `../../nav.js` and `../../nav.css`
 
-Open `index.html`. Keep the folder one level below the repo root so
-`../nav.css` and `../nav.js` resolve for previous/next navigation.
+## Important
 
-## 🛠 Tech
+This is a front-end demo. Real authentication needs a server: anyone can read `localStorage`, and the 2FA code is displayed on screen.
 
-HTML5 · CSS variables · Vanilla JS · WebCrypto SHA-256 · localStorage
+`crypto.subtle` requires HTTPS or localhost. It will not work from `file://` in some browsers. Run a local server:
 
-Made with ❤️ by V.Karthik · KarthikCodingSolutions · MIT
+```powershell
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+## Getting Started
+
+1. Keep `index.html`, `styles.css`, and `script.js` in the same folder.
+2. Keep `../../nav.css` and `../../nav.js` in the repo root.
+3. Serve over localhost or HTTPS and open the page.
+
+## Tech Stack
+
+- HTML5
+- CSS3: custom properties for theming
+- Vanilla JavaScript: Web Crypto API, `localStorage`, `sessionStorage`
+- Google Fonts: Poppins
+- Font Awesome 6.5.2
+
+## Project Structure
+
+```text
+22-secure-auth-portal/
+├── index.html
+├── styles.css
+├── script.js
+├── README.md
+└── output-images/
+    └── image-1.png
+```
+
+## Author
+
+V.Karthik
+
+Part of the Building a Project a Day challenge.

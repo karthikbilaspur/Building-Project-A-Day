@@ -1,36 +1,32 @@
-# 🕐 Dynamic Analog Clock
+# Dynamic Analog Clock
 
-Smooth-sweep analog clock that is now an actual world clock.
+Smooth-sweep analog clock with world timezones, themes, and custom colors.
+Part of the Building-Projects-A-Day series by V.Karthik.
 
-## ✨ Features
+## Features
 
-- requestAnimationFrame sweep — second hand glides with
-  milliseconds (toggle to classic ticking); no backwards spin
-  at 59s → 0s
-- Generated face: 60 ticks + 12 numerals (toggleable),
-  second-hand counterweight tail
-- World clock grid: 10 cities with day/night ☀️🌙, weekday
-  and GMT offset via `Intl.DateTimeFormat` (DST-correct);
-  click a city to put it on the main clock
-- 12h/24h toggle, fullscreen clock, live time in the tab title
-- 5 themes: Light, Dark, Vibrant, Sunset, Custom — custom
-  color pickers apply live and save automatically
-- Everything persisted: theme, zone, format, sweep, numerals
+- Analog clock with smooth sweep or ticking second hand (requestAnimationFrame)
+- Digital readout with date and GMT offset, 12h / 24h toggle
+- World clock for 10 cities — click a card to put that timezone on the main clock
+- Day/night indicator per city
+- 4 preset themes (Light, Dark, Vibrant, Sunset) + fully custom color theme
+- Numerals toggle and fullscreen clock mode
+- All preferences (theme, zone, format, sweep, numerals, custom colors) persist in localStorage
+- Live time in the browser tab title
 
-## 🚀 Run
+## Tech
 
-Open `index.html`. Keep the folder one level below the repo root so
-`../nav.css` and `../nav.js` resolve for previous/next navigation.
+- HTML, CSS custom properties for theming, vanilla JavaScript
+- `Intl.DateTimeFormat` with IANA timezones (cached formatters for performance)
+- CSS container query units (`cqw`) so clock ticks scale at any size, including fullscreen
 
-## 🛠 Tech
+## Usage
 
-HTML5 · CSS variables · Vanilla JS · Intl API · localStorage
+Open `index.html` in a browser. No build step or dependencies.
+Note: the page links `../../nav.css` and `../../nav.js` for series navigation —
+remove those two lines if using the project standalone.
 
-## Version History
+## Author
 
-- 1.0.0: Dead on load — selectors missing descendant spaces
-  tripped its own error check; preview permanently hidden
-- 2.0.0: Fixed selectors, smooth sweep, world clock grid,
-  working custom themes, Sunset theme
-
-Made with ❤️ by V.Karthik · KarthikCodingSolutions · MIT
+V.Karthik — KarthikCodingSolutions
+© 2026 V.Karthik. All Rights Reserved.

@@ -60,8 +60,13 @@ let testimonials = [...DEFAULT_TESTIMONIALS, ...store.get('myReviews', [])];
 let currentIndex = 0;
 
 // ---------- Helpers ----------
+function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[ch]));
+}
 function initials(name) {
-    return name.split(/\s+/).map((word) => word[0]).slice(0, 2).join('').toUpperCase();
+    return name.split(/\s+/).filter(Boolean).map((word) => word[0]).slice(0, 2).join('').toUpperCase();
 }
 function gradientFor(name) {
     const hash = [...name].reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
@@ -76,7 +81,7 @@ function starRating(rating) {
 }
 function avatarHtml(data) {
     return `<div class="testimonial-avatar" style="background:${gradientFor(data.author)}"
-    aria-hidden="true">${initials(data.author)}</div>`;
+    aria-hidden="true">${escapeHtml(initials(data.author))}</div>`;
 }
 
 let toastTimer;
@@ -97,18 +102,18 @@ function renderCarousel() {
     <article class="testimonial-card${index === currentIndex ? ' active' : ''}"
              data-index="${index}" aria-hidden="${index !== currentIndex}">
       <div class="card-inner" role="button" tabindex="${index === currentIndex ? 0 : -1}"
-           aria-label="Testimonial by ${data.author}. Activate to flip.">
+           aria-label="Testimonial by ${escapeHtml(data.author)}. Activate to flip.">
         <div class="card-face card-front">
           ${avatarHtml(data)}
           ${starRating(data.rating)}
-          <p class="testimonial-text">${data.textFront}</p>
-          <p class="testimonial-author"><strong>${data.author}</strong>, ${data.title}</p>
+          <p class="testimonial-text">${escapeHtml(data.textFront)}</p>
+          <p class="testimonial-author"><strong>${escapeHtml(data.author)}</strong>, ${escapeHtml(data.title)}</p>
           <span class="flip-hint">↻ Click to flip</span>
         </div>
         <div class="card-face card-back">
           ${starRating(data.rating)}
-          <p class="testimonial-text">${data.textBack}</p>
-          <p class="testimonial-author"><strong>${data.author}</strong>, ${data.title}</p>
+          <p class="testimonial-text">${escapeHtml(data.textBack)}</p>
+          <p class="testimonial-author"><strong>${escapeHtml(data.author)}</strong>, ${escapeHtml(data.title)}</p>
           <span class="flip-hint">↻ Click to flip back</span>
         </div>
       </div>
@@ -118,7 +123,7 @@ function renderCarousel() {
     $('dots-container').innerHTML = testimonials.map((data, index) => `
     <button class="testimonial-dot${index === currentIndex ? ' active' : ''}"
             data-index="${index}"
-            aria-label="Show testimonial ${index + 1} by ${data.author}"></button>
+            aria-label="Show testimonial ${index + 1} by ${escapeHtml(data.author)}"></button>
   `).join('');
 
     document.querySelectorAll('.card-inner').forEach((inner) => {
@@ -168,7 +173,7 @@ function goTo(index, direction) {
     const cards = document.querySelectorAll('.testimonial-card');
     const dir = direction || (newIndex > currentIndex ? 'next' : 'prev');
 
-    cards[currentIndex].classList.remove('active', 'flipped');
+    cards[currentIndex].classList.remove('active', 'flipped', 'from-prev');
     cards[currentIndex].setAttribute('aria-hidden', 'true');
     cards[currentIndex].querySelector('.card-inner').tabIndex = -1;
 
@@ -231,11 +236,26 @@ wrapper.addEventListener('touchend', (event) => {
 
 let userPaused = false;
 let hoverPaused = false;
+let focusPaused = false;
 let progressStart = performance.now();
 let elapsedBeforePause = 0;
 let rafId = null;
+let wasPaused = false;
 
-const isPaused = () => userPaused || hoverPaused || document.hidden;
+const isPaused = () => userPaused || hoverPaused || focusPaused || document.hidden;
+
+// Only bank/resume elapsed time on an actual pause transition,
+// so overlapping sources (hover + focus + hidden) don't double-count.
+function syncPause() {
+    const paused = isPaused();
+    if (paused && !wasPaused) {
+        elapsedBeforePause += performance.now() - progressStart;
+    }
+    if (!paused && wasPaused) {
+        progressStart = performance.now();
+    }
+    wasPaused = paused;
+}
 
 function progressLoop(now) {
     if (!isPaused()) {
@@ -253,42 +273,25 @@ function restartProgress() {
     cancelAnimationFrame(rafId);
     elapsedBeforePause = 0;
     progressStart = performance.now();
+    wasPaused = isPaused();
     $('progress-fill').style.width = '0%';
     rafId = requestAnimationFrame(progressLoop);
 }
 
-function setPausedState() {
-    if (isPaused()) {
-        elapsedBeforePause += performance.now() - progressStart;
-    } else {
-        progressStart = performance.now();
-    }
-}
-
 $('play-pause-btn').addEventListener('click', () => {
-    setPausedState(); // bank elapsed time before flipping the flag
     userPaused = !userPaused;
-    if (!userPaused) progressStart = performance.now();
+    syncPause();
     $('play-pause-btn').classList.toggle('paused', userPaused);
     $('play-pause-btn').setAttribute('aria-label',
         userPaused ? 'Play autoplay' : 'Pause autoplay');
 });
 
 const carousel = $('carousel');
-carousel.addEventListener('mouseenter', () => { setPausedState(); hoverPaused = true; });
-carousel.addEventListener('mouseleave', () => {
-    hoverPaused = false;
-    progressStart = performance.now();
-});
-carousel.addEventListener('focusin', () => { setPausedState(); hoverPaused = true; });
-carousel.addEventListener('focusout', () => {
-    hoverPaused = false;
-    progressStart = performance.now();
-});
-document.addEventListener('visibilitychange', () => {
-    if (document.hidden) setPausedState();
-    else progressStart = performance.now();
-});
+carousel.addEventListener('mouseenter', () => { hoverPaused = true; syncPause(); });
+carousel.addEventListener('mouseleave', () => { hoverPaused = false; syncPause(); });
+carousel.addEventListener('focusin', () => { focusPaused = true; syncPause(); });
+carousel.addEventListener('focusout', () => { focusPaused = false; syncPause(); });
+document.addEventListener('visibilitychange', syncPause);
 
 // ============================================================
 // All-reviews grid
@@ -306,16 +309,16 @@ function renderGrid() {
 
     $('review-grid').innerHTML = list.map((data) => `
     <article class="review-card" data-index="${data.index}" tabindex="0"
-             aria-label="Jump to review by ${data.author}">
+             aria-label="Jump to review by ${escapeHtml(data.author)}">
       <div class="review-head">
         ${avatarHtml(data)}
         <div>
-          <h3>${data.author} ${data.mine ? '<span class="yours-tag">YOURS</span>' : ''}</h3>
-          <p>${data.title}</p>
+          <h3>${escapeHtml(data.author)} ${data.mine ? '<span class="yours-tag">YOURS</span>' : ''}</h3>
+          <p>${escapeHtml(data.title)}</p>
         </div>
       </div>
       ${starRating(data.rating)}
-      <p>${data.textFront}</p>
+      <p>${escapeHtml(data.textFront)}</p>
     </article>
   `).join('');
     $('reviews-empty').hidden = list.length > 0;
@@ -340,11 +343,14 @@ $('review-sort').addEventListener('change', renderGrid);
 // ============================================================
 
 let pickedRating = 5;
-function paintStars() {
+function paintStars(hoverRating) {
+    const shown = hoverRating ?? pickedRating;
     document.querySelectorAll('#star-picker button').forEach((button) => {
-        const filled = Number(button.dataset.rating) <= pickedRating;
+        const rating = Number(button.dataset.rating);
+        const filled = rating <= shown;
         button.textContent = filled ? '★' : '☆';
         button.classList.toggle('filled', filled);
+        button.setAttribute('aria-checked', String(rating === pickedRating));
     });
 }
 document.querySelectorAll('#star-picker button').forEach((button) => {
@@ -353,15 +359,10 @@ document.querySelectorAll('#star-picker button').forEach((button) => {
         paintStars();
     });
     button.addEventListener('mouseenter', () => {
-        const hover = Number(button.dataset.rating);
-        document.querySelectorAll('#star-picker button').forEach((b) => {
-            const filled = Number(b.dataset.rating) <= hover;
-            b.textContent = filled ? '★' : '☆';
-            b.classList.toggle('filled', filled);
-        });
+        paintStars(Number(button.dataset.rating));
     });
 });
-$('star-picker').addEventListener('mouseleave', paintStars);
+$('star-picker').addEventListener('mouseleave', () => paintStars());
 paintStars();
 
 $('review-form').addEventListener('submit', (event) => {
@@ -372,7 +373,7 @@ $('review-form').addEventListener('submit', (event) => {
     const feedback = $('form-feedback');
 
     if (name.length < 2 || text.length < 10) {
-        feedback.textContent = '⚠️ Add your name and a review of at least 10 characters.';
+        feedback.textContent = '⚠ Add your name and a review of at least 10 characters.';
         feedback.className = 'form-feedback error';
         return;
     }
@@ -411,7 +412,7 @@ $('review-form').addEventListener('submit', (event) => {
 
 function setTheme(dark) {
     document.body.classList.toggle('dark-mode', dark);
-    $('theme-toggle').textContent = dark ? '☀️' : '🌙';
+    $('theme-toggle').textContent = dark ? '☀' : '🌙';
 }
 const savedTheme = store.get('darkMode');
 setTheme(savedTheme === 'true' ||
@@ -422,7 +423,6 @@ $('theme-toggle').addEventListener('click', () => {
     setTheme(dark);
 });
 
-$('current-year').textContent = new Date().getFullYear();
 renderCarousel();
 renderGrid();
 restartProgress();

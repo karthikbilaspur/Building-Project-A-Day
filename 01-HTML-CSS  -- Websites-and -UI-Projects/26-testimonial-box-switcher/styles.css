@@ -13,9 +13,7 @@
     --color-star: #ffc107;
     --color-progress: #28a745;
     --color-header-bg: #212529;
-    --color-footer-bg: #212529;
     --color-footer-text: #f8f9fa;
-    --color-footer-muted: #adb5bd;
     --input-bg: #ffffff;
 
     --font-heading: 'Montserrat', sans-serif;
@@ -34,7 +32,9 @@ body.dark-mode {
     --input-bg: #262e3d;
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -654,6 +654,7 @@ body {
 
 .form-row input {
     flex: 1 1 220px;
+    min-width: 0;
 }
 
 #review-form input,
@@ -730,76 +731,7 @@ body {
     color: #e74c3c;
 }
 
-/* ---------- Footer ---------- */
-.site-footer {
-    background: var(--color-footer-bg);
-    color: var(--color-footer-muted);
-    padding: 44px 20px 26px;
-    font-size: 0.95rem;
-}
-
-.footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 36px;
-}
-
-.footer-brand a {
-    font-family: var(--font-heading);
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--color-footer-text);
-    text-decoration: none;
-}
-
-.footer-brand a span {
-    color: var(--color-secondary);
-}
-
-.footer-brand .tagline {
-    font-style: italic;
-    margin: 6px 0 0;
-}
-
-.site-footer h4 {
-    font-family: var(--font-heading);
-    color: var(--color-footer-text);
-    margin: 0 0 14px;
-}
-
-.site-footer ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.site-footer li {
-    margin-bottom: 9px;
-}
-
-.site-footer a {
-    color: var(--color-footer-muted);
-    text-decoration: none;
-}
-
-.site-footer a:hover {
-    color: var(--color-secondary);
-}
-
-.footer-bottom {
-    grid-column: 1 / -1;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    padding-top: 20px;
-    text-align: center;
-    font-size: 0.87rem;
-}
-
-.footer-bottom p {
-    margin: 0;
-}
-
+/* ---------- Toast ---------- */
 .toast {
     position: fixed;
     bottom: 26px;
@@ -856,6 +788,13 @@ body {
     }
 }
 
+@media (max-width: 600px) {
+    .form-row input {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
     .testimonial-card,
@@ -866,12 +805,4 @@ body {
     html {
         scroll-behavior: auto;
     }
-}
-
-
-/* Mobile overflow fix */
-*, *::before, *::after { box-sizing: border-box; }
-
-@media (max-width: 600px) {
-  .form-row input { min-width: 0; max-width: 100%; }
 }

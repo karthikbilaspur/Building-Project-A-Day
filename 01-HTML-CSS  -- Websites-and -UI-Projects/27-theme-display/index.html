@@ -1,112 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dynamic Analog Clock | KarthikCodingSolutions</title>
-  <meta name="description" content="Smooth-sweep analog clock with world timezones, themes and custom colors.">
-  <meta name="author" content="V.Karthik">
-  <meta name="theme-color" content="#2c3e50">
-  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../../nav.css">
-  <script src="script.js" defer></script>
-  <script src="../../nav.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Analog Clock | KarthikCodingSolutions</title>
+<meta name="description" content="Smooth-sweep analog clock with world timezones, themes and custom colors.">
+<meta name="author" content="V.Karthik">
+<meta name="theme-color" content="#2c3e50">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../../nav.css">
+<script src="script.js" defer></script>
+<script src="../../nav.js" defer></script>
 </head>
 <body>
+<header class="site-header">
+  <div class="header-container">
+    <a href="#" class="site-brand">Karthik<span>CodingSolutions</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#clock-section">Clock</a></li>
+        <li><a href="#world-section">World</a></li>
+        <li><a href="#themes-section">Themes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-  <header class="site-header">
-    <div class="header-container">
-      <a href="#" class="site-brand">Karthik<span>CodingSolutions</span></a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <ul>
-          <li><a href="#clock-section">Clock</a></li>
-          <li><a href="#world-section">World</a></li>
-          <li><a href="#themes-section">Themes</a></li>
-        </ul>
-      </nav>
+<main class="main-content">
+  <section class="clock-app-section" id="clock-section">
+    <h1 class="app-title">World Clock &amp; Theme Selector</h1>
+    <p class="app-subtitle" id="zone-label">Showing your local time</p>
+
+    <div class="clock" id="clock" role="img" aria-label="Analog clock">
+      <div id="ticks"></div>
+      <div id="numerals"></div>
+      <div class="needle hour" id="hour-hand"></div>
+      <div class="needle minute" id="minute-hand"></div>
+      <div class="needle second" id="second-hand"></div>
+      <div class="center-point"></div>
     </div>
-  </header>
 
-  <main class="main-content">
-    <section class="clock-app-section" id="clock-section">
-      <h1 class="app-title">World Clock &amp; Theme Selector</h1>
-      <p class="app-subtitle" id="zone-label">Showing your local time</p>
+    <div class="digital-display">
+      <div class="time" id="digital-time">--:--:--</div>
+      <div class="date" id="digital-date">Loading…</div>
+      <div class="gmt-offset" id="gmt-offset"></div>
+    </div>
 
-      <div class="clock" id="clock" role="img" aria-label="Analog clock">
-        <div id="ticks"></div>
-        <div id="numerals"></div>
-        <div class="needle hour" id="hour-hand"></div>
-        <div class="needle minute" id="minute-hand"></div>
-        <div class="needle second" id="second-hand"></div>
-        <div class="center-point"></div>
-      </div>
+    <div class="clock-controls">
+      <button class="control-btn" id="format-btn" aria-pressed="false">24h</button>
+      <button class="control-btn" id="sweep-btn" aria-pressed="true">Smooth sweep</button>
+      <button class="control-btn" id="numerals-btn" aria-pressed="true">Numerals</button>
+      <button class="control-btn" id="fullscreen-btn">⛶ Fullscreen</button>
+    </div>
+  </section>
 
-      <div class="digital-display">
-        <div class="time" id="digital-time">--:--:--</div>
-        <div class="date" id="digital-date">Loading…</div>
-        <div class="gmt-offset" id="gmt-offset"></div>
-      </div>
+  <section class="panel" id="world-section">
+    <h2>🌍 World Clock</h2>
+    <p class="panel-hint">Click any city to put it on the main clock.</p>
+    <div class="world-grid" id="world-grid"></div>
+  </section>
 
-      <div class="clock-controls">
-        <button class="control-btn" id="format-btn" aria-pressed="false">24h</button>
-        <button class="control-btn" id="sweep-btn" aria-pressed="true">Smooth sweep</button>
-        <button class="control-btn" id="numerals-btn" aria-pressed="true">Numerals</button>
-        <button class="control-btn" id="fullscreen-btn">⛶ Fullscreen</button>
-      </div>
-    </section>
+  <section class="panel" id="themes-section">
+    <h2>🎨 Themes</h2>
+    <div class="theme-switcher" role="group" aria-label="Select a theme">
+      <button class="theme-btn" data-theme="light" aria-pressed="true"><span class="swatch swatch-light"></span>Light</button>
+      <button class="theme-btn" data-theme="dark" aria-pressed="false"><span class="swatch swatch-dark"></span>Dark</button>
+      <button class="theme-btn" data-theme="vibrant" aria-pressed="false"><span class="swatch swatch-vibrant"></span>Vibrant</button>
+      <button class="theme-btn" data-theme="sunset" aria-pressed="false"><span class="swatch swatch-sunset"></span>Sunset</button>
+      <button class="theme-btn" data-theme="custom" aria-pressed="false"><span class="swatch swatch-custom"></span>Custom</button>
+    </div>
 
-    <section class="panel" id="world-section">
-      <h2>🌍 World Clock</h2>
-      <p class="panel-hint">Click any city to put it on the main clock.</p>
-      <div class="world-grid" id="world-grid"></div>
-    </section>
-
-    <section class="panel" id="themes-section">
-      <h2>🎨 Themes</h2>
-      <div class="theme-switcher" role="group" aria-label="Select a theme">
-        <button class="theme-btn" data-theme="light" aria-pressed="true">
-          <span class="swatch swatch-light"></span>Light
-        </button>
-        <button class="theme-btn" data-theme="dark" aria-pressed="false">
-          <span class="swatch swatch-dark"></span>Dark
-        </button>
-        <button class="theme-btn" data-theme="vibrant" aria-pressed="false">
-          <span class="swatch swatch-vibrant"></span>Vibrant
-        </button>
-        <button class="theme-btn" data-theme="sunset" aria-pressed="false">
-          <span class="swatch swatch-sunset"></span>Sunset
-        </button>
-        <button class="theme-btn" data-theme="custom" aria-pressed="false">
-          <span class="swatch swatch-custom"></span>Custom
-        </button>
-      </div>
-
-      <div class="custom-theme-options" id="custom-options" hidden>
-        <h3>Customize</h3>
-        <div class="color-picker-group">
-          <label for="bg-color">Background</label>
-          <input type="color" id="bg-color" value="#fce4ec">
-        </div>
-        <div class="color-picker-group">
-          <label for="face-color">Clock face</label>
-          <input type="color" id="face-color" value="#ffe0b2">
-        </div>
-        <div class="color-picker-group">
-          <label for="primary-color">Text &amp; hands</label>
-          <input type="color" id="primary-color" value="#880e4f">
-        </div>
-        <div class="color-picker-group">
-          <label for="accent-color">Accent &amp; second hand</label>
-          <input type="color" id="accent-color" value="#d81b60">
-        </div>
-        <button id="reset-custom-colors">Reset custom colors</button>
-        <p class="panel-hint">Colors apply live and are saved automatically.</p>
-      </div>
-    </section>
-  </main>
+    <div class="custom-theme-options" id="custom-options" hidden>
+      <h3>Customize</h3>
+      <div class="color-picker-group"><label for="bg-color">Background</label><input type="color" id="bg-color" value="#fce4ec"></div>
+      <div class="color-picker-group"><label for="face-color">Face &amp; panels</label><input type="color" id="face-color" value="#ffe0b2"></div>
+      <div class="color-picker-group"><label for="primary-color">Text &amp; hands</label><input type="color" id="primary-color" value="#880e4f"></div>
+      <div class="color-picker-group"><label for="accent-color">Accent &amp; second hand</label><input type="color" id="accent-color" value="#d81b60"></div>
+      <button id="reset-custom-colors">Reset custom colors</button>
+      <p class="panel-hint">Colors apply live and are saved automatically.</p>
+    </div>
+  </section>
+</main>
 </body>
 </html>

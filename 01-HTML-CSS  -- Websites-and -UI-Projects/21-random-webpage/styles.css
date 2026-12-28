@@ -1,7 +1,3 @@
-/* ============================================================
-   Random Webpage — Color Playground
-   ============================================================ */
-
 :root {
     --bg: #f7f7f7;
     --card: #ffffff;
@@ -10,7 +6,6 @@
     --border: #dddddd;
     --header-bg: #222222;
     --accent: #007bff;
-    /* updated live by the palette generator */
     font-family: 'Segoe UI', Arial, sans-serif;
 }
 
@@ -33,13 +28,13 @@ html {
 
 body {
     margin: 0;
+    padding-bottom: 88px;
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
     transition: background 0.5s ease, color 0.3s ease;
 }
 
-/* ---------- Header ---------- */
 header {
     position: sticky;
     top: 0;
@@ -55,6 +50,7 @@ header nav {
     display: flex;
     align-items: center;
     gap: 1em;
+    position: relative;
 }
 
 .logo {
@@ -99,7 +95,6 @@ header nav ul a.active {
     display: none;
 }
 
-/* ---------- Layout ---------- */
 main {
     max-width: 920px;
     margin: 0 auto;
@@ -142,7 +137,6 @@ kbd {
     border-radius: 4px;
 }
 
-/* ---------- Palette ---------- */
 .palette {
     display: flex;
     height: 190px;
@@ -154,22 +148,28 @@ kbd {
 
 .swatch {
     flex: 1;
-    border: none;
-    cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
     gap: 6px;
     padding-bottom: 14px;
-    font-family: monospace;
-    font-weight: 700;
-    font-size: 0.92em;
     transition: flex 0.35s ease, background 0.5s ease;
 }
 
 .swatch:hover {
     flex: 1.5;
+}
+
+.swatch .hex {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.92em;
+    padding: 2px 4px;
 }
 
 .swatch .lock {
@@ -208,7 +208,6 @@ kbd {
     flex: 1;
 }
 
-/* ---------- Buttons / image ---------- */
 .actions {
     display: flex;
     gap: 12px;
@@ -246,7 +245,6 @@ kbd {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
-/* ---------- About / form ---------- */
 .feature-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -316,48 +314,25 @@ form .btn {
     text-align: center;
 }
 
-/* ---------- Footer / toast ---------- */
-footer {
-    background: var(--header-bg);
-    color: #fff;
-    text-align: center;
-    padding: 22px;
-}
-
-footer ul {
-    list-style: none;
-    margin: 10px 0 0;
-    padding: 0;
-    display: flex;
-    gap: 22px;
-    justify-content: center;
-}
-
-footer a {
-    color: #fff;
-    text-decoration: none;
-}
-
-footer a:hover {
-    color: var(--accent);
-}
-
 #toast {
     position: fixed;
     left: 50%;
-    bottom: 28px;
+    bottom: 96px;
     transform: translate(-50%, 80px);
     background: #222;
     color: #fff;
     padding: 13px 24px;
     border-radius: 99px;
     font-weight: 600;
-    transition: transform 0.35s ease;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s ease, opacity 0.35s ease;
     z-index: 1500;
 }
 
 #toast.show {
     transform: translate(-50%, 0);
+    opacity: 1;
 }
 
 @media (max-width: 768px) {
@@ -388,7 +363,25 @@ footer a:hover {
         height: 150px;
     }
 
-    .swatch {
+    .swatch .hex {
         font-size: 0.72em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
     }
 }

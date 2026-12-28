@@ -1,68 +1,48 @@
-# 30 - Expanding Cards
+# Dynamic Expanding Cards
 
-Dynamic expanding cards (Nature / City) with category filter, live search,
-grid/list view, saved theme/view/category, and direct card links.
-Vanilla HTML, CSS, JavaScript. No external images or fonts.
+Project **30** from my 100 Days 100 Websites challenge.
 
-## Structure
+Expanding Nature and City adventure cards with category
+filter, live search, and grid/list view.
 
-```text
-30-expanding-cards/
-  index.html
-  styles.css
-  script.js
-  README.md
-  project-images/
-    hero.jpg
-    nature-1.jpg  Mountain Serenity
-    nature-2.jpg  Enchanted Forest
-    nature-3.jpg  Desert Dunes
-    nature-4.jpg  Coastal Wonders
-    city-1.jpg    Urban Pulse
-    city-2.jpg    Old Town Charm
-    city-3.jpg    Metropolitan Horizon
-    city-4.jpg    Market Bustle
-  output-images/   (empty - for your screenshots/output)
-```
+![Preview](output-images/image-1.png)
 
-Images were fetched from the web and saved locally as JPG (800x600),
-so the project works offline and alt text matches the actual image.
-Check the original sources before using them commercially.
+## Features
 
-Image source pages:
+- 8 cards: 4 Nature, 4 City
+- Click card title to expand, only one open at a time
+- Smooth expand/collapse with View Transitions API
+- Category filter: All, Nature, City
+- Live search across title, excerpt, details, and features
+- Grid / list view toggle
+- Theme, category, and view saved in `localStorage`
+- Direct links: `?category=nature` and `#card=nature-1`
+- Sidebar navigation with active section highlighting
+- Contact form with toast confirmation
+- Dark mode, respects system preference on first visit
+- Responsive layout, sidebar stacks on mobile
+- Previous / Next navigation via shared `../../nav.js` and `../../nav.css`
 
-- nature-1 / hero: [freepik medium wallpapers](https://freepik.site/medium-wallpapers/)
-- nature-2: [Kaya Platt](https://kayaplatt.com/anxiety/)
-- nature-3: [Vecteezy](https://www.vecteezy.com/free-png/sahara)
-- nature-4: [Fine Art America](https://fineartamerica.com/featured/waves-hitting-the-rocks-rick-strobaugh.html)
-- city-1: [WallpaperWeb](https://wallpaperweb.org/dark-city)
-- city-2: [My Global Viewpoint](https://www.myglobalviewpoint.com/most-beautiful-cities-in-europe/)
-- city-3: [Midelman](https://www.midelman.com/assets/midelman-hk-CrlBCJbm.jpg)
-- city-4: [Holiday Weather](https://www.holiday-weather.com/hong_kong)
+## How It Works
 
-## Project navigation
+Cards are rendered from a data array in `script.js`.
+Each render re-applies category and search filters.
+Expanding a card updates the URL hash to `#card=<id>`,
+so a specific open card can be linked directly.
 
-- `<link rel="stylesheet" href="../nav.css">`
-- `<body data-project="30-expanding-cards">`
-- `<script src="../nav.js"></script>` before `script.js`
+## Getting Started
 
-Make sure `30-expanding-cards` exists in nav.js PROJECTS with that exact folder name.
+1. Keep `index.html`, `styles.css`, and `script.js` in the same folder.
+2. Keep images in `project-images/`: `hero.jpg`, `nature-1.jpg` to `nature-4.jpg`, `city-1.jpg` to `city-4.jpg`.
+3. Keep `../../nav.css` and `../../nav.js` in the repo root.
+4. Open `index.html` in your browser.
 
-## Links
+## Tech Stack
 
-- Category: `index.html?category=nature` or `?category=city`
-- Specific card: `index.html#card=nature-1` (opens expanded, sets its category)
-- Sections still work normally: `#home`, `#features-section`, etc.
+- HTML5
+- CSS3: Grid, custom properties, View Transitions
+- Vanilla JavaScript
 
-## Upgrades over the original
+## Author
 
-- style.css renamed to styles.css; broken @import-after-:root removed
-- Picsum random images replaced with local project-images/ that match titles
-- Placeholder SEO (yourwebsite.com, @YourTwitterHandle) removed
-- Card hash no longer clashes with section hashes; no history.replaceState(' ')
-- One delegated click listener; title is a real button with aria-expanded;
-  collapsed details are not in the DOM, so no focusable aria-hidden content
-- No focus stealing / scrollIntoView on every toggle; no alert() (toast instead)
-- Contact form handled without page reload; Reset button added
-- Theme, view mode and category saved in localStorage; search debounced
-- Active sidebar link highlighting; result count; lazy-loaded images
+V.Karthik

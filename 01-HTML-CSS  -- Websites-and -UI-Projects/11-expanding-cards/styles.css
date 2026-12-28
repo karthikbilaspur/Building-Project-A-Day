@@ -1,4 +1,4 @@
-/* 30-expanding-cards - upgraded, properly formatted */
+/* 30-expanding-cards */
 :root {
   --primary: #3498db;
   --primary-hover: #2980b9;
@@ -41,6 +41,7 @@ body {
   background: var(--bg);
   display: flex;
   min-height: 100vh;
+  padding-bottom: 56px;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -51,8 +52,8 @@ body {
   padding: var(--space);
   flex-shrink: 0;
   position: sticky;
-  top: 0;
-  height: 100vh;
+  top: 64px;
+  height: calc(100vh - 64px);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -105,7 +106,7 @@ section {
   width: 100%;
   max-width: 1200px;
   margin-bottom: 56px;
-  scroll-margin-top: 20px;
+  scroll-margin-top: 84px;
 }
 
 .section-heading {
@@ -129,7 +130,8 @@ section {
 }
 
 .hero-section {
-  background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
     url("project-images/hero.jpg") center / cover no-repeat;
   color: #ffffff;
   text-align: center;
@@ -181,7 +183,7 @@ section {
 }
 
 .feature-item p,
-.info-section > p {
+.info-section>p {
   color: var(--muted);
 }
 
@@ -282,7 +284,6 @@ button {
   grid-column: 1 / -1;
 }
 
-/* Smooth expand/collapse morph (View Transitions API) */
 ::view-transition-group(*) {
   animation-duration: 0.35s;
   animation-timing-function: ease;
@@ -356,7 +357,6 @@ button {
   margin-bottom: var(--space);
 }
 
-/* Details fade/slide in instead of popping */
 .card-details {
   animation: details-in 0.3s ease;
 }
@@ -366,6 +366,7 @@ button {
     opacity: 0;
     transform: translateY(-6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -437,14 +438,10 @@ button {
   white-space: nowrap;
 }
 
-footer {
-  color: var(--muted);
-}
-
 #toast {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: 72px;
   transform: translateX(-50%) translateY(20px);
   background: #18181b;
   color: #ffffff;

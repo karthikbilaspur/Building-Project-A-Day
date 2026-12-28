@@ -1,67 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Soko — AI Launch</title>
-  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../../nav.css">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-  <script src="script.js" defer></script>
-  <script src="../../nav.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soko — AI Launch | KarthikCodingSolutions</title>
+<meta name="description" content="Soko — revolutionizing the way you experience AI. Join the launch list.">
+<meta name="author" content="V.Karthik">
+<meta name="theme-color" content="#0f2027">
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../../nav.css">
+<script src="script.js" defer></script>
+<script src="../../nav.js" defer></script>
 </head>
 <body>
-    <div class="background"></div>
-    <div class="darken"></div>
+<div class="background" aria-hidden="true"></div>
+<div class="darken" aria-hidden="true"></div>
 
-    <div class="overlay">
-        <div class="logo">🦙</div>
-        <h1>Soko</h1>
-        <p>Revolutionizing the way you experience AI</p>
-        <button class="learn-more-btn">Learn More</button>
-        <div class="social-links">
-            <a href="#" target="_blank" title="Twitter"><i class="fa-brands fa-twitter"></i></a>
-            <a href="#" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        </div>
-    </div>
+<main class="overlay">
+  <div class="logo" aria-hidden="true">🦙</div>
+  <h1>Soko</h1>
+  <p>Revolutionizing the way you experience AI</p>
+  <button class="learn-more-btn" id="learn-more-btn" aria-haspopup="dialog">Learn More</button>
+  <div class="social-links">
+    <a href="#" title="Twitter" aria-label="Soko on Twitter"><i class="fa-brands fa-twitter"></i></a>
+    <a href="#" title="Facebook" aria-label="Soko on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" title="Instagram" aria-label="Soko on Instagram"><i class="fa-brands fa-instagram"></i></a>
+  </div>
+</main>
 
-    <!-- Learn More Modal -->
-    <div class="modal" id="learn-modal">
-        <div class="modal-box">
-            <span class="close">&times;</span>
-            <h2>Meet Soko 🦙</h2>
-            <p class="modal-sub">A next-generation AI experience, built to be fast, friendly, and useful.</p>
-            <div class="features">
-                <div class="feature">
-                    <span>⚡</span>
-                    <h3>Lightning Fast</h3>
-                    <p>Instant answers with low-latency responses.</p>
-                </div>
-                <div class="feature">
-                    <span>🧠</span>
-                    <h3>Smarter Reasoning</h3>
-                    <p>Better at code, math, and multi-step problems.</p>
-                </div>
-                <div class="feature">
-                    <span>🎨</span>
-                    <h3>Creative Partner</h3>
-                    <p>Write, design, and build ideas together.</p>
-                </div>
-                <div class="feature">
-                    <span>🌍</span>
-                    <h3>Multilingual</h3>
-                    <p>Chat naturally in many languages.</p>
-                </div>
-            </div>
-            <form id="notify-form">
-                <input type="email" id="notify-email" placeholder="Enter your email for launch updates" required>
-                <button type="submit">Notify Me</button>
-            </form>
-            <p id="notify-msg"></p>
-        </div>
+<div class="modal" id="learn-modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="close" id="close-btn" aria-label="Close">&times;</button>
+    <h2 id="modal-title">Meet Soko 🦙</h2>
+    <p class="modal-sub">A next-generation AI experience, built to be fast, friendly, and useful.</p>
+    <div class="features">
+      <div class="feature"><span>⚡</span><h3>Lightning Fast</h3><p>Instant answers with low-latency responses.</p></div>
+      <div class="feature"><span>🧠</span><h3>Smarter Reasoning</h3><p>Better at code, math, and multi-step problems.</p></div>
+      <div class="feature"><span>🎨</span><h3>Creative Partner</h3><p>Write, design, and build ideas together.</p></div>
+      <div class="feature"><span>🌍</span><h3>Multilingual</h3><p>Chat naturally in many languages.</p></div>
     </div>
+    <form id="notify-form" novalidate>
+      <input type="email" id="notify-email" placeholder="Enter your email for launch updates"
+             autocomplete="email" aria-label="Email address" required>
+      <button type="submit">Notify Me</button>
+    </form>
+    <p id="notify-msg" aria-live="polite"></p>
+  </div>
+</div>
 </body>
 </html>

@@ -1,104 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Restaurant Finder</title>
-  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../../nav.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-  <script src="script.js" defer></script>
-  <script src="../../nav.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Search Bar | KarthikCodingSolutions</title>
+<meta name="description" content="Live search bar with suggestions, keyboard navigation, recent searches and highlighted results.">
+<meta name="author" content="V.Karthik">
+<meta name="theme-color" content="#3f51b5">
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../../nav.css">
+<script src="script.js" defer></script>
+<script src="../../nav.js" defer></script>
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <a class="navbar-brand" href="#">🔍 Restaurant Finder</a>
-            <button class="navbar-toggler" type="button" id="nav-toggler" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav mr-auto">
-                    <li class="nav-item active"><a class="nav-link" href="#">Home</a></li>
-                </ul>
-                <ul class="navbar-nav ml-auto">
-                    <li class="nav-item"><a class="nav-link" href="#" target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li>
-                    <li class="nav-item"><a class="nav-link" href="#" target="_blank"><i class="fa-brands fa-twitter"></i></a></li>
-                    <li class="nav-item"><a class="nav-link" href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
-                </ul>
-            </div>
-        </nav>
-    </header>
+<header class="site-header">
+  <div class="header-container">
+    <a href="#" class="site-brand">Karthik<span>CodingSolutions</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#search-section">Search</a></li>
+        <li><a href="#results-section">Results</a></li>
+      </ul>
+    </nav>
+    <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</header>
 
-    <main>
-        <div class="container">
-            <h1 class="mt-4 mb-4">Find Your Favorite Restaurant</h1>
+<main class="main-content">
+  <section class="search-section" id="search-section">
+    <h1 class="app-title">🔍 Smart Search</h1>
+    <p class="app-subtitle">Search projects · use <kbd>↑</kbd> <kbd>↓</kbd> + <kbd>Enter</kbd> · press <kbd>/</kbd> to focus</p>
 
-            <form id="search-form" class="search-bar">
-                <div class="form-group">
-                    <label for="search-input">Search for restaurants:</label>
-                    <input type="text" class="form-control" id="search-input" placeholder="Enter restaurant name, cuisine, or location">
-                </div>
-                <div class="row">
-                    <div class="col-md-6 form-group">
-                        <label for="cuisine-select">Select Cuisine:</label>
-                        <select class="form-control" id="cuisine-select">
-                            <option value="">All Cuisines</option>
-                            <option value="Italian">Italian</option>
-                            <option value="Chinese">Chinese</option>
-                            <option value="Indian">Indian</option>
-                        </select>
-                    </div>
-                    <div class="col-md-6 form-group">
-                        <label for="location-select">Select Location:</label>
-                        <select class="form-control" id="location-select">
-                            <option value="">All Locations</option>
-                            <option value="Mumbai">Mumbai</option>
-                            <option value="Delhi">Delhi</option>
-                            <option value="Bangalore">Bangalore</option>
-                            <option value="Mysuru">Mysuru</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Rating:</label><br>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="rating" id="rating-4" value="4">
-                        <label class="form-check-label" for="rating-4">4+ stars</label>
-                    </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="rating" id="rating-3" value="3">
-                        <label class="form-check-label" for="rating-3">3+ stars</label>
-                    </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="rating" id="rating-all" value="all" checked>
-                        <label class="form-check-label" for="rating-all">All</label>
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-primary">Search</button>
-                <button type="reset" class="btn btn-secondary" id="reset-btn">Reset</button>
-            </form>
-
-            <h2 class="mt-4 mb-3">Search Results: <span id="result-count" class="text-muted"></span></h2>
-            <div id="search-results" class="row"></div>
-        </div>
-    </main>
-
-    <!-- One reusable modal -->
-    <div class="modal" id="restaurant-modal">
-        <div class="modal-box">
-            <span class="close">&times;</span>
-            <div class="modal-emoji" id="modal-emoji">🍽️</div>
-            <h3 id="modal-name"></h3>
-            <p id="modal-meta"></p>
-            <p id="modal-description"></p>
-            <p id="modal-rating"></p>
-            <p id="modal-address"></p>
-            <p id="modal-phone"></p>
-            <button class="btn btn-secondary" id="modal-close-btn">Close</button>
-        </div>
+    <div class="search-box" id="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Search projects, e.g. clock, OTP, weather…"
+             autocomplete="off" spellcheck="false" role="combobox"
+             aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list">
+      <button id="clear-btn" aria-label="Clear search" hidden>✕</button>
+      <button id="search-btn">Search</button>
+      <ul class="suggestions" id="suggestions" role="listbox" hidden></ul>
     </div>
+
+    <div class="filter-row" id="filter-row" role="group" aria-label="Filter by category"></div>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+  </section>
+
+  <section class="results-section" id="results-section">
+    <div class="results-grid" id="results-grid"></div>
+    <p class="empty-state" id="empty-state" hidden>
+      😕 No results for "<strong id="empty-query"></strong>". Try a different keyword.
+    </p>
+  </section>
+</main>
+
+<div class="toast" id="toast" aria-live="polite"></div>
 </body>
 </html>

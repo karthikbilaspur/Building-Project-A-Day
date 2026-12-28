@@ -1,225 +1,300 @@
 (() => {
-    "use strict";
+  'use strict';
 
-    const tabs = [...document.querySelectorAll(".tab")];
+  const tabs = [...document.querySelectorAll('.tab')];
 
-    function activate(tab) {
-        tabs.forEach(t => {
-            const on = t === tab;
-            t.classList.toggle("active", on);
-            t.setAttribute("aria-selected", String(on));
-            document.getElementById(t.dataset.tab).hidden = !on;
-        });
-        tab.focus();
+  function activate(tab, focus = false) {
+    tabs.forEach((item) => {
+      const isActive = item === tab;
+      item.classList.toggle('active', isActive);
+      item.setAttribute('aria-selected', String(isActive));
+      item.tabIndex = isActive ? 0 : -1;
+      document.getElementById(item.dataset.tab).hidden = !isActive;
+    });
+
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(tab));
+
+    tab.addEventListener('keydown', (event) => {
+      const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+      if (!keys.includes(event.key)) return;
+
+      event.preventDefault();
+
+      let nextIndex = index;
+      if (event.key === 'ArrowRight') {
+        nextIndex = (index + 1) % tabs.length;
+      } else if (event.key === 'ArrowLeft') {
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === 'Home') {
+        nextIndex = 0;
+      } else if (event.key === 'End') {
+        nextIndex = tabs.length - 1;
+      }
+
+      activate(tabs[nextIndex], true);
+    });
+  });
+
+  // Password generator
+  const lengthInput = document.querySelector('#length');
+  const lengthValue = document.querySelector('#lengthValue');
+  const passwordOut = document.querySelector('#passwordOut');
+  const passwordStatus = document.querySelector('#passwordStatus');
+
+  lengthInput.addEventListener('input', () => {
+    lengthValue.textContent = lengthInput.value;
+  });
+
+  function randomIndex(max) {
+    const values = new Uint32Array(1);
+    crypto.getRandomValues(values);
+    return values[0] % max;
+  }
+
+  function generatePassword() {
+    const sets = [];
+
+    if (document.querySelector('#upper').checked) {
+      sets.push('ABCDEFGHJKLMNPQRSTUVWXYZ');
+    }
+    if (document.querySelector('#lower').checked) {
+      sets.push('abcdefghijkmnopqrstuvwxyz');
+    }
+    if (document.querySelector('#numbers').checked) {
+      sets.push('23456789');
+    }
+    if (document.querySelector('#symbols').checked) {
+      sets.push('!@#$%^&*()-_=+[]{}');
     }
 
-    tabs.forEach((t, i) => {
-        t.addEventListener("click", () => activate(t));
-
-        t.addEventListener("keydown", e => {
-            if (["ArrowRight", "ArrowLeft"].includes(e.key)) {
-                e.preventDefault();
-                activate(
-                    tabs[
-                    (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length
-                    ]
-                );
-            }
-        });
-    });
-
-    const len = document.querySelector("#length");
-    const lenVal = document.querySelector("#lengthValue");
-    const out = document.querySelector("#passwordOut");
-    const pStatus = document.querySelector("#passwordStatus");
-
-    len.addEventListener("input", () => {
-        lenVal.textContent = len.value;
-    });
-
-    function randomSet(s) {
-        const a = new Uint32Array(1);
-        crypto.getRandomValues(a);
-        return a[0] % s.length;
+    if (!sets.length) {
+      passwordStatus.textContent =
+        'Select at least one character type.';
+      return;
     }
 
-    function generate() {
-        const sets = [];
+    const allChars = sets.join('');
 
-        if (document.querySelector("#upper").checked) {
-            sets.push("ABCDEFGHJKLMNPQRSTUVWXYZ");
-        }
-        if (document.querySelector("#lower").checked) {
-            sets.push("abcdefghijkmnopqrstuvwxyz");
-        }
-        if (document.querySelector("#numbers").checked) {
-            sets.push("23456789");
-        }
-        if (document.querySelector("#symbols").checked) {
-            sets.push("!@#$%^&*()-_=+[]{}");
-        }
+    // Guarantee at least one character from each selected set
+    const result = sets.map(
+      (set) => set[randomIndex(set.length)]
+    );
 
-        if (!sets.length) {
-            pStatus.textContent = "Select at least one character type.";
-            return;
-        }
-
-        const chars = sets.join("");
-
-        const random = () => {
-            const a = new Uint32Array(1);
-            crypto.getRandomValues(a);
-            return a[0] % chars.length;
-        };
-
-        let result = sets.map(s => s[randomSet(s)]).join("");
-
-        while (result.length < Number(len.value)) {
-            result += chars[random()];
-        }
-
-        const arr = [...result];
-
-        for (let i = arr.length - 1; i > 0; i--) {
-            const a = new Uint32Array(1);
-            crypto.getRandomValues(a);
-            const j = a[0] % (i + 1);
-            [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-
-        out.textContent = arr.join("");
-        pStatus.textContent = "Generated securely in your browser.";
+    while (result.length < Number(lengthInput.value)) {
+      result.push(allChars[randomIndex(allChars.length)]);
     }
 
-    document.querySelector("#generate").addEventListener("click", generate);
-
-    document.querySelector("#copyPassword").addEventListener("click", async () => {
-        if (!out.textContent || out.textContent === "Choose your settings") return;
-
-        try {
-            await navigator.clipboard.writeText(out.textContent);
-            pStatus.textContent = "Password copied.";
-        } catch {
-            pStatus.textContent =
-                "Clipboard access unavailable; select and copy the password.";
-        }
-    });
-
-    generate();
-
-    const date = document.querySelector("#targetDate");
-    const display = document.querySelector("#countdownDisplay");
-    const cStatus = document.querySelector("#countdownStatus");
-
-    let target = 0;
-
-    date.min = new Date(
-        Date.now() - new Date().getTimezoneOffset() * 60000
-    )
-        .toISOString()
-        .slice(0, 16);
-
-    date.addEventListener("change", () => {
-        target = new Date(date.value).getTime();
-        cStatus.textContent =
-            target > Date.now() ? "Countdown set." : "Choose a future date and time.";
-    });
-
-    function countdown() {
-        if (!target || target <= Date.now()) {
-            if (target) {
-                display.innerHTML = "<p>That moment has arrived.</p>";
-            }
-            return;
-        }
-
-        let s = Math.floor((target - Date.now()) / 1000);
-
-        const vals = [
-            Math.floor(s / 86400),
-            Math.floor((s % 86400) / 3600),
-            Math.floor((s % 3600) / 60),
-            s % 60
-        ];
-
-        display.querySelectorAll("b").forEach((b, i) => {
-            b.textContent = String(vals[i]).padStart(2, "0");
-        });
+    // Fisher-Yates shuffle so guaranteed characters are not first
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = randomIndex(i + 1);
+      [result[i], result[j]] = [result[j], result[i]];
     }
 
-    setInterval(countdown, 1000);
+    passwordOut.textContent = result.join('');
+    passwordStatus.textContent =
+      'Generated securely in your browser.';
+  }
 
-    let remaining = 1500;
-    let focusInterval = null;
+  document
+    .querySelector('#generate')
+    .addEventListener('click', generatePassword);
 
-    const clock = document.querySelector("#focusClock");
-    const focusInput = document.querySelector("#focusMinutes");
-    const fStatus = document.querySelector("#focusStatus");
+  document
+    .querySelector('#copyPassword')
+    .addEventListener('click', async () => {
+      if (
+        !passwordOut.textContent ||
+        passwordOut.textContent.trim() === 'Choose your settings'
+      ) {
+        return;
+      }
 
-    function paint() {
-        clock.textContent = `${String(Math.floor(remaining / 60)).padStart(2, "0")}:${String(
-            remaining % 60
-        ).padStart(2, "0")}`;
-    }
-
-    function resetFocus() {
-        clearInterval(focusInterval);
-        focusInterval = null;
-        remaining = Math.max(1, Math.min(120, Number(focusInput.value) || 25)) * 60;
-        paint();
-        fStatus.textContent = "Ready when you are.";
-    }
-
-    document.querySelector("#focusStart").addEventListener("click", () => {
-        if (focusInterval) return;
-        if (remaining <= 0) resetFocus();
-
-        focusInterval = setInterval(() => {
-            remaining--;
-            paint();
-
-            if (remaining <= 0) {
-                clearInterval(focusInterval);
-                focusInterval = null;
-                fStatus.textContent = "Session complete. Take a short break!";
-            }
-        }, 1000);
-
-        fStatus.textContent = "Focus session running.";
+      try {
+        await navigator.clipboard.writeText(
+          passwordOut.textContent.trim()
+        );
+        passwordStatus.textContent = 'Password copied.';
+      } catch {
+        passwordStatus.textContent =
+          'Clipboard access unavailable; select and copy the password.';
+      }
     });
 
-    document.querySelector("#focusPause").addEventListener("click", () => {
-        clearInterval(focusInterval);
-        focusInterval = null;
-        fStatus.textContent = "Paused.";
+  generatePassword();
+
+  // Countdown
+  const dateInput = document.querySelector('#targetDate');
+  const countdownValues = [
+    ...document.querySelectorAll('#countdownDisplay b')
+  ];
+  const countdownStatus =
+    document.querySelector('#countdownStatus');
+
+  let targetTime = 0;
+
+  dateInput.min = new Date(
+    Date.now() - new Date().getTimezoneOffset() * 60000
+  )
+    .toISOString()
+    .slice(0, 16);
+
+  function paintCountdown(values) {
+    countdownValues.forEach((element, index) => {
+      element.textContent =
+        values === null
+          ? '—'
+          : String(values[index]).padStart(2, '0');
     });
+  }
 
-    document.querySelector("#focusReset").addEventListener("click", resetFocus);
-    focusInput.addEventListener("change", resetFocus);
+  function updateCountdown() {
+    if (!targetTime) return;
 
-    resetFocus();
+    const remainingMs = targetTime - Date.now();
 
-    const note = document.querySelector("#noteText");
-    const nStatus = document.querySelector("#noteStatus");
+    if (remainingMs <= 0) {
+      paintCountdown([0, 0, 0, 0]);
+      countdownStatus.textContent = 'That moment has arrived.';
+      targetTime = 0;
+      return;
+    }
 
-    try {
-        note.value = localStorage.getItem("workbench-note") || "";
-    } catch { }
+    const totalSeconds = Math.floor(remainingMs / 1000);
 
-    document.querySelector("#saveNote").addEventListener("click", () => {
-        try {
-            localStorage.setItem("workbench-note", note.value);
-            nStatus.textContent = "Note saved on this device.";
-        } catch {
-            nStatus.textContent = "Could not save note in browser storage.";
+    paintCountdown([
+      Math.floor(totalSeconds / 86400),
+      Math.floor((totalSeconds % 86400) / 3600),
+      Math.floor((totalSeconds % 3600) / 60),
+      totalSeconds % 60
+    ]);
+  }
+
+  dateInput.addEventListener('change', () => {
+    targetTime = new Date(dateInput.value).getTime();
+
+    if (!targetTime || targetTime <= Date.now()) {
+      targetTime = 0;
+      paintCountdown(null);
+      countdownStatus.textContent =
+        'Choose a future date and time.';
+      return;
+    }
+
+    countdownStatus.textContent = 'Countdown set.';
+    updateCountdown();
+  });
+
+  setInterval(updateCountdown, 1000);
+
+  // Focus timer
+  const clock = document.querySelector('#focusClock');
+  const focusInput = document.querySelector('#focusMinutes');
+  const focusStatus = document.querySelector('#focusStatus');
+
+  let remainingSeconds = 1500;
+  let focusInterval = null;
+  let endTime = 0;
+
+  function paintClock() {
+    clock.textContent =
+      `${String(Math.floor(remainingSeconds / 60)).padStart(2, '0')}:` +
+      `${String(remainingSeconds % 60).padStart(2, '0')}`;
+  }
+
+  function stopFocus() {
+    clearInterval(focusInterval);
+    focusInterval = null;
+  }
+
+  function resetFocus() {
+    stopFocus();
+
+    const minutes = Math.max(
+      1,
+      Math.min(120, Number(focusInput.value) || 25)
+    );
+
+    focusInput.value = minutes;
+    remainingSeconds = minutes * 60;
+    paintClock();
+    focusStatus.textContent = 'Ready when you are.';
+  }
+
+  document
+    .querySelector('#focusStart')
+    .addEventListener('click', () => {
+      if (focusInterval) return;
+      if (remainingSeconds <= 0) resetFocus();
+
+      endTime = Date.now() + remainingSeconds * 1000;
+
+      focusInterval = setInterval(() => {
+        remainingSeconds = Math.max(
+          0,
+          Math.round((endTime - Date.now()) / 1000)
+        );
+        paintClock();
+
+        if (remainingSeconds <= 0) {
+          stopFocus();
+          focusStatus.textContent =
+            'Session complete. Take a short break!';
         }
+      }, 250);
+
+      focusStatus.textContent = 'Focus session running.';
     });
 
-    document.querySelector("#clearNote").addEventListener("click", () => {
-        note.value = "";
-        try {
-            localStorage.removeItem("workbench-note");
-        } catch { }
-        nStatus.textContent = "Note cleared.";
+  document
+    .querySelector('#focusPause')
+    .addEventListener('click', () => {
+      if (!focusInterval) return;
+      stopFocus();
+      focusStatus.textContent = 'Paused.';
+    });
+
+  document
+    .querySelector('#focusReset')
+    .addEventListener('click', resetFocus);
+
+  focusInput.addEventListener('change', resetFocus);
+  resetFocus();
+
+  // Quick notes
+  const noteInput = document.querySelector('#noteText');
+  const noteStatus = document.querySelector('#noteStatus');
+
+  try {
+    noteInput.value =
+      localStorage.getItem('workbench-note') || '';
+  } catch {}
+
+  document
+    .querySelector('#saveNote')
+    .addEventListener('click', () => {
+      try {
+        localStorage.setItem('workbench-note', noteInput.value);
+        noteStatus.textContent = 'Note saved on this device.';
+      } catch {
+        noteStatus.textContent =
+          'Could not save note in browser storage.';
+      }
+    });
+
+  document
+    .querySelector('#clearNote')
+    .addEventListener('click', () => {
+      noteInput.value = '';
+
+      try {
+        localStorage.removeItem('workbench-note');
+      } catch {}
+
+      noteStatus.textContent = 'Note cleared.';
+      noteInput.focus();
     });
 })();

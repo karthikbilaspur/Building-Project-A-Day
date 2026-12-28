@@ -1,32 +1,170 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An accessible FAQ accordion demo.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FAQ Accordion</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta
+    name="description"
+    content="Frequently asked questions with a smooth expanding accordion."
+  >
+
   <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="shell">
-    <span class="eyebrow">Project 31 · UI interaction</span>
-    <h1>Frequently asked questions</h1>
-    <p>Quick answers to common questions. Open a question to read its answer.</p>
+  <main>
+    <h1>Frequently Asked Questions</h1>
+    <p class="subtitle">Click a question to expand the answer</p>
 
-    <section
-      id="faq"
-      class="stack"
-      aria-label="Frequently asked questions">
-    </section>
+    <div class="accordion" id="accordion">
+      <div class="faq active">
+        <h2>
+          <button
+            type="button"
+            class="faq-question"
+            aria-expanded="true"
+            aria-controls="answer-1"
+            id="question-1"
+          >
+            <span>What is the Building a Project a Day challenge?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+        </h2>
+        <div
+          class="faq-answer"
+          id="answer-1"
+          role="region"
+          aria-labelledby="question-1"
+        >
+          <div class="faq-answer-inner">
+            <p>
+              It is a challenge to build one small web project every day
+              using HTML, CSS, and JavaScript. Each project focuses on
+              one concept, like expanding cards, sliders, games, or tools.
+            </p>
+          </div>
+        </div>
+      </div>
 
-    <noscript>
-      <p class="notice">Enable JavaScript to view the FAQ answers.</p>
-    </noscript>
+      <div class="faq">
+        <h2>
+          <button
+            type="button"
+            class="faq-question"
+            aria-expanded="false"
+            aria-controls="answer-2"
+            id="question-2"
+          >
+            <span>Which technologies are used in these projects?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+        </h2>
+        <div
+          class="faq-answer"
+          id="answer-2"
+          role="region"
+          aria-labelledby="question-2"
+        >
+          <div class="faq-answer-inner">
+            <p>
+              Most projects use vanilla HTML, CSS, and JavaScript with
+              no framework. Some later projects use browser APIs like
+              localStorage, Canvas, WebAudio, and fetch.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq">
+        <h2>
+          <button
+            type="button"
+            class="faq-question"
+            aria-expanded="false"
+            aria-controls="answer-3"
+            id="question-3"
+          >
+            <span>How do I run a project?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+        </h2>
+        <div
+          class="faq-answer"
+          id="answer-3"
+          role="region"
+          aria-labelledby="question-3"
+        >
+          <div class="faq-answer-inner">
+            <p>
+              Open the project folder and double-click
+              <code>index.html</code>, or use the Previous / Next
+              navigation at the top to move between projects.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq">
+        <h2>
+          <button
+            type="button"
+            class="faq-question"
+            aria-expanded="false"
+            aria-controls="answer-4"
+            id="question-4"
+          >
+            <span>Can only one answer stay open at a time?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+        </h2>
+        <div
+          class="faq-answer"
+          id="answer-4"
+          role="region"
+          aria-labelledby="question-4"
+        >
+          <div class="faq-answer-inner">
+            <p>
+              Yes, just like the expanding cards. Opening one question
+              automatically closes the previous one. Clicking the open
+              question again closes it.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq">
+        <h2>
+          <button
+            type="button"
+            class="faq-question"
+            aria-expanded="false"
+            aria-controls="answer-5"
+            id="question-5"
+          >
+            <span>Does it work with a keyboard?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+        </h2>
+        <div
+          class="faq-answer"
+          id="answer-5"
+          role="region"
+          aria-labelledby="question-5"
+        >
+          <div class="faq-answer-inner">
+            <p>
+              Yes. Tab moves between questions, Enter or Space opens
+              one, and Arrow Up / Arrow Down move between questions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
-  
 
   <script src="../../nav.js"></script>
-  <script src="script.js" defer></script>
+  <script src="script.js"></script>
 </body>
 </html>

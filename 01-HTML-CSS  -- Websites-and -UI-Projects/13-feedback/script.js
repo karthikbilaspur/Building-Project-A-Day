@@ -1,38 +1,78 @@
-const options = [...document.querySelectorAll(".rating")];
-const submit = document.querySelector("#submit");
-const status = document.querySelector("#status");
-const comment = document.querySelector("#comment");
+const options = [...document.querySelectorAll('.rating')];
+const submitBtn = document.querySelector('#submit');
+const resetBtn = document.querySelector('#reset');
+const statusEl = document.querySelector('#status');
+const commentEl = document.querySelector('#comment');
 
-let selected = "";
+let selected = '';
 
-options.forEach(button => {
-  button.addEventListener("click", () => {
+options.forEach((button) => {
+  button.addEventListener('click', () => {
     selected = button.dataset.rating;
 
-    options.forEach(option => {
-      const active = option === button;
-      option.classList.toggle("selected", active);
-      option.setAttribute("aria-pressed", String(active));
+    options.forEach((option) => {
+      const isActive = option === button;
+      option.classList.toggle('selected', isActive);
+      option.setAttribute('aria-pressed', String(isActive));
     });
 
-    submit.disabled = false;
-    status.textContent = "";
+    submitBtn.disabled = false;
+    statusEl.className = 'small';
+    statusEl.textContent = '';
   });
 });
 
-submit.addEventListener("click", () => {
-  if (!selected) return;
+submitBtn.addEventListener('click', () => {
+  if (!selected) {
+    return;
+  }
 
   const feedback = {
     rating: selected,
-    comment: comment.value.trim(),
+    comment: commentEl.value.trim(),
     createdAt: new Date().toISOString()
   };
 
-  status.className = "small success";
-  status.textContent = `Thank you! Your “${feedback.rating}” feedback has been recorded in this demo.`;
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem('customer-feedback') || '[]'
+    );
+    saved.push(feedback);
+    localStorage.setItem(
+      'customer-feedback',
+      JSON.stringify(saved)
+    );
+  } catch {
+    // Storage is optional in this demo.
+  }
 
-  options.forEach(button => button.disabled = true);
-  comment.disabled = true;
-  submit.disabled = true;
+  statusEl.className = 'small success';
+  statusEl.textContent =
+    `Thank you! Your "${feedback.rating}" feedback has been recorded.`;
+
+  options.forEach((button) => {
+    button.disabled = true;
+  });
+  commentEl.disabled = true;
+  submitBtn.disabled = true;
+  resetBtn.hidden = false;
+});
+
+resetBtn.addEventListener('click', () => {
+  selected = '';
+
+  options.forEach((button) => {
+    button.disabled = false;
+    button.classList.remove('selected');
+    button.setAttribute('aria-pressed', 'false');
+  });
+
+  commentEl.value = '';
+  commentEl.disabled = false;
+  submitBtn.disabled = true;
+  resetBtn.hidden = true;
+  statusEl.className = 'small';
+  statusEl.textContent = '';
+
+  options[0].focus();
 });

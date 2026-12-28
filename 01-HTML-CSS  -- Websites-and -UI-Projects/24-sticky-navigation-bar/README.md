@@ -1,35 +1,60 @@
-# ◆ Sticky Navigation Bar
+# Sticky Navigation Bar
 
-Responsive sticky navbar on a full demo page — scroll to see it work.
+24-Responsive sticky navbar with dropdown, scrollspy, shrink-on-scroll, scroll progress, and mobile menu.
 
-## ✨ Features
+![Preview](output-images/image-1.png)
 
-- Sticky + shrink: bar sticks, compacts and gains shadow on scroll
-- Scrollspy: current section's link highlights with animated
-  underline (IntersectionObserver)
-- Scroll progress bar + back-to-top button
-- Dropdown: hover on desktop, tap on mobile, Esc/outside-click
-  to close, rotating caret, real `aria-expanded`
-- Mobile menu: slide-down panel, hamburger morphs into ✕,
-  auto-closes on link tap / resize
-- Reveal-on-scroll sections and cards, smooth anchor scrolling
-  with `scroll-padding-top` so headings never hide under the bar
-- Dark mode (saved), working contact form validation, toast
+## Features
 
-## 🚀 Run
+- Sticky nav with blur backdrop
+- Nav shrinks and gains shadow after scrolling 40px
+- Scroll progress bar at the top of the page
+- Scrollspy highlights the current section via IntersectionObserver
+- Projects dropdown: hover on desktop, tap on mobile, Escape / outside click closes
+- Hamburger menu that morphs into an X, slide-down mobile panel
+- Dark mode saved in `localStorage`, defaults to system preference
+- Sections and cards reveal on scroll
+- Anchor jumps land below the nav via `scroll-padding-top`
+- Contact form with validation and toast feedback
+- Previous / Next navigation and footer via shared `../../nav.js` and `../../nav.css`
 
-Open `index.html` and scroll. Keep the folder one level below the
-repo root so `../nav.css` and `../nav.js` resolve.
+## How Scrollspy Works
 
-## 🛠 Tech
+```js
+const spyObserver = new IntersectionObserver((entries) => {
+  // highlight the nav link matching the visible section
+}, { rootMargin: '-40% 0px -55% 0px' });
+```
 
-HTML5 · CSS (sticky, backdrop-filter) · Vanilla JS · IntersectionObserver
+The root margin shrinks the detection zone to a band near the top of the viewport, so exactly one section counts as current.
 
-## Version History
+## Getting Started
 
-- 1.0.0: `.show`/`.sticky` classes toggled but never styled —
-  mobile menu and dropdown did nothing; no page content
-- 2.0.0: Full demo page, scrollspy, progress bar, working
-  dropdown/mobile menu, dark mode
+1. Keep `index.html`, `styles.css`, and `script.js` in the same folder.
+2. Keep `../../nav.css` and `../../nav.js` in the repo root.
+3. Open `index.html` in your browser and scroll.
 
-Made with ❤️ by V.Karthik · KarthikCodingSolutions · MIT
+## Tech Stack
+
+- HTML5
+- CSS3: sticky positioning, backdrop-filter, custom properties
+- Vanilla JavaScript: IntersectionObserver, requestAnimationFrame
+- Google Fonts: Poppins
+
+## Project Structure
+
+```text
+24-sticky-navigation/
+├── index.html
+├── styles.css
+├── script.js
+├── README.md
+└── output-images/
+    └── image-1.png
+```
+
+## Author
+
+V.Karthik
+
+Part of the Building a Project a Day challenge.

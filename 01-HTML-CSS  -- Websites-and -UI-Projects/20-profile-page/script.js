@@ -1,161 +1,289 @@
-// ============================================================
-// Profile Portfolio — script.js
-// ============================================================
+(() => {
+  'use strict';
 
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => document.querySelectorAll(selector);
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) =>
+    [...document.querySelectorAll(selector)];
 
-// ---------- Projects data (edit this list, cards render themselves) ----------
-const projects = [
-    { emoji: '⏳', title: 'Countdown Timer', category: 'tool', tech: 'JS · localStorage', desc: 'Customizable deadline timer with presets, share links and dark mode.', link: '../82-timer/' },
-    { emoji: '🎮', title: 'Tic Tac Toe', category: 'game', tech: 'JS · AI', desc: 'Play against the computer with accessibility and educational modes.', link: '../112-tic-tac-toe-website/' },
-    { emoji: '🐍', title: 'Snake Game', category: 'game', tech: 'Canvas · JS', desc: 'Classic snake with score tracking and increasing speed.', link: '../74-snake/' },
-    { emoji: '🧮', title: 'Scientific Calculator', category: 'tool', tech: 'JS · Math', desc: 'Graphing, matrix, statistics and unit conversion in one app.', link: '../124-scientific-calculator/' },
-    { emoji: '🌦️', title: 'Weather App', category: 'web', tech: 'API · JS', desc: 'Live weather, forecast and air-quality dashboard.', link: '../105-weather-app/' },
-    { emoji: '🛒', title: 'E-commerce Website', category: 'web', tech: 'HTML · CSS · JS', desc: 'Product grid, cart and checkout flow.', link: '../103-ecommerce-website/' },
-];
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
 
-function renderProjects(filter = 'all') {
+  // Projects: edit this list, cards render themselves.
+  // TODO: replace each link with the real category path,
+  // e.g. '../../04-Games/79-snake/'
+  const projects = [
+    {
+      emoji: '⏳',
+      title: 'Countdown Timer',
+      category: 'tool',
+      tech: 'JS · localStorage',
+      desc: 'Customizable deadline timer with presets, share links and dark mode.',
+      link: '../../'
+    },
+    {
+      emoji: '🎮',
+      title: 'Tic Tac Toe',
+      category: 'game',
+      tech: 'JS · AI',
+      desc: 'Play against the computer with accessibility and educational modes.',
+      link: '../../'
+    },
+    {
+      emoji: '🐍',
+      title: 'Snake Game',
+      category: 'game',
+      tech: 'Canvas · JS',
+      desc: 'Classic snake with score tracking and increasing speed.',
+      link: '../../'
+    },
+    {
+      emoji: '🧮',
+      title: 'Scientific Calculator',
+      category: 'tool',
+      tech: 'JS · Math',
+      desc: 'Graphing, matrix, statistics and unit conversion in one app.',
+      link: '../../'
+    },
+    {
+      emoji: '🌦',
+      title: 'Weather App',
+      category: 'web',
+      tech: 'API · JS',
+      desc: 'Live weather, forecast and air-quality dashboard.',
+      link: '../../'
+    },
+    {
+      emoji: '🛒',
+      title: 'E-commerce Website',
+      category: 'web',
+      tech: 'HTML · CSS · JS',
+      desc: 'Product grid, cart and checkout flow.',
+      link: '../../'
+    }
+  ];
+
+  function renderProjects(filter = 'all') {
     const grid = $('#project-grid');
-    grid.innerHTML = '';
+    grid.replaceChildren();
 
     projects
-        .filter((p) => filter === 'all' || p.category === filter)
-        .forEach((p) => {
-            const card = document.createElement('article');
-            card.className = 'card';
-            card.innerHTML = `
-        <div class="emoji">${p.emoji}</div>
-        <h3>${p.title}</h3>
-        <p>${p.desc}</p>
-        <p class="tech">${p.tech}</p>
-        <a href="${p.link}" class="button">View Project</a>`;
-            grid.appendChild(card);
-        });
-}
+      .filter(
+        (project) =>
+          filter === 'all' || project.category === filter
+      )
+      .forEach((project) => {
+        const card = document.createElement('article');
+        card.className = 'card';
 
-renderProjects();
+        const emoji = document.createElement('div');
+        emoji.className = 'emoji';
+        emoji.textContent = project.emoji;
 
-$$('.filter').forEach((button) => {
+        const heading = document.createElement('h3');
+        heading.textContent = project.title;
+
+        const desc = document.createElement('p');
+        desc.textContent = project.desc;
+
+        const tech = document.createElement('p');
+        tech.className = 'tech';
+        tech.textContent = project.tech;
+
+        const link = document.createElement('a');
+        link.className = 'button';
+        link.href = project.link;
+        link.textContent = 'View Project';
+
+        card.append(emoji, heading, desc, tech, link);
+        grid.append(card);
+      });
+  }
+
+  renderProjects();
+
+  $$('.filter').forEach((button) => {
     button.addEventListener('click', () => {
-        $$('.filter').forEach((b) => b.classList.remove('active'));
-        button.classList.add('active');
-        renderProjects(button.dataset.filter);
+      $$('.filter').forEach((item) => {
+        item.classList.remove('active');
+        item.setAttribute('aria-pressed', 'false');
+      });
+
+      button.classList.add('active');
+      button.setAttribute('aria-pressed', 'true');
+      renderProjects(button.dataset.filter);
     });
-});
+  });
 
-// ---------- Typing effect ----------
-const roles = ['websites.', 'Python tools.', 'computer-vision apps.', 'games.', 'cool UIs.'];
-let roleIndex = 0;
-let charIndex = 0;
-let deleting = false;
+  // Typing effect
+  const roles = [
+    'websites.',
+    'Python tools.',
+    'computer-vision apps.',
+    'games.',
+    'cool UIs.'
+  ];
 
-function typeRole() {
-    const word = roles[roleIndex];
-    charIndex += deleting ? -1 : 1;
-    $('#typed').textContent = word.slice(0, charIndex);
+  if (reducedMotion) {
+    $('#typed').textContent = roles[0];
+  } else {
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
 
-    let delay = deleting ? 45 : 95;
-    if (!deleting && charIndex === word.length) {
+    const typeRole = () => {
+      const word = roles[roleIndex];
+      charIndex += deleting ? -1 : 1;
+      $('#typed').textContent = word.slice(0, charIndex);
+
+      let delay = deleting ? 45 : 95;
+
+      if (!deleting && charIndex === word.length) {
         delay = 1600;
         deleting = true;
-    } else if (deleting && charIndex === 0) {
+      } else if (deleting && charIndex === 0) {
         deleting = false;
         roleIndex = (roleIndex + 1) % roles.length;
         delay = 350;
-    }
-    setTimeout(typeRole, delay);
-}
-typeRole();
+      }
 
-// ---------- Hero button smooth scroll ----------
-$('#learn-more').addEventListener('click', () => {
-    $('#about').scrollIntoView({ behavior: 'smooth' });
-});
+      setTimeout(typeRole, delay);
+    };
 
-// ---------- Mobile menu ----------
-const menuToggle = $('#menu-toggle');
-menuToggle.addEventListener('click', () => {
-    const open = $('#nav-links').classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', open);
-});
-$$('#nav-links a').forEach((link) =>
-    link.addEventListener('click', () => $('#nav-links').classList.remove('open'))
-);
+    typeRole();
+  }
 
-// ---------- Dark mode (saved + system preference) ----------
-function setTheme(dark) {
+  $('#learn-more').addEventListener('click', () => {
+    $('#about').scrollIntoView({
+      behavior: reducedMotion ? 'auto' : 'smooth'
+    });
+  });
+
+  // Mobile menu
+  const menuToggle = $('#menu-toggle');
+  const navLinks = $('#nav-links');
+
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+
+  $$('#nav-links a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Dark mode: saved choice, otherwise system preference
+  function setTheme(dark) {
     document.body.classList.toggle('dark-mode', dark);
     $('#theme-toggle').textContent = dark ? '🌙' : '💡';
-}
+  }
 
-const savedTheme = localStorage.getItem('darkMode');
-setTheme(
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem('darkMode');
+  } catch {}
+
+  setTheme(
     savedTheme === 'true' ||
-    (savedTheme === null && window.matchMedia('(prefers-color-scheme: dark)').matches)
-);
+      (savedTheme === null &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches)
+  );
 
-$('#theme-toggle').addEventListener('click', () => {
-    const dark = !document.body.classList.contains('dark-mode');
-    localStorage.setItem('darkMode', String(dark));
+  $('#theme-toggle').addEventListener('click', () => {
+    const dark =
+      !document.body.classList.contains('dark-mode');
+
+    try {
+      localStorage.setItem('darkMode', String(dark));
+    } catch {}
+
     setTheme(dark);
-});
+  });
 
-// ---------- Scroll: progress bar, active link, back-to-top ----------
-// IntersectionObserver is cheaper and more accurate than a scroll handler
-// for active-link tracking; scroll is only used for the progress bar.
-const sectionObserver = new IntersectionObserver(
+  // Active nav link
+  const sectionObserver = new IntersectionObserver(
     (entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            $$('#nav-links a').forEach((link) =>
-                link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`)
-            );
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        $$('#nav-links a').forEach((link) => {
+          link.classList.toggle(
+            'active',
+            link.getAttribute('href') === `#${entry.target.id}`
+          );
         });
+      });
     },
     { rootMargin: '-40% 0px -55% 0px' }
-);
-$$('main section').forEach((section) => sectionObserver.observe(section));
+  );
 
-window.addEventListener('scroll', () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    $('#scroll-progress').style.width = `${(window.scrollY / max) * 100}%`;
-    $('#back-to-top').classList.toggle('show', window.scrollY > 500);
-}, { passive: true });
+  $$('main section').forEach((section) =>
+    sectionObserver.observe(section)
+  );
 
-$('#back-to-top').addEventListener('click', () =>
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-);
+  // Scroll progress
+  window.addEventListener(
+    'scroll',
+    () => {
+      const max =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
 
-// ---------- Reveal on scroll + skill bars + counters ----------
-const revealObserver = new IntersectionObserver(
+      $('#scroll-progress').style.width =
+        max > 0 ? `${(window.scrollY / max) * 100}%` : '0';
+    },
+    { passive: true }
+  );
+
+  // Reveal on scroll + skill bars
+  const revealObserver = new IntersectionObserver(
     (entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('visible');
-            entry.target.querySelectorAll('.bar div').forEach((bar) => {
-                bar.style.width = `${bar.dataset.level}%`;
-            });
-            revealObserver.unobserve(entry.target);
-        });
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add('visible');
+
+        entry.target
+          .querySelectorAll('.bar div')
+          .forEach((bar) => {
+            bar.style.width = `${bar.dataset.level}%`;
+          });
+
+        revealObserver.unobserve(entry.target);
+      });
     },
     { threshold: 0.15 }
-);
-$$('.reveal').forEach((el) => revealObserver.observe(el));
+  );
 
-$$('[data-count]').forEach((el) => {
-    const target = Number(el.dataset.count);
+  $$('.reveal').forEach((element) =>
+    revealObserver.observe(element)
+  );
+
+  // Animated counters
+  $$('[data-count]').forEach((element) => {
+    const target = Number(element.dataset.count);
+
+    if (reducedMotion) {
+      element.textContent = `${target}+`;
+      return;
+    }
+
     let current = 0;
     const step = Math.max(1, Math.ceil(target / 60));
-    const timer = setInterval(() => {
-        current = Math.min(target, current + step);
-        el.textContent = `${current}+`;
-        if (current === target) clearInterval(timer);
-    }, 25);
-});
 
-// ---------- Contact form (validates, then opens mail client) ----------
-$('#contact-form').addEventListener('submit', (event) => {
+    const timer = setInterval(() => {
+      current = Math.min(target, current + step);
+      element.textContent = `${current}+`;
+      if (current === target) clearInterval(timer);
+    }, 25);
+  });
+
+  // Contact form: validates, then opens the mail client
+  // TODO: replace your@email.com with your real email
+  $('#contact-form').addEventListener('submit', (event) => {
     event.preventDefault();
 
     const name = $('#name').value.trim();
@@ -164,24 +292,31 @@ $('#contact-form').addEventListener('submit', (event) => {
     const status = $('#form-status');
 
     if (!name || !message) {
-        status.textContent = '⚠️ Please fill in your name and message.';
-        status.style.color = '#dc3545';
-        return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        status.textContent = '⚠️ Please enter a valid email address.';
-        status.style.color = '#dc3545';
-        return;
+      status.textContent =
+        '⚠ Please fill in your name and message.';
+      status.style.color = '#dc3545';
+      return;
     }
 
-    const subject = encodeURIComponent(`Portfolio message from ${name}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:your@email.com?subject=${subject}&body=${body}`;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      status.textContent =
+        '⚠ Please enter a valid email address.';
+      status.style.color = '#dc3545';
+      return;
+    }
+
+    const subject = encodeURIComponent(
+      `Portfolio message from ${name}`
+    );
+    const body = encodeURIComponent(
+      `${message}\n\n— ${name} (${email})`
+    );
+
+    window.location.href =
+      `mailto:your@email.com?subject=${subject}&body=${body}`;
 
     status.textContent = '✅ Opening your mail app...';
     status.style.color = '#28a745';
     event.target.reset();
-});
-
-// ---------- Footer year ----------
-$('#current-year').textContent = new Date().getFullYear();
+  });
+})();
