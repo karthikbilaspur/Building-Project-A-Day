@@ -3,85 +3,138 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A responsive navigation and travel landing-page demo with mobile menu, destination search and sections.">
-  <meta name="theme-color" content="#0b1020">
-  <title>Responsive Navbar | Project 131</title>
+  <meta name="description" content="A responsive navbar project with hamburger menu, dropdown menu, sticky header, scrollspy active links, theme toggle and navbar style switcher using demo data.">
+  <meta name="theme-color" content="#0b1026">
+  <title>Responsive Navbar | Project 41</title>
   <link rel="stylesheet" href="../../nav.css">
   <link rel="stylesheet" href="styles.css">
   <script src="../../nav.js" defer></script>
   <script src="script.js" defer></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="eyebrow">Vanilla Web Project · 131</div>
-    <h1>Responsive Navbar</h1>
-    <p>A responsive navigation and travel landing-page demo with mobile menu, destination search and sections.</p>
-  </header>
+<body data-prev="../40-demo-nba-website/index.html" data-next="../42-enhanced-website/index.html">
 
-  <main class="page" id="app">
-    <section class="panel stack">
-      <nav class="navbar" id="navbar" aria-label="Explore site">
-        <a class="brand" href="#top">Explore<span>.</span></a>
-        <button class="btn secondary menu-toggle" id="menu-toggle"
-                aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
-          <span aria-hidden="true">☰</span> Menu
+  <!-- ===== Responsive Navbar ===== -->
+  <header class="navbar" id="navbar">
+    <a class="brand" href="#home">
+      <span class="brand-logo">K</span>
+      <span>Karthik<span class="accent">Dev</span></span>
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-menu" id="nav-menu">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#features">Features</a>
+
+      <div class="dropdown" id="dropdown">
+        <button class="nav-link dropdown-btn" id="dropdown-btn" aria-expanded="false">
+          Projects <span class="caret">▾</span>
         </button>
-        <div id="nav-links" class="nav-links">
-          <a href="#destinations">Destinations</a>
-          <a href="#stories">Stories</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-
-      <div class="hero" id="top">
-        <div class="hero-side">
-          <span class="eyebrow">Find your next escape</span>
-          <h2>Go beyond the usual.</h2>
-          <p>Discover places, experiences and stories worth remembering.</p>
-          <a class="btn" href="#destinations">Explore destinations</a>
-        </div>
-        <div class="hero-side alt">
-          <span class="hero-art" aria-hidden="true">🌄</span>
-          <h2>Make room for wonder.</h2>
-          <p>Thoughtful trips start with a little inspiration.</p>
+        <div class="dropdown-menu" id="dropdown-menu">
+          <a href="#features">🌐 Web Projects</a>
+          <a href="#styles">🎨 Navbar Styles</a>
+          <a href="#pricing">💰 Pricing</a>
+          <a href="#contact">📩 Contact</a>
         </div>
       </div>
 
-      <section id="destinations" class="section">
-        <h2 class="section-title">Popular destinations</h2>
-        <div class="toolbar">
-          <input id="search" placeholder="Search destinations…" aria-label="Search destinations">
-        </div>
-        <p id="result-count" class="muted small"></p>
-        <div class="grid grid-3" id="places"></div>
-      </section>
+      <a class="nav-link" href="#styles">Styles</a>
+      <a class="nav-link" href="#pricing">Pricing</a>
+      <a class="nav-link" href="#contact">Contact</a>
 
-      <section id="stories" class="section">
-        <h2 class="section-title">Travel notes</h2>
-        <p class="muted">Small stories from big journeys. Replace these sample cards with your own articles.</p>
-        <div class="grid grid-3" id="story-cards"></div>
-      </section>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-btn" aria-label="Toggle theme">🌙</button>
+        <button class="btn small-btn" id="login-btn">Login</button>
+        <button class="btn small-btn secondary" id="signup-btn">Sign Up</button>
+      </div>
+    </nav>
+  </header>
 
-      <section id="contact" class="section">
-        <h2 class="section-title">Get in touch</h2>
-        <form id="contact-form" class="contact-form">
-          <label class="field">Your name
-            <input name="name" required autocomplete="name" placeholder="Your name">
-          </label>
-          <label class="field">Your email
-            <input name="email" type="email" required autocomplete="email" placeholder="you@example.com">
-          </label>
-          <label class="field full">Message
-            <textarea name="message" rows="4" required placeholder="Where do you want to go?"></textarea>
-          </label>
-          <div class="row full">
-            <button class="btn" type="submit">Compose email</button>
-            <a class="btn secondary" href="mailto:hello@example.com">Email us directly</a>
-          </div>
-          <p id="contact-status" class="muted small full" aria-live="polite"></p>
-        </form>
-      </section>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ===== Page ===== -->
+  <main class="page" id="app">
+
+    <section class="hero" id="home">
+      <div class="eyebrow">Vanilla Web Project · 41</div>
+      <h1>Responsive Navbar</h1>
+      <p>Resize your browser or open this on mobile — the menu collapses into an animated hamburger with a slide-in panel, dropdown support and scrollspy active links.</p>
+
+      <div class="hero-actions">
+        <button class="btn" id="demo-menu-btn">☰ Try the Mobile Menu</button>
+        <a class="btn secondary" href="#styles">Change Navbar Style</a>
+      </div>
+
+      <div class="stats" id="stats"></div>
+      <p class="small muted" id="viewport-info"></p>
     </section>
+
+    <section id="features">
+      <h2 class="section-title">✨ Navbar Features</h2>
+      <div class="grid grid-3" id="feature-list"></div>
+    </section>
+
+    <section class="panel" id="styles">
+      <h2 class="section-title">🎨 Navbar Style Switcher</h2>
+      <p class="muted small">Pick a style and watch the navbar at the top change instantly. Your choice is saved.</p>
+
+      <div class="toolbar">
+        <select id="style-select" aria-label="Navbar style">
+          <option value="glass">Glass / Blur</option>
+          <option value="solid">Solid Dark</option>
+          <option value="gradient">Gradient</option>
+          <option value="light">Light</option>
+          <option value="transparent">Transparent</option>
+        </select>
+
+        <select id="position-select" aria-label="Navbar position">
+          <option value="sticky">Sticky (sticks on scroll)</option>
+          <option value="static">Static (scrolls away)</option>
+        </select>
+
+        <label class="toggle">
+          <input type="checkbox" id="shadow-toggle" checked> Navbar shadow
+        </label>
+      </div>
+
+      <p class="small" id="style-status"></p>
+    </section>
+
+    <section id="pricing">
+      <h2 class="section-title">💰 Demo Pricing</h2>
+      <p class="muted small">Scrollspy demo section — watch the Pricing link highlight in the navbar.</p>
+      <div class="grid grid-3" id="pricing-list"></div>
+    </section>
+
+    <section class="panel" id="contact">
+      <h2 class="section-title">📩 Contact</h2>
+      <p class="muted small">Demo form — nothing is sent anywhere.</p>
+
+      <form id="contact-form" class="form-grid">
+        <input id="contact-name" placeholder="Your name" required aria-label="Your name">
+        <input id="contact-email" type="email" placeholder="Email address" required aria-label="Email address">
+        <input id="contact-message" placeholder="Your message" required aria-label="Your message">
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+
+      <p class="small" id="contact-status"></p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">⌨️ Keyboard Shortcuts</h2>
+      <div class="grid grid-3">
+        <article class="card info"><h3>Esc</h3><p class="muted small">Close mobile menu / dropdown</p></article>
+        <article class="card info"><h3>M</h3><p class="muted small">Toggle mobile menu</p></article>
+        <article class="card info"><h3>T</h3><p class="muted small">Toggle dark / light theme</p></article>
+      </div>
+    </section>
+
   </main>
+
+  <button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+  <footer class="footer">© 2026 V.Karthik. All Rights Reserved.</footer>
 </body>
 </html>

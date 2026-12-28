@@ -1,58 +1,55 @@
+# 🎧 NovaPods Pro — Product Landing Page
 
-# 💻 Laptop Comparison
-
-Compare any two laptops side by side with a full spec table, automatic winner highlighting per category, and an overall verdict. Built with HTML, CSS, and Vanilla JavaScript.
+A product landing page for NovaPods Pro wireless earbuds, with color and
+model selection, cart, offer countdown, reviews, and FAQ.
+Part of the Building-Projects-A-Day series by V.Karthik.
 
 ## ✨ Features
 
-- Pick Any 2 of 6 Laptops - Dropdown selectors for both slots
-- Spec Table - Price, processor, RAM, storage, display, resolution, battery, weight, graphics, OS, rating
-- Winner Highlighting - Better value in each row is highlighted green with a ✓
-- Smart Scoring - Lower is better for price and weight, higher is better for the rest
-- Verdict Banner - Overall winner, tie detection, and same-laptop warning
-- Win Count Badges - Each card shows how many categories it won
-- Recommended Grid - All laptops as cards; "Compare This" loads one into the comparison and scrolls up
-- Responsive - Cards stack on mobile, table scrolls horizontally
-- Project Navigation - Previous / Next linking via shared `../nav.js` and `../nav.css`
+- Hero product section with floating product visual and 4 color options
+  (stage background changes with the selected color)
+- Two models (Pro / Pro Max) with live price, MRP strike-through,
+  30% OFF badge, and no-cost EMI calculation
+- Quantity selector (1–5) with total price updating in real time
+- Add to Cart with animated cart badge, persisted in `localStorage`
+- Launch-offer countdown timer (resets at midnight)
+- Features grid, tech-specs table, customer reviews
+- FAQ accordion (one open at a time, smooth height animation)
+- Price-drop email signup with validation
+- Sticky header, toast notifications, fully responsive,
+  `prefers-reduced-motion` support
 
-## 🛠️ Tech Stack
+## 🛠 Technologies Used
 
-- HTML5
-- CSS3 (Flexbox, Grid, Gradients)
-- JavaScript (Vanilla JS, Array methods, Event Delegation)
-- Google Fonts (Montserrat)
-- Font Awesome 6.2.1 (CDN)
+- HTML5, CSS3 (grid, gradients, keyframe animations, `clamp()`)
+- Vanilla JavaScript (DOM rendering, localStorage, timers)
+- Google Fonts (Poppins)
 
 ## 📁 Project Structure
 
-laptop-comparison/
-├── index.html    # Selectors, versus cards, spec table, recommendations
-├── styles.css    # Cards, table, winner highlight, responsive layout
-├── script.js     # Laptop data, comparison logic, verdict
-└── README.md     # Project documentation
+31-novapods-landing/
+├── index.html # Header, hero, features, specs, reviews, FAQ
+├── styles.css # Layout, product stage, cards, accordion
+├── script.js # Pricing, cart, countdown, reviews, FAQ data
+└── README.md
 
-> Also uses shared parent files `../nav.css` and `../nav.js` for previous/next project navigation.
+Also uses shared `../../nav.css` and `../../nav.js` for previous/next
+project navigation and the site footer — remove those two lines from
+`index.html` if using the project standalone.
 
-## 🚀 How to Run
+## 🚀 Usage
 
-1. Keep `index.html`, `styles.css`, and `script.js` in the same folder
-2. Open `index.html` in your browser, or use VS Code Live Server
-3. Change either dropdown to compare a different pair
+Open `index.html` in a browser. Try switching colors/models, changing
+quantity, and adding to cart — the cart count survives a page refresh.
 
-## ⚙️ How Scoring Works
+## 🔮 Future Improvements
 
-Each spec row defines whether higher or lower is better:
+- [ ] Real product images per color
+- [ ] Cart drawer with item list and remove option
+- [ ] Checkout form with order summary
+- [ ] Image zoom on hover
 
-```javascript
-{ label: "Price",  value: l => l.price,  higherBetter: false }
-{ label: "RAM",    value: l => l.ram,    higherBetter: true }
-{ label: "Weight", value: l => l.weight, higherBetter: false }
-````
+## 👨‍💻 Author
 
-Text-only specs (resolution, graphics, OS) are shown but not scored. Ties in a row award no point.
-
-## ➕ Adding a Laptop
-
-Add one object to the `LAPTOPS` array in `script.js` — dropdowns, table, and recommendation grid update automatically.
-
-MIT License
+V. Karthik — Built as part of the 100 Days 100 Websites challenge.
+© 2026 V.Karthik. All Rights Reserved.

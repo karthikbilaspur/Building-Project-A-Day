@@ -3,47 +3,156 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse all 30 NBA teams by conference and division, search teams and inspect team details.">
-  <meta name="theme-color" content="#0b1020">
-  <title>NBA Teams Explorer | Project 130</title>
+  <meta name="description" content="A demo 【entity-NBA¦canonical_name=NBA】 website with dropdowns for conference, division, team, season, stats and player comparison using demo data.">
+  <meta name="theme-color" content="#0a0f2e">
+  <title>Demo 【entity-NBA¦canonical_name=NBA】 Website | Project 40</title>
   <link rel="stylesheet" href="../../nav.css">
   <link rel="stylesheet" href="styles.css">
   <script src="../../nav.js" defer></script>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body data-prev="../39-demo-tours-and-travels/index.html" data-next="../41-enhanced-website/index.html">
+
   <header class="site-header">
-    <div class="eyebrow">Vanilla Web Project · 130</div>
-    <h1>NBA Teams Explorer</h1>
-    <p>Browse all 30 NBA teams by conference and division, search teams and inspect team details.</p>
+    <div class="eyebrow">Vanilla Web Project · 40</div>
+    <h1>🏀 Demo 【entity-NBA¦canonical_name=NBA】 Central</h1>
+    <p>Explore demo 【entity-NBA¦canonical_name=NBA】 teams and players with dropdowns for conference, division, team, season and stats. All records are invented demo data.</p>
+
+    <div class="hero-actions">
+      <a class="btn" href="#teams">View Teams</a>
+      <a class="btn secondary" href="#compare">Compare Players</a>
+      <button class="btn secondary" id="fav-toggle">⭐ Favourite Teams (<span id="fav-count">0</span>)</button>
+    </div>
+
+    <div class="stats" id="stats"></div>
   </header>
 
   <main class="page" id="app">
-    <section class="panel stack">
-      <div class="toolbar">
-        <input id="search" placeholder="Search team, city or abbreviation…" aria-label="Search teams">
-        <select id="conference" aria-label="Conference">
-          <option value="all">All conferences</option>
-          <option>Eastern</option>
-          <option>Western</option>
-        </select>
-        <select id="division" aria-label="Division"></select>
-        <select id="sort" aria-label="Sort teams">
-          <option value="division">Sort: By division</option>
-          <option value="name">Name A to Z</option>
-          <option value="city">City A to Z</option>
-        </select>
-        <button class="btn secondary" id="random">🎲 Random team</button>
-        <button class="btn ghost" id="reset">Reset filters</button>
-      </div>
 
-      <p id="result-count" class="muted small"></p>
-      <div id="teams" class="grid grid-3"></div>
+    <!-- Dropdown controls -->
+    <section class="panel">
+      <h2 class="section-title">🎛️ League Controls</h2>
+      <p class="muted small">Every control below is a dropdown. Change any one and the page updates instantly.</p>
 
-      <div class="panel detail" id="team-detail" aria-live="polite">
-        <p class="muted">Select a team to view its details.</p>
+      <div class="dropdown-grid">
+        <label>
+          Season
+          <select id="season-select">
+            <option value="2026">2026–27 Season</option>
+            <option value="2025">2025–26 Season</option>
+            <option value="2024">2024–25 Season</option>
+          </select>
+        </label>
+
+        <label>
+          Conference
+          <select id="conference-select">
+            <option value="all">All Conferences</option>
+            <option value="East">Eastern Conference</option>
+            <option value="West">Western Conference</option>
+          </select>
+        </label>
+
+        <label>
+          Division
+          <select id="division-select"></select>
+        </label>
+
+        <label>
+          Sort Teams By
+          <select id="sort-select">
+            <option value="wins">Most Wins</option>
+            <option value="winpct">Win %</option>
+            <option value="ppg">Points Per Game</option>
+            <option value="defense">Best Defense</option>
+            <option value="name">Team Name A–Z</option>
+          </select>
+        </label>
+
+        <label>
+          Stat Leader Category
+          <select id="stat-select">
+            <option value="ppg">Points Per Game</option>
+            <option value="rpg">Rebounds Per Game</option>
+            <option value="apg">Assists Per Game</option>
+            <option value="spg">Steals Per Game</option>
+            <option value="bpg">Blocks Per Game</option>
+          </select>
+        </label>
+
+        <label>
+          Select a Team
+          <select id="team-select"></select>
+        </label>
       </div>
     </section>
+
+    <!-- Selected team detail -->
+    <section class="panel" id="team-detail"></section>
+
+    <!-- Teams -->
+    <section id="teams">
+      <div class="row between">
+        <h2 class="section-title">🏆 Team Standings</h2>
+        <input id="search" placeholder="Search teams… e.g. 【entity-Lakers¦canonical_name=Lakers】, Boston" aria-label="Search teams">
+      </div>
+      <p id="result-count" class="muted small"></p>
+      <div class="grid grid-3" id="team-list"></div>
+    </section>
+
+    <!-- Stat leaders -->
+    <section class="panel">
+      <h2 class="section-title" id="leaders-title">📊 Stat Leaders</h2>
+      <div id="leaders-list"></div>
+    </section>
+
+    <!-- Player comparison with dropdowns -->
+    <section class="panel" id="compare">
+      <h2 class="section-title">⚖️ Compare Players</h2>
+      <p class="muted small">Pick two players from the dropdowns. Green cell = better stat.</p>
+
+      <div class="dropdown-grid compare-grid">
+        <label>
+          Player 1
+          <select id="player-one"></select>
+        </label>
+        <label>
+          Player 2
+          <select id="player-two"></select>
+        </label>
+        <label>
+          Position Filter
+          <select id="position-select">
+            <option value="all">All Positions</option>
+            <option value="Guard">Guard</option>
+            <option value="Forward">Forward</option>
+            <option value="Center">Center</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="compare-wrap" id="compare-wrap"></div>
+    </section>
+
+    <!-- Games dropdown -->
+    <section class="panel">
+      <div class="row between">
+        <h2 class="section-title">📅 Demo Game Results</h2>
+        <label class="inline-label">
+          Game Day
+          <select id="gameday-select">
+            <option value="today">Today</option>
+            <option value="yesterday">Yesterday</option>
+            <option value="tomorrow">Tomorrow</option>
+          </select>
+        </label>
+      </div>
+      <div id="games-list"></div>
+      <p class="small muted">Demo scores only — not real NBA results.</p>
+    </section>
+
   </main>
+
+  <footer class="footer">© 2026 V.Karthik. All Rights Reserved.</footer>
 </body>
 </html>

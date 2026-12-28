@@ -1,55 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Browse a sample product catalogue, filter products, compare up to 3 items side by side and inspect specifications.">
-  <meta name="theme-color" content="#0b1020">
-  <title>Product Comparison | Project 113</title>
-  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../../nav.css">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="script.js" defer></script>
-  <script src="../../nav.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>35 · Product Comparison | KarthikCodingSolutions</title>
+<meta name="description" content="Compare 35 demo products by price, rating, battery, storage and RAM with live search, filters and side-by-side comparison.">
+<meta name="author" content="V.Karthik">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../../nav.css">
+<script src="script.js" defer></script>
+<script src="../../nav.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="eyebrow">Vanilla Web Project · 113</div>
-    <h1>🛍️ Product Comparison</h1>
-    <p>Browse a sample product catalogue, filter products, and compare up to 3 items side by side.</p>
-    <span id="compare-badge" class="badge">⚖️ 0 of 3 selected</span>
-  </header>
-
-  <main class="page" id="app">
-    <div class="toolbar">
-      <input id="search" type="search" placeholder="Search products or specs…" aria-label="Search products">
-      <select id="category" aria-label="Filter by category">
-        <option value="all">All categories</option>
-        <option>Electronics</option>
-        <option>Home</option>
-        <option>Fitness</option>
-      </select>
-      <select id="sort" aria-label="Sort products">
-        <option value="featured">Sort: Featured</option>
-        <option value="price-asc">Price: Low to High</option>
-        <option value="price-desc">Price: High to Low</option>
-        <option value="rating">Rating: Highest</option>
-      </select>
-      <button class="btn secondary" id="clear-compare">Clear comparison</button>
+<header class="site-header">
+  <div class="header-container">
+    <a href="#" class="site-brand">Karthik<span>Compare</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#products-section">Products</a></li>
+        <li><a href="#compare-section">Compare</a></li>
+        <li><a href="#how-section">How It Works</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button id="my-compare-btn" aria-label="Show products selected for comparison">⚖️ <span id="compare-count">0</span></button>
+      <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
     </div>
+  </div>
+</header>
 
-    <div class="row between">
-      <p class="muted" id="compare-count">Select up to 3 products to compare.</p>
-      <button class="btn" id="compare">Compare selected</button>
+<main class="main-content">
+  <section class="hero">
+    <p class="eyebrow">Project 35 · Product Comparison</p>
+    <h1>Compare smarter.<br><span>Choose better.</span> 🛍️</h1>
+    <p class="hero-sub">35 demo products, 5 categories — compare price, rating, battery, storage and RAM side-by-side. All data is invented.</p>
+    <div class="stats-row" id="stats-row"></div>
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="search-input" placeholder="Search products, e.g. Nova, laptop, watch…" autocomplete="off" aria-label="Search products">
+      <button id="clear-search" aria-label="Clear search" hidden>✕</button>
     </div>
+    <div class="filter-row" id="filter-row" role="group" aria-label="Filter by category"></div>
+    <div class="toggle-row">
+      <label class="sort-label">Sort:
+        <select id="sort-select" aria-label="Sort products">
+          <option value="trending">Trending</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+          <option value="battery">Best Battery</option>
+        </select>
+      </label>
+      <button class="btn btn-outline" id="clear-compare-btn">Clear Compare</button>
+    </div>
+  </section>
 
-    <div id="products" class="grid grid-3"></div>
+  <section id="products-section">
+    <article class="featured" id="featured-product"></article>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <div class="products-grid" id="products-grid"></div>
+    <p class="empty-state" id="empty-state" hidden>😕 No products found. Try a different search or category.</p>
+  </section>
 
-    <section class="panel" id="comparison">
-      <h2 class="section-title">Comparison</h2>
-      <p class="muted">Choose products above, then compare their specifications here.</p>
-    </section>
-  </main>
+  <section class="compare" id="compare-section">
+    <h2>📊 Comparison Table</h2>
+    <p class="compare-sub">Select 2 to 4 products. Green cell = best value in that row.</p>
+    <div class="compare-wrap" id="compare-wrap">
+      <p class="empty-state">⚖️ Select at least 2 products using the Compare button.</p>
+    </div>
+  </section>
+
+  <section class="how" id="how-section">
+    <h2>How It Works</h2>
+    <div class="how-grid">
+      <div class="how-card"><span>🔍</span><h3>1. Discover</h3><p>Search and filter 35 demo products by category.</p></div>
+      <div class="how-card"><span>👆</span><h3>2. View Details</h3><p>Click any product card to see full specifications.</p></div>
+      <div class="how-card"><span>⚖️</span><h3>3. Add to Compare</h3><p>Pick up to 4 products you want to compare.</p></div>
+      <div class="how-card"><span>🏆</span><h3>4. See the Winner</h3><p>The best price, rating and specs are highlighted.</p></div>
+    </div>
+  </section>
+</main>
+
+<!-- Product detail -->
+<div class="reader" id="reader" hidden>
+  <div class="reader-box" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <button class="reader-close" id="reader-close" aria-label="Close product">✕</button>
+    <div class="reader-scroll" id="reader-scroll">
+      <div class="reader-cover" id="reader-cover"></div>
+      <p class="reader-meta" id="reader-meta"></p>
+      <h2 id="reader-title"></h2>
+      <p class="reader-story" id="reader-story"></p>
+
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-bar" id="reader-progress"></div></div>
+        <div class="progress-stats" id="reader-stats"></div>
+      </div>
+
+      <h3>📋 Specifications</h3>
+      <ul class="specs" id="specs-list"></ul>
+
+      <div class="reader-actions">
+        <button class="btn btn-compare" id="reader-compare-btn">⚖️ Add to Compare</button>
+        <button class="btn btn-outline" id="reader-share-btn">🔗 Copy Link</button>
+      </div>
+      <p id="reader-msg" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" aria-live="polite"></div>
 </body>
 </html>

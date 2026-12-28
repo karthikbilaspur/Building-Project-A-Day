@@ -1,242 +1,282 @@
-const $ = (s) => document.querySelector(s);
+const PROJECT_ID = "42";
+const $ = (selector) => document.querySelector(selector);
+
+const store = {
+  get(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(PROJECT_ID + ":" + key)) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  },
+  set(key, value) {
+    localStorage.setItem(PROJECT_ID + ":" + key, JSON.stringify(value));
+  },
+};
 
 const esc = (s) =>
-    String(s).replace(/[&<>"']/g, (c) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-    }[c]));
+  String(s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
 
-const say = (text) => { $("#status").textContent = text; };
+/* Demo photos from Picsum — fixed seeds, so the same photo loads every time */
+const PHOTOS = [
+  { id: 0,  title: "Mountain Sunrise",   category: "Nature",   seed: "mountain42",  likes: 482, date: "2026-12-20", height: 520 },
+  { id: 1,  title: "City Lights",        category: "City",     seed: "city42",      likes: 391, date: "2026-12-18", height: 420 },
+  { id: 2,  title: "Ocean Waves",        category: "Nature",   seed: "ocean42",     likes: 517, date: "2026-12-15", height: 640 },
+  { id: 3,  title: "Forest Path",        category: "Nature",   seed: "forest42",    likes: 268, date: "2026-12-12", height: 460 },
+  { id: 4,  title: "Desert Dunes",       category: "Travel",   seed: "desert42",    likes: 344, date: "2026-12-10", height: 400 },
+  { id: 5,  title: "Old Town Street",    category: "City",     seed: "oldtown42",   likes: 229, date: "2026-12-08", height: 580 },
+  { id: 6,  title: "Lake Reflection",    category: "Nature",   seed: "lake42",      likes: 603, date: "2026-12-05", height: 440 },
+  { id: 7,  title: "Bridge at Dusk",     category: "City",     seed: "bridge42",    likes: 415, date: "2026-12-02", height: 500 },
+  { id: 8,  title: "Coffee & Code",      category: "Lifestyle",seed: "coffee42",    likes: 728, date: "2026-11-29", height: 420 },
+  { id: 9,  title: "Workspace Setup",    category: "Lifestyle",seed: "desk42",      likes: 654, date: "2026-11-26", height: 560 },
+  { id: 10, title: "Road Trip Highway",  category: "Travel",   seed: "road42",      likes: 312, date: "2026-11-23", height: 400 },
+  { id: 11, title: "Snowy Peaks",        category: "Travel",   seed: "snow42",      likes: 559, date: "2026-11-20", height: 620 },
+  { id: 12, title: "Golden Fields",      category: "Nature",   seed: "fields42",    likes: 287, date: "2026-11-17", height: 430 },
+  { id: 13, title: "Night Sky Stars",    category: "Travel",   seed: "stars42",     likes: 812, date: "2026-11-14", height: 540 },
+  { id: 14, title: "Market Colours",     category: "Lifestyle",seed: "market42",    likes: 198, date: "2026-11-11", height: 470 },
+  { id: 15, title: "Harbour Boats",      category: "City",     seed: "harbour42",   likes: 356, date: "2026-11-08", height: 410 },
+  { id: 16, title: "Waterfall Trail",    category: "Nature",   seed: "falls42",     likes: 491, date: "2026-11-05", height: 600 },
+  { id: 17, title: "Sunset Rooftop",     category: "City",     seed: "rooftop42",   likes: 623, date: "2026-11-02", height: 450 },
+];
 
-let photos = [];
+const photoUrl = (photo, width = 800) =>
+  `https://picsum.photos/seed/${photo.seed}/${width}/${Math.round(photo.height * width / 800)}`;
+
+let favourites = store.get("favourites", []);
+let layout = store.get("layout", "grid");
+let showFavouritesOnly = false;
+let shuffledOrder = null;
 let lightboxIndex = 0;
+let slideshowTimer = null;
 
-const formatSize = (bytes) =>
-    bytes < 1024 ? bytes + " B"
-        : bytes < 1024 ** 2 ? (bytes / 1024).toFixed(1) + " KB"
-            : (bytes / 1024 ** 2).toFixed(2) + " MB";
+favourites = favourites.filter((id) => PHOTOS.some((photo) => photo.id === id));
 
-const captionFromName = (name) =>
-    name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim() || "Untitled";
+/* ---------------- Filters ---------------- */
 
-/* [STRIPPED 66 bytes] */
-/* Adding photos                                                       */
-/* [STRIPPED 66 bytes] */
+const categories = ["all", ...new Set(PHOTOS.map((photo) => photo.category))];
 
-function addFiles(fileList) {
-    const files = [...fileList].filter((f) => f.type.startsWith("image/"));
-    if (!files.length) return say("No image files found in that selection.");
+$("#category").innerHTML = categories.map((category) =>
+  `<option value="${category}">${category === "all" ? "All Categories" : esc(category)}</option>`
+).join("");
 
-    let added = 0;
-    let skipped = 0;
-
-    files.forEach((file) => {
-        const duplicate = photos.some(
-            (p) => p.name === file.name && p.size === file.size
-        );
-        if (duplicate) { skipped++; return; }
-
-        const photo = {
-            id: crypto.randomUUID(),
-            name: file.name,
-            caption: captionFromName(file.name),
-            size: file.size,
-            url: URL.createObjectURL(file),
-            fav: false,
-            addedAt: Date.now() + added,
-            width: 0,
-            height: 0,
-        };
-
-        const probe = new Image();
-        probe.onload = () => {
-            photo.width = probe.naturalWidth;
-            photo.height = probe.naturalHeight;
-            render();
-        };
-        probe.src = photo.url;
-
-        photos.push(photo);
-        added++;
-    });
-
-    render();
-    say(
-        "Added " + added + (added === 1 ? " photo" : " photos") +
-        (skipped ? ", skipped " + skipped + " duplicate" + (skipped === 1 ? "" : "s") : "") + "."
-    );
+function renderChips() {
+  const selected = $("#category").value;
+  $("#chips").innerHTML = categories.map((category) => `
+    <button class="chip ${category === selected ? "active" : ""}" data-chip="${category}">
+      ${category === "all" ? "🖼️ All" : esc(category)}
+    </button>`).join("");
 }
-
-$("#upload").addEventListener("change", (e) => {
-    addFiles(e.target.files);
-    e.target.value = "";
-});
-
-/* Drag and drop */
-const zone = $("#drop-zone");
-["dragenter", "dragover"].forEach((event) =>
-    zone.addEventListener(event, (e) => {
-        e.preventDefault();
-        zone.classList.add("dragging");
-    })
-);
-["dragleave", "drop"].forEach((event) =>
-    zone.addEventListener(event, (e) => {
-        e.preventDefault();
-        zone.classList.remove("dragging");
-    })
-);
-zone.addEventListener("drop", (e) => addFiles(e.dataTransfer.files));
-
-/* Paste from clipboard */
-document.addEventListener("paste", (e) => {
-    const files = [...e.clipboardData.files];
-    if (files.length) addFiles(files);
-});
-
-/* [STRIPPED 66 bytes] */
-/* Filtering, sorting, rendering                                       */
-/* [STRIPPED 66 bytes] */
 
 function visiblePhotos() {
-    const query = $("#search").value.trim().toLowerCase();
-    const favouritesOnly = $("#filter").value === "favourites";
+  const query = $("#search").value.trim().toLowerCase();
+  const category = $("#category").value;
+  const sort = $("#sort").value;
 
-    const list = photos.filter(
-        (p) =>
-            (p.caption + " " + p.name).toLowerCase().includes(query) &&
-            (!favouritesOnly || p.fav)
+  let list = PHOTOS.filter(
+    (photo) =>
+      (photo.title + " " + photo.category).toLowerCase().includes(query) &&
+      (category === "all" || photo.category === category) &&
+      (!showFavouritesOnly || favourites.includes(photo.id))
+  );
+
+  if (shuffledOrder) {
+    list = [...list].sort(
+      (a, b) => shuffledOrder.indexOf(a.id) - shuffledOrder.indexOf(b.id)
     );
+    return list;
+  }
 
-    const sort = $("#sort").value;
-    const sorted = [...list];
-    if (sort === "newest") sorted.sort((a, b) => b.addedAt - a.addedAt);
-    if (sort === "oldest") sorted.sort((a, b) => a.addedAt - b.addedAt);
-    if (sort === "name") sorted.sort((a, b) => a.caption.localeCompare(b.caption));
-    if (sort === "size") sorted.sort((a, b) => b.size - a.size);
-    return sorted;
+  const sorters = {
+    likes: (a, b) => b.likes - a.likes,
+    name: (a, b) => a.title.localeCompare(b.title),
+    newest: (a, b) => b.date.localeCompare(a.date),
+  };
+  return sorters[sort] ? list.sort(sorters[sort]) : list;
 }
 
-function render() {
-    const list = visiblePhotos();
-    const favCount = photos.filter((p) => p.fav).length;
+/* ---------------- Render ---------------- */
 
-    if (photos.length) {
-        say(
-            "Showing " + list.length + " of " + photos.length + " photos · " +
-            favCount + " favourite" + (favCount === 1 ? "" : "s") + " · " +
-            formatSize(photos.reduce((sum, p) => sum + p.size, 0)) + " total"
-        );
-    }
+function renderStats() {
+  const totalLikes = PHOTOS.reduce((sum, photo) => sum + photo.likes, 0);
+  $("#stats").innerHTML = `
+    <div class="stat"><b>${PHOTOS.length}</b><span>Photos</span></div>
+    <div class="stat"><b>${categories.length - 1}</b><span>Categories</span></div>
+    <div class="stat"><b>${totalLikes.toLocaleString("en-IN")}</b><span>Total Likes</span></div>
+    <div class="stat"><b>${favourites.length}</b><span>My Favourites</span></div>`;
+  $("#fav-count").textContent = favourites.length;
+}
 
-    $("#gallery").innerHTML = list.length
-        ? list.map((p) => `
-        <article class="photo">
-          <button class="thumb" data-open="${p.id}" aria-label="View ${esc(p.caption)}">
-            <img src="${p.url}" alt="${esc(p.caption)}" loading="lazy">
+function renderGallery() {
+  const list = visiblePhotos();
+  $("#result-count").textContent =
+    `${list.length} of ${PHOTOS.length} photos` +
+    (showFavouritesOnly ? " · showing favourites only" : "");
+
+  const gallery = $("#gallery");
+  gallery.className = "gallery " + layout;
+
+  gallery.innerHTML = list.length
+    ? list.map((photo, index) => `
+        <article class="photo" data-open="${index}">
+          <span class="badge">${esc(photo.category)}</span>
+          <button class="fav-btn" data-fav="${photo.id}" aria-label="Toggle favourite">
+            ${favourites.includes(photo.id) ? "❤️" : "🤍"}
           </button>
-          <div class="photo-meta">
-            <input class="caption" data-caption="${p.id}" value="${esc(p.caption)}"
-                   aria-label="Caption for ${esc(p.name)}" maxlength="80">
-            <p class="meta">${esc(p.name)} · ${formatSize(p.size)}${p.width ? " · " + p.width + "×" + p.height : ""}</p>
-            <div class="photo-actions">
-              <button class="btn ghost icon ${p.fav ? "fav" : ""}" data-fav="${p.id}"
-                      aria-pressed="${p.fav}" aria-label="Favourite ${esc(p.caption)}">${p.fav ? "♥" : "♡"}</button>
-              <a href="${p.url}" download="${esc(p.name)}">Download</a>
-              <span class="spacer"></span>
-              <button class="btn ghost icon" data-delete="${p.id}"
-                      aria-label="Remove ${esc(p.caption)}">Remove</button>
+          <img src="${photoUrl(photo)}" alt="${esc(photo.title)}" loading="lazy">
+          <div class="photo-info">
+            <div>
+              <h3>${esc(photo.title)}</h3>
+              <p>${esc(photo.date)}</p>
             </div>
+            <span>❤️ ${photo.likes}</span>
           </div>
         </article>`).join("")
-        : `<div class="empty">
-         <span class="big">🖼️</span>
-         <strong>${photos.length ? "No photos match." : "Choose photos to build your gallery."}</strong>
-         <span class="small">${photos.length
-            ? "Try a different search or filter."
-            : "Use Add photos, drag files here, or paste with Ctrl+V."}</span>
-       </div>`;
+    : `<div class="empty">No photos found. Try a different search or category.</div>`;
+
+  renderChips();
+  renderStats();
+  store.set("favourites", favourites);
+  store.set("layout", layout);
 }
 
-["search", "filter", "sort"].forEach((id) =>
-    $("#" + id).addEventListener("input", render)
-);
+function setStatus(text) {
+  $("#gallery-status").textContent = text;
+}
 
-/* Caption edits update state without re-rendering, so typing keeps focus. */
-$("#gallery").addEventListener("input", (e) => {
-    const input = e.target.closest("[data-caption]");
-    if (!input) return;
-    const photo = photos.find((p) => p.id === input.dataset.caption);
-    if (photo) photo.caption = input.value;
-});
+function toggleFavourite(id) {
+  favourites = favourites.includes(id)
+    ? favourites.filter((favId) => favId !== id)
+    : [...favourites, id];
+  renderGallery();
+  if ($("#lightbox").classList.contains("open")) updateLightbox();
+}
 
-$("#gallery").addEventListener("click", (e) => {
-    const fav = e.target.closest("[data-fav]");
-    const del = e.target.closest("[data-delete]");
-    const open = e.target.closest("[data-open]");
+/* ---------------- Lightbox ---------------- */
 
-    if (fav) {
-        const photo = photos.find((p) => p.id === fav.dataset.fav);
-        photo.fav = !photo.fav;
-        render();
-    }
-    if (del) {
-        const photo = photos.find((p) => p.id === del.dataset.delete);
-        URL.revokeObjectURL(photo.url);
-        photos = photos.filter((p) => p !== photo);
-        render();
-        say("Removed " + photo.caption + ".");
-    }
-    if (open) {
-        lightboxIndex = visiblePhotos().findIndex((p) => p.id === open.dataset.open);
-        showLightbox();
-    }
-});
-
-$("#clear-all").addEventListener("click", () => {
-    if (!photos.length) return say("Gallery is already empty.");
-    photos.forEach((p) => URL.revokeObjectURL(p.url));
-    photos = [];
-    render();
-    say("Gallery cleared.");
-});
-
-/* [STRIPPED 66 bytes] */
-/* Lightbox                                                            */
-/* [STRIPPED 66 bytes] */
-
-function showLightbox() {
-    const list = visiblePhotos();
-    if (!list.length) return;
-    lightboxIndex = (lightboxIndex + list.length) % list.length;
-    const photo = list[lightboxIndex];
-
-    $("#lightbox-img").src = photo.url;
-    $("#lightbox-img").alt = photo.caption;
-    $("#lightbox-caption").textContent =
-        photo.caption + " · " + (lightboxIndex + 1) + " of " + list.length +
-        (photo.width ? " · " + photo.width + "×" + photo.height : "");
-    $("#lightbox").hidden = false;
-    document.body.style.overflow = "hidden";
-    $("#lightbox-close").focus();
+function openLightbox(index) {
+  lightboxIndex = index;
+  $("#lightbox").classList.add("open");
+  $("#lightbox").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  updateLightbox();
 }
 
 function closeLightbox() {
-    $("#lightbox").hidden = true;
-    document.body.style.overflow = "";
+  stopSlideshow();
+  $("#lightbox").classList.remove("open");
+  $("#lightbox").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
 }
 
+function updateLightbox() {
+  const list = visiblePhotos();
+  if (!list.length) return;
+  lightboxIndex = (lightboxIndex + list.length) % list.length;
+  const photo = list[lightboxIndex];
+
+  $("#lightbox-img").src = photoUrl(photo, 1200);
+  $("#lightbox-img").alt = photo.title;
+  $("#lightbox-title").textContent = photo.title;
+  $("#lightbox-meta").textContent =
+    `${photo.category} · ${photo.date} · ❤️ ${photo.likes} likes`;
+  $("#lightbox-counter").textContent =
+    `Photo ${lightboxIndex + 1} of ${list.length}`;
+  $("#lightbox-fav").textContent =
+    favourites.includes(photo.id) ? "❤️ Favourited" : "🤍 Favourite";
+  $("#lightbox-fav").dataset.fav = photo.id;
+  $("#lightbox-open").href = photoUrl(photo, 1600);
+}
+
+function stepLightbox(step) {
+  lightboxIndex += step;
+  updateLightbox();
+}
+
+/* ---------------- Slideshow ---------------- */
+
+function stopSlideshow() {
+  if (slideshowTimer) clearInterval(slideshowTimer);
+  slideshowTimer = null;
+  $("#slideshow-btn").textContent = "▶️ Start Slideshow";
+}
+
+$("#slideshow-btn").addEventListener("click", () => {
+  if (slideshowTimer) {
+    stopSlideshow();
+    closeLightbox();
+    return;
+  }
+  if (!visiblePhotos().length) return;
+  openLightbox(0);
+  $("#slideshow-btn").textContent = "⏹️ Stop Slideshow";
+  slideshowTimer = setInterval(() => stepLightbox(1), 2500);
+});
+
+/* ---------------- Events ---------------- */
+
+$("#search").addEventListener("input", () => { shuffledOrder = null; renderGallery(); });
+$("#category").addEventListener("change", () => { shuffledOrder = null; renderGallery(); });
+$("#sort").addEventListener("change", () => { shuffledOrder = null; renderGallery(); });
+
+$("#layout").addEventListener("change", (event) => {
+  layout = event.target.value;
+  renderGallery();
+  setStatus(`Layout changed to ${event.target.selectedOptions[0].textContent}.`);
+});
+
+$("#chips").addEventListener("click", (event) => {
+  const chip = event.target.closest("[data-chip]");
+  if (!chip) return;
+  $("#category").value = chip.dataset.chip;
+  shuffledOrder = null;
+  renderGallery();
+});
+
+$("#shuffle-btn").addEventListener("click", () => {
+  shuffledOrder = PHOTOS.map((photo) => photo.id)
+    .sort(() => Math.random() - 0.5);
+  renderGallery();
+  setStatus("🔀 Photos shuffled. Change search, category or sort to reset the order.");
+});
+
+$("#fav-toggle").addEventListener("click", () => {
+  showFavouritesOnly = !showFavouritesOnly;
+  $("#fav-toggle").classList.toggle("active", showFavouritesOnly);
+  renderGallery();
+});
+
+$("#gallery").addEventListener("click", (event) => {
+  const favButton = event.target.closest("[data-fav]");
+  if (favButton) {
+    event.stopPropagation();
+    toggleFavourite(Number(favButton.dataset.fav));
+    return;
+  }
+  const card = event.target.closest("[data-open]");
+  if (card) openLightbox(Number(card.dataset.open));
+});
+
 $("#lightbox-close").addEventListener("click", closeLightbox);
-$("#lightbox-prev").addEventListener("click", () => { lightboxIndex--; showLightbox(); });
-$("#lightbox-next").addEventListener("click", () => { lightboxIndex++; showLightbox(); });
-$("#lightbox").addEventListener("click", (e) => {
-    if (e.target === e.currentTarget) closeLightbox();
+$("#lightbox-prev").addEventListener("click", () => stepLightbox(-1));
+$("#lightbox-next").addEventListener("click", () => stepLightbox(1));
+$("#lightbox-fav").addEventListener("click", (event) =>
+  toggleFavourite(Number(event.currentTarget.dataset.fav))
+);
+
+$("#lightbox").addEventListener("click", (event) => {
+  if (event.target === event.currentTarget) closeLightbox();
 });
 
-document.addEventListener("keydown", (e) => {
-    if ($("#lightbox").hidden) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") { lightboxIndex--; showLightbox(); }
-    if (e.key === "ArrowRight") { lightboxIndex++; showLightbox(); }
+document.addEventListener("keydown", (event) => {
+  if (!$("#lightbox").classList.contains("open")) return;
+  if (event.key === "Escape") closeLightbox();
+  if (event.key === "ArrowLeft") stepLightbox(-1);
+  if (event.key === "ArrowRight") stepLightbox(1);
 });
 
-render();
+/* ---------------- Init ---------------- */
+
+$("#layout").value = layout;
+renderGallery();

@@ -3,93 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A personal portfolio landing page with about, skills, projects, contact links and a responsive layout.">
-  <meta name="theme-color" content="#0b1020">
-  <title>Karthik Profile | Project 128</title>
+  <meta name="description" content="An employer profile page with company overview, open jobs, job search and filters, saved jobs, demo apply and employee reviews using demo data.">
+  <meta name="theme-color" content="#07111f">
+  <title>Employer Profile | Project 38</title>
   <link rel="stylesheet" href="../../nav.css">
   <link rel="stylesheet" href="styles.css">
   <script src="../../nav.js" defer></script>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body data-prev="../37-enhanced-website-restuarant/index.html" data-next="../39-enhanced-website/index.html">
+
   <header class="site-header">
-    <div class="eyebrow">Vanilla Web Project · 128</div>
-    <h1>Karthik Profile</h1>
-    <p>A personal portfolio landing page with about, skills, projects, contact links and a responsive layout.</p>
+    <div class="eyebrow">Vanilla Web Project · 38</div>
+
+    <div class="company-hero">
+      <div class="logo">🚀</div>
+      <div>
+        <h1>NovaTech Solutions</h1>
+        <p>Building smart software for startups, students and growing businesses.</p>
+        <p class="meta">📍 Bengaluru, India &nbsp;·&nbsp; 💻 IT & Software &nbsp;·&nbsp; 👥 501–1000 employees &nbsp;·&nbsp; ⭐ 4.6</p>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn" id="follow-btn">+ Follow Company</button>
+      <a class="btn secondary" href="#jobs">View Open Jobs</a>
+      <button class="btn secondary" id="saved-toggle">🔖 Saved Jobs (<span id="saved-count">0</span>)</button>
+    </div>
+
+    <div class="stats" id="stats"></div>
   </header>
 
   <main class="page" id="app">
-    <nav class="section-nav" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
 
-    <section class="panel stack">
-      <div class="grid grid-2">
-        <div>
-          <span class="badge">Portfolio · Frontend Developer</span>
-          <h2 class="hero-title">Hi, I'm <span class="accent">Karthik</span>.</h2>
-          <p class="muted">I build clean, accessible and responsive web experiences with HTML, CSS and JavaScript.</p>
-          <div class="row">
-            <a class="btn" href="#projects">View projects</a>
-            <a class="btn secondary" href="#contact">Contact me</a>
-            <button class="btn ghost" id="copy-email" type="button">Copy email</button>
-          </div>
-          <p id="copy-status" class="muted small" aria-live="polite"></p>
-        </div>
+    <section class="panel">
+      <h2 class="section-title">🏢 About the Company</h2>
+      <p class="muted">
+        NovaTech Solutions is a demo employer created for this project. We build web apps,
+        mobile apps, dashboards and AI tools for clients across India. Our team values clean code,
+        fast learning, honest feedback and shipping real products.
+      </p>
 
-        <div class="panel avatar-card">
-          <div class="avatar" aria-hidden="true">👨‍💻</div>
-          <p class="muted">Replace this illustration with your profile photo in a future update.</p>
-          <div class="stats" id="stats"></div>
-        </div>
-      </div>
-
-      <div id="about" class="reveal">
-        <h2 class="section-title">About</h2>
-        <p class="muted">I'm interested in building practical web applications, solving problems and continuously improving my development skills.</p>
-      </div>
-
-      <div id="skills" class="reveal">
-        <h2 class="section-title">Skills</h2>
-        <div class="row" id="skill-list"></div>
-      </div>
-
-      <div id="projects" class="reveal">
-        <div class="row between">
-          <h2 class="section-title">Selected projects</h2>
-          <select id="project-filter" aria-label="Filter projects">
-            <option value="all">All projects</option>
-            <option value="game">Games</option>
-            <option value="app">Apps</option>
-            <option value="tool">Tools</option>
-          </select>
-        </div>
-        <div class="grid grid-3" id="portfolio-projects"></div>
-      </div>
-
-      <div id="contact" class="reveal">
-        <h2 class="section-title">Contact</h2>
-        <form id="contact-form" class="grid grid-2">
-          <div class="field">
-            <label for="name">Your name</label>
-            <input id="name" name="name" required autocomplete="name" placeholder="Your name">
-          </div>
-          <div class="field">
-            <label for="email">Your email</label>
-            <input id="email" name="email" required type="email" autocomplete="email" placeholder="Your email">
-          </div>
-          <div class="field span-all">
-            <label for="message">Your message</label>
-            <textarea id="message" name="message" required rows="5" placeholder="Your message"></textarea>
-          </div>
-          <button class="btn" type="submit">Prepare email</button>
-        </form>
-        <p id="contact-status" class="muted small">The form opens your email application; it does not send data to a server.</p>
+      <div class="grid grid-3 perks">
+        <article class="card info">
+          <div class="product-art">🏠</div>
+          <h3>Hybrid Work</h3>
+          <p class="muted small">3 days office, 2 days work from home.</p>
+        </article>
+        <article class="card info">
+          <div class="product-art">📚</div>
+          <h3>Learning Budget</h3>
+          <p class="muted small">Courses, books and conference support every year.</p>
+        </article>
+        <article class="card info">
+          <div class="product-art">🏥</div>
+          <h3>Health Cover</h3>
+          <p class="muted small">Health insurance for you and your family.</p>
+        </article>
+        <article class="card info">
+          <div class="product-art">🎉</div>
+          <h3>Team Events</h3>
+          <p class="muted small">Hackathons, outings and monthly demo days.</p>
+        </article>
+        <article class="card info">
+          <div class="product-art">💰</div>
+          <h3>Performance Bonus</h3>
+          <p class="muted small">Quarterly bonuses based on project impact.</p>
+        </article>
+        <article class="card info">
+          <div class="product-art">⏰</div>
+          <h3>Flexible Hours</h3>
+          <p class="muted small">Start between 8 AM and 11 AM.</p>
+        </article>
       </div>
     </section>
+
+    <section id="jobs">
+      <div class="row between">
+        <h2 class="section-title">💼 Open Jobs</h2>
+        <label class="toggle">
+          <input type="checkbox" id="remote-only"> 🌍 Remote only
+        </label>
+      </div>
+
+      <div class="toolbar">
+        <input id="search" placeholder="Search jobs… e.g. frontend, python, designer" aria-label="Search jobs">
+        <select id="department" aria-label="Department"></select>
+        <select id="sort" aria-label="Sort jobs">
+          <option value="featured">Featured</option>
+          <option value="salary-high">Salary: high to low</option>
+          <option value="salary-low">Salary: low to high</option>
+          <option value="recent">Recently posted</option>
+          <option value="applicants">Most applicants</option>
+          <option value="name">Title A–Z</option>
+        </select>
+      </div>
+
+      <p id="result-count" class="muted small"></p>
+      <div class="grid grid-3" id="job-list"></div>
+      <p id="job-status" class="small muted">Demo only — applying here does not send a real application.</p>
+    </section>
+
+    <section class="panel" id="applied-section">
+      <div class="row between">
+        <h2 class="section-title">📨 My Applications</h2>
+        <button class="btn ghost" id="clear-applications">Clear applications</button>
+      </div>
+      <div id="applied-list" class="muted">You have not applied to any job yet.</div>
+    </section>
+
+    <section>
+      <h2 class="section-title">⭐ Employee Reviews</h2>
+      <div class="grid grid-3" id="reviews"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">📍 Company Details</h2>
+      <dl class="details">
+        <div><dt>Founded</dt><dd>2018</dd></div>
+        <div><dt>Headquarters</dt><dd>Bengaluru, Karnataka</dd></div>
+        <div><dt>Industry</dt><dd>IT & Software</dd></div>
+        <div><dt>Company size</dt><dd>501–1000 employees</dd></div>
+        <div><dt>Website</dt><dd>novatech.example.com</dd></div>
+        <div><dt>Work culture</dt><dd>Hybrid · Flexible hours</dd></div>
+      </dl>
+    </section>
+
   </main>
+
+  <footer class="footer">© 2026 V.Karthik. All Rights Reserved.</footer>
 </body>
 </html>

@@ -1,65 +1,59 @@
-# 🍽️  Table — Restaurant Website
+# 📝 32 · Blog Website
 
-A family restaurant website with a filterable menu, table reservations, and a blog with persistent comments. Built with HTML, CSS, and Vanilla JavaScript.
+A blog website with live search, category filters, a full article reader,
+bookmarks, likes, and dark mode.
+Part of the Building-Projects-A-Day series by V.Karthik.
 
 ## ✨ Features
 
-- Hero Section - Rating/dish stats, reservation + menu shortcuts
-- Filterable Menu - 9 dishes with prices, filter by Veg / Non-Veg / Desserts
-- Table Reservation - Modal form with phone validation, past-date blocking,
-  and a confirmation summary
-- Blog with Comments - 3 real posts; comments are saved per post in
-  `localStorage` and survive refresh
-- XSS-Safe Comments - User text is escaped before rendering
-- Contact Section - Clickable phone/email links + working message form
-- Sticky Header with smooth-scroll navigation
-- Project Navigation - Previous / Next linking via shared `../nav.js` and `../nav.css`
+- Featured post hero card + responsive post grid with gradient covers
+- Live search (debounced) across title, excerpt, and category
+- Category filter chips generated automatically from the post data
+- Article reader modal with reading-progress bar, serif body text,
+  like / bookmark / copy-link actions, Esc and backdrop to close
+- Deep links: `index.html#post-3` opens that article directly
+- Bookmarks and likes persisted in `localStorage`, bookmarks-only view
+- Load-more pagination, result count, empty state
+- Reading time and formatted dates computed from post data
+- About section with live stats, newsletter signup with validation
+- Dark mode with saved preference, `prefers-reduced-motion` support
 
-## 🛠️ Tech Stack
+## 🛠 Technologies Used
 
-- HTML5 (semantic sections)
-- CSS3 (Grid, Flexbox, sticky header, responsive)
-- JavaScript (Vanilla JS, event delegation, localStorage)
-- Google Fonts (Montserrat + Playfair Display)
+- HTML5, CSS3 (grid, gradients, custom properties, `clamp()`)
+- Vanilla JavaScript (rendering from data, localStorage, timers)
+- Google Fonts (Poppins + Merriweather)
 
 ## 📁 Project Structure
 
-Table/
-├── index.html    # Hero, menu, about, blog, contact, reservation modal
-├── styles.css    # Layout, menu cards, blog, modal, responsive
-├── script.js     # Menu rendering, comments, reservation, contact
-└── README.md     # Project documentation
+32-blog-website/
+├── index.html # Header, hero, posts, about, newsletter, reader
+├── styles.css # Layout, cards, reader modal, dark mode
+├── script.js # POSTS data, search/filter, reader, bookmarks
+└── README.md
 
-> Also uses shared parent files `../nav.css` and `../nav.js` for previous/next project navigation.
+Also uses shared `../../nav.css` and `../../nav.js` for previous/next
+project navigation and the site footer — remove those two lines from
+`index.html` if using the project standalone.
 
-## 🚀 Installation
+## ✍ Adding a Post
 
-1. Clone the repository
-2. Open `index.html` in your browser, or use VS Code Live Server
+Add one object to the `POSTS` array in `script.js`:
 
-## 🎮 Usage
+```js
+{ id: 10, emoji: '🎯', cover: 'linear-gradient(135deg,#111,#555)',
+  category: 'JavaScript', date: '2026-12-30', likes: 0,
+  title: 'My New Post', excerpt: 'One-line summary.',
+  body: ['First paragraph…', 'Second paragraph…'] }
+  🚀 Usage
+Open index.html in a browser. Search, filter, click a card to read,
+bookmark with 🔖, and toggle dark mode with 🌙.
 
-- Filter the menu by Veg / Non-Veg / Desserts
-- Click Make a Reservation, fill the form, get instant confirmation
-- Read a blog post and leave a comment — refresh the page, it's still there
-- Send a message via the contact form
-
-## 💬 How Comments Work
-
-Comments are stored per post ID in `localStorage`:
-
-```javascript
-{ "butter-chicken": [{ "name": "Arun", "text": "Tried this at home!" }] }
-````
-
-One delegated submit listener handles all posts, so adding a post to the
-`POSTS` array in `script.js` automatically gets a working comment section —
-no duplicate element IDs.
-
-## 📄 License
-
-MIT License
-
-## 👨‍💻 Author
-
-V. Karthik — Built as part of the 135 Websites challenge.
+🔮 Future Improvements
+ Markdown support for post bodies
+ Comments section
+ Tags page and related posts
+ RSS feed generation
+👨‍💻 Author
+V. Karthik — Built as part of the 100 Days 100 Websites challenge.
+© 2026 V.Karthik. All Rights Reserved.

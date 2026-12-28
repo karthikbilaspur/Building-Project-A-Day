@@ -1,61 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recipe Page — Cook Along</title>
-  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../../nav.css">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-  <script src="script.js" defer></script>
-  <script src="../../nav.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>33 · Recipe Website | KarthikCodingSolutions</title>
+<meta name="description" content="Recipe website with search, veg filter, serving scaler, ingredient checklist and cooking timer.">
+<meta name="author" content="V.Karthik">
+<meta name="theme-color" content="#ea580c">
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../../nav.css">
+<script src="script.js" defer></script>
+<script src="../../nav.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>👨‍🍳 Recipe Page</h1>
-    <nav>
+<header class="site-header">
+  <div class="header-container">
+    <a href="#" class="site-brand">Karthik<span>Kitchen</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
       <ul>
-        <li><a href="#" class="social-media-link" title="Facebook">f</a></li>
-        <li><a href="#" class="social-media-link" title="Twitter">𝕏</a></li>
-        <li><a href="#" class="social-media-link" title="Instagram">◎</a></li>
+        <li><a href="#recipes-section">Recipes</a></li>
+        <li><a href="#about-section">About</a></li>
       </ul>
     </nav>
-  </header>
+    <div class="header-actions">
+      <button id="favorites-btn" aria-label="Show favourite recipes">❤ <span id="favorite-count">0</span></button>
+      <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </div>
+</header>
 
-  <main>
-    <div class="toolbar">
-      <input type="text" id="search-input" placeholder="🔍 Search recipes or ingredients…">
-      <div class="filters">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="veg">🟢 Veg</button>
-        <button class="filter-btn" data-filter="nonveg">🔴 Non-Veg</button>
-        <button class="filter-btn" data-filter="fav">❤️ Favorites</button>
+<main class="main-content">
+  <section class="hero">
+    <p class="eyebrow">Project 33 · Recipe Website</p>
+    <h1>What are we <span>cooking today?</span> 🍳</h1>
+    <p class="hero-sub">South Indian classics, quick snacks and comfort food — with serving scaler, ingredient checklist and a built-in timer.</p>
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="search-input" placeholder="Search recipes or ingredients, e.g. paneer, dosa…" autocomplete="off" aria-label="Search recipes">
+      <button id="clear-search" aria-label="Clear search" hidden>✕</button>
+    </div>
+    <div class="filter-row" id="filter-row" role="group" aria-label="Filter by category"></div>
+    <div class="toggle-row">
+      <label class="switch-label">
+        <input type="checkbox" id="veg-only"> 🟢 Veg only
+      </label>
+      <label class="sort-label">Sort:
+        <select id="sort-select" aria-label="Sort recipes">
+          <option value="popular">Most popular</option>
+          <option value="quick">Quickest first</option>
+          <option value="easy">Easiest first</option>
+          <option value="az">Name A–Z</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section id="recipes-section">
+    <article class="featured" id="featured-recipe"></article>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <div class="recipes-grid" id="recipes-grid"></div>
+    <p class="empty-state" id="empty-state" hidden>😕 No recipes found. Try a different search or filter.</p>
+  </section>
+
+  <section class="about" id="about-section">
+    <div class="avatar">👨‍🍳</div>
+    <div>
+      <h2>From Karthik's Kitchen</h2>
+      <p>Every recipe here is one I actually cook at home in Mysuru — tested, timed,
+         and written the way I'd explain it to a friend. Scale the servings,
+         tick off ingredients as you go, and let the timer watch the stove.</p>
+      <p class="about-stats" id="about-stats"></p>
+    </div>
+  </section>
+</main>
+
+<!-- Recipe detail -->
+<div class="reader" id="reader" hidden>
+  <div class="reader-box" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <button class="reader-close" id="reader-close" aria-label="Close recipe">✕</button>
+    <div class="reader-scroll" id="reader-scroll">
+      <div class="reader-cover" id="reader-cover"></div>
+      <p class="reader-meta" id="reader-meta"></p>
+      <h2 id="reader-title"></h2>
+      <p class="reader-desc" id="reader-desc"></p>
+
+      <div class="reader-controls">
+        <div class="servings" aria-label="Servings">
+          <span>🍽 Servings</span>
+          <button id="servings-minus" aria-label="Fewer servings">−</button>
+          <strong id="servings-value">2</strong>
+          <button id="servings-plus" aria-label="More servings">+</button>
+        </div>
+        <div class="timer" aria-label="Cooking timer">
+          <span>⏲</span>
+          <strong id="timer-display">00:00</strong>
+          <button id="timer-btn">Start</button>
+          <button id="timer-reset" aria-label="Reset timer">↻</button>
+        </div>
       </div>
-    </div>
 
-    <div id="recipe-list"></div>
-    <p id="no-results" style="display:none;">No recipes match. Try another search 🍳</p>
+      <h3>🧾 Ingredients <small id="ingredients-progress"></small></h3>
+      <ul class="ingredients" id="ingredients-list"></ul>
 
-    <div class="load-more-button-container">
-      <button class="load-more-button" id="load-more-btn">Load More Recipes</button>
-    </div>
-  </main>
+      <h3>👨‍🍳 Method</h3>
+      <ol class="steps" id="steps-list"></ol>
 
-  <!-- Cooking Mode -->
-  <div class="modal" id="cook-modal">
-    <div class="modal-box">
-      <span class="close">&times;</span>
-      <p class="cook-progress" id="cook-progress"></p>
-      <div class="progress-bar"><div id="cook-fill"></div></div>
-      <div class="cook-emoji" id="cook-emoji">🍳</div>
-      <p class="cook-step" id="cook-step"></p>
-      <div id="timer-area"></div>
-      <div class="cook-nav">
-        <button id="cook-prev">← Prev</button>
-        <button id="cook-next">Next Step →</button>
+      <div class="reader-actions">
+        <button class="btn" id="reader-favorite-btn">❤ Favourite</button>
+        <button class="btn btn-outline" id="reader-share-btn">🔗 Copy Link</button>
+        <button class="btn btn-outline" id="reader-print-btn">🖨 Print</button>
       </div>
     </div>
   </div>
+</div>
+
+<div class="toast" id="toast" aria-live="polite"></div>
 </body>
 </html>

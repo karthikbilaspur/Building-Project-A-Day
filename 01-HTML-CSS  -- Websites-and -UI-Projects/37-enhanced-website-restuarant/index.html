@@ -3,58 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore a restaurant menu, filter dishes, customize quantities and place a local demo order.">
-  <meta name="theme-color" content="#0b1020">
-  <title>Restaurant Website | Project 127</title>
+  <meta name="description" content="An enhanced restaurant website with menu search, category filters, veg filter, table reservation and a demo food order cart.">
+  <meta name="theme-color" content="#160b06">
+  <title>Enhanced Website Restaurant | Project 37</title>
   <link rel="stylesheet" href="../../nav.css">
   <link rel="stylesheet" href="styles.css">
   <script src="../../nav.js" defer></script>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body data-prev="../36-enhanced-website/index.html" data-next="../38-enhanced-website/index.html">
+
   <header class="site-header">
-    <div class="eyebrow">Vanilla Web Project · 127</div>
-    <h1>Restaurant Website</h1>
-    <p>Explore a restaurant menu, filter dishes, customize quantities and place a local demo order.</p>
+    <div class="eyebrow">Vanilla Web Project · 37</div>
+    <h1>🍽️ Karthik's Kitchen</h1>
+    <p>An enhanced restaurant website with live menu search, category and veg filters, table reservation, favourites and a demo order cart.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#menu">View Menu</a>
+      <a class="btn secondary" href="#reserve">Book a Table</a>
+      <button class="btn secondary" id="cart-toggle">🛒 Order (<span id="cart-count">0</span>)</button>
+    </div>
+    <div class="stats" id="stats"></div>
   </header>
 
   <main class="page" id="app">
-    <div class="grid grid-2">
-      <section class="panel">
-        <div class="toolbar">
-          <input id="search" placeholder="Find a dish…" aria-label="Search dishes">
-          <select id="category" aria-label="Category"></select>
-          <label class="check">
-            <input type="checkbox" id="veg-only"> Veg only
-          </label>
+
+    <section id="menu">
+      <div class="row between">
+        <h2 class="section-title">Our Menu</h2>
+        <label class="toggle">
+          <input type="checkbox" id="veg-only"> 🟢 Veg only
+        </label>
+      </div>
+
+      <div class="toolbar">
+        <input id="search" placeholder="Search dishes… e.g. biryani, paneer, pizza" aria-label="Search dishes">
+        <select id="category" aria-label="Category"></select>
+        <select id="sort" aria-label="Sort dishes">
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+          <option value="rating">Top rated</option>
+          <option value="time">Fastest first</option>
+          <option value="name">Name A–Z</option>
+        </select>
+        <button class="btn secondary" id="fav-toggle">❤️ Favourites</button>
+      </div>
+
+      <p id="result-count" class="muted small"></p>
+      <div class="grid grid-3" id="dishes"></div>
+    </section>
+
+    <section class="panel" id="cart">
+      <div class="row between">
+        <h2 class="section-title">Your order</h2>
+        <div class="row">
+          <button class="btn ghost" id="clear-cart">Clear order</button>
+          <button class="btn" id="checkout">Place demo order</button>
         </div>
-        <p id="result-count" class="muted small"></p>
-        <div id="menu" class="grid"></div>
-      </section>
+      </div>
 
-      <aside class="panel stack">
-        <div class="row between">
-          <h2 class="section-title">Your order</h2>
-          <button class="btn ghost" id="clear-order">Clear</button>
-        </div>
+      <div id="cart-items" class="muted">Your order is empty. Add something tasty from the menu.</div>
 
-        <div id="order">No dishes selected.</div>
+      <div class="toolbar promo">
+        <input id="promo" placeholder="Promo code (try FOOD10)" aria-label="Promo code">
+        <button class="btn secondary" id="apply-promo">Apply</button>
+      </div>
 
-        <dl class="totals">
-          <div><dt>Subtotal</dt><dd id="subtotal">₹0</dd></div>
-          <div><dt>GST (5%)</dt><dd id="tax">₹0</dd></div>
-          <div class="grand"><dt>Total</dt><dd id="total">₹0</dd></div>
-        </dl>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="subtotal">₹0</dd></div>
+        <div><dt>Discount</dt><dd id="discount">−₹0</dd></div>
+        <div><dt>GST (5%)</dt><dd id="gst">₹0</dd></div>
+        <div><dt>Delivery</dt><dd id="delivery">₹0</dd></div>
+        <div class="grand"><dt>Total</dt><dd id="total">₹0</dd></div>
+      </dl>
 
-        <button class="btn" id="place">Place demo order</button>
-        <p id="status" class="muted small">Demo only — no payment is taken and no restaurant is notified. Your order is saved in this browser.</p>
+      <p id="checkout-status" class="small muted">Demo only — no payment is collected and no food will be delivered. Delivery is free above ₹499, otherwise ₹49.</p>
+    </section>
 
-        <div>
-          <h3 class="section-title">Previous orders</h3>
-          <ul id="history" class="muted small history"></ul>
-        </div>
-      </aside>
-    </div>
+    <section class="panel" id="reserve">
+      <h2 class="section-title">📅 Book a Table</h2>
+      <p class="muted small">Reserve a table in seconds. Your last reservation is saved on this device.</p>
+
+      <form id="reserve-form" class="form-grid">
+        <input id="res-name" placeholder="Your name" required aria-label="Your name">
+        <input id="res-phone" placeholder="Phone number" inputmode="tel" required aria-label="Phone number">
+        <input id="res-date" type="date" required aria-label="Reservation date">
+        <select id="res-time" aria-label="Reservation time">
+          <option>12:00 PM</option>
+          <option>01:00 PM</option>
+          <option>07:00 PM</option>
+          <option selected>08:00 PM</option>
+          <option>09:00 PM</option>
+        </select>
+        <select id="res-guests" aria-label="Number of guests">
+          <option value="1">1 Guest</option>
+          <option value="2" selected>2 Guests</option>
+          <option value="4">4 Guests</option>
+          <option value="6">6 Guests</option>
+          <option value="8">8 Guests</option>
+        </select>
+        <button class="btn" type="submit">Reserve Table</button>
+      </form>
+
+      <p id="reserve-status" class="small muted"></p>
+    </section>
+
+    <section class="grid grid-3">
+      <article class="card info">
+        <div class="product-art">👨‍🍳</div>
+        <h3>Freshly Prepared</h3>
+        <p class="muted small">Every dish is cooked to order with fresh ingredients.</p>
+      </article>
+      <article class="card info">
+        <div class="product-art">🚀</div>
+        <h3>Fast Delivery</h3>
+        <p class="muted small">Hot food at your door, free delivery above ₹499.</p>
+      </article>
+      <article class="card info">
+        <div class="product-art">⭐</div>
+        <h3>Top Rated</h3>
+        <p class="muted small">Loved by customers for taste, quality and service.</p>
+      </article>
+    </section>
+
   </main>
+
+  <footer class="footer">© 2026 V.Karthik. All Rights Reserved.</footer>
 </body>
 </html>

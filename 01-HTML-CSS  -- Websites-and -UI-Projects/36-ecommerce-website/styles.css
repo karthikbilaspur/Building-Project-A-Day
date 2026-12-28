@@ -12,11 +12,11 @@
 }
 
 * {
-    box-sizing: border-box
+    box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth
+    scroll-behavior: smooth;
 }
 
 body {
@@ -24,29 +24,29 @@ body {
     background: radial-gradient(circle at 12% 0%, #202c4d 0, transparent 34%), var(--bg);
     color: var(--text);
     font: 15px/1.6 Arial, Helvetica, sans-serif;
-    min-height: 100vh
+    min-height: 100vh;
 }
 
 button,
 input,
 select {
-    font: inherit
+    font: inherit;
 }
 
 button {
     cursor: pointer;
-    border: 0
+    border: 0;
 }
 
 button:disabled {
     opacity: .45;
-    cursor: not-allowed
+    cursor: not-allowed;
 }
 
 .site-header {
     max-width: 1160px;
     margin: auto;
-    padding: 34px 24px 18px
+    padding: 34px 24px 18px;
 }
 
 .eyebrow {
@@ -54,20 +54,20 @@ button:disabled {
     font-size: .75rem;
     font-weight: 700;
     letter-spacing: .16em;
-    text-transform: uppercase
+    text-transform: uppercase;
 }
 
 .site-header h1 {
     font-size: clamp(2rem, 5vw, 3.4rem);
     line-height: 1.08;
     margin: 8px 0 10px;
-    letter-spacing: -.045em
+    letter-spacing: -.045em;
 }
 
 .site-header p {
     color: var(--muted);
     max-width: 720px;
-    margin: 0
+    margin: 0;
 }
 
 .page {
@@ -75,7 +75,7 @@ button:disabled {
     margin: 0 auto;
     padding: 20px 24px 70px;
     display: grid;
-    gap: 18px
+    gap: 18px;
 }
 
 .panel {
@@ -83,30 +83,30 @@ button:disabled {
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 22px;
-    box-shadow: var(--shadow)
+    box-shadow: var(--shadow);
 }
 
 .row {
     display: flex;
     gap: 12px;
     align-items: center;
-    flex-wrap: wrap
+    flex-wrap: wrap;
 }
 
 .between {
-    justify-content: space-between
+    justify-content: space-between;
 }
 
 .toolbar {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
-    align-items: center
+    align-items: center;
 }
 
 .toolbar input {
     flex: 1;
-    min-width: 200px
+    min-width: 200px;
 }
 
 input,
@@ -116,13 +116,13 @@ select {
     border: 1px solid #354460;
     border-radius: 10px;
     padding: 11px 13px;
-    outline: none
+    outline: none;
 }
 
 input:focus,
 select:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px #8b9cff22
+    box-shadow: 0 0 0 3px #8b9cff22;
 }
 
 .btn {
@@ -131,56 +131,56 @@ select:focus {
     padding: 10px 16px;
     border-radius: 11px;
     font-weight: 700;
-    transition: .18s
+    transition: .18s;
 }
 
 .btn:hover {
     transform: translateY(-2px);
-    filter: brightness(1.08)
+    filter: brightness(1.08);
 }
 
 .btn.secondary {
     background: #273653;
     color: var(--text);
-    border: 1px solid #3b4b6a
+    border: 1px solid #3b4b6a;
 }
 
 .btn.ghost {
     background: transparent;
     color: var(--muted);
-    border: 1px solid var(--line)
+    border: 1px solid var(--line);
 }
 
 .btn.ghost:hover {
     color: var(--danger);
-    border-color: var(--danger)
+    border-color: var(--danger);
 }
 
 .btn.qty {
     padding: 4px 12px;
-    border-radius: 8px
+    border-radius: 8px;
 }
 
 .grid {
     display: grid;
-    gap: 16px
+    gap: 16px;
 }
 
 .grid-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr))
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .muted {
-    color: var(--muted)
+    color: var(--muted);
 }
 
 .small {
-    font-size: .85rem
+    font-size: .85rem;
 }
 
 .section-title {
     font-size: 1.2rem;
-    margin: 0
+    margin: 0;
 }
 
 .card {
@@ -190,16 +190,16 @@ select:focus {
     padding: 16px;
     display: grid;
     gap: 8px;
-    align-content: start
+    align-content: start;
 }
 
 .card h3 {
     margin: 0;
-    font-size: 1.05rem
+    font-size: 1.05rem;
 }
 
 .card p {
-    margin: 0
+    margin: 0;
 }
 
 .product-art {
@@ -208,7 +208,7 @@ select:focus {
     display: grid;
     place-items: center;
     font-size: 3.4rem;
-    background: linear-gradient(135deg, #293b62, #17243c)
+    background: linear-gradient(135deg, #293b62, #17243c);
 }
 
 .badge {
@@ -219,24 +219,24 @@ select:focus {
     color: #cbd7f5;
     padding: 4px 9px;
     font-size: .75rem;
-    font-weight: 700
+    font-weight: 700;
 }
 
 .price {
-    font-size: 1.15rem
+    font-size: 1.15rem;
 }
 
 .stock-low {
-    color: var(--danger)
+    color: var(--danger);
 }
 
 .empty {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
     padding: 30px;
     text-align: center;
     color: var(--muted);
     border: 1px dashed #40506d;
-    border-radius: 14px
+    border-radius: 14px;
 }
 
 .cart-line {
@@ -246,46 +246,46 @@ select:focus {
     gap: 12px;
     flex-wrap: wrap;
     padding: 12px 0;
-    border-bottom: 1px solid var(--line)
+    border-bottom: 1px solid var(--line);
 }
 
 .promo {
-    margin-top: 18px
+    margin-top: 18px;
 }
 
 .promo input {
-    max-width: 280px
+    max-width: 280px;
 }
 
 .totals {
     margin: 18px 0 0;
     display: grid;
-    gap: 6px
+    gap: 6px;
 }
 
 .totals div {
     display: flex;
-    justify-content: space-between
+    justify-content: space-between;
 }
 
 .totals dt {
-    color: var(--muted)
+    color: var(--muted);
 }
 
 .totals dd {
     margin: 0;
-    font-weight: 600
+    font-weight: 600;
 }
 
 .totals .grand {
     border-top: 1px solid var(--line);
     padding-top: 10px;
-    font-size: 1.15rem
+    font-size: 1.15rem;
 }
 
 .totals .grand dt {
     color: var(--text);
-    font-weight: 700
+    font-weight: 700;
 }
 
 .footer {
@@ -293,28 +293,28 @@ select:focus {
     margin: 0 auto;
     padding: 0 24px 28px;
     color: #73829e;
-    font-size: .8rem
+    font-size: .8rem;
 }
 
-@media(max-width:860px) {
+@media (max-width: 860px) {
     .grid-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media(max-width:560px) {
+@media (max-width: 560px) {
     .grid-3 {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
     }
 
     .site-header,
     .page,
     .footer {
         padding-left: 16px;
-        padding-right: 16px
+        padding-right: 16px;
     }
 
     .panel {
-        padding: 16px
+        padding: 16px;
     }
 }

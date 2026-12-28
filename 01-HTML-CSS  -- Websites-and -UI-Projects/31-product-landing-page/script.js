@@ -1,131 +1,174 @@
-const LAPTOPS = [
-    {
-        id: 1, name: "【entity-Dell¦canonical_name=Dell】 XPS 13", emoji: "💻", tagline: "Premium ultrabook", price: 999.99,
-        cpu: "【entity-Intel¦canonical_name=Intel】 Core i7", cpuScore: 88, ram: 16, storage: 512, display: 13.4, resolution: "1920×1200",
-        battery: 12, weight: 1.19, gpu: "【entity-Intel¦canonical_name=Intel】 Iris Xe", os: "Windows 11", rating: 4.7
-    },
-    {
-        id: 2, name: "MacBook Air M1", emoji: "🍎", tagline: "Silent, fanless, all-day battery", price: 899.99,
-        cpu: "【entity-Apple¦canonical_name=Apple】 M1", cpuScore: 92, ram: 8, storage: 256, display: 13.3, resolution: "2560×1600",
-        battery: 15, weight: 1.29, gpu: "【entity-Apple¦canonical_name=Apple】 7-core GPU", os: "macOS", rating: 4.8
-    },
-    {
-        id: 3, name: "【entity-Dell¦canonical_name=Dell】 Inspiron 15", emoji: "🖥️", tagline: "Budget everyday laptop", price: 599.99,
-        cpu: "【entity-Intel¦canonical_name=Intel】 Core i5", cpuScore: 72, ram: 8, storage: 512, display: 15.6, resolution: "1920×1080",
-        battery: 7, weight: 1.85, gpu: "【entity-Intel¦canonical_name=Intel】 UHD", os: "Windows 11", rating: 4.3
-    },
-    {
-        id: 4, name: "HP Envy x360", emoji: "🔄", tagline: "2-in-1 convertible touchscreen", price: 699.99,
-        cpu: "AMD Ryzen 5", cpuScore: 80, ram: 16, storage: 512, display: 15.6, resolution: "1920×1080",
-        battery: 10, weight: 1.82, gpu: "AMD Radeon", os: "Windows 11", rating: 4.5
-    },
-    {
-        id: 5, name: "Lenovo ThinkPad X1", emoji: "⌨️", tagline: "Business flagship, best keyboard", price: 1299.99,
-        cpu: "Intel Core i7", cpuScore: 90, ram: 16, storage: 1024, display: 14, resolution: "1920×1200",
-        battery: 13, weight: 1.12, gpu: "Intel Iris Xe", os: "Windows 11 Pro", rating: 4.8
-    },
-    {
-        id: 6, name: "ASUS ROG Strix", emoji: "🎮", tagline: "Gaming beast", price: 1499.99,
-        cpu: "AMD Ryzen 9", cpuScore: 98, ram: 32, storage: 1024, display: 17.3, resolution: "2560×1440",
-        battery: 6, weight: 2.8, gpu: "RTX 4070", os: "Windows 11", rating: 4.6
-    }
-];
+// NovaPods Pro — Product Landing · script.js
+const $ = (id) => document.getElementById(id);
+const inr = (n) => '₹' + n.toLocaleString('en-IN');
 
-// Spec rows: label, display formatter, numeric value, higher-is-better?
-const SPECS = [
-    { label: "Price", format: l => `$${l.price.toFixed(2)}`, value: l => l.price, higherBetter: false },
-    { label: "Processor", format: l => l.cpu, value: l => l.cpuScore, higherBetter: true },
-    { label: "RAM", format: l => `${l.ram}GB`, value: l => l.ram, higherBetter: true },
-    { label: "Storage", format: l => l.storage >= 1024 ? "1TB SSD" : `${l.storage}GB SSD`, value: l => l.storage, higherBetter: true },
-    { label: "Display", format: l => `${l.display}"`, value: l => l.display, higherBetter: true },
-    { label: "Resolution", format: l => l.resolution, value: null },
-    { label: "Battery Life", format: l => `${l.battery} hours`, value: l => l.battery, higherBetter: true },
-    { label: "Weight", format: l => `${l.weight} kg`, value: l => l.weight, higherBetter: false },
-    { label: "Graphics", format: l => l.gpu, value: null },
-    { label: "Operating System", format: l => l.os, value: null },
-    { label: "Rating", format: l => `⭐ ${l.rating}/5`, value: l => l.rating, higherBetter: true }
-];
+const store = {
+  get(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v === null ? fallback : JSON.parse(v);
+    } catch { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
+  },
+};
 
-const selectA = document.getElementById('select-a');
-const selectB = document.getElementById('select-b');
+let productName = 'NovaPods Pro';
+let unitPrice = 4999;
+let quantity = 1;
+let cartCount = store.get('novapodsCart', 0);
 
-function fillSelect(select, selectedId) {
-    select.innerHTML = LAPTOPS.map(l =>
-        `<option value="${l.id}" ${l.id === selectedId ? 'selected' : ''}>${l.emoji} ${l.name}</option>`
-    ).join('');
+let toastTimer;
+function showToast(msg) {
+  const toast = $('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
 }
 
-function cardHtml(l, wins) {
-    return `
-        <div class="emoji">${l.emoji}</div>
-        <h2>${l.name}</h2>
-        <p class="tagline">${l.tagline}</p>
-        <div class="price">$${l.price.toFixed(2)}</div>
-        <span class="score-badge">🏆 Wins ${wins} categories</span>`;
+// ---------- Price rendering ----------
+function renderPrice() {
+  const total = unitPrice * quantity;
+  $('price').textContent = inr(total);
+  $('mrp').textContent = inr(Math.round(total / 0.7)); // 30% off
+  $('emi').textContent = `or ${inr(Math.round(total / 12))}/month × 12 months, no-cost EMI`;
+  $('cta-price').textContent = inr(unitPrice);
+  $('qty-value').textContent = quantity;
 }
 
-function compare() {
-    const a = LAPTOPS.find(l => l.id === Number(selectA.value));
-    const b = LAPTOPS.find(l => l.id === Number(selectB.value));
-
-    let winsA = 0, winsB = 0;
-    const rows = SPECS.map(spec => {
-        let classA = '', classB = '';
-        if (spec.value) {
-            const va = spec.value(a), vb = spec.value(b);
-            if (va !== vb) {
-                const aWins = spec.higherBetter ? va > vb : va < vb;
-                if (aWins) { classA = 'winner'; winsA++; }
-                else { classB = 'winner'; winsB++; }
-            }
-        }
-        return `<tr>
-            <td>${spec.label}</td>
-            <td class="${classA}">${spec.format(a)}</td>
-            <td class="${classB}">${spec.format(b)}</td>
-        </tr>`;
-    }).join('');
-
-    document.getElementById('card-a').innerHTML = cardHtml(a, winsA);
-    document.getElementById('card-b').innerHTML = cardHtml(b, winsB);
-    document.getElementById('spec-table').innerHTML = `
-        <tr><th>Specification</th><th>${a.name}</th><th>${b.name}</th></tr>${rows}`;
-
-    document.getElementById('verdict').textContent =
-        a.id === b.id ? "⚠️ Pick two different laptops to compare." :
-            winsA === winsB ? `🤝 It's a tie, ${winsA}–${winsB}! Choose by price or OS preference.` :
-                `🏆 Verdict: ${winsA > winsB ? a.name : b.name} wins ${Math.max(winsA, winsB)}–${Math.min(winsA, winsB)} on specs.`;
-}
-
-selectA.addEventListener('change', compare);
-selectB.addEventListener('change', compare);
-
-// Recommended laptops grid
-function displayProducts() {
-    document.querySelector('.product-grid').innerHTML = LAPTOPS.map(l => `
-        <div class="product">
-            <div class="emoji">${l.emoji}</div>
-            <div class="product-info">
-                <h3>${l.name}</h3>
-                <p>${l.cpu}, ${l.ram}GB RAM, ${l.storage >= 1024 ? '1TB' : l.storage + 'GB'} SSD</p>
-                <p>⭐ ${l.rating}/5 • 🔋 ${l.battery}h • ⚖️ ${l.weight}kg</p>
-                <p class="price">$${l.price.toFixed(2)}</p>
-                <button class="compare-btn" data-id="${l.id}">Compare This</button>
-            </div>
-        </div>`).join('');
-}
-
-// "Compare This" loads the laptop into slot B and scrolls up
-document.querySelector('.product-grid').addEventListener('click', (e) => {
-    const btn = e.target.closest('.compare-btn');
-    if (!btn) return;
-    selectB.value = btn.dataset.id;
-    compare();
-    document.getElementById('compare').scrollIntoView({ behavior: 'smooth' });
+// ---------- Color picker ----------
+document.querySelectorAll('.color-dot').forEach((dot) => {
+  dot.addEventListener('click', () => {
+    document.querySelectorAll('.color-dot').forEach((d) =>
+      d.classList.toggle('active', d === dot));
+    $('product-stage').style.background = dot.dataset.bg;
+    $('color-name').textContent = dot.dataset.color;
+  });
 });
 
-// Init: Dell XPS 13 vs MacBook Air, like the original
-fillSelect(selectA, 1);
-fillSelect(selectB, 2);
-displayProducts();
-compare();
+// ---------- Variant + quantity ----------
+document.querySelectorAll('.variant').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.variant').forEach((b) =>
+      b.classList.toggle('active', b === btn));
+    productName = btn.dataset.name;
+    unitPrice = Number(btn.dataset.price);
+    renderPrice();
+  });
+});
+
+$('qty-minus').addEventListener('click', () => {
+  quantity = Math.max(1, quantity - 1);
+  renderPrice();
+});
+$('qty-plus').addEventListener('click', () => {
+  quantity = Math.min(5, quantity + 1); // max 5 per order
+  if (quantity === 5) showToast('ℹ Maximum 5 units per order');
+  renderPrice();
+});
+
+// ---------- Cart ----------
+function renderCart(bump = false) {
+  const badge = $('cart-count');
+  badge.textContent = cartCount;
+  if (bump) {
+    badge.classList.remove('bump');
+    void badge.offsetWidth;
+    badge.classList.add('bump');
+  }
+}
+
+$('add-cart-btn').addEventListener('click', () => {
+  cartCount += quantity;
+  store.set('novapodsCart', cartCount);
+  renderCart(true);
+  showToast(`🛒 Added ${quantity} × ${productName} (${$('color-name').textContent}) — ${inr(unitPrice * quantity)}`);
+});
+
+$('buy-now-btn').addEventListener('click', () => {
+  showToast(`⚡ Checkout: ${quantity} × ${productName} · Total ${inr(unitPrice * quantity)} (demo)`);
+});
+
+$('cart-btn').addEventListener('click', () => {
+  showToast(cartCount
+    ? `🛒 Your cart has ${cartCount} item${cartCount === 1 ? '' : 's'}`
+    : '🛒 Your cart is empty — add some NovaPods!');
+});
+
+// ---------- Offer countdown (ends at midnight) ----------
+function tickCountdown() {
+  const now = new Date();
+  const end = new Date(now);
+  end.setHours(23, 59, 59, 999);
+  const diff = Math.max(0, end - now);
+  const h = Math.floor(diff / 3600000);
+  const m = Math.floor(diff % 3600000 / 60000);
+  const s = Math.floor(diff % 60000 / 1000);
+  const pad = (n) => String(n).padStart(2, '0');
+  $('countdown').textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+// ---------- Reviews ----------
+const REVIEWS = [
+  { name: 'Priya S.', city: 'Bengaluru', stars: 5, text: 'ANC on my metro commute is unreal. Battery easily lasts my whole work week.' },
+  { name: 'Arjun M.', city: 'Mysuru', stars: 5, text: 'Gaming mode has zero lag in 【entity-BGMI¦canonical_name=BGMI】. Calls are clear even on a busy road.' },
+  { name: 'Sneha R.', city: 'Chennai', stars: 4, text: 'Super comfortable for long calls. Wish the case had a lanyard loop, otherwise perfect.' },
+];
+$('reviews-grid').innerHTML = REVIEWS.map((r) => `
+  <article class="review-card">
+    <div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
+    <p>"${r.text}"</p>
+    <strong>${r.name}</strong><small>Verified buyer · ${r.city}</small>
+  </article>`).join('');
+
+// ---------- FAQ accordion ----------
+const FAQS = [
+  ['How long does delivery take?', '2–4 business days across India. Free shipping on all orders, COD available.'],
+  ['What is the return policy?', '7-day no-questions returns. We arrange a free doorstep pickup and refund within 5 days.'],
+  ['Is there a warranty?', 'Yes — 1-year warranty covering manufacturing defects, extendable to 2 years at checkout.'],
+  ['Does it work with iPhone and Android?', 'Yes, Bluetooth 5.3 pairs with both. Multipoint connects to two devices at once.'],
+];
+$('faq-list').innerHTML = FAQS.map(([q, a]) => `
+  <div class="faq-item">
+    <button class="faq-q" aria-expanded="false">${q}<span class="arrow">▾</span></button>
+    <div class="faq-a"><p>${a}</p></div>
+  </div>`).join('');
+
+document.querySelectorAll('.faq-item').forEach((item) => {
+  const btn = item.querySelector('.faq-q');
+  const panel = item.querySelector('.faq-a');
+  btn.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach((other) => {
+      other.classList.remove('open');
+      other.querySelector('.faq-a').style.maxHeight = '0';
+      other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+// ---------- Price-drop notify ----------
+$('notify-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = $('notify-email').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    $('notify-msg').textContent = '⚠ Please enter a valid email address.';
+    return;
+  }
+  store.set('novapodsNotify', email);
+  $('notify-msg').textContent = `✅ Done! Price-drop alerts will go to ${email}`;
+  e.target.reset();
+});
+
+// ---------- Init ----------
+renderPrice();
+renderCart();

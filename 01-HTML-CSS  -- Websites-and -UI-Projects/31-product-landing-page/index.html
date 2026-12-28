@@ -1,52 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Laptop Comparison</title>
-  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../../nav.css">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-  <script src="script.js" defer></script>
-  <script src="../../nav.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaPods Pro — Product Landing | KarthikCodingSolutions</title>
+<meta name="description" content="NovaPods Pro wireless earbuds with ANC, 36-hour battery and spatial audio.">
+<meta name="author" content="V.Karthik">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../../nav.css">
+<script src="script.js" defer></script>
+<script src="../../nav.js" defer></script>
 </head>
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#compare">💻 Laptop Comparison</a></li>
-                <li><a href="#compare">Compare</a></li>
-                <li><a href="#recommendations">Laptops</a></li>
-            </ul>
-        </nav>
-    </header>
+<header class="site-header">
+  <div class="header-container">
+    <a href="#" class="site-brand">Nova<span>Pods</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#specs">Specs</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" id="cart-btn" aria-label="View cart">🛒 <span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</header>
 
-    <main>
-        <section class="laptop-comparison" id="compare">
-            <h1>Compare Laptops</h1>
-            <div class="selectors">
-                <select id="select-a" aria-label="First laptop"></select>
-                <span class="vs">VS</span>
-                <select id="select-b" aria-label="Second laptop"></select>
-            </div>
+<div class="offer-bar">
+  🔥 Launch offer ends in <strong id="countdown">--:--:--</strong> — flat 30% OFF
+</div>
 
-            <div class="versus">
-                <div class="laptop-card laptop1" id="card-a"></div>
-                <div class="laptop-card laptop2" id="card-b"></div>
-            </div>
+<main>
+  <!-- Hero / product -->
+  <section class="hero">
+    <div class="hero-visual">
+      <div class="product-stage" id="product-stage">
+        <div class="product-emoji" id="product-emoji">🎧</div>
+        <span class="badge">-30%</span>
+      </div>
+      <div class="color-row" role="group" aria-label="Choose a color">
+        <button class="color-dot active" data-color="Midnight Black" data-bg="linear-gradient(135deg,#1f2937,#111827)" style="background:#111827" aria-label="Midnight Black"></button>
+        <button class="color-dot" data-color="Ocean Blue" data-bg="linear-gradient(135deg,#2563eb,#06b6d4)" style="background:#2563eb" aria-label="Ocean Blue"></button>
+        <button class="color-dot" data-color="Sunset Coral" data-bg="linear-gradient(135deg,#f97316,#ec4899)" style="background:#f97316" aria-label="Sunset Coral"></button>
+        <button class="color-dot" data-color="Mint Green" data-bg="linear-gradient(135deg,#10b981,#84cc16)" style="background:#10b981" aria-label="Mint Green"></button>
+      </div>
+      <p class="color-name" id="color-name">Midnight Black</p>
+    </div>
 
-            <div class="table-wrap">
-                <table id="spec-table"></table>
-            </div>
-            <p id="verdict"></p>
-        </section>
+    <div class="hero-info">
+      <p class="eyebrow">Wireless Earbuds · ANC · Spatial Audio</p>
+      <h1>NovaPods <span>Pro</span></h1>
+      <p class="rating">★★★★★ <strong>4.8</strong> · 12,400+ reviews</p>
+      <p class="tagline">Silence the world. Hear every detail. 36 hours of playtime,
+        adaptive noise cancellation and crystal-clear calls — in your pocket.</p>
 
-        <section class="product-recommendations" id="recommendations">
-            <h2>Recommended Laptops</h2>
-            <div class="product-grid"></div>
-        </section>
-    </main>
+      <div class="price-row">
+        <span class="price" id="price">₹4,999</span>
+        <span class="mrp" id="mrp">₹7,142</span>
+        <span class="off">30% OFF</span>
+      </div>
+      <p class="emi" id="emi"></p>
+
+      <div class="variant-row" role="group" aria-label="Choose a model">
+        <button class="variant active" data-name="NovaPods Pro" data-price="4999">Pro · ₹4,999</button>
+        <button class="variant" data-name="NovaPods Pro Max" data-price="6999">Pro Max · ₹6,999</button>
+      </div>
+
+      <div class="buy-row">
+        <div class="qty" aria-label="Quantity">
+          <button id="qty-minus" aria-label="Decrease quantity">−</button>
+          <span id="qty-value">1</span>
+          <button id="qty-plus" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="btn btn-cart" id="add-cart-btn">🛒 Add to Cart</button>
+        <button class="btn btn-buy" id="buy-now-btn">⚡ Buy Now</button>
+      </div>
+
+      <ul class="perks">
+        <li>🚚 Free delivery</li>
+        <li>↩ 7-day returns</li>
+        <li>🛡 1-year warranty</li>
+        <li>💳 COD available</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <h2>Why NovaPods Pro?</h2>
+    <div class="features-grid">
+      <div class="feature-card"><span>🔇</span><h3>Adaptive ANC</h3><p>Cancels up to 42dB of noise and adjusts to your surroundings in real time.</p></div>
+      <div class="feature-card"><span>🔋</span><h3>36-Hour Battery</h3><p>9 hours per charge, 36 with the case. 10 minutes of charging = 3 hours of music.</p></div>
+      <div class="feature-card"><span>🎵</span><h3>Spatial Audio</h3><p>11mm drivers with head-tracked spatial sound for movies and games.</p></div>
+      <div class="feature-card"><span>📞</span><h3>Clear Calls</h3><p>6-mic AI noise reduction keeps your voice clear, even in traffic.</p></div>
+      <div class="feature-card"><span>💧</span><h3>IPX5 Sweatproof</h3><p>Built for workouts and monsoon commutes alike.</p></div>
+      <div class="feature-card"><span>⚡</span><h3>45ms Low Latency</h3><p>Gaming mode syncs audio and video with zero lag.</p></div>
+    </div>
+  </section>
+
+  <!-- Specs -->
+  <section class="section" id="specs">
+    <h2>Tech Specs</h2>
+    <div class="specs-table">
+      <div><span>Driver</span><strong>11mm dynamic</strong></div>
+      <div><span>Bluetooth</span><strong>5.3 · 15m range</strong></div>
+      <div><span>Battery (buds)</span><strong>9 hours (ANC on)</strong></div>
+      <div><span>Battery (case)</span><strong>36 hours total</strong></div>
+      <div><span>Charging</span><strong>USB-C + wireless</strong></div>
+      <div><span>Weight</span><strong>4.1g per bud</strong></div>
+      <div><span>Water resistance</span><strong>IPX5</strong></div>
+      <div><span>In the box</span><strong>Buds, case, cable, 3 ear-tip sizes</strong></div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section" id="reviews">
+    <h2>Loved by Listeners</h2>
+    <div class="reviews-grid" id="reviews-grid"></div>
+  </section>
+
+  <!-- Pricing / CTA -->
+  <section class="section cta" id="pricing">
+    <h2>Get NovaPods Pro Today</h2>
+    <p>Launch price <strong id="cta-price">₹4,999</strong> · Free shipping across India</p>
+    <form id="notify-form" novalidate>
+      <input type="email" id="notify-email" placeholder="Email for price-drop alerts" autocomplete="email" aria-label="Email address">
+      <button type="submit">Notify Me</button>
+    </form>
+    <p id="notify-msg" aria-live="polite"></p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list" id="faq-list"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" aria-live="polite"></div>
 </body>
 </html>

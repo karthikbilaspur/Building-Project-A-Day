@@ -1,115 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Table — Restaurant</title>
-  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../../nav.css">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-  <script src="script.js" defer></script>
-  <script src="../../nav.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>32 · Blog Website | KarthikCodingSolutions</title>
+<meta name="description" content="A blog website with search, category filters, article reader, bookmarks and dark mode.">
+<meta name="author" content="V.Karthik">
+<meta name="theme-color" content="#6d28d9">
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../../nav.css">
+<script src="script.js" defer></script>
+<script src="../../nav.js" defer></script>
 </head>
 <body>
-  <header>
-    <a class="logo" href="#home">🍽️ Table</a>
-    <nav>
+<header class="site-header">
+  <div class="header-container">
+    <a href="#" class="site-brand">Karthik<span>Writes</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
       <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#menu">Menu</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#blog">Blog</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#posts-section">Posts</a></li>
+        <li><a href="#about-section">About</a></li>
+        <li><a href="#newsletter-section">Newsletter</a></li>
       </ul>
     </nav>
-    <button id="reserve-nav-btn">Reserve</button>
-  </header>
-
-  <main>
-    <section id="home" class="hero">
-      <h1>Welcome to Table!</h1>
-      <p>Delicious food and drinks in a cozy atmosphere — family-owned in Bengaluru since 2015.</p>
-      <div class="hero-btns">
-        <button id="reserve-btn">📅 Make a Reservation</button>
-        <a href="#menu" class="btn-outline">View Menu</a>
-      </div>
-      <div class="hero-stats">
-        <span>⭐ 4.8 rating</span><span>🍽️ 40+ dishes</span><span>👨‍👩‍👧 Family owned</span>
-      </div>
-    </section>
-
-    <section id="menu">
-      <h2>Our Menu</h2>
-      <div class="menu-filters">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="veg">🟢 Veg</button>
-        <button class="filter-btn" data-filter="nonveg">🔴 Non-Veg</button>
-        <button class="filter-btn" data-filter="dessert">🍰 Desserts</button>
-      </div>
-      <div id="menu-grid" class="menu-grid"></div>
-    </section>
-
-    <section id="about">
-      <h2>About Us</h2>
-      <p>We are a family-owned restaurant that has been serving the community for over 10 years. Every recipe comes from our grandmother's kitchen notebook — slow-cooked curries, hand-rolled breads, and desserts made fresh each morning.</p>
-      <div class="about-grid">
-        <div class="about-card">👩‍🍳<strong>Home Recipes</strong><small>Three generations of family cooking</small></div>
-        <div class="about-card">🥬<strong>Fresh Daily</strong><small>Vegetables from KR Market every morning</small></div>
-        <div class="about-card">❤️<strong>Made With Love</strong><small>No shortcuts, no frozen shortcuts either</small></div>
-      </div>
-    </section>
-
-    <section id="blog">
-      <h2>Our Blog</h2>
-      <div id="blog-posts"></div>
-    </section>
-
-    <section id="contact">
-      <h2>Get in Touch</h2>
-      <div class="contact-grid">
-        <div class="contact-info">
-          <p>📞 <a href="tel:+1234567890">+1234567890</a></p>
-          <p>✉️ <a href="mailto:hello@table.in">hello@table.in</a></p>
-          <p>📍 12, XY,Road, </p>
-          <p>🕐 Open daily, 9 AM – 11 PM</p>
-        </div>
-        <form id="contact-form">
-          <input type="text" id="contact-name" placeholder="Your name" required>
-          <input type="email" id="contact-email" placeholder="Your email" required>
-          <textarea id="contact-message" placeholder="Your message…" rows="4" required></textarea>
-          <button type="submit">Send Message</button>
-          <p id="contact-msg"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <!-- Reservation Modal -->
-  <div class="modal" id="reserve-modal">
-    <div class="modal-box">
-      <span class="close">&times;</span>
-      <h3>📅 Reserve a Table</h3>
-      <form id="reserve-form">
-        <input type="text" id="res-name" placeholder="Your name" required>
-        <input type="tel" id="res-phone" placeholder="Phone (10 digits)" maxlength="10" required>
-        <div class="form-row">
-          <input type="date" id="res-date" required>
-          <select id="res-time" required>
-            <option value="">Time</option>
-            <option>12:00 PM</option><option>1:00 PM</option><option>7:00 PM</option>
-            <option>8:00 PM</option><option>9:00 PM</option>
-          </select>
-          <select id="res-guests" required>
-            <option value="">Guests</option>
-            <option>1</option><option>2</option><option>3</option>
-            <option>4</option><option>5</option><option>6+</option>
-          </select>
-        </div>
-        <button type="submit">Confirm Reservation</button>
-        <p id="reserve-msg"></p>
-      </form>
+    <div class="header-actions">
+      <button id="bookmarks-btn" aria-label="Show bookmarked posts">🔖 <span id="bookmark-count">0</span></button>
+      <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
     </div>
   </div>
+</header>
+
+<main class="main-content">
+  <section class="hero">
+    <p class="eyebrow">Project 32 · Blog Website</p>
+    <h1>Stories on Code, Design <span>&amp; Building Daily</span></h1>
+    <p class="hero-sub">Notes from the 100 Days 100 Websites challenge — what I built, what broke, and what I learned.</p>
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="search-input" placeholder="Search articles…" autocomplete="off" aria-label="Search articles">
+      <button id="clear-search" aria-label="Clear search" hidden>✕</button>
+    </div>
+    <div class="filter-row" id="filter-row" role="group" aria-label="Filter by category"></div>
+  </section>
+
+  <section id="posts-section">
+    <article class="featured" id="featured-post"></article>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <div class="posts-grid" id="posts-grid"></div>
+    <p class="empty-state" id="empty-state" hidden>😕 No posts found. Try a different search or category.</p>
+    <div class="load-wrap">
+      <button class="btn" id="load-more-btn" hidden>Load More Posts</button>
+    </div>
+  </section>
+
+  <section class="about" id="about-section">
+    <div class="avatar">🧑‍💻</div>
+    <div>
+      <h2>Hi, I'm V.Karthik 👋</h2>
+      <p>I build one website a day and write about the process — JavaScript tricks,
+         CSS layouts, Python tools, and the bugs that taught me the most.</p>
+      <p class="about-stats" id="about-stats"></p>
+    </div>
+  </section>
+
+  <section class="newsletter" id="newsletter-section">
+    <h2>📬 Get New Posts in Your Inbox</h2>
+    <p>One email a week. No spam, unsubscribe anytime.</p>
+    <form id="newsletter-form" novalidate>
+      <input type="email" id="newsletter-email" placeholder="Enter your email" autocomplete="email" aria-label="Email address">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p id="newsletter-msg" aria-live="polite"></p>
+  </section>
+</main>
+
+<!-- Article reader -->
+<div class="reader" id="reader" hidden>
+  <div class="reader-box" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+    <button class="reader-close" id="reader-close" aria-label="Close article">✕</button>
+    <div class="reader-scroll" id="reader-scroll">
+      <span class="reader-emoji" id="reader-emoji"></span>
+      <p class="reader-meta" id="reader-meta"></p>
+      <h2 id="reader-title"></h2>
+      <div class="reader-body" id="reader-body"></div>
+      <div class="reader-actions">
+        <button class="btn" id="reader-like-btn">❤ <span id="reader-likes">0</span></button>
+        <button class="btn btn-outline" id="reader-bookmark-btn">🔖 Bookmark</button>
+        <button class="btn btn-outline" id="reader-share-btn">🔗 Copy Link</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" aria-live="polite"></div>
 </body>
 </html>

@@ -3,63 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Upload local photos, preview them in a responsive gallery, search captions and favourite images.">
-  <meta name="theme-color" content="#0b1020">
-  <title>Photo Gallery | Project 133</title>
+  <meta name="description" content="A photo gallery with category filters, search, lightbox viewer, favourites, shuffle and grid layout toggle using demo photos.">
+  <meta name="theme-color" content="#101014">
+  <title>Photo Gallery | Project 42</title>
   <link rel="stylesheet" href="../../nav.css">
   <link rel="stylesheet" href="styles.css">
   <script src="../../nav.js" defer></script>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body data-prev="../41-responsive-navbar/index.html" data-next="../43-enhanced-website/index.html">
+
   <header class="site-header">
-    <div class="eyebrow">Vanilla Web Project · 133</div>
-    <h1>Photo Gallery</h1>
-    <p>Upload local photos, preview them in a responsive gallery, search captions and favourite images.</p>
+    <div class="eyebrow">Vanilla Web Project · 42</div>
+    <h1>📸 Photo Gallery</h1>
+    <p>Browse demo photos, filter by category, search by title, save favourites and open any photo in a full-screen lightbox.</p>
+
+    <div class="hero-actions">
+      <button class="btn" id="shuffle-btn">🔀 Shuffle Photos</button>
+      <button class="btn secondary" id="slideshow-btn">▶️ Start Slideshow</button>
+      <button class="btn secondary" id="fav-toggle">❤️ Favourites (<span id="fav-count">0</span>)</button>
+    </div>
+
+    <div class="stats" id="stats"></div>
   </header>
 
   <main class="page" id="app">
-    <section class="panel stack" id="drop-zone">
-      <div class="row between">
-        <div>
-          <h2 class="section-title">Your gallery</h2>
-          <p class="muted small">Images stay in this browser session; nothing is uploaded to a server. Drag photos here, or paste with Ctrl+V.</p>
-        </div>
-        <div class="toolbar">
-          <label class="btn">Add photos
-            <input id="upload" type="file" accept="image/*" multiple hidden>
-          </label>
-          <button class="btn ghost" id="clear-all">Clear all</button>
-        </div>
-      </div>
-
+    <section>
       <div class="toolbar">
-        <input id="search" placeholder="Search captions…" aria-label="Search captions">
-        <select id="filter" aria-label="Filter photos">
-          <option value="all">All photos</option>
-          <option value="favourites">Favourites</option>
-        </select>
+        <input id="search" placeholder="Search photos… e.g. mountain, city, ocean" aria-label="Search photos">
+        <select id="category" aria-label="Photo category"></select>
         <select id="sort" aria-label="Sort photos">
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
-          <option value="name">Name A to Z</option>
-          <option value="size">Largest first</option>
+          <option value="featured">Featured</option>
+          <option value="likes">Most Liked</option>
+          <option value="name">Title A–Z</option>
+          <option value="newest">Newest First</option>
+        </select>
+        <select id="layout" aria-label="Gallery layout">
+          <option value="grid">Grid Layout</option>
+          <option value="masonry">Masonry Layout</option>
+          <option value="large">Large Photos</option>
         </select>
       </div>
 
-      <p id="status" class="muted small" aria-live="polite"></p>
-      <div id="gallery" class="gallery"></div>
+      <div class="chips" id="chips"></div>
+      <p id="result-count" class="muted small"></p>
+
+      <div class="gallery grid" id="gallery"></div>
+      <p id="gallery-status" class="small muted">Tip: click any photo to open the lightbox. Use ← → arrow keys inside it.</p>
     </section>
   </main>
 
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <button class="lightbox-btn close" id="lightbox-close" aria-label="Close viewer">✕</button>
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-btn close" id="lightbox-close" aria-label="Close">✕</button>
     <button class="lightbox-btn prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
-    <figure>
+
+    <figure class="lightbox-figure">
       <img id="lightbox-img" alt="">
-      <figcaption id="lightbox-caption"></figcaption>
+      <figcaption>
+        <div>
+          <strong id="lightbox-title"></strong>
+          <span class="muted small" id="lightbox-meta"></span>
+        </div>
+        <div class="row">
+          <button class="btn secondary small-btn" id="lightbox-fav">🤍 Favourite</button>
+          <a class="btn small-btn" id="lightbox-open" target="_blank" rel="noopener">Open Full Size</a>
+        </div>
+      </figcaption>
+      <p class="small muted" id="lightbox-counter"></p>
     </figure>
+
     <button class="lightbox-btn next" id="lightbox-next" aria-label="Next photo">›</button>
   </div>
+
+  <footer class="footer">© 2026 V.Karthik. All Rights Reserved.</footer>
 </body>
 </html>

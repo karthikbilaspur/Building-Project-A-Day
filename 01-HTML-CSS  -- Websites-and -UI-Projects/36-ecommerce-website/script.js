@@ -26,12 +26,12 @@ const PRODUCTS = [
     { id: 1, name: "Pulse Headphones", category: "Electronics", price: 5999, rating: 9.1, icon: "🎧", spec: "Noise cancelling · 30 h", stock: 25 },
     { id: 2, name: "Orbit Watch", category: "Electronics", price: 8999, rating: 8.4, icon: "⌚", spec: "GPS · Heart tracking", stock: 8 },
     { id: 3, name: "Brew Coffee Maker", category: "Home", price: 4499, rating: 8.2, icon: "☕", spec: "1.2 L · Auto shutoff", stock: 15 },
-    { id: 4, name: "Air Purifier", category: "Home", price: 10999, rating: 9.0, icon: "🌬️", spec: "HEPA · 450 sq ft", stock: 6 },
+    { id: 4, name: "Air Purifier", category: "Home", price: 10999, rating: 9.0, icon: "🌬", spec: "HEPA · 450 sq ft", stock: 6 },
     { id: 5, name: "Desk Lamp", category: "Home", price: 1899, rating: 8.5, icon: "💡", spec: "Dimmable · USB-C", stock: 30 },
     { id: 6, name: "Flex Yoga Mat", category: "Fitness", price: 1299, rating: 8.6, icon: "🧘", spec: "6 mm · Non-slip", stock: 40 },
     { id: 7, name: "Trail Bottle", category: "Fitness", price: 799, rating: 8.1, icon: "🥤", spec: "750 ml · Steel", stock: 3 },
     { id: 8, name: "Voyager Backpack", category: "Accessories", price: 2499, rating: 8.9, icon: "🎒", spec: "25 L · Laptop sleeve", stock: 18 },
-    { id: 9, name: "Aurora Sunglasses", category: "Accessories", price: 1499, rating: 8.3, icon: "🕶️", spec: "UV400 · Polarised", stock: 22 },
+    { id: 9, name: "Aurora Sunglasses", category: "Accessories", price: 1499, rating: 8.3, icon: "🕶", spec: "UV400 · Polarised", stock: 22 },
     { id: 10, name: "Nomad Wallet", category: "Accessories", price: 999, rating: 8.7, icon: "👛", spec: "RFID shield · Leather", stock: 35 },
 ];
 
@@ -41,10 +41,9 @@ const DELIVERY_FEE = 79;
 
 const byId = (id) => PRODUCTS.find((product) => product.id === id);
 
-let cart = store.get("cart", {});   // { productId: quantity }
+let cart = store.get("cart", {});
 let promo = store.get("promo", null);
 
-// Drop stale ids / clamp quantities if product data changed
 for (const [id, qty] of Object.entries(cart)) {
     const product = byId(Number(id));
     if (!product || qty < 1) delete cart[id];
@@ -52,9 +51,7 @@ for (const [id, qty] of Object.entries(cart)) {
 }
 if (promo && !(promo in PROMOS)) promo = null;
 
-/* [STRIPPED 66 bytes] */
-/* Product grid                                                        */
-/* [STRIPPED 66 bytes] */
+/* ---------------- Product grid ---------------- */
 
 const categories = [...new Set(PRODUCTS.map((product) => product.category))];
 $("#category").innerHTML =
@@ -85,12 +82,10 @@ function visibleProducts() {
 
 function renderShop() {
     const list = visibleProducts();
-    $("#result-count").textContent =
-        `${list.length} of ${PRODUCTS.length} products`;
+    $("#result-count").textContent = `${list.length} of ${PRODUCTS.length} products`;
 
     $("#shop").innerHTML = list.length
-        ? list
-            .map((product) => {
+        ? list.map((product) => {
                 const inCart = cart[product.id] || 0;
                 const soldOut = inCart >= product.stock;
                 return `
@@ -111,14 +106,11 @@ function renderShop() {
                 ${soldOut ? "Max in cart" : "Add to cart"}
               </button>
             </article>`;
-            })
-            .join("")
+            }).join("")
         : `<div class="empty">No matching products. Try a different search or category.</div>`;
 }
 
-/* [STRIPPED 66 bytes] */
-/* Cart                                                                */
-/* [STRIPPED 66 bytes] */
+/* ---------------- Cart ---------------- */
 
 function totals() {
     const items = Object.entries(cart).map(([id, qty]) => ({
@@ -152,9 +144,7 @@ function renderCart() {
     $("#clear-cart").disabled = count === 0;
 
     $("#cart-items").innerHTML = items.length
-        ? items
-            .map(
-                ({ product, qty }) => `
+        ? items.map(({ product, qty }) => `
             <div class="cart-line">
               <span>${product.icon} <strong>${esc(product.name)}</strong>
                 <span class="muted small">${money(product.price)} each</span></span>
@@ -166,9 +156,7 @@ function renderCart() {
                 <strong>${money(product.price * qty)}</strong>
                 <button class="btn ghost" data-remove="${product.id}">Remove</button>
               </span>
-            </div>`
-            )
-            .join("")
+            </div>`).join("")
         : "Your cart is empty.";
 
     store.set("cart", cart);
@@ -184,9 +172,7 @@ function setStatus(text) {
     $("#checkout-status").textContent = text;
 }
 
-/* [STRIPPED 66 bytes] */
-/* Events                                                              */
-/* [STRIPPED 66 bytes] */
+/* ---------------- Events ---------------- */
 
 $("#search").addEventListener("input", renderShop);
 $("#category").addEventListener("change", renderShop);

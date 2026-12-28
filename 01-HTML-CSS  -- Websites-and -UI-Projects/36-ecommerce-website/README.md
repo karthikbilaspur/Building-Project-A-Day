@@ -1,43 +1,71 @@
-# Ecommerce Website
+# 36 · Ecommerce Website
 
-Project: `126-ecommerce-website`
-Stack: HTML5, CSS3 and vanilla JavaScript only.
+A responsive demo storefront with product search, category filters, cart persistence, promo codes and a demo checkout.
 
-## Overview
+> Vanilla Web Project · 126 — part of the Building-Projects-A-Day / 100 Day 100 Websites challenge.
 
-A responsive storefront with product search, category filters, cart persistence and a demo checkout.
+## ✨ Features
 
-## Features
+- 11 demo products across 4 categories: Electronics, Home, Fitness and Accessories
+- Live product search by name, category or specification
+- Category filter automatically generated from the product data
+- Sorting: Featured, Price low to high, Price high to low, Top rated, Name A–Z
+- Shopping cart with quantity controls, remove item and clear cart
+- Stock limits with "Only X left" warnings for low stock
+- Cart and promo code persistence using `localStorage`
+- Promo codes: `DEMO10` for 10% off, `STUDENT15` for 15% off
+- Free delivery on orders above ₹999 after discount, otherwise ₹79
+- Subtotal, discount, delivery and grand total calculation
+- Demo checkout with generated order ID, no real payment
+- Responsive dark UI: 3 columns on desktop, 2 on tablet, 1 on mobile
+- Previous / Next navigation using shared `nav.css` and `nav.js`
 
-- Product grid with search across name, category and spec
-- Category filter generated from the product data, so it can never drift out of sync
-- Sorting by price, rating or name
-- Ratings, stock levels and low-stock warnings; cart quantity is capped at stock
-- Cart with quantity +/−, remove line and clear cart, persisted in `localStorage`
-- Subtotal, discount, delivery and total breakdown
-- Free delivery above ₹999, otherwise ₹79
-- Promo codes: `DEMO10` (10% off), `STUDENT15` (15% off)
-- Demo checkout that issues an order ID and clears the cart
+## 🛠️ Technologies Used
 
-## Files
+- HTML5
+- CSS3 — CSS variables, Grid, Flexbox, media queries
+- Vanilla JavaScript
+- `localStorage`
 
-- `index.html` — semantic page structure and controls.
-- `styles.css` — storefront-only styling, cleaned of unused shared rules.
-- `script.js` — catalogue, filtering, sorting, cart and checkout.
-- `../nav.css`, `../nav.js` — shared previous/next project navigation.
-- `output-images/` — intentionally empty folder reserved for screenshots and output images.
+## 📂 Project Structure
 
-## Run locally
+```text
+36-ecommerce-website/
+├── index.html
+├── styles.css
+├── script.js
+└── README.md
 
-1. Open `index.html` in a modern browser, or
-2. Run a local static server, for example `python -m http.server 8000`, then visit `http://localhost:8000`.
+../../nav.css
+../../nav.js
 
-## Notes and limitations
+🚀 How to Run
+Keep index.html, styles.css and script.js in the same folder.
+Open index.html in your browser.
+No build step, server or installation is required.
 
-- No framework or build step is used.
-- Demo only: no real payment, accounts, inventory or order fulfilment. Prices and stock are hard-coded sample data.
-- The cart is stored locally; clearing site data removes it.
+🛒 How to Use
+Search or filter products by category.
+Sort by price, rating or name.
+Click Add to cart.
+Open the cart and adjust quantities.
+Apply DEMO10 or STUDENT15.
+Click Demo checkout.
+💾 Local Storage
+Key
+Stores
+36:cart
 
-## Customization
+Cart items as { productId: quantity }
 
-Edit the `PRODUCTS` array in `script.js` to change the catalogue — categories, search and sorting update automatically. Add screenshots to `output-images/` when ready.
+36:promo
+
+Applied promo code
+⚠️ Note
+This is a front-end demo only. No real payment is collected and nothing will be shipped. All products, prices and stock values are demo data.
+
+👨‍💻 Author
+V.Karthik — KarthikCodingSolutions
+
+© 2026 V.Karthik. All Rights Reserved.
+

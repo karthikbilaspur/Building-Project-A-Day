@@ -1,42 +1,70 @@
-# Photo Gallery
+# 42 · Photo Gallery
 
-Project: `133-photo-gallery`
-Stack: HTML5, CSS3 and vanilla JavaScript only.
+A photo gallery with category filters, search, sorting, three layouts, favourites, shuffle, slideshow and a full-screen lightbox viewer.
 
-## Overview
+> Vanilla Web Project · 42 — part of the Building-Projects-A-Day / 100 Day 100 Websites challenge.
 
-Upload local photos, preview them in a responsive gallery, search captions and favourite images.
+## ✨ Features
 
-## Features
+- 18 demo photos across Nature, City, Travel and Lifestyle categories
+- Live search by photo title or category
+- Category dropdown **and** clickable category chips (kept in sync)
+- Sorting: Featured, Most Liked, Title A–Z, Newest First
+- **3 layouts** — Grid, Masonry and Large Photos
+- ❤️ Favourite photos with favourites-only filter
+- 🔀 Shuffle photos button
+- **Lightbox viewer** with previous / next, counter, favourite button and full-size link
+- ▶️ **Slideshow mode** — auto-advances every 2.5 seconds inside the lightbox
+- Keyboard support in lightbox: `←` previous, `→` next, `Esc` close
+- Hover zoom effect with title, date and likes overlay
+- Lazy-loaded images for faster page load
+- Live stats: photos, categories, total likes and my favourites
+- Favourites and layout choice saved in `localStorage`
+- Responsive: 3 columns on desktop, 2 on tablet, 1 on mobile
+- Previous / Next navigation using shared `nav.css` and `nav.js`
 
-- Add photos by file picker, drag and drop, or paste with Ctrl+V
-- Duplicate files (same name and size) are skipped automatically
-- Editable captions, prefilled from the file name
-- Search captions and file names, filter favourites
-- Sort by newest, oldest, name or file size
-- File size and pixel dimensions shown per photo
-- Lightbox viewer with previous/next buttons and arrow keys
-- Download the original file, remove one photo, or clear all
+## 🛠️ Technologies Used
 
-## Files
+- HTML5
+- CSS3 — Grid, CSS columns for masonry, transitions, media queries
+- Vanilla JavaScript
+- `localStorage`
+- Demo images from [Picsum Photos](https://picsum.photos) with fixed seeds
 
-- `index.html` — gallery controls and lightbox markup.
-- `styles.css` — gallery and lightbox styling, cleaned of unused shared rules.
-- `script.js` — file handling, filtering, captions and lightbox.
-- `../nav.css`, `../nav.js` — shared previous/next project navigation.
-- `output-images/` — intentionally empty folder reserved for screenshots and output images.
+## 📂 Project Structure
 
-## Run locally
+```text
+42-photo-gallery/
+├── index.html
+├── styles.css
+├── script.js
+└── README.md
 
-1. Open `index.html` in a modern browser, or
-2. Run a local static server, for example `python -m http.server 8000`, then visit `http://localhost:8000`.
+🚀 How to Run
+Keep index.html, styles.css and script.js in the same folder.
+Open index.html in your browser.
+An internet connection is needed to load the demo photos.
+No build step, server or installation is required.
 
-## Notes and limitations
+📸 How to Use
+Filter photos using the category chips or dropdown.
+Switch between Grid, Masonry and Large layouts.
+Tap 🤍 on any photo to save it as a favourite.
+Click a photo to open the lightbox, then use arrow keys to browse.
+Press Start Slideshow for automatic playback.
+💾 Local Storage
+Key
+Stores
+42:favourites
 
-- No framework or build step is used.
-- Photos live only in this browser session using object URLs. Refreshing the page clears the gallery, and nothing is uploaded anywhere.
-- Very large photos use memory at full size, since no thumbnails are generated.
+Favourite photo IDs
+42:layout
 
-## Customization
+Last selected gallery layout
+⚠️ Note
+Photo titles, categories, dates and like counts are invented demo data. Images are placeholder photos served by Picsum Photos, so the picture may not exactly match its demo title. To use your own photos, replace the seed values or change photoUrl() in script.js to point to your image files.
 
-Adjust the grid column size in `styles.css`. Add screenshots to `output-images/` when ready.
+👨‍💻 Author
+V.Karthik — KarthikCodingSolutions
+
+© 2026 V.Karthik. All Rights Reserved.

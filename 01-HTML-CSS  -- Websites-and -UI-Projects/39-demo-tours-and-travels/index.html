@@ -3,51 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore destination cards, search and filter trips, save favourites and open map searches.">
-  <meta name="theme-color" content="#0b1020">
-  <title>Karthik Tours and Travels | Project 129</title>
+  <meta name="description" content="A demo tours and travels website with tour packages, search, destination filters, wishlist, demo booking and traveller reviews using demo data.">
+  <meta name="theme-color" content="#06202a">
+  <title>Demo Tours and Travels | Project 39</title>
   <link rel="stylesheet" href="../../nav.css">
   <link rel="stylesheet" href="styles.css">
   <script src="../../nav.js" defer></script>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body data-prev="../38-employer-profile/index.html" data-next="../40-enhanced-website/index.html">
+
   <header class="site-header">
-    <div class="eyebrow">Vanilla Web Project · 129</div>
-    <h1>Karthik Tours and Travels</h1>
-    <p>Explore destination cards, search and filter trips, save favourites and open map searches.</p>
+    <div class="eyebrow">Vanilla Web Project · 39</div>
+    <h1>✈️ Karthik Tours & Travels</h1>
+    <p>Explore demo tour packages across India — search destinations, filter by trip type, save your wishlist and book a demo trip in seconds.</p>
+
+    <div class="hero-actions">
+      <a class="btn" href="#packages">Explore Packages</a>
+      <a class="btn secondary" href="#book">Book a Trip</a>
+      <button class="btn secondary" id="wishlist-toggle">❤️ Wishlist (<span id="wishlist-count">0</span>)</button>
+    </div>
+
+    <div class="stats" id="stats"></div>
   </header>
 
   <main class="page" id="app">
-    <div class="toolbar">
-      <input id="search" placeholder="Search destinations…" aria-label="Search destinations">
-      <select id="region" aria-label="Region"></select>
-      <select id="type" aria-label="Trip type"></select>
-      <select id="sort" aria-label="Sort destinations">
-        <option value="featured">Sort: Featured</option>
-        <option value="price-low">Price: Low to high</option>
-        <option value="price-high">Price: High to low</option>
-        <option value="days">Fewest days</option>
-        <option value="rating">Highest rated</option>
-      </select>
-      <button class="btn secondary" id="favourites" aria-pressed="false">Show favourites</button>
-    </div>
 
-    <p id="result-count" class="muted small"></p>
-    <div id="destinations" class="grid grid-3"></div>
-
-    <section class="panel shortlist">
+    <section id="packages">
       <div class="row between">
-        <h2 class="section-title">My shortlist</h2>
-        <button class="btn ghost" id="clear-favourites">Clear all</button>
+        <h2 class="section-title">🧳 Tour Packages</h2>
+        <label class="toggle">
+          <input type="checkbox" id="offer-only"> 🏷️ Offers only
+        </label>
       </div>
-      <div id="shortlist"></div>
+
+      <div class="toolbar">
+        <input id="search" placeholder="Search places… e.g. Goa, Kerala, Manali" aria-label="Search tour packages">
+        <select id="category" aria-label="Trip category"></select>
+        <select id="sort" aria-label="Sort packages">
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+          <option value="rating">Top rated</option>
+          <option value="days">Shortest trip</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+
+      <p id="result-count" class="muted small"></p>
+      <div class="grid grid-3" id="package-list"></div>
+      <p id="package-status" class="small muted">Demo only — booking here does not reserve a real trip.</p>
     </section>
 
-    <section class="panel note">
-      <h2 class="section-title">Travel note</h2>
-      <p class="muted">Destination information, prices and ratings are sample content for demonstration. Use the map links to open a location search in your map provider. No booking or payment is processed.</p>
+    <section class="panel" id="book">
+      <h2 class="section-title">📅 Book Your Trip</h2>
+      <p class="muted small">Pick a package from above or choose one here. Your last booking is saved on this device.</p>
+
+      <form id="booking-form" class="form-grid">
+        <input id="book-name" placeholder="Your name" required aria-label="Your name">
+        <input id="book-phone" placeholder="Phone number" inputmode="tel" required aria-label="Phone number">
+        <select id="book-package" aria-label="Select package"></select>
+        <input id="book-date" type="date" required aria-label="Travel date">
+        <select id="book-people" aria-label="Number of travellers">
+          <option value="1">1 Traveller</option>
+          <option value="2" selected>2 Travellers</option>
+          <option value="3">3 Travellers</option>
+          <option value="4">4 Travellers</option>
+          <option value="6">6 Travellers</option>
+        </select>
+        <button class="btn" type="submit">Book Demo Trip</button>
+      </form>
+
+      <p id="booking-estimate" class="small"></p>
+      <p id="booking-status" class="small muted"></p>
     </section>
+
+    <section class="panel" id="my-bookings-section">
+      <div class="row between">
+        <h2 class="section-title">🎫 My Bookings</h2>
+        <button class="btn ghost" id="clear-bookings">Clear bookings</button>
+      </div>
+      <div id="booking-list" class="muted">You have not booked any trip yet.</div>
+    </section>
+
+    <section>
+      <h2 class="section-title">🌟 Why Travel With Us?</h2>
+      <div class="grid grid-3 perks">
+        <article class="card info">
+          <div class="product-art">🏨</div>
+          <h3>Handpicked Stays</h3>
+          <p class="muted small">Comfortable hotels verified by our travel team.</p>
+        </article>
+        <article class="card info">
+          <div class="product-art">🚌</div>
+          <h3>Easy Transfers</h3>
+          <p class="muted small">Airport pickup, sightseeing and local transport included.</p>
+        </article>
+        <article class="card info">
+          <div class="product-art">💰</div>
+          <h3>Best Price Promise</h3>
+          <p class="muted small">No hidden charges. Pay only what you see.</p>
+        </article>
+        <article class="card info">
+          <div class="product-art">🧑‍✈️</div>
+          <h3>Local Guides</h3>
+          <p class="muted small">Friendly guides who know every hidden spot.</p>
+        </article>
+        <article class="card info">
+          <div class="product-art">🛡️</div>
+          <h3>Safe & Secure</h3>
+          <p class="muted small">Verified partners and 24×7 trip support.</p>
+        </article>
+        <article class="card info">
+          <div class="product-art">🔄</div>
+          <h3>Flexible Dates</h3>
+          <p class="muted small">Free date change up to 7 days before travel.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">⭐ Traveller Reviews</h2>
+      <div class="grid grid-3" id="reviews"></div>
+    </section>
+
   </main>
+
+  <footer class="footer">© 2026 V.Karthik. All Rights Reserved.</footer>
 </body>
 </html>

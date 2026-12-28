@@ -1,107 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GreenTarget — Plant Trees, Grow Tomorrow</title>
-  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../../nav.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" defer></script>
-  <script src="script.js" defer></script>
-  <script src="../../nav.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>34 · Crowdfunding | KarthikCodingSolutions</title>
+<meta name="description" content="Crowdfunding platform with live campaign progress, reward tiers and pledge tracking.">
+<meta name="author" content="V.Karthik">
+<meta name="theme-color" content="#047857">
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../../nav.css">
+<script src="script.js" defer></script>
+<script src="../../nav.js" defer></script>
 </head>
 <body>
-  <header>
-    <a class="logo" href="#home">🌱 GreenTarget</a>
-    <nav>
+<header class="site-header">
+  <div class="header-container">
+    <a href="#" class="site-brand">Karthik<span>Fund</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
       <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#donate">Donate</a></li>
-        <li><a href="#tree-planting">Tree Planting</a></li>
-        <li><a href="#live-updates">Live Updates</a></li>
-        <li><a href="#about-us">About Us</a></li>
-        <li><a href="#faqs">FAQs</a></li>
-        <li><a href="#blog">Blog</a></li>
+        <li><a href="#campaigns-section">Campaigns</a></li>
+        <li><a href="#how-section">How It Works</a></li>
       </ul>
     </nav>
-  </header>
+    <div class="header-actions">
+      <button id="my-pledges-btn" aria-label="Show campaigns I backed">💚 <span id="pledge-count">0</span></button>
+      <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </div>
+</header>
 
-  <main>
-    <section id="home" class="hero">
-      <h1>🌳 GreenTarget</h1>
-      <p>Raising <strong>₹100 crores</strong> to plant <strong>1 crore trees</strong> across India. Every ₹100 plants one tree.</p>
-      <div class="hero-amount" id="current-amount">₹0</div>
-      <div class="progress-bar"><div id="progress-fill"></div></div>
-      <p class="progress-label"><span id="progress-pct">0%</span> of ₹100 Cr goal · <span id="donor-count">0</span> donors</p>
-      <button id="donate-btn" class="btn">💚 Donate Now</button>
-      <div class="hero-stats">
-        <div><strong id="trees-planted">0</strong><small>Trees Planted</small></div>
-        <div><strong id="carbon-sequestered">0</strong><small>kg CO₂ / year</small></div>
-        <div><strong id="oxygen">0</strong><small>People's Oxygen*</small></div>
-      </div>
-      <small class="footnote">*One tree produces roughly enough oxygen for 2 people per year.</small>
-    </section>
+<main class="main-content">
+  <section class="hero">
+    <p class="eyebrow">Project 34 · Crowdfunding</p>
+    <h1>Small contributions.<br><span>Big change.</span> 🌱</h1>
+    <p class="hero-sub">Back community projects, student innovations and social causes — every rupee moves the progress bar.</p>
+    <div class="stats-row" id="stats-row"></div>
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="search-input" placeholder="Search campaigns, e.g. school, solar, robot…" autocomplete="off" aria-label="Search campaigns">
+      <button id="clear-search" aria-label="Clear search" hidden>✕</button>
+    </div>
+    <div class="filter-row" id="filter-row" role="group" aria-label="Filter by category"></div>
+    <div class="toggle-row">
+      <label class="sort-label">Sort:
+        <select id="sort-select" aria-label="Sort campaigns">
+          <option value="trending">Trending</option>
+          <option value="ending">Ending soon</option>
+          <option value="funded">Most funded %</option>
+          <option value="goal">Highest goal</option>
+        </select>
+      </label>
+    </div>
+  </section>
 
-    <section id="donate">
-      <h2>Donate to Support Our Cause</h2>
-      <div class="preset-row">
-        <button class="preset" data-amount="100">₹100<small>1 tree [STRIPPED 3 bytes] sapling</small></button>
-        <button class="preset" data-amount="500">₹500<small>5 trees 🌿</small></button>
-        <button class="preset" data-amount="1000">₹1,000<small>10 trees 🌳</small></button>
-        <button class="preset" data-amount="5000">₹5,000<small>50 trees 🌲</small></button>
-        <button class="preset" data-amount="10000">₹10,000<small>100 trees 🏞️</small></button>
+  <section id="campaigns-section">
+    <article class="featured" id="featured-campaign"></article>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <div class="campaigns-grid" id="campaigns-grid"></div>
+    <p class="empty-state" id="empty-state" hidden>😕 No campaigns found. Try a different search or category.</p>
+  </section>
+
+  <section class="how" id="how-section">
+    <h2>How It Works</h2>
+    <div class="how-grid">
+      <div class="how-card"><span>🔍</span><h3>1. Discover</h3><p>Browse campaigns and read the story behind each one.</p></div>
+      <div class="how-card"><span>💚</span><h3>2. Pledge</h3><p>Pick a reward tier or enter any amount from ₹10.</p></div>
+      <div class="how-card"><span>📈</span><h3>3. Watch It Grow</h3><p>The progress bar updates instantly with your support.</p></div>
+      <div class="how-card"><span>🎉</span><h3>4. Get Rewarded</h3><p>When the goal is reached, creators deliver your reward.</p></div>
+    </div>
+  </section>
+</main>
+
+<!-- Campaign detail + pledge -->
+<div class="reader" id="reader" hidden>
+  <div class="reader-box" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <button class="reader-close" id="reader-close" aria-label="Close campaign">✕</button>
+    <div class="reader-scroll" id="reader-scroll">
+      <div class="reader-cover" id="reader-cover"></div>
+      <p class="reader-meta" id="reader-meta"></p>
+      <h2 id="reader-title"></h2>
+      <p class="reader-story" id="reader-story"></p>
+
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-bar" id="reader-progress"></div></div>
+        <div class="progress-stats" id="reader-stats"></div>
       </div>
-      <form id="donation-form">
-        <label for="amount">Enter Amount (₹):</label>
-        <input type="number" id="amount" required min="10" placeholder="Minimum ₹10">
-        <p id="impact-preview"></p>
-        <label for="name">Your Name:</label>
-        <input type="text" id="name" placeholder="e.g. Karthik">
-        <label for="email">Your Email:</label>
-        <input type="email" id="email" placeholder="you@example.com">
-        <label class="anon-row">
-          <input type="checkbox" id="anonymous"> Donate anonymously
-        </label>
-        <button id="submit-donation" class="btn" type="submit">💚 Donate</button>
-        <p id="donation-success-message"></p>
+
+      <h3>🎁 Choose a Reward</h3>
+      <div class="tiers" id="tiers-list"></div>
+
+      <h3>💚 Or Pledge Any Amount</h3>
+      <div class="amount-row" id="amount-row">
+        <button data-amount="100">₹100</button>
+        <button data-amount="250">₹250</button>
+        <button data-amount="500">₹500</button>
+        <button data-amount="1000">₹1,000</button>
+        <button data-amount="2500">₹2,500</button>
+      </div>
+      <form id="pledge-form" novalidate>
+        <div class="pledge-input-wrap">
+          <span>₹</span>
+          <input type="number" id="pledge-amount" min="10" step="1" placeholder="Enter amount (min ₹10)" aria-label="Pledge amount in rupees">
+        </div>
+        <input type="text" id="pledge-name" placeholder="Your name (optional)" autocomplete="name" aria-label="Your name">
+        <button type="submit" class="btn btn-pledge" id="pledge-btn">💚 Back This Project</button>
       </form>
-    </section>
+      <p id="pledge-msg" aria-live="polite"></p>
 
-    <section id="tree-planting">
-      <h2>Tree Planting Progress</h2>
-      <p class="center-note">Planting sites across India — click a marker 🌍</p>
-      <div id="tree-planting-map"></div>
-    </section>
+      <h3>🙏 Recent Backers</h3>
+      <ul class="backers" id="backers-list"></ul>
 
-    <section id="live-updates">
-      <h2>🔴 Live Updates</h2>
-      <ul id="update-list"></ul>
-    </section>
-
-    <section id="about-us">
-      <h2>About Us</h2>
-      <p>We are a team of environmentalists dedicated to making a positive impact on our planet. Every sapling is native to its region, geo-tagged, and cared for by local communities for its first three years — because planting a tree is easy, keeping it alive is the real work.</p>
-      <div class="about-grid">
-        <div class="about-card">🌱<strong>Native Species</strong><small>Neem, peepal, jamun, mango — right tree, right place</small></div>
-        <div class="about-card">📍<strong>Geo-Tagged</strong><small>Every plantation site mapped and photographed</small></div>
-        <div class="about-card">🤝<strong>Community Cared</strong><small>Local families employed as tree guardians</small></div>
+      <div class="reader-actions">
+        <button class="btn btn-outline" id="reader-share-btn">🔗 Copy Link</button>
       </div>
-    </section>
+    </div>
+  </div>
+</div>
 
-    <section id="faqs">
-      <h2>Frequently Asked Questions</h2>
-      <div class="accordion" id="faq-list"></div>
-    </section>
-
-    <section id="blog">
-      <h2>Blog</h2>
-      <div class="accordion" id="blog-list"></div>
-    </section>
-  </main>
+<div class="toast" id="toast" aria-live="polite"></div>
 </body>
 </html>
-
-

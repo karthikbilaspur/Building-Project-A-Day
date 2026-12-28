@@ -1,66 +1,44 @@
-# 🛍️ Product Comparison
+# 35 · Product Comparison
 
-A sample product catalogue with live search, category filters, sorting, and side-by-side comparison of up to 3 products. Built with HTML, CSS, and Vanilla JavaScript.
+Compare 35 invented demo products by price, rating, battery, storage and RAM.
 
-## ✨ Features
+## Features
 
-- 🔍 Live Search — Matches name, category, and specs (try "HEPA" or "OLED")
-- 🗂️ Category Filter — Electronics, Home, Fitness
-- ↕️ Sorting — Price low→high, high→low, or highest rated
-- ⚖️ Compare up to 3 — Checkboxes lock at 3, no annoying alerts
-- 🏆 Best-Value Highlight — Cheapest price and highest rating marked ✓ in the table
-- 💾 Persistent Selection — Your picks survive a refresh via `localStorage`
-- 🧹 Clear Comparison — Reset selection and table in one click
-- 🇮🇳 INR Formatting — Prices formatted with `toLocaleString('en-IN')`
-- Project Navigation — Previous / Next linking via shared `../nav.js` and `../nav.css`
+- 35 demo products in 5 categories: Phone, Laptop, Headphone, Watch, Tablet
+- Live search, category filters and sorting
+- Featured highest-rated product
+- Product detail modal with specifications
+- Compare up to 4 products side-by-side
+- Best value highlighted in green
+- Dark mode with localStorage
+- Comparison selection saved in localStorage
+- Copy product link
+- Responsive design with nav.css / nav.js integration
 
-## 🛠 Tech Stack
+## Technologies
 
 - HTML5
-- CSS3 (Grid, Flexbox, responsive)
-- JavaScript (Vanilla JS, localStorage, derived rendering)
-- Google Fonts (Montserrat)
+- CSS3
+- JavaScript
 
-## 📁 Project Structure
+## How to Run
 
-113-product-comparison/
-├── index.html       # Toolbar, product grid, comparison panel
-├── styles.css       # Product cards, table, best-value highlight
-├── script.js        # Catalogue data, filters, sort, comparison
-├── output-images/   # Screenshots and output images
-└── README.md        # Project documentation
+Open `index.html` in your browser. Keep `styles.css` and `script.js` in the same folder.
 
-> Also uses shared parent files `../nav.css` and `../nav.js` for previous/next project navigation.
+## Project Structure
 
-## 🚀 Installation
+35-product-comparison/
+├── index.html
+├── styles.css
+├── script.js
+└── README.md
 
-1. Clone the repository
-2. Open `index.html` in your browser, or use VS Code Live Server
+## Note
 
-## 🎮 Usage
+All product names, prices and specifications are fake demo data.
 
-- Search or filter to narrow the catalogue
-- Tick Compare on 2–3 products
-- Hit Compare selected to see them side by side
-- Look for the ✓ marks — cheapest and highest rated
+## Author
 
-## 📊 How Comparison Works
+V.Karthik — KarthikCodingSolutions
 
-Best values are derived from the selected products at render time (`Math.min` price, `Math.max` rating) instead of stored flags — so highlights are always correct no matter which combination you pick, including ties.
-
-## 🔮 Future Improvements
-
-- [x] Highlight cheapest / highest rated
-- [x] Sort by price and rating
-- [ ] Price range slider
-- [ ] More spec rows (battery, warranty, weight)
-- [ ] "Best overall" score combining price + rating
-- [ ] Load products from a JSON file
-
-## 📄 License
-
-MIT License
-
-## 👨‍💻 Author
-
-V. Karthik — Built as part of the 135 websites challenge
+© 2026 V.Karthik. All Rights Reserved.

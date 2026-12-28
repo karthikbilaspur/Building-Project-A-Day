@@ -1,82 +1,74 @@
-# 🌱 GreenTarget — Tree Planting Charity
+# 🌱 34 · Crowdfunding
 
-A charity campaign site raising ₹100 crores to plant 1 crore trees, with live impact stats, a donation flow, a plantation map, and a live updates feed.Built with HTML, CSS, JavaScript, and Leaflet.
+A crowdfunding platform with live campaign progress, reward tiers,
+pledge tracking, and confetti. Part of the Building-Projects-A-Day
+series by V.Karthik.
 
 ## ✨ Features
 
-    -  Live Campaign Stats  - Amount raised(Indian formatting: ₹12.40 Cr),
-        progress bar to ₹100 Cr goal, donor count
-            -  Real Impact Math  - ₹100 = 1 tree; trees, CO₂ absorbed / year(21 kg / tree),
-                and oxygen equivalent all derived from the total
-                    -  Donation Flow  - Preset amounts with tree equivalents, live impact preview
-  as you type, anonymous option, validation, animated total on donate
-    -  Persistent Donations  - Your donations save in `localStorage` and
-reappear in stats + feed after refresh
-    - 🗺️ Plantation Map  - Leaflet + OpenStreetMap with 8 sites across India,
-        circle size scaled by trees planted, click for details
-            - 🔴 Live Updates Feed  - Your donations highlighted, plus simulated
-  incoming donations every ~14 seconds
-    -  FAQ + Blog Accordions  - One open at a time, smooth chevron rotation
-        -  Project Navigation  - Previous / Next linking via shared `../nav.js` and`../nav.css`
+- Campaign of the Week hero card + responsive campaign grid
+- Animated progress bars with raised amount, % funded, backer count,
+  and "days left" badges (urgent highlight under 7 days)
+- Live search, category filter chips, sorting
+  (trending / ending soon / most funded / highest goal)
+- Platform stats header: total raised, backers, campaigns, your pledges
+- Campaign reader modal with full story and:
+- Reward tiers — click to select, amount fills automatically
+- Quick amounts (₹100–₹2,500) or any custom amount from ₹10
+- Simulated payment with processing state
+- Confetti celebration on every successful pledge
+- Special message if your pledge pushes a campaign to 100%
+- Recent backers list, with your own pledges shown first
+- Pledges persist in `localStorage` — totals, backer counts, and
+  "💚 You backed ₹X" badges survive page refresh
+- "My pledges" view, deep links (`index.html#campaign-3`),
+  copy-link sharing, dark mode with saved preference
 
-## 🛠️ Tech Stack
+## 🛠 Technologies Used
 
-    - HTML5
-    - CSS3(Grid, Flexbox, sticky header, responsive)
-    - JavaScript(Vanilla JS, localStorage, requestAnimationFrame counter)
-    - [Leaflet](https://leafletjs.com) + OpenStreetMap tiles
-        - Google Fonts(Montserrat)
+- HTML5, CSS3 (grid, gradients, custom properties, keyframe animations)
+- Vanilla JavaScript (rendering from data, localStorage, timers)
+- Google Fonts (Poppins)
 
 ## 📁 Project Structure
 
-greentarget/
-├── index.html    # Hero stats, donate, map, feed, FAQ, blog
-├── styles.css    # Green theme, progress bar, accordions
-├── script.js     # Impact math, donations, map, live feed
-└── README.md     # Project documentation
+34-crowdfunding/
+├── index.html # Header, hero stats, campaigns, how-it-works, reader
+├── styles.css # Layout, cards, progress bars, tiers, confetti
+├── script.js # CAMPAIGNS data, search/filter, pledge flow
+└── README.md
 
-- Also uses shared parent files `../ nav.css` and `../ nav.js` for previous/next project navigation.
+Also uses shared `../../nav.css` and `../../nav.js` for previous/next
+project navigation and the site footer — remove those two lines from
+`index.html` if using the project standalone.
 
-## 🚀 Installation
+## ✍ Adding a Campaign
 
-1. Clone the repository
-2. Open `index.html` in your browser, or use VS Code Live Server
-3. Internet needed for map tiles and fonts
+Add one object to the `CAMPAIGNS` array in `script.js`:
 
-## 🎮 Usage
+```js
+{ id: 9, emoji: '🎯', cover: 'linear-gradient(135deg,#111,#555)',
+  category: 'Education', creator: 'Your Name', goal: 100000,
+  raised: 25000, backers: 120, daysLeft: 15,
+  title: 'My Campaign', desc: 'One-line summary.',
+  story: 'The full story shown in the reader…',
+  tiers: [[250, 'Supporter', 'Reward description.']],
+  recentBackers: [['Priya S.', 500]] }
 
-- Tap a preset (₹500 = 5 trees) or type any amount — watch the impact preview
-- Donate with your name, or tick Donate anonymously
-- See your donation appear in Live Updates and the total animate upward
-- Click map markers to explore plantation sites
-- Expand FAQs and blog posts
+  Categories, filters, and stats update automatically.
+Set featured: true on one campaign for the hero card.
 
-## 🌳 Impact Math
+🚀 Usage
+Open index.html in a browser. Pick a campaign, choose a reward tier
+or amount, and pledge — watch the progress bar move. Try pledging
+₹8,700 to the Street Dog campaign to push it past 100%.
 
-const COST_PER_TREE = 100;        // ₹100 plants + cares for 1 tree
-const CO2_PER_TREE_YEAR = 21;     // kg CO₂ per tree per year
-trees = Math.floor(totalRaised / COST_PER_TREE);
+🔮 Future Improvements
+ Create-a-campaign form
+ Real payment gateway (Razorpay / UPI)
+ Campaign updates feed from creators
+ Email receipts for pledges
+👨‍💻 Author
+V. Karthik — Built as part of the 100 Days 100 Websites challenge.
+© 2026 V.Karthik. All Rights Reserved.
 
-- The original code planted a tree only when the total hit an exact multiple
-- of ₹1 crore(`total % 10000000 === 0`), so most donations did nothing.
-
-## ⚠️ Demo Note
-
-No real payment is processed.A production version needs a payment gateway
-    (Razorpay / PayU), a backend to verify payments, and 80G receipt generation.
-
-## 🔮 Future Improvements
-
-- Razorpay test - mode integration
-- Donor leaderboard and recent - donor wall
-- "Gift a tree" certificate generator
-- Monthly recurring donation option
-- Photo gallery per plantation site
-
-## 📄 License
-
-MIT License
-
-## 👨‍💻 Author
-
-     V.Karthik  — Built as part of the  100 Days 100 Websites  challenge.
