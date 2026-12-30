@@ -1,55 +1,95 @@
-const counter=document.getElementById('counter');
-const nums=[...document.querySelectorAll('.num')];
-const finalMessage=document.getElementById('final-message');
-const replayButton=document.getElementById('replay-button');
-const pauseButton=document.getElementById('pause-button');
-const timeEl=document.getElementById('time-remaining');
-const srStatus=document.getElementById('sr-status');
+const PROJECT_ID = "54";
+const $ = (s) => document.querySelector(s);
+const store = {
+  get(k, f) { try { return JSON.parse(localStorage.getItem(PROJECT_ID + ":" + k)) ?? f; } catch { return f; } },
+  set(k, v) { try { localStorage.setItem(PROJECT_ID + ":" + k, JSON.stringify(v)); } catch {} },
+};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const setStatus = (t) => { const el = $("#status"); if (el) el.textContent = t; };
 
-// ONE timer drives everything: the big number and "time remaining" can never disagree.
-let index=0, timer=null, paused=false;
+const CIRCUMFERENCE = 2 * Math.PI * 88;
+let timer = null;
+let remaining = 3;
+let total = 3;
+let paused = false;
 
-function show(i){
-  nums.forEach((n,j)=>{
-    n.classList.toggle('in',j===i);
-    n.classList.toggle('out',j<i);
-  });
-  timeEl.textContent=nums[i].textContent;
-  srStatus.textContent=`${nums[i].textContent}`;
+function show(value) {
+  const el = $("#count");
+  el.textContent = value;
+  el.classList.remove("pop");
+  void el.offsetWidth; // restart animation
+  el.classList.add("pop");
+  $("#ring").style.strokeDashoffset =
+    CIRCUMFERENCE * (1 - Math.max(0, remaining) / total);
 }
-function finish(){
-  stop();
-  counter.hidden=true;
-  finalMessage.hidden=false;
-  srStatus.textContent='GO!';
-  replayButton.focus();
-}
-function tick(){
-  index++;
-  if(index>=nums.length){finish();return;}
-  show(index);
-}
-function start(){
-  stop(); // never stack intervals
-  timer=setInterval(tick,1000);
-}
-function stop(){ if(timer){clearInterval(timer);timer=null;} }
 
-function reset(){
-  index=0;paused=false;
-  pauseButton.textContent='Pause';
-  pauseButton.setAttribute('aria-pressed','false');
-  counter.hidden=false;
-  finalMessage.hidden=true;
-  show(0);
-  start();
+function finish() {
+  clearInterval(timer);
+  timer = null;
+  remaining = 0;
+  show($("#message").value.trim() || "GO!");
+  $("#start-btn").disabled = false;
+  $("#pause-btn").disabled = true;
+  setStatus("🎉 Countdown finished!");
 }
-pauseButton.addEventListener('click',()=>{
-  paused=!paused;
-  pauseButton.textContent=paused?'Resume':'Pause';
-  pauseButton.setAttribute('aria-pressed',String(paused));
-  document.body.classList.toggle('paused',paused); // also freezes the CSS pulse
-  if(paused)stop(); else start();
+
+function tick() {
+  remaining--;
+  if (remaining <= 0) return finish();
+  show(remaining);
+}
+
+function start() {
+  total = Math.min(60, Math.max(1, Number($("#seconds").value) || 3));
+  remaining = total;
+  paused = false;
+  clearInterval(timer);
+  show(remaining);
+  timer = setInterval(tick, Number($("#speed").value));
+  $("#start-btn").disabled = true;
+  $("#pause-btn").disabled = false;
+  $("#pause-btn").textContent = "⏸ Pause";
+  setStatus(`⏳ Counting down from ${total}…`);
+}
+
+function togglePause() {
+  if (!timer && !paused) return;
+  if (paused) {
+    timer = setInterval(tick, Number($("#speed").value));
+    paused = false;
+    $("#pause-btn").textContent = "⏸ Pause";
+    setStatus("▶ Resumed.");
+  } else {
+    clearInterval(timer);
+    timer = null;
+    paused = true;
+    $("#pause-btn").textContent = "▶ Resume";
+    setStatus("⏸ Paused at " + remaining + ".");
+  }
+}
+
+function reset() {
+  clearInterval(timer);
+  timer = null;
+  paused = false;
+  total = remaining = Math.min(60, Math.max(1, Number($("#seconds").value) || 3));
+  show(remaining);
+  $("#start-btn").disabled = false;
+  $("#pause-btn").disabled = true;
+  setStatus("↺ Reset.");
+}
+
+$("#start-btn").addEventListener("click", start);
+$("#pause-btn").addEventListener("click", togglePause);
+$("#reset-btn").addEventListener("click", reset);
+$("#seconds").addEventListener("change", reset);
+
+document.addEventListener("keydown", (event) => {
+  if (event.target.matches("input, select, textarea, button")) return;
+  if (event.key === " ") {
+    event.preventDefault();
+    (timer || paused) ? togglePause() : start();
+  }
 });
-replayButton.addEventListener('click',reset);
+
 reset();

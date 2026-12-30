@@ -1,70 +1,95 @@
-# Day 21 - Custom Range Slider
+# 🎚️ Custom Range Slider
 
-Part of the **100 Day 100 Websites** challenge (`Building-Projects-A-Day`).
+Project 46 · 100 Days · 100 Websites
 
-A responsive custom range slider built with pure HTML, CSS, and JavaScript, upgraded to match the Responsive Dashboard template.
+Design your own range slider — track, thumb, fill, bubble and ticks —
+then copy the production-ready CSS with one click.
 
-## Features
+HTML5
+CSS3
+JavaScript
+No Dependencies
 
-- Custom gradient slider (yellow -> orange -> red) with growing fill track
-- Floating value label and thumb positioned by percentage (resize-safe)
-- Live stats: current value, percentage filled, and max value
-- Zone label that changes with value: Cool / Warm / Hot / Extreme
-- Preset buttons: 0, 25, 50, 75, 100
-- Increment / decrement buttons (- / +)
-- Tick marks under the slider
-- Copy Value button
-- Dark mode toggle, saved in `localStorage`
-- Slider value saved in `localStorage`
-- Sidebar navigation, accordion section, and font-size toggle
-- Share links: Facebook, X, LinkedIn, WhatsApp
-- Back-to-top button and auto-updating year
-- Previous / Next project navigation via `../nav.js` and `../nav.css`
-- Keyboard accessible with visible focus state
+⬅ Previous Project ·
+Next Project ➡
 
-## Tech Stack
+</div>
 
-- HTML5
-- CSS3 (custom properties, flexbox, responsive design)
-- Vanilla JavaScript
+📖 Overview
+A vanilla HTML, CSS and JavaScript playground for building custom
+ sliders. Style the main slider live, generate
+copy-ready CSS, try a dual price-range filter, and see sliders used
+for volume, brightness and zoom — no frameworks, no build step.
 
-## Project Structure
+✨ Features
+Feature Description
+🎛️ Main Slider Custom fill track, thumb, floating value bubble and tick marks
+🔢 Configurable Range Editable min, max, step and unit (%, px, ₹, …)
+🎨 Style Designer 5 themes, fill/track color pickers, thumb shape & size, track height
+📋 CSS Generator Live, copy-ready CSS for WebKit and Firefox
+🌈 Presets 8 one-click styles, matched by color values
+↔️ Dual Range Price filter with minimum-gap protection
+🔊 Real-World Uses Volume, brightness and zoom sliders with live preview
+🧩 Palette Generator 5 harmonious colors — click to apply, 📋 to copy
+🕘 Recent Styles Last 14 styles saved and re-appliable
+💾 Persistence Current style and history saved in localStorage
+♿ Accessible Labels, focus rings, aria-live status, reduced-motion support
+📱 Responsive Layout adapts from desktop down to mobile
+🚀 Getting Started
+No installation required.
 
-21-custom-range-slider/
-|-- index.html
-|-- styles.css
-|-- script.js
-|-- README.md
-`-- output-images/
+Open the project
 
-> `output-images/` is intentionally left empty. Add your screenshots / output images here.
+cd Building-Project-A-Day/46-custom-range
+Then open index.html in your browser, or serve it locally:
 
-## How to Run
+npx serve .
+Note: This project is part of a larger series and links to
+../../nav.css and ../../nav.js for previous/next navigation.
+It works standalone without them — only the nav bar will be missing.
 
-1. Clone or download this project folder.
-2. Keep it inside the `Building-Projects-A-Day` repo so `../nav.js` and `../nav.css` resolve correctly.
-3. Open `index.html` in your browser.
+⌨️ Keyboard Shortcuts
+Key Action
+← / → Adjust the focused slider
+R Random value + fill color
+🗂️ Project Structure
+46-custom-range/
+├── index.html    # Markup — panels, sliders, controls
+├── styles.css    # Custom range styling, layout, responsive rules
+├── script.js     # State, rendering, presets, palette, history
+└── README.md     # You are here
+🧠 How It Works
+Single source of truth — one state object drives every control;
+a central render() function syncs the DOM, CSS variables and storage.
+CSS variables — --fill, --track, --pct, --th, --ts and
+--shape style the slider, so the generated CSS always matches the preview.
+Fill track — a linear-gradient split at --pct paints the
+filled portion of the track.
+Dual range — two overlapping inputs with pointer-events
+managed so both thumbs stay draggable, plus a 50-unit minimum gap.
+🔧 Improvements Over Project 45
+Lessons from reviewing
+45 — Dynamic Background Color,
+applied here:
 
-No build step or dependencies required.
+✅ History saves on change, not every input — no history spam
+✅ Palette copy button actually copies (and doesn't trigger apply)
+✅ Keyboard guard includes button — no double-trigger on Space/R
+✅ Stored state is validated before use — corrupted data falls back safely
+✅ Contrast ratio check warns when bubble text becomes hard to read
+✅ prefers-reduced-motion respected
+✅ No hardcoded footer — injected once by nav.js
+✅ Preset selection matched by colors, not by name
+🛠️ Built With
+HTML5 — semantic markup, native range inputs
+CSS3 — custom properties, ::-webkit-slider-thumb, ::-moz-range-thumb
+Vanilla JavaScript — no libraries, no build tools
+🔮 Future Ideas
+ Vertical slider variant
+ Export style as JSON / import a shared style
+ Snap-to-value markers with labels
+ Animated value counter on the bubble
 
-## Navigation Setup
+Project 46 of the 100 Days · 100 Websites Challenge
 
-In `index.html`, the project is registered as:
-
-```html
-<body data-project="21-custom-range-slider">
-```
-
-Change this value if your project number / folder name is different, and make sure the same entry exists in `nav.js`.
-
-## Bugs Fixed From Original Version
-
-- Thumb/label not initialized on page load for the default value
-- Pixel-based positioning breaking on window resize (now percentage-based)
-- Whole track recoloring instead of a proper gradient fill
-- Thumb/label blocking pointer drag (`pointer-events: none` added)
-- Native browser thumb showing in some browsers
-
-## Author
-
-Built as part of the 100 Day 100 Websites challenge.
+© 2026 V.Karthik. All Rights Reserved.

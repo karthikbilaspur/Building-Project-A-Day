@@ -1,265 +1,286 @@
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => [...document.querySelectorAll(s)];
+const PROJECT_ID = "48";
+const $ = (selector) => document.querySelector(selector);
+
+const store = {
+  get(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(PROJECT_ID + ":" + key)) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(PROJECT_ID + ":" + key, JSON.stringify(value));
+    } catch { /* canvas too large for localStorage — drawing still works */ }
+  },
+};
+
+/* ---------------- State (validated) ---------------- */
+
+const DEFAULT = { tool: "brush", color: "#7c5cff", size: 6, opacity: 100, bg: "#ffffff" };
+const TOOLS = ["brush", "eraser", "line", "rect", "circle", "fill"];
+
+let state = store.get("settings", DEFAULT);
+if (!state || !TOOLS.includes(state.tool) ||
+    !/^#[0-9a-f]{6}$/i.test(state.color || "") ||
+    !/^#[0-9a-f]{6}$/i.test(state.bg || "")) {
+  state = { ...DEFAULT };
+}
 
 const canvas = $("#canvas");
 const ctx = canvas.getContext("2d");
-
-const W = 800;
-const H = 600;
-const BG = "#ffffff";
-
-let size = 10;
-let color = $("#color").value;
-let tool = "brush";
 let drawing = false;
-let last = null;
-
-let strokes = JSON.parse(localStorage.drawStrokes || "[]");
+let start = null;
+let snapshot = null;
+let undoStack = [];
 let redoStack = [];
-let current = null;
 
-/* ---------- Canvas setup (retina + responsive) ---------- */
-function setupCanvas() {
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+const setStatus = (t) => { $("#status").textContent = t; };
+
+/* ---------------- Canvas helpers ---------------- */
+
+function fillBackground() {
+  ctx.save();
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = state.bg;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.restore();
+}
+
+function pushHistory() {
+  undoStack.push(canvas.toDataURL());
+  if (undoStack.length > 30) undoStack.shift();
+  redoStack = [];
+  updateButtons();
+}
+
+function restore(dataUrl) {
+  const img = new Image();
+  img.onload = () => {
+    ctx.globalAlpha = 1;
+    ctx.drawImage(img, 0, 0);
+    store.set("drawing", dataUrl);
+  };
+  img.src = dataUrl;
+}
+
+function updateButtons() {
+  $("#undo-btn").disabled = !undoStack.length;
+  $("#redo-btn").disabled = !redoStack.length;
+}
+
+function position(event) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (event.clientX - rect.left) * canvas.width / rect.width,
+    y: (event.clientY - rect.top) * canvas.height / rect.height,
+  };
+}
+
+function applyStyle() {
+  ctx.strokeStyle = state.tool === "eraser" ? state.bg : state.color;
+  ctx.fillStyle = state.color;
+  ctx.lineWidth = state.size;
+  ctx.globalAlpha = state.opacity / 100;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
-  redraw();
 }
 
-function redraw() {
-  ctx.fillStyle = BG;
-  ctx.fillRect(0, 0, W, H);
-  strokes.forEach(drawStroke);
-}
+/* ---------------- Drawing ---------------- */
 
-function drawStroke(stroke) {
-  ctx.strokeStyle = stroke.tool === "eraser" ? BG : stroke.color;
-  ctx.fillStyle = ctx.strokeStyle;
-  ctx.lineWidth = stroke.size * 2;
+canvas.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
+  canvas.setPointerCapture(event.pointerId);
+  pushHistory();
+  drawing = true;
+  start = position(event);
+  snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  applyStyle();
 
-  if (stroke.points.length === 1) {
-    const [x, y] = stroke.points[0];
-    ctx.beginPath();
-    ctx.arc(x, y, stroke.size, 0, Math.PI * 2);
-    ctx.fill();
+  if (state.tool === "fill") {
+    ctx.globalAlpha = state.opacity / 100;
+    ctx.fillStyle = state.color;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    drawing = false;
+    store.set("drawing", canvas.toDataURL());
+    setStatus("🪣 Canvas filled with " + state.color);
     return;
   }
 
   ctx.beginPath();
-  stroke.points.forEach(([x, y], i) =>
-    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)
-  );
+  ctx.moveTo(start.x, start.y);
+  ctx.lineTo(start.x + 0.1, start.y + 0.1);   // single dot on click
   ctx.stroke();
-}
-
-function save() {
-  try {
-    localStorage.drawStrokes = JSON.stringify(strokes);
-  } catch {
-    toast("Drawing too large to auto-save");
-  }
-}
-
-function render() {
-  $("#size").textContent = size;
-  $("#sizeRange").value = size;
-  $("#sSize").textContent = size;
-  $("#sStrokes").textContent = strokes.length;
-  $("#sTool").textContent = tool === "brush" ? "Brush" : "Eraser";
-  $("#brushBtn").classList.toggle("active", tool === "brush");
-  $("#eraserBtn").classList.toggle("active", tool === "eraser");
-  $("#undoBtn").disabled = !strokes.length;
-  $("#redoBtn").disabled = !redoStack.length;
-}
-
-function toast(message) {
-  const t = $("#toast");
-  t.textContent = message;
-  t.style.opacity = 1;
-  setTimeout(() => (t.style.opacity = 0), 1800);
-}
-
-/* ---------- Drawing: one Pointer Events path ---------- */
-function pos(e) {
-  const rect = canvas.getBoundingClientRect();
-  return [
-    ((e.clientX - rect.left) / rect.width) * W,
-    ((e.clientY - rect.top) / rect.height) * H,
-  ];
-}
-
-canvas.addEventListener("pointerdown", (e) => {
-  canvas.setPointerCapture(e.pointerId);
-  drawing = true;
-  last = pos(e);
-  current = { tool, color, size, points: [last] };
-  strokes.push(current);
-  redoStack = [];
-  drawStroke(current);
-  render();
 });
 
-canvas.addEventListener("pointermove", (e) => {
+canvas.addEventListener("pointermove", (event) => {
   if (!drawing) return;
-  const point = pos(e);
-  current.points.push(point);
+  const pos = position(event);
+  applyStyle();
 
-  ctx.strokeStyle = tool === "eraser" ? BG : color;
-  ctx.lineWidth = size * 2;
+  if (state.tool === "brush" || state.tool === "eraser") {
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+    return;
+  }
+
+  /* Shapes preview from snapshot, so they don't smear */
+  ctx.putImageData(snapshot, 0, 0);
   ctx.beginPath();
-  ctx.moveTo(last[0], last[1]);
-  ctx.lineTo(point[0], point[1]);
+  if (state.tool === "line") {
+    ctx.moveTo(start.x, start.y);
+    ctx.lineTo(pos.x, pos.y);
+  } else if (state.tool === "rect") {
+    ctx.rect(start.x, start.y, pos.x - start.x, pos.y - start.y);
+  } else if (state.tool === "circle") {
+    const radius = Math.hypot(pos.x - start.x, pos.y - start.y);
+    ctx.arc(start.x, start.y, radius, 0, Math.PI * 2);
+  }
   ctx.stroke();
-
-  last = point;
 });
 
-function endStroke() {
+function stopDrawing() {
   if (!drawing) return;
   drawing = false;
-  current = null;
-  save();
-  render();
+  ctx.globalAlpha = 1;
+  store.set("drawing", canvas.toDataURL());
+}
+canvas.addEventListener("pointerup", stopDrawing);
+canvas.addEventListener("pointercancel", stopDrawing);
+
+/* ---------------- Tools & controls ---------------- */
+
+function setTool(tool) {
+  state.tool = tool;
+  document.querySelectorAll(".tool").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.tool === tool);
+    btn.classList.toggle("secondary", btn.dataset.tool !== tool);
+  });
+  store.set("settings", state);
+  setStatus("Tool: " + tool);
 }
 
-canvas.addEventListener("pointerup", endStroke);
-canvas.addEventListener("pointercancel", endStroke);
+document.querySelectorAll(".tool").forEach((btn) =>
+  btn.addEventListener("click", () => setTool(btn.dataset.tool))
+);
 
-/* ---------- Tools ---------- */
-function setSize(value) {
-  size = Math.max(1, Math.min(50, value));
-  render();
+$("#color").addEventListener("input", (e) => { state.color = e.target.value; });
+$("#color").addEventListener("change", () => store.set("settings", state));
+
+$("#size").addEventListener("input", (e) => {
+  state.size = Number(e.target.value);
+  $("#size-v").textContent = state.size + "px";
+});
+$("#size").addEventListener("change", () => store.set("settings", state));
+
+$("#opacity").addEventListener("input", (e) => {
+  state.opacity = Number(e.target.value);
+  $("#opacity-v").textContent = state.opacity + "%";
+});
+$("#opacity").addEventListener("change", () => store.set("settings", state));
+
+$("#bg").addEventListener("change", (e) => {
+  pushHistory();
+  state.bg = e.target.value;
+  fillBackground();
+  store.set("settings", state);
+  store.set("drawing", canvas.toDataURL());
+  setStatus("Background changed — canvas cleared to " + state.bg);
+});
+
+/* ---------------- Palette ---------------- */
+
+function hslToHex(h, s, l) {
+  s /= 100; l /= 100;
+  const k = (n) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  const toHex = (x) => Math.round(x * 255).toString(16).padStart(2, "0");
+  return `#${toHex(f(0))}${toHex(f(8))}${toHex(f(4))}`;
 }
 
-$("#increase").onclick = () => setSize(size + 5);
-$("#decrease").onclick = () => setSize(size - 5);
-$("#sizeRange").oninput = (e) => setSize(+e.target.value);
-$("#color").oninput = (e) => {
-  color = e.target.value;
-  tool = "brush";
-  render();
-};
+function generatePalette() {
+  const base = Math.floor(Math.random() * 360);
+  $("#palette").innerHTML = [0, 40, 90, 140, 180, 230, 270, 320].map((offset, i) => {
+    const hex = hslToHex((base + offset) % 360, 80, 45 + (i % 3) * 10);
+    return `<button class="swatch" data-swatch="${hex}" title="${hex}"
+              aria-label="Use color ${hex}" style="background:${hex}"></button>`;
+  }).join("");
+}
 
-$("#brushBtn").onclick = () => { tool = "brush"; render(); };
-$("#eraserBtn").onclick = () => { tool = "eraser"; render(); };
+$("#palette-btn").addEventListener("click", generatePalette);
+$("#palette").addEventListener("click", (event) => {
+  const swatch = event.target.closest("[data-swatch]");
+  if (!swatch) return;
+  state.color = swatch.dataset.swatch;
+  $("#color").value = state.color;
+  if (state.tool === "eraser") setTool("brush");
+  store.set("settings", state);
+  setStatus("🧩 Color: " + state.color);
+});
 
-$("#undoBtn").onclick = () => {
-  if (!strokes.length) return;
-  redoStack.push(strokes.pop());
-  redraw();
-  save();
-  render();
-};
+/* ---------------- Actions ---------------- */
 
-$("#redoBtn").onclick = () => {
+function undo() {
+  if (!undoStack.length) return;
+  redoStack.push(canvas.toDataURL());
+  restore(undoStack.pop());
+  updateButtons();
+  setStatus("↩️ Undo");
+}
+
+function redo() {
   if (!redoStack.length) return;
-  strokes.push(redoStack.pop());
-  redraw();
-  save();
-  render();
-};
+  undoStack.push(canvas.toDataURL());
+  restore(redoStack.pop());
+  updateButtons();
+  setStatus("↪️ Redo");
+}
 
-$("#clear").onclick = () => {
-  if (!strokes.length) return;
-  redoStack = [...strokes].reverse();
-  strokes = [];
-  redraw();
-  save();
-  render();
-  toast("Cleared, undo to restore");
-};
+$("#undo-btn").addEventListener("click", undo);
+$("#redo-btn").addEventListener("click", redo);
 
-// Download with white background baked in
-$("#save").onclick = () => {
+$("#clear-btn").addEventListener("click", () => {
+  pushHistory();
+  fillBackground();
+  store.set("drawing", canvas.toDataURL());
+  setStatus("🗑️ Canvas cleared. Undo brings it back.");
+});
+
+$("#download-btn").addEventListener("click", () => {
   const link = document.createElement("a");
+  link.download = "48-drawing-app.png";
   link.href = canvas.toDataURL("image/png");
-  link.download = "drawing.png";
   link.click();
-  toast("Saved drawing.png");
-};
-
-// Color swatches
-const palette = ["#000000", "#ed4956", "#f59e0b", "#22c55e", "#2A86BA", "#8b5cf6", "#ec4899"];
-
-$("#swatches").innerHTML = palette
-  .map((c) => `<button class="swatch" data-color="${c}" style="background:${c}" aria-label="Color ${c}"></button>`)
-  .join("");
-
-$$(".swatch").forEach((swatch) => {
-  swatch.onclick = () => {
-    color = swatch.dataset.color;
-    $("#color").value = color;
-    tool = "brush";
-    render();
-  };
+  setStatus("⬇️ PNG downloaded.");
 });
 
-// Keyboard shortcuts
-addEventListener("keydown", (e) => {
-  if (e.target.matches("input")) return;
-  const key = e.key.toLowerCase();
-
-  if ((e.ctrlKey || e.metaKey) && key === "z") {
-    e.preventDefault();
-    e.shiftKey ? $("#redoBtn").click() : $("#undoBtn").click();
-  } else if (key === "b") { tool = "brush"; render(); }
-  else if (key === "e") { tool = "eraser"; render(); }
-  else if (key === "[") setSize(size - 1);
-  else if (key === "]") setSize(size + 1);
+document.addEventListener("keydown", (event) => {
+  const key = event.key.toLowerCase();
+  if ((event.ctrlKey || event.metaKey) && key === "z") {
+    event.preventDefault();
+    event.shiftKey ? redo() : undo();
+    return;
+  }
+  if (event.target.matches("input, select, textarea, button")) return;
+  if (key === "b") setTool("brush");
+  if (key === "e") setTool("eraser");
 });
 
-/* ---------- Theme / layout (same as previous projects) ---------- */
-let dark = localStorage.theme === "dark";
-document.body.classList.toggle("dark", dark);
-$("#themeBtn").textContent = dark ? "☀" : "🌙";
+/* ---------------- Init ---------------- */
 
-$("#themeBtn").onclick = () => {
-  dark = !dark;
-  document.body.classList.toggle("dark", dark);
-  localStorage.theme = dark ? "dark" : "light";
-  $("#themeBtn").textContent = dark ? "☀" : "🌙";
-};
+$("#color").value = state.color;
+$("#bg").value = state.bg;
+$("#size").value = state.size;
+$("#size-v").textContent = state.size + "px";
+$("#opacity").value = state.opacity;
+$("#opacity-v").textContent = state.opacity + "%";
 
-$("#fontBtn").onclick = () => document.body.classList.toggle("large");
-$("#menuBtn").onclick = () => $("#sidebar").classList.toggle("open");
+fillBackground();
+const saved = store.get("drawing", null);
+if (typeof saved === "string" && saved.startsWith("data:image")) restore(saved);
 
-$$(".acc").forEach((accordion) => {
-  accordion.onclick = () => {
-    const panel = accordion.nextElementSibling;
-    const open = panel.hidden;
-    panel.hidden = !open;
-    accordion.setAttribute("aria-expanded", open);
-  };
-});
-
-// Share links
-const url = encodeURIComponent(location.href);
-const title = encodeURIComponent(document.title);
-
-$("#shareRow").innerHTML = [
-  ["Facebook", "https://facebook.com/sharer/sharer.php?u=" + url],
-  ["X", "https://twitter.com/intent/tweet?url=" + url + "&text=" + title],
-  ["LinkedIn", "https://linkedin.com/sharing/share-offsite/?url=" + url],
-  ["WhatsApp", "https://wa.me/?text=" + title + "%20" + url],
-]
-  .map(
-    ([name, href]) =>
-      `<a href="${href}" target="_blank" rel="noopener"><button>${name}</button></a>`
-  )
-  .join("");
-
-// Back to top
-onscroll = () => {
-  $("#topBtn").style.display = scrollY > 300 ? "block" : "none";
-};
-
-$("#topBtn").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
-
-$("#year").textContent = new Date().getFullYear();
-
-setupCanvas();
-render();
-if (strokes.length) toast("Restored your last drawing");
+setTool(state.tool);
+generatePalette();
+updateButtons();

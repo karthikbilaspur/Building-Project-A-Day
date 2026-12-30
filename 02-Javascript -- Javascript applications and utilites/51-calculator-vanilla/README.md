@@ -1,34 +1,75 @@
-# Calculator Suite — Vanilla JavaScript
+<div align="center">
 
-A framework-free rewrite of 51 – My Calculator App. The original React application contained five tools; this version keeps those tools in a small browser-native project.
+# 🧮 Calculator Vanilla
 
-Included calculators
-Basic calculator — addition, subtraction, multiplication, division, parentheses, decimal values, clear and delete. Supports keyboard input, Enter and Escape.
-Scientific calculator — trigonometric functions (sin, cos, tan), logarithms (log, ln), square root, powers, π, e, parentheses, previous answer, and degree/radian modes.
-Unit converter — length, weight and temperature conversions, including unit swapping.
-Tip calculator — bill amount, adjustable tip percentage, number of people, tip total and per-person amount.
-BMI calculator — height in centimetres, weight in kilograms, BMI value and category.
-Files
+**Project 51 · 100 Days · 100 Websites**
 
-calculator-suite/
-├── index.html   # Page structure and calculator controls
-├── styles.css   # Layout, theme, responsive styles and states
-├── script.js    # Navigation, calculation logic and event handling
-└── README.md    # Project documentation
-Run locally
-No package installation, build tool, framework or compilation is required.
+A vanilla JavaScript calculator with keyboard support and history.
 
-Extract the project ZIP.
-Open index.html in a modern browser.
-For a local development server, you can also run python -m http.server 8000 from this folder and visit [http://localhost:8000](http://localhost:8000).
-The app has no server-side requirements. Google Fonts are loaded from an external stylesheet; system fonts remain as fallbacks if the network is unavailable.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![No Dependencies](https://img.shields.io/badge/Dependencies-None-success?style=for-the-badge)
 
-This project also loads shared navigation files from the parent folder (../nav.css and ../nav.js). Remove those two lines from index.html if you run it standalone.
+[⬅ Previous Project](../50-form-validation/index.html) · [Next Project ➡](../52-gradient-generator/index.html)
 
-Implementation notes
-Uses plain HTML, CSS and modern browser JavaScript; there is no React, JSX, Vite or npm dependency.
-The expression evaluator is a small parser, not eval() or the Function constructor.
-Supports implicit multiplication, e.g. 2(3+4), 2pi, (2)(3).
-Unit conversions use base-unit factors; temperature conversions use dedicated formulas.
-Tip amounts use the original project's dollar ($) display convention.
-BMI categories follow the thresholds used in the original project. BMI is a screening measure, not a medical diagnosis.
+</div>
+
+---
+
+## 📖 Overview
+
+A vanilla JavaScript calculator with keyboard support and history. No frameworks, no build step.
+
+## ✨ Features
+
+| Feature | Description |
+| --- | --- |
+| 🧮 **Full Keypad** | Digits, + − × ÷ %, decimal, ±, backspace, clear |
+| ⌨️ **Keyboard** | Type expressions, Enter, Esc, Backspace |
+| 🕘 **History** | Last 12 calculations, click to reuse |
+| 🔒 **Safe Eval** | Input sanitized before evaluation |
+| 🎯 **Precision** | Floating-point results rounded cleanly |
+
+## 🚀 Getting Started
+
+```bash
+git clone <your-repo-url>
+cd Building-Project-A-Day/51-calculator-vanilla
+```
+
+Open `index.html`, or serve locally with `npx serve .`
+
+> Links to `../../nav.css` and `../../nav.js` for previous/next navigation. Works standalone without them.
+
+## 🗂️ Project Structure
+
+```text
+51-calculator-vanilla/
+├── index.html
+├── styles.css
+├── script.js
+└── README.md
+```
+
+## 🔧 Improvements Carried Forward
+
+- ✅ State/history saved on committed actions, not every input
+- ✅ Copy buttons actually copy
+- ✅ Keyboard guard includes `button` where shortcuts are used
+- ✅ Stored state validated before use
+- ✅ `prefers-reduced-motion` respected, no hardcoded footer
+
+## 🛠️ Built With
+
+- **HTML5** · **CSS3** · **Vanilla JavaScript**
+
+---
+
+<div align="center">
+
+**Project 51 of the 100 Days · 100 Websites Challenge**
+
+© 2026 V.Karthik. All Rights Reserved.
+
+</div>

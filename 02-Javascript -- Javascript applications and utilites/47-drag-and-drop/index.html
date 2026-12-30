@@ -1,82 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Drag N Drop</title>
-  <meta name="description" content="Drag and drop the image between zones">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="../../nav.css">
-  <link rel="stylesheet" href="styles.css">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Drag and drop kanban board with add, edit, delete, priorities, search and persistence.">
+    <meta name="theme-color" content="#7c5cff">
+    <title>Drag and Drop | Project 47</title>
+    <link rel="stylesheet" href="../../nav.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="../../nav.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 
-<body>
-  <header>
-    <button id="menuBtn" aria-label="Menu">☰</button>
-    <h1>🧲 Drag N Drop</h1>
-    <div>
-      <button id="fontBtn">A+</button>
-      <button id="themeBtn">🌙</button>
-    </div>
-  </header>
-
-  <div class="layout">
-    <aside id="sidebar">
-      <a href="#demo">Demo</a>
-      <a href="#stats">Stats</a>
-      <a href="#how">How</a>
-      <a href="#share">Share</a>
-    </aside>
-
-    <main>
-      <section class="card" id="demo">
-        <h2>Drag the image to another box</h2>
-        <p class="muted">Mouse, touch, or focus the image and use ← → arrow keys</p>
-
-        <div class="container" id="board" role="main">
-          <div class="empty" data-zone="1" aria-label="Drop zone 1"></div>
-          <div class="empty" data-zone="2" aria-label="Drop zone 2"></div>
-          <div class="empty" data-zone="3" aria-label="Drop zone 3"></div>
-          <div class="empty" data-zone="4" aria-label="Drop zone 4"></div>
-          <div class="empty" data-zone="5" aria-label="Drop zone 5"></div>
-        </div>
-
-        <div class="row">
-          <button id="resetBtn">↺ Reset</button>
-          <button id="imageBtn">🖼 Change Image</button>
-          <button id="colorBtn">🎨 Change Color</button>
-        </div>
-      </section>
-
-      <section class="stats" id="stats">
-        <div><b id="sMoves">0</b><span>Moves</span></div>
-        <div><b id="sZone">1 / 5</b><span>Current zone</span></div>
-        <div><b id="sBest">-</b><span>Zones visited</span></div>
-      </section>
-
-      <section class="card" id="how">
-        <button class="acc" aria-expanded="false">How it works ▾</button>
-        <div class="panel" hidden>
-          Desktop uses native HTML5 drag events. Touch uses Pointer Events
-          with a floating clone and <code>elementFromPoint</code> to find the
-          drop zone, since HTML5 drag does not work on mobile. Arrow keys
-          move the image for keyboard users. Moves and visited zones are
-          saved in localStorage.
-        </div>
-      </section>
-
-      <section class="card" id="share">
-        <h2>Share</h2>
-        <div class="row" id="shareRow"></div>
-      </section>
-</main>
-  </div>
-
-  <button id="topBtn">↑</button>
-  <div id="toast"></div>
-
-  <script src="../../nav.js"></script>
-  <script src="script.js"></script>
+<body data-prev="../46-custom-range/index.html" data-next="../48-drawing-app/index.html">
+    <main class="page">
+        <section class="panel">
+            <div class="eyebrow">Vanilla Web Project · 47</div>
+            <h1>🗂️ Drag and Drop</h1>
+            <p class="muted">A kanban board — drag cards between columns, reorder them, add your own tasks.</p>
+            <div class="row"><input type="text" id="new-task" placeholder="New task…" maxlength="80"
+                    style="flex:1;min-width:200px">
+                <select id="new-priority">
+                    <option value="low">🟢 Low</option>
+                    <option value="medium" selected>🟡 Medium</option>
+                    <option value="high">🔴 High</option>
+                </select>
+                <button class="btn" id="add-btn">➕ Add Task</button><button class="btn secondary" id="sample-btn">🎲
+                    Sample</button><button class="btn ghost" id="clear-done">Clear Done</button>
+            </div>
+            <div class="row" style="margin-top:12px"><input type="text" id="search" placeholder="🔍 Search tasks…"
+                    style="flex:1;min-width:200px"><span class="small muted" id="stats"></span></div>
+            <p class="small" id="status" aria-live="polite">Tip: drag a card, or focus it and press ← → to move columns.
+                Press N for a new task.</p>
+        </section>
+        <section class="board" id="board"></section>
+    </main>
 </body>
 </html>

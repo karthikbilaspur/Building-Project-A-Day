@@ -1,25 +1,94 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../nav.css"><link rel="stylesheet" href="styles.css">
-<title>Inspirational Quote Typer</title></head>
-<body>
-<main>
-  <div class="animation-container" aria-hidden="true"><div class="animation-box"></div></div>
-  <h1 id="text">Starting...</h1>
-  <p class="sr-only" role="status" id="sr-status"></p>
-  <div class="controls-group">
-    <button type="button" id="next-quote-btn">Next Quote</button>
-    <button type="button" id="pause-play-btn" aria-pressed="false">Pause</button>
-  </div>
-  <div class="speed-control">
-    <label for="speed">Speed:</label>
-    <input type="number" name="speed" id="speed" value="1" min="1" max="10" step="1">
-    <button type="button" id="reset-btn">Reset</button>
-  </div>
-</main>
-<script src="../../nav.js"></script>
-<script src="script.js" defer></script>
-</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An inspirational quote typer with typewriter effect in different languages and topics like motivation, success, life, wisdom and happiness.">
+  <meta name="theme-color" content="#160f2e">
+  <title>Inspirational Quote Typer | Project 44</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../../nav.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-prev="../43-virtual-piano/index.html" data-next="../45-enhanced-website/index.html">
+
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 44</div>
+    <h1>✨ Inspirational Quote Typer</h1>
+    <p>Watch quotes type themselves letter by letter — switch between languages and topics, save favourites and copy quotes to share.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <main class="page" id="app">
+
+    <section class="panel controls-panel">
+      <div class="dropdown-grid">
+        <label>
+          🌍 Language
+          <select id="language-select"></select>
+        </label>
+        <label>
+          🎯 Topic
+          <select id="topic-select"></select>
+        </label>
+        <label>
+          ⚡ Typing Speed
+          <select id="speed-select">
+            <option value="90">Slow</option>
+            <option value="45" selected>Normal</option>
+            <option value="18">Fast</option>
+            <option value="0">Instant (no typing)</option>
+          </select>
+        </label>
+        <label>
+          🎨 Theme
+          <select id="theme-select">
+            <option value="purple">Purple Night</option>
+            <option value="ocean">Ocean Blue</option>
+            <option value="sunset">Sunset</option>
+            <option value="forest">Forest</option>
+            <option value="mono">Black & White</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="chips" id="topic-chips"></div>
+    </section>
+
+    <section class="quote-card" id="quote-card">
+      <div class="quote-mark">“</div>
+      <p class="quote-text"><span id="typed-text"></span><span class="cursor" id="cursor">|</span></p>
+      <p class="quote-author" id="quote-author"></p>
+      <p class="quote-meta" id="quote-meta"></p>
+
+      <div class="hero-actions">
+        <button class="btn" id="next-btn">🔀 New Quote</button>
+        <button class="btn secondary" id="retype-btn">⌨️ Retype</button>
+        <button class="btn secondary" id="copy-btn">📋 Copy</button>
+        <button class="btn secondary" id="fav-btn">🤍 Favourite</button>
+        <button class="btn secondary" id="auto-btn">▶️ Auto Play</button>
+      </div>
+
+      <p class="small" id="quote-status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="row between">
+        <h2 class="section-title">❤️ My Favourite Quotes</h2>
+        <button class="btn ghost" id="clear-favs">Clear favourites</button>
+      </div>
+      <div id="fav-list" class="muted">No favourite quotes yet. Tap 🤍 Favourite on a quote you love.</div>
+    </section>
+
+    <section>
+      <h2 class="section-title">📚 Browse All Quotes</h2>
+      <p class="muted small">Click any card to load it in the typer above. Cards update with your selected language and topic.</p>
+      <div class="grid grid-3" id="quote-list"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">© 2026 V.Karthik. All Rights Reserved.</footer>
+</body>
+</html>

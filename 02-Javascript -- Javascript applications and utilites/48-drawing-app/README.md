@@ -1,57 +1,94 @@
+
 # 🎨 Drawing App
 
-Project **25** of the 100 Days 100 Websites challenge.
+Project 48 · 100 Days · 100 Websites
 
-Draw on a canvas with mouse, touch, or pen. Undo, redo, erase, and
-download your artwork as a PNG.
+A canvas drawing app — brush, eraser, shapes, fill, undo/redo and PNG export.
 
-## Features
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![No Dependencies](https://img.shields.io/badge/Dependencies-None-success?style=for-the-badge)
 
-- Pointer Events: one code path for mouse, touch, and stylus
-- Brush size buttons + slider (1–50), color picker + preset swatches
-- Eraser tool, undo / redo, clear with undo-to-restore
-- Keyboard shortcuts: `B` brush, `E` eraser, `[` `]` size, `Ctrl+Z` undo
-- Auto-save to `localStorage`, drawing restored on reload
-- Retina-crisp rendering via `devicePixelRatio` scaling
-- Responsive canvas that keeps coordinates accurate at any width
-- Download as PNG with white background
-- Dark mode, large-font toggle, sidebar, share links
-- Previous / next project navigation via `../nav.js` and `../nav.css`
+[⬅ Previous Project](../47-drag-and-drop/index.html) · [Next Project ➡](../49-coming-soon/index.html)
 
-## How it works
+</div>
 
-Each stroke is stored as `{ tool, color, size, points: [[x, y], ...] }`.
-Undo pops a stroke onto a redo stack and replays the rest. Pointer
-coordinates are converted with the canvas bounding rect:
+---
 
-```js
-const x = ((e.clientX - rect.left) / rect.width) * 800;
+## 📖 Overview
 
-so drawing stays under your finger even when CSS shrinks the canvas.
+A canvas drawing app — brush, eraser, shapes, fill, undo/redo and PNG export. No frameworks, no build step.
 
-Files
-File
-Purpose
-index.html
+## ✨ Features
 
-Markup, loads ../nav.css and ../nav.js
+| Feature | Description |
+| --- | --- |
+| 🖌️ Brush & Eraser | Smooth round strokes, mouse and touch |
+| 📏 Shapes | Line, rectangle and circle with live preview |
+| 🪣 Fill | Fill the canvas with the current color |
+| 🎨 Color & Size | Color picker, brush size 1–60px, opacity |
+| 🧩 Palette | Generated harmonious colors, click to use |
+| ↩️ Undo / Redo | 30-step history, Ctrl+Z / Ctrl+Shift+Z |
+| ⬇️ Download PNG | Export your drawing as an image |
+| 💾 Persistence | Settings and drawing restored on reload |
+| ⌨️ Shortcuts | B for brush, E for eraser |
+| 📱 Touch Ready | Pointer events with `touch-action: none` |
 
-styles.css
+## 🚀 Getting Started
 
-Layout, toolbox, dark mode, responsive styles
-script.js
+```bash
+git clone <your-repo-url>
+cd Building-Project-A-Day/48-drawing-app
+```
 
-Drawing engine, tools, undo/redo, theme, share
-README.md
+Open `index.html`, or serve locally with `npx serve .`
 
-This file
+> Links to `../../nav.css` and `../../nav.js` for previous/next navigation.
+> Works standalone without them — only the nav bar will be missing.
 
+## 🗂️ Project Structure
 
-Run
-Open index.html in a browser, or serve the repo root so ../nav.js
-resolves correctly:
+```text
+48-drawing-app/
+├── index.html
+├── styles.css
+├── script.js
+└── README.md
+```
 
-Bash
-npx serve .
-Tech
-HTML, CSS, vanilla JavaScript, Canvas 2D. No build step, no SCSS.
+## 🧠 How It Works
+
+- Pointer events unify mouse and touch; coordinates are scaled from CSS size to canvas pixels.
+- Shape preview — a snapshot (`getImageData`) is restored on each move so shapes do not smear.
+- History — canvas snapshots as data URLs, capped at 30 steps.
+
+## 🔧 Improvements Carried Forward
+
+- ✅ History/state saves on committed actions, not every input — no spam
+- ✅ Copy buttons actually copy and don't trigger other actions
+- ✅ Keyboard guard includes `button` — no double-trigger
+- ✅ Stored state validated before use — corrupted data falls back safely
+- ✅ `prefers-reduced-motion` respected, `word-break` on code
+- ✅ No hardcoded footer — injected once by `nav.js`
+
+## 🛠️ Built With
+
+- HTML5 — semantic markup
+- CSS3 — custom properties, responsive grid
+- Vanilla JavaScript — no libraries
+
+## 🔮 Future Ideas
+
+- [ ] Flood fill (bucket) by region
+- [ ] Text tool
+- [ ] Layers
+- [ ] Save to gallery / share
+
+---
+
+Project 48 of the 100 Days · 100 Websites Challenge
+
+© 2026 V.Karthik. All Rights Reserved.
+
+</div>

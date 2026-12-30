@@ -1,4 +1,4 @@
-const PROJECT_ID = "132";
+const PROJECT_ID = "43";
 const $ = (s) => document.querySelector(s);
 
 const store = {
@@ -132,8 +132,8 @@ document.addEventListener("keyup", (e) => {
 });
 
 function setOctave(next) {
-    octave = Math.min(6, Math.max(2, next));
     NOTES.forEach((n) => release(n, octave));
+    octave = Math.min(6, Math.max(2, next));
     renderKeys();
     say("Octave set to C" + octave + ".");
 }

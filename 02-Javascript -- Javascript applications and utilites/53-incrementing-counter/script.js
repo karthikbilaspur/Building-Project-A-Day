@@ -1,112 +1,53 @@
-(() => {
-  "use strict";
+const PROJECT_ID = "53";
+const $ = (s) => document.querySelector(s);
+const store = {
+  get(k, f) { try { return JSON.parse(localStorage.getItem(PROJECT_ID + ":" + k)) ?? f; } catch { return f; } },
+  set(k, v) { try { localStorage.setItem(PROJECT_ID + ":" + k, JSON.stringify(v)); } catch {} },
+};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const setStatus = (t) => { const el = $("#status"); if (el) el.textContent = t; };
 
-  const key = "milestone-counters-v2";
+const STATS = [
+  { icon: "🐦", label: "Twitter Followers", target: 12000 },
+  { icon: "📺", label: "YouTube Subscribers", target: 5000 },
+  { icon: "📘", label: "Facebook Fans", target: 7500 },
+  { icon: "💻", label: "Projects Built", target: 53 },
+];
 
-  const defaults = [
-    { id: "a", icon: "♥",  label: "People reached",    target: 12000 },
-    { id: "b", icon: "▶",  label: "Subscribers",       target: 5200 },
-    { id: "c", icon: "🚀", label: "Projects shipped",  target: 248 },
-    { id: "d", icon: "⭐", label: "Five-star reviews", target: 980 },
-  ];
+$("#stats").innerHTML = STATS.map((s, i) => `
+  <div class="stat"><div class="icon">${s.icon}</div>
+  <strong id="stat-${i}">0</strong><span class="muted">${esc(s.label)}</span></div>`).join("");
 
-  const grid = document.querySelector("#metrics");
-  const form = document.querySelector("#counterForm");
-  const status = document.querySelector("#status");
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let items;
-  try {
-    items = JSON.parse(localStorage.getItem(key)) || defaults;
-  } catch {
-    items = defaults;
+function animate(el, target, duration = 2000, prefix = "", suffix = "") {
+  if (reduced) { el.textContent = prefix + target.toLocaleString("en-IN") + suffix; return; }
+  const start = performance.now();
+  function frame(now) {
+    const progress = Math.min(1, (now - start) / duration);
+    const value = Math.round(target * easeOut(progress));
+    el.textContent = prefix + value.toLocaleString("en-IN") + suffix;
+    if (progress < 1) requestAnimationFrame(frame);
   }
+  requestAnimationFrame(frame);
+}
 
-  function save() {
-    try {
-      localStorage.setItem(key, JSON.stringify(items));
-    } catch {
-      status.textContent = "Browser storage is unavailable; changes may not persist.";
-    }
-  }
+function runStats() {
+  STATS.forEach((s, i) => animate($("#stat-" + i), s.target, 2000));
+  setStatus("🔢 Counters running…");
+}
 
-  function render() {
-    grid.replaceChildren();
+const observer = new IntersectionObserver((entries) => {
+  if (entries.some((e) => e.isIntersecting)) { runStats(); observer.disconnect(); }
+}, { threshold: 0.4 });
+observer.observe($("#stats"));
 
-    items.forEach((item) => {
-      const card = document.createElement("article");
-      card.className = "metric-card";
-
-      const icon = document.createElement("div");
-      icon.className = "metric-icon";
-      icon.textContent = item.icon;
-
-      const number = document.createElement("div");
-      number.className = "metric-number";
-      number.textContent = "0";
-
-      const label = document.createElement("div");
-      label.className = "metric-label";
-      label.textContent = item.label;
-
-      const del = document.createElement("button");
-      del.className = "delete";
-      del.type = "button";
-      del.textContent = "×";
-      del.setAttribute("aria-label", `Delete ${item.label}`);
-      del.addEventListener("click", () => {
-        items = items.filter((x) => x.id !== item.id);
-        save();
-        render();
-        status.textContent = `Deleted ${item.label}.`;
-      });
-
-      card.append(icon, number, label, del);
-      grid.append(card);
-
-      const target = Number(item.target);
-      const duration = 1600;
-      const start = performance.now();
-
-      function tick(now) {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        number.textContent = Math.round(target * eased).toLocaleString();
-        if (p < 1) requestAnimationFrame(tick);
-      }
-
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        requestAnimationFrame(tick);
-      } else {
-        number.textContent = target.toLocaleString();
-      }
-    });
-  }
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const label = document.querySelector("#metricLabel").value.trim();
-    const target = Number(document.querySelector("#metricValue").value);
-    const icon = document.querySelector("#metricIcon").value.trim() || "✨";
-
-    if (!label || !Number.isSafeInteger(target) || target < 0 || target > 999999999) {
-      status.textContent = "Enter a name and a whole number from 0 to 999,999,999.";
-      return;
-    }
-
-    items.push({
-      id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-      icon,
-      label,
-      target,
-    });
-
-    save();
-    render();
-    form.reset();
-    document.querySelector("#metricIcon").value = "✨";
-    status.textContent = `Added ${label}.`;
-  });
-
-  render();
-})();
+$("#restart-btn").addEventListener("click", runStats);
+$("#run-btn").addEventListener("click", () => {
+  const target = Number($("#target").value);
+  const duration = Math.max(100, Number($("#duration").value) || 2000);
+  if (!isFinite(target)) return setStatus("⚠️ Enter a valid target number.");
+  animate($("#custom-count"), target, duration, $("#prefix").value, $("#suffix").value);
+  setStatus(`▶ Counting to ${target.toLocaleString("en-IN")} in ${duration}ms`);
+});

@@ -1,48 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dynamic Background Color</title>
-  <meta name="description" content="Click to generate a random background color, see its hex code, and copy it instantly." />
-  <link rel="icon" href="data:image/svg+xml,[STRIPPED]" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="[STRIPPED 71 bytes]" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="[STRIPPED 95 bytes]" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="../../nav.css"><link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A dynamic background color changer with random colors, gradients, animated backgrounds, palette generator, RGB and HSL sliders and color history.">
+  <meta name="theme-color" content="#7c5cff">
+  <title>Dynamic Background Color | Project 45</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../../nav.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
-<body>
-  <header>
-    <h1 class="background-title">Dynamic Background Color</h1>
-  </header>
+<body data-prev="../44-inspirational-quote-typer/index.html" data-next="../46-enhanced-website/index.html">
 
-  <main id="bg-color">
-    <section class="color-panel text-center p-4 rounded bg-white bg-opacity-75 shadow-lg">
-      <h2>Random Color Generator</h2>
-      <p class="color-code" id="color-code">#E0E0E0</p>
-      <div class="color-actions">
-        <button type="button" class="btn btn-dark btn-lg" id="change-color">
-          <i class="fas fa-palette me-2"></i>Change Color
-        </button>
-        <button type="button" class="btn btn-outline-dark btn-lg" id="copy-color">
-          <i class="fas fa-copy me-2"></i>Copy Hex
-        </button>
+  <main class="page" id="app">
+    <section class="panel">
+      <div class="eyebrow">Vanilla Web Project · 45</div>
+      <h1>🎨 Dynamic Background Color</h1>
+      <p class="muted">Change the whole page background with one click — solid colors, gradients, animated waves, palettes and your own custom shades.</p>
+
+      <div class="current">
+        <div>
+          <span class="muted small">Current background</span>
+          <strong id="current-name">Purple Dream</strong>
+          <code id="current-code">#7c5cff</code>
+        </div>
+        <div class="row">
+          <button class="btn" id="random-btn">🎲 Random Color</button>
+          <button class="btn secondary" id="copy-btn">📋 Copy Code</button>
+          <button class="btn secondary" id="auto-btn">▶️ Auto Change</button>
+        </div>
       </div>
-      <p id="color-message" class="message" role="status"></p>
+
+      <p class="small" id="status" aria-live="polite">Tip: press Space for a random color.</p>
     </section>
 
-    <section class="social-media">
-      <h2>Share This Project</h2>
-      <div class="social-media-container">
-        <a id="share-facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
-        <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <section class="panel">
+      <h2 class="section-title">🎛️ Background Mode</h2>
+      <div class="dropdown-grid">
+        <label>
+          Mode
+          <select id="mode-select">
+            <option value="solid">Solid Color</option>
+            <option value="gradient">Gradient (2 colors)</option>
+            <option value="animated">Animated Gradient</option>
+            <option value="mesh">Mesh / Blobs</option>
+          </select>
+        </label>
+        <label>
+          Color 1
+          <span class="color-row">
+            <input type="color" id="color-one" value="#7c5cff">
+            <code id="color-one-code">#7c5cff</code>
+          </span>
+        </label>
+        <label>
+          Color 2
+          <span class="color-row">
+            <input type="color" id="color-two" value="#22d3ee">
+            <code id="color-two-code">#22d3ee</code>
+          </span>
+        </label>
+        <label>
+          Gradient Angle · <span id="angle-value">135°</span>
+          <input type="range" id="angle" min="0" max="360" value="135">
+        </label>
       </div>
+
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="apply-custom">Apply Custom Colors</button>
+        <button class="btn secondary" id="random-gradient">🔀 Random Gradient</button>
+        <button class="btn secondary" id="swap-btn">⇄ Swap Colors</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">🌈 Preset Backgrounds</h2>
+      <div class="grid grid-4" id="preset-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">🎚️ Fine Tune — HSL Sliders</h2>
+      <div class="sliders">
+        <label>Hue · <span id="hue-value">258</span>
+          <input type="range" id="hue" min="0" max="360" value="258">
+        </label>
+        <label>Saturation · <span id="sat-value">100%</span>
+          <input type="range" id="saturation" min="0" max="100" value="100">
+        </label>
+        <label>Lightness · <span id="light-value">68%</span>
+          <input type="range" id="lightness" min="5" max="95" value="68">
+        </label>
+      </div>
+      <p class="small muted" id="hsl-info"></p>
+    </section>
+
+    <section class="panel">
+      <div class="row between">
+        <h2 class="section-title">🧩 Color Palette Generator</h2>
+        <button class="btn secondary" id="palette-btn">Generate Palette</button>
+      </div>
+      <p class="muted small">Click any palette color to use it as the background. Click 📋 to copy its hex code.</p>
+      <div class="palette" id="palette"></div>
+    </section>
+
+    <section class="panel">
+      <div class="row between">
+        <h2 class="section-title">🕘 Recent Colors</h2>
+        <button class="btn ghost" id="clear-history">Clear history</button>
+      </div>
+      <div class="history" id="history"></div>
     </section>
   </main>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="[STRIPPED 71 bytes]" crossorigin="anonymous"></script>
-  <script src="../../nav.js"></script>
-  <script src="script.js" defer></script>
+
+  <footer class="footer">© 2026 V.Karthik. All Rights Reserved.</footer>
 </body>
 </html>

@@ -1,44 +1,99 @@
-# Virtual Piano
+# 43 · Virtual Piano
 
-Project: `132-piano`
-Stack: HTML5, CSS3 and vanilla JavaScript only.
+Play piano notes with mouse, touch or keyboard using the Web Audio API. Record a short phrase, replay it, or listen to the built-in demo song.
 
-## Overview
+> Vanilla Web Project · 43 — part of the Building-Projects-A-Day / 100 Day 100 Websites challenge.
 
-Play piano notes with mouse or keyboard using the Web Audio API, record a short phrase and replay it.
+## ✨ Features
 
-## Features
-
-- One octave, C to C, with correctly positioned black keys
-- Mouse, touch and keyboard input: `A W S E D F T G Y H U J K`
-- Press and hold to sustain, slide across keys while holding
-- Octave shift from C2 to C6 with `Z` / `X` or the on-screen buttons
-- Volume control and four waveforms: sine, triangle, square, sawtooth
-- Record a phrase with timing, replay it with key highlighting
+- 13 piano keys (one full octave, C to C) with realistic white and black keys
+- Sound generated locally with the **Web Audio API** — no audio files needed
+- Play with mouse click, touch, or sliding your pointer across keys
+- Full keyboard support: `A W S E D F T G Y H U J K`
+- Octave shift from C2 to C6 using buttons or `Z` / `X` keys
+- Volume slider with live percentage
+- 4 waveforms: sine, triangle, square and sawtooth
+- ● **Record** your playing with exact timing and octave per note
+- ▶ **Play recording** to hear your phrase back
+- ♪ **Demo song** — Twinkle Twinkle Little Star
+- Now-playing display with note name and frequency in Hz
+- Recorded note counter badge
 - Recording saved in `localStorage` and restored on reload
-- Built-in demo song, Twinkle Twinkle Little Star
+- Sustained notes with smooth attack and release envelope
+- Responsive keys that shrink on tablet and mobile
+- Previous / Next navigation using shared `nav.css` and `nav.js`
+    - Previous: `42-photo-gallery`
 
-## Files
+## 🛠️ Technologies Used
 
-- `index.html` — piano, recording controls and settings.
-- `styles.css` — piano-only styling, cleaned of unused shared rules.
-- `script.js` — Web Audio synthesis, input handling, recording and playback.
-- `../nav.css`, `../nav.js` — shared previous/next project navigation.
-- `output-images/` — intentionally empty folder reserved for screenshots and output images.
+- HTML5
+- CSS3 — Flexbox, negative margins for black keys, media queries
+- Vanilla JavaScript
+- Web Audio API (`AudioContext`, `OscillatorNode`, `GainNode`)
+- `localStorage`
 
-## Run locally
+## 📂 Project Structure
 
-1. Open `index.html` in a modern browser, or
-2. Run a local static server, for example `python -m http.server 8000`, then visit `http://localhost:8000`.
+```text
+43-virtual-piano/
+├── index.html
+├── styles.css
+├── script.js
+└── README.md
 
-Audio starts after your first click or key press, as browsers require a user gesture.
+🚀 How to Run
+Keep index.html, styles.css and script.js in the same folder.
+Open index.html in your browser.
+Click any key once to unlock browser audio, then play.
+No build step, server or installation is required.
 
-## Notes and limitations
+🎹 Keyboard Map
+Key
+A
+W
+S
+E
+D
+F
+T
+G
+Y
+H
+U
+J
+K
+Note
+C
+C#
+D
+D#
+E
+F
+F#
+G
+G#
+A
+A#
+B
+C
+Z — octave down
+X — octave up
+🎙️ How to Record
+Press ● Start recording.
+Play any notes with mouse or keyboard.
+Press ■ Stop recording to save.
+Press ▶️ Play recording to hear it back.
+Press Clear to delete the saved recording.
+💾 Local Storage
+Key
+Stores
+43:recording
 
-- No framework, audio files or build step is used. Every note is synthesized.
-- A synthesized oscillator does not sound like a real piano.
-- Only the latest recording is kept, and clearing site data removes it.
+Recorded notes with key, octave and timing
+⚠️ Note
+This is a synthesized demo piano, not sampled piano audio. Try the triangle waveform for a softer tone, or square for a retro game sound.
 
-## Customization
+👨‍💻 Author
+V.Karthik — KarthikCodingSolutions
 
-Edit `NOTES` or `DEMO` in `script.js` to change keys or the demo song. Add screenshots to `output-images/` when ready.
+© 2026 V.Karthik. All Rights Reserved.

@@ -1,61 +1,21 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Animated achievement counters dashboard">
-  <title>Milestone — Counter Studio</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../../nav.css">
-  <script defer src="script.js"></script>
-  <script defer src="../../nav.js"></script>
-</head>
-<body>
-  <a class="skip" href="#metrics">Skip to metrics</a>
-
-  <main class="shell">
-    <header class="topline">
-      <a class="brand" href="#">milestone<b>.</b></a>
-      <span class="pill">COUNTER STUDIO · 01</span>
-    </header>
-
-    <p class="eyebrow">Numbers with momentum</p>
-    <h1>Small wins.<br>Big momentum.</h1>
-    <p class="lead">
-      A live snapshot of the milestones that matter.
-      Add your own metrics and watch every number come to life.
-    </p>
-
-    <section id="metrics" class="metric-grid" aria-label="Achievement counters"></section>
-
-    <section class="panel builder">
-      <div>
-        <p class="eyebrow">Make it yours</p>
-        <h2>Add a milestone</h2>
-        <p class="muted">Create a custom counter. Your metrics stay in this browser.</p>
-      </div>
-
-      <form id="counterForm" class="form-grid">
-        <div class="field">
-          <label for="metricLabel">Metric name</label>
-          <input id="metricLabel" maxlength="32" placeholder="e.g. Happy customers" required>
-        </div>
-
-        <div class="field">
-          <label for="metricValue">Target number</label>
-          <input id="metricValue" type="number" min="0" max="999999999" placeholder="2500" required>
-        </div>
-
-        <div class="field">
-          <label for="metricIcon">Icon (emoji)</label>
-          <input id="metricIcon" maxlength="4" value="✨" aria-label="Metric emoji">
-        </div>
-
-        <button class="btn" type="submit">＋ Add counter</button>
-      </form>
-
-      <p id="status" class="status" aria-live="polite"></p>
-    </section>
-</main>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Animated number counters with easing, scroll trigger and a custom counter builder.">
+<meta name="theme-color" content="#7c5cff"><title>Incrementing Counter | Project 53</title>
+<link rel="stylesheet" href="../../nav.css"><link rel="stylesheet" href="styles.css">
+<script src="../../nav.js" defer></script><script src="script.js" defer></script></head>
+<body data-prev="../52-gradient-generator/index.html" data-next="../54-animated-countdown/index.html">
+<main class="page">
+<section class="panel"><div class="eyebrow">Vanilla Web Project · 53</div><h1>🔢 Incrementing Counter</h1><p class="muted">Animated number counters with easing, scroll trigger and a custom counter builder.</p></section>
+<section class="panel"><div class="grid grid4" id="stats"></div>
+<div class="row" style="margin-top:20px"><button class="btn" id="restart-btn">↺ Restart Animation</button></div>
+<p class="small" id="status" aria-live="polite">Counters animate when they scroll into view.</p></section>
+<section class="panel"><h2 class="section-title">🎛️ Custom Counter</h2>
+<div class="grid grid4">
+<label>Target<input type="number" id="target" value="10000"></label>
+<label>Duration (ms)<input type="number" id="duration" value="2000" min="100" step="100"></label>
+<label>Prefix<input type="text" id="prefix" placeholder="₹"></label>
+<label>Suffix<input type="text" id="suffix" placeholder="+"></label></div>
+<div class="custom-count" id="custom-count">0</div>
+<button class="btn" id="run-btn">▶ Run Counter</button></section>
+</main></body></html>

@@ -1,41 +1,89 @@
-# 🧲 Drag N Drop
 
-Project **24** of the 100 Days 100 Websites challenge.
+# 🗂️ Drag and Drop
 
-Drag the image between 5 drop zones using mouse, touch, or keyboard.
+Project 47 · 100 Days · 100 Websites
 
-## Features
+A drag-and-drop kanban board — move tasks between To Do, In Progress and Done.
 
-- Native HTML5 drag and drop on desktop
-- Pointer Events fallback for touch / mobile, with floating clone
-- Keyboard support: focus the image, use `←` / `→`
-- Move counter, current zone, and zones-visited stats
-- Progress saved in `localStorage`
-- Change image (Picsum) and change board color
-- Reset button that actually returns the image to zone 1
-- Dark mode, large-font toggle, sidebar, share links
-- Previous / next project navigation via `../nav.js` and `../nav.css`
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![No Dependencies](https://img.shields.io/badge/Dependencies-None-success?style=for-the-badge)
 
-## How it works
+[⬅ Previous Project](../46-custom-range/index.html) · [Next Project ➡](../48-drawing-app/index.html)
 
-Desktop uses `dragstart`, `dragover`, `dragenter`, `dragleave`, and `drop`.
-HTML5 drag does not fire on touch screens, so touch input creates a fixed
-clone that follows the finger, and `document.elementFromPoint()` finds the
-zone underneath on release.
+</div>
 
-## Files
+---
 
-| File | Purpose |
+## 📖 Overview
+
+A drag-and-drop kanban board — move tasks between To Do, In Progress and Done. No frameworks, no build step.
+
+## ✨ Features
+
+| Feature | Description |
 | --- | --- |
-| `index.html` | Markup, loads `../nav.css` and `../nav.js` |
-| `styles.css` | Layout, drag board, dark mode, responsive styles |
-| `script.js` | Drag logic, touch fallback, stats, theme, share |
-| `README.md` | This file |
+| 🗂️ Kanban Board | Three columns: To Do, In Progress, Done |
+| 🖱️ Drag & Drop | Drag cards between columns and reorder within a column |
+| ➕ Add Tasks | Custom text with low / medium / high priority |
+| ✏️ Edit & Delete | Inline actions on every card |
+| 🔍 Search | Live filter across all columns |
+| 📊 Progress Stats | Done count and completion percentage |
+| 🎲 Sample Tasks | One-click random task |
+| ⌨️ Keyboard Support | ← → moves a focused card, N focuses new task |
+| 💾 Persistence | Board saved in `localStorage` |
+| 📱 Responsive | Columns stack on mobile |
 
-## Run
+## 🚀 Getting Started
 
-Open `index.html` in a browser, or serve the repo root so `../nav.js`
-resolves correctly:
+Open `index.html`, or serve locally with `npx serve .`
 
-```bash
-npx serve .
+> Links to `../../nav.css` and `../../nav.js` for previous/next navigation.
+> Works standalone without them — only the nav bar will be missing.
+
+## 🗂️ Project Structure
+
+```text
+47-drag-and-drop/
+├── index.html
+├── styles.css
+├── script.js
+└── README.md
+```
+
+## 🧠 How It Works
+
+- HTML5 Drag and Drop API — `dragstart` stores the card id, `dragover` highlights the column, `drop` moves/reorders in the `tasks` array.
+- Single source of truth — `render()` rebuilds the board from `tasks` and saves it.
+- Keyboard alternative — arrow keys move cards for users who cannot drag.
+
+## 🔧 Improvements Carried Forward
+
+- ✅ History/state saves on committed actions, not every input — no spam
+- ✅ Copy buttons actually copy and don't trigger other actions
+- ✅ Keyboard guard includes `button` — no double-trigger
+- ✅ Stored state validated before use — corrupted data falls back safely
+- ✅ `prefers-reduced-motion` respected, `word-break` on code
+- ✅ No hardcoded footer — injected once by `nav.js`
+
+## 🛠️ Built With
+
+- HTML5 — semantic markup
+- CSS3 — custom properties, responsive grid
+- Vanilla JavaScript — no libraries
+
+## 🔮 Future Ideas
+
+- [ ] Touch drag support (pointer events)
+- [ ] Due dates and labels
+- [ ] Multiple boards
+- [ ] Undo delete
+
+---
+
+Project 47 of the 122 Days ·
+
+© 2026 V.Karthik. All Rights Reserved.
+
+</div>

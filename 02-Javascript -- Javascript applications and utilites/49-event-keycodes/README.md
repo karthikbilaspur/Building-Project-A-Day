@@ -1,38 +1,74 @@
-# Event KeyCodes
+<div align="center">
 
-Press any key to see its `key`, `code`, legacy `keyCode`, location
-(Standard / Left / Right / Numpad) and active modifiers.
+# ⌨️ Event Keycodes
 
-Features: filter, sort by name / code / key code (asc → desc → default),
-remove single cards, clear, copy visible keys, stats, saved dark/light theme.
+**Project 49 · 100 Days · 100 Websites**
 
-## Structure
+Press any key to see its key, code, keyCode and modifiers.
 
-```text
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![No Dependencies](https://img.shields.io/badge/Dependencies-None-success?style=for-the-badge)
 
-event-keycodes/
-  index.html
-  styles.css
-  script.js
-  README.md
+[⬅ Previous Project](../48-drawing-app/index.html) · [Next Project ➡](../50-form-validation/index.html)
+
+</div>
+
+---
+
+## 📖 Overview
+
+Press any key to see its key, code, keyCode and modifiers. No frameworks, no build step.
+
+## ✨ Features
+
+| Feature | Description |
+| --- | --- |
+| ⌨️ **Live Capture** | key, code, keyCode, which, location, modifiers, repeat |
+| 📋 **Copy JSON** | Copy the last key event as JSON |
+| 🕘 **History** | Last 20 keys, persisted |
+| ♿ **Tab Safe** | Tab is not captured, navigation still works |
+
+## 🚀 Getting Started
+
+```bash
+git clone <your-repo-url>
+cd Building-Project-A-Day/49-event-keycodes
 ```
 
-No images needed for this project.
+Open `index.html`, or serve locally with `npx serve .`
 
-## Project navigation
+> Links to `../../nav.css` and `../../nav.js` for previous/next navigation. Works standalone without them.
 
-`index.html` includes, like the other projects:
+## 🗂️ Project Structure
 
-- `<link rel="stylesheet" href="../nav.css">`
-- `<body data-project="event-keycodes">`
-- `<script src="../nav.js"></script>` before `script.js`
+```text
+49-event-keycodes/
+├── index.html
+├── styles.css
+├── script.js
+└── README.md
+```
 
-Change `data-project` to your exact folder name in nav.js PROJECTS
-(e.g. `11-event-keycodes`) if it differs, otherwise prev/next will not match.
+## 🔧 Improvements Carried Forward
 
-## Notes
+- ✅ State/history saved on committed actions, not every input
+- ✅ Copy buttons actually copy
+- ✅ Keyboard guard includes `button` where shortcuts are used
+- ✅ Stored state validated before use
+- ✅ `prefers-reduced-motion` respected, no hardcoded footer
 
-- Typing in the filter box does not record keys.
-- Holding a key down records it once (`event.repeat` is ignored).
-- Copy uses the Clipboard API, which needs HTTPS or localhost.
-- `keyCode` is deprecated in browsers but shown here because that is the point of the project; prefer `key` / `code` in real code.
+## 🛠️ Built With
+
+- **HTML5** · **CSS3** · **Vanilla JavaScript**
+
+---
+
+<div align="center">
+
+**Project 49 of the 100 Days · 100 Websites Challenge**
+
+© 2026 V.Karthik. All Rights Reserved.
+
+</div>

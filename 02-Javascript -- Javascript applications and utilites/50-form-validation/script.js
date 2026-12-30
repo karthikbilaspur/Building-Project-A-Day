@@ -1,78 +1,81 @@
-const form = document.querySelector("#register-form");
-const nameField = document.querySelector("#full-name");
-const email = document.querySelector("#email");
-const dob = document.querySelector("#dob");
-const country = document.querySelector("#country");
-const password = document.querySelector("#password");
-const confirm = document.querySelector("#confirm");
-const terms = document.querySelector("#terms");
-const feedback = document.querySelector("#feedback");
-const strength = document.querySelector("#strength");
+const PROJECT_ID = "50";
+const $ = (s) => document.querySelector(s);
+const store = {
+  get(k, f) { try { return JSON.parse(localStorage.getItem(PROJECT_ID + ":" + k)) ?? f; } catch { return f; } },
+  set(k, v) { try { localStorage.setItem(PROJECT_ID + ":" + k, JSON.stringify(v)); } catch {} },
+};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const setStatus = (t) => { const el = $("#status"); if (el) el.textContent = t; };
 
-dob.max = new Date().toISOString().slice(0, 10);
+const rules = {
+  username: (v) => v.trim().length >= 3 || "Username must be at least 3 characters.",
+  email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || "Enter a valid email address.",
+  password: (v) => v.length >= 8 || "Password must be at least 8 characters.",
+  confirm: (v) => v === $("#password").value && v !== "" || "Passwords do not match.",
+};
 
-function passwordScore(value) {
-  return [
-    value.length >= 8,
-    /[a-z]/.test(value) && /[A-Z]/.test(value),
-    /\d/.test(value),
-    /[^A-Za-z0-9]/.test(value)
-  ].filter(Boolean).length;
+function strength(v) {
+  let score = 0;
+  if (v.length >= 8) score++;
+  if (/[a-z]/.test(v) && /[A-Z]/.test(v)) score++;
+  if (/\d/.test(v)) score++;
+  if (/[^A-Za-z0-9]/.test(v)) score++;
+  if (v.length >= 14) score++;
+  return score; // 0-5
 }
 
-password.addEventListener("input", () => {
-  const score = passwordScore(password.value);
-  const labels = ["Very weak", "Weak", "Fair", "Good", "Strong"];
-
-  strength.textContent = password.value
-    ? `Password strength: ${labels[score]}`
-    : "Use 8+ characters with mixed character types.";
-
-  strength.className = score >= 3 ? "small success" : "small muted";
-});
-
-document.querySelector("#toggle").addEventListener("click", event => {
-  const show = password.type === "password";
-  password.type = show ? "text" : "password";
-  event.currentTarget.textContent = show ? "Hide" : "Show";
-});
-
-function validate() {
-  if (nameField.value.trim().length < 2) {
-    return "Enter a name with at least 2 characters.";
-  }
-
-  if (!email.validity.valid) {
-    return "Enter a valid email address.";
-  }
-
-  if (!dob.value || dob.value > dob.max) {
-    return "Choose a valid date of birth that is not in the future.";
-  }
-
-  if (!country.value) {
-    return "Choose a country.";
-  }
-
-  if (password.value.length < 8 || passwordScore(password.value) < 3) {
-    return "Use a stronger password (8+ characters and at least three character groups).";
-  }
-
-  if (password.value !== confirm.value) {
-    return "Passwords do not match.";
-  }
-
-  if (!terms.checked) {
-    return "Please accept the demo terms.";
-  }
-
-  return "";
+function validate(id) {
+  const input = $("#" + id);
+  const result = rules[id](input.value);
+  const ok = result === true;
+  input.classList.toggle("valid", ok);
+  input.classList.toggle("invalid", !ok);
+  const msg = $("#" + id + "-msg");
+  msg.textContent = ok ? "✓ Looks good" : result;
+  msg.className = "msg " + (ok ? "ok" : "error");
+  return ok;
 }
 
-form.addEventListener("submit", event => {
+Object.keys(rules).forEach((id) => {
+  $("#" + id).addEventListener("input", () => {
+    validate(id);
+    if (id === "password") {
+      const s = strength($("#password").value);
+      const bar = $("#strength-bar");
+      bar.style.width = (s * 20) + "%";
+      bar.style.background = ["#ef4444", "#ef4444", "#f59e0b", "#f59e0b", "#22c55e", "#22c55e"][s];
+      if ($("#confirm").value) validate("confirm");
+    }
+  });
+  $("#" + id).addEventListener("blur", () => validate(id));
+});
+
+$("#toggle-pw").addEventListener("click", () => {
+  const pw = $("#password");
+  pw.type = pw.type === "password" ? "text" : "password";
+  $("#toggle-pw").textContent = pw.type === "password" ? "👁️" : "🙈";
+});
+
+$("#form").addEventListener("submit", (event) => {
   event.preventDefault();
+  const allValid = Object.keys(rules).map(validate).every(Boolean);
+  const termsOk = $("#terms").checked;
+  $("#terms-msg").textContent = termsOk ? "" : "Please accept the terms.";
+  $("#terms-msg").className = "msg error";
 
-  const error = validate();
-  feedback.className = error ? "small error" : "small success";
-  feedback.textContent = error || "All fields passed front-end validation. No data was submitted.";
+  if (allValid && termsOk) {
+    setStatus(`🎉 Welcome, ${$("#username").value.trim()}! Account created (demo only).`);
+    store.set("lastUser", $("#username").value.trim());
+  } else {
+    setStatus("⚠️ Please fix the highlighted fields.");
+    document.querySelector("input.invalid")?.focus();
+  }
+});
+
+$("#reset-btn").addEventListener("click", () => {
+  $("#form").reset();
+  document.querySelectorAll("input").forEach((i) => i.classList.remove("valid", "invalid"));
+  document.querySelectorAll(".msg").forEach((m) => { m.textContent = ""; });
+  $("#strength-bar").style.width = "0";
+  setStatus("Form reset.");
 });

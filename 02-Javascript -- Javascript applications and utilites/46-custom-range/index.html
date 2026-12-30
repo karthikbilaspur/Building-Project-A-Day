@@ -1,105 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Custom Range</title>
-  <meta name="description" content="Custom range slider with gradient fill, presets, dark mode and accessibility." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎚%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="../../nav.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Custom range sliders with themes, dual range, vertical slider, live CSS generator, presets and history.">
+  <meta name="theme-color" content="#7c5cff">
+  <title>Custom Range Slider | Project 46</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../../nav.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
-<body>
-  <header>
-    <h1>Custom Range </h1>
-    <button type="button" id="toggle-button" aria-pressed="false">Toggle Dark Mode</button>
-  </header>
 
-  <main>
-    <div class="dashboard">
-      <aside class="sidebar">
-        <h2>Menu</h2>
-        <nav>
-          <a href="#slider-section">Slider</a>
-          <a href="#features">Features</a>
-          <a href="#share">Share</a>
-        </nav>
-
-        <button type="button" id="accordion-toggle" aria-expanded="false" aria-controls="accordion-content">
-          More Options
-        </button>
-        <div class="accordion-content hidden" id="accordion-content">
-          <p>Use ← → arrow keys, Home / End, or the preset buttons. Value is saved in localStorage.</p>
-        </div>
-
-        <button type="button" id="font-size-btn">Increase Font Size</button>
-      </aside>
-
-      <div class="content">
-        <section class="hero" id="slider-section">
-          <h2>Drag the Slider</h2>
-          <p>Gradient fill updates live. Current zone: <strong id="zone">Warm</strong></p>
-
-          <div class="controls">
-            <button type="button" id="minus" aria-label="Decrease">−</button>
-
-            <div class="range-slider-container">
-              <input type="range" id="range-slider" min="0" max="100" value="50" step="1" aria-label="Custom Range Slider" />
-              <div class="range-slider-track">
-                <div class="range-slider-fill" id="fill"></div>
-              </div>
-              <div class="range-slider-thumb" id="thumb"></div>
-              <div class="range-slider-label" id="label">50</div>
-            </div>
-
-            <button type="button" id="plus" aria-label="Increase">+</button>
-          </div>
-
-          <div class="ticks">
-            <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
-          </div>
-
-          <div class="presets" role="group" aria-label="Presets">
-            <button data-value="0">0</button>
-            <button data-value="25">25</button>
-            <button data-value="50">50</button>
-            <button data-value="75">75</button>
-            <button data-value="100">100</button>
-            <button type="button" id="copy-btn">Copy Value</button>
-          </div>
-          <p id="copy-msg" aria-live="polite"></p>
-        </section>
-
-        <div class="stats">
-          <section class="stat"><h3 id="stat-value">50</h3><p>Current Value</p></section>
-          <section class="stat"><h3 id="stat-percent">50%</h3><p>Filled</p></section>
-          <section class="stat"><h3>100</h3><p>Max Value</p></section>
-        </div>
-
-        <section class="features" id="features">
-          <h2>Features</h2>
-          <ul>
-            <li>Dark mode + value saved in localStorage</li>
-            <li>Responsive, keyboard accessible, touch friendly</li>
-            <li>Gradient fill, presets, copy, accordion and font-size toggle</li>
-          </ul>
-        </section>
+<body data-prev="../45-dynamic-background-color/index.html" data-next="../47-coming-soon/index.html">
+  <main class="page">
+    <section class="panel">
+      <div class="eyebrow">Vanilla Web Project · 46</div>
+      <h1>🎚️ Custom Range Slider</h1>
+      <p class="muted">Design your own slider — track, thumb, fill, bubble and ticks. Copy the CSS, try dual &amp;
+        vertical ranges, and save presets.</p>
+      <div class="current">
+        <div><span class="muted small">Main slider value</span><strong id="big-value">50</strong><code
+            id="big-code">--value: 50%</code></div>
+        <div class="row"><button class="btn" id="random-btn">🎲 Random</button><button class="btn secondary"
+            id="copy-css">📋 Copy CSS</button><button class="btn secondary" id="reset-btn">↺ Reset</button></div>
       </div>
-    </div>
+      <p class="small" id="status" aria-live="polite">Tip: focus a slider and use ← → arrows. Press R for random.</p>
+      <p class="small" id="contrast"></p>
+    </section>
 
-    <section class="social-media" id="share">
-      <h2>Share This Project</h2>
-      <div class="social-media-container">
-        <a id="share-facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
-        <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <section class="panel">
+      <h2 class="section-title">🎛️ Main Slider</h2>
+      <div class="slider-wrap"><output class="bubble" id="bubble">50</output>
+        <input type="range" id="main" min="0" max="100" step="1" value="50" aria-label="Main custom range">
+      </div>
+      <div class="ticks" id="ticks"></div>
+      <div class="grid4">
+        <label>Min <input type="number" id="min" value="0"></label>
+        <label>Max <input type="number" id="max" value="100"></label>
+        <label>Step <input type="number" id="step" value="1" min="0.1" step="0.1"></label>
+        <label>Unit <input type="text" id="unit" value="%" maxlength="4"></label>
       </div>
     </section>
-  </main>
 
-  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">⬆</button>
-<script src="../../nav.js"></script>
-  <script src="script.js" defer></script>
+    <section class="panel">
+      <h2 class="section-title">🎨 Style Designer</h2>
+      <div class="grid4">
+        <label>Theme<select id="theme">
+            <option value="purple">Purple Dream</option>
+            <option value="ocean">Ocean</option>
+            <option value="sunset">Sunset</option>
+            <option value="mint">Mint</option>
+            <option value="mono">Mono</option>
+          </select></label>
+        <label>Fill color <span class="color-row"><input type="color" id="fill" value="#7c5cff"><code
+              id="fill-code">#7c5cff</code></span></label>
+        <label>Track color <span class="color-row"><input type="color" id="track" value="#2a2f4a"><code
+              id="track-code">#2a2f4a</code></span></label>
+        <label>Thumb shape<select id="shape">
+            <option value="50%">Circle</option>
+            <option value="8px">Rounded</option>
+            <option value="0">Square</option>
+          </select></label>
+        <label>Track height · <span id="th-v">10px</span><input type="range" id="track-h" min="4" max="24"
+            value="10"></label>
+        <label>Thumb size · <span id="ts-v">28px</span><input type="range" id="thumb-s" min="16" max="44"
+            value="28"></label>
+        <label class="check"><input type="checkbox" id="show-bubble" checked> Show bubble</label>
+        <label class="check"><input type="checkbox" id="show-ticks" checked> Show ticks</label>
+      </div>
+      <pre id="css-out" tabindex="0"></pre>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">🌈 Presets</h2>
+      <div class="grid4" id="presets"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">↔️ Dual Range (Price Filter)</h2>
+      <p class="muted small">₹<span id="dual-min-v">200</span> — ₹<span id="dual-max-v">800</span></p>
+      <div class="dual">
+        <div class="dual-track"></div>
+        <div class="dual-fill" id="dual-fill"></div>
+        <input type="range" id="dual-min" min="0" max="1000" step="10" value="200" aria-label="Minimum price">
+        <input type="range" id="dual-max" min="0" max="1000" step="10" value="800" aria-label="Maximum price">
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="row between">
+        <h2 class="section-title">🎚️ Real Uses</h2><button class="btn secondary" id="palette-btn">Generate
+          Palette</button>
+      </div>
+      <div class="uses">
+        <label>🔊 Volume <span id="vol-v">60%</span><input type="range" class="mini" id="vol" min="0" max="100"
+            value="60"></label>
+        <label>☀️ Brightness <span id="bri-v">100%</span><input type="range" class="mini" id="bri" min="40" max="140"
+            value="100"></label>
+        <label>🔍 Zoom <span id="zoom-v">100%</span><input type="range" class="mini" id="zoom" min="50" max="200"
+            value="100"></label>
+        <div class="demo" id="demo">Aa — Preview text</div>
+      </div>
+      <p class="muted small">Palette: click color to apply as fill, click 📋 to copy.</p>
+      <div class="palette" id="palette"></div>
+    </section>
+
+    <section class="panel">
+      <div class="row between">
+        <h2 class="section-title">🕘 Recent Styles</h2><button class="btn ghost" id="clear-history">Clear
+          history</button>
+      </div>
+      <div class="history" id="history"></div>
+    </section>
+  </main>
 </body>
+
 </html>
