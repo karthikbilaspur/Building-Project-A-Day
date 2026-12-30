@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Pomodoro Timer</h1>
+    <p class="subtitle">Focus and break cycles with start, pause, reset and session count.</p>
+
+    <div class="settings">
+      <label>Focus
+        <select id="focus-min">
+          <option value="15">15 min</option>
+          <option value="25" selected>25 min</option>
+          <option value="45">45 min</option>
+          <option value="50">50 min</option>
+        </select>
+      </label>
+      <label>Break
+        <select id="break-min">
+          <option value="5" selected>5 min</option>
+          <option value="10">10 min</option>
+          <option value="15">15 min</option>
+        </select>
+      </label>
+      <label>Long break
+        <select id="long-min">
+          <option value="15" selected>15 min</option>
+          <option value="20">20 min</option>
+          <option value="30">30 min</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="mode" class="mode">Focus</div>
+    <div id="time">25:00</div>
+    <div class="progress"><div id="progress-fill"></div></div>
+    <div id="dots" class="dots" aria-label="Sessions in current cycle"></div>
+
+    <div class="actions">
+      <button id="start" type="button">Start</button>
+      <button id="pause" type="button" class="secondary" disabled>Pause</button>
+      <button id="skip" type="button" class="secondary">Skip ⏭</button>
+      <button id="reset" type="button" class="secondary">Reset</button>
+    </div>
+
+    <p class="sessions">Sessions today: <span id="sessions">0</span></p>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

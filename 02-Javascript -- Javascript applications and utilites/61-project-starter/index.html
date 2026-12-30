@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A clean boilerplate starter with theme toggle to kick off any new JavaScript project.">
+  <title>Project Starter</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Project Starter</h1>
+    <p class="subtitle">A clean boilerplate starter with theme toggle to kick off any new JavaScript project.</p>
+
+    <button id="theme" type="button" aria-pressed="false">🌙 Toggle Theme</button>
+
+    <section class="card">
+      <p id="msg">Edit <code>index.html</code>, <code>styles.css</code> and <code>script.js</code> to start building.</p>
+      <div class="actions">
+        <button id="decrement" type="button" class="secondary" aria-label="Decrease count">−</button>
+        <button id="click" type="button">Click Me</button>
+        <button id="reset" type="button" class="secondary">Reset</button>
+      </div>
+      <p class="count">Clicks: <span id="count">0</span></p>
+    </section>
+
+    <section class="card checklist">
+      <h2>Starter Checklist</h2>
+      <label><input type="checkbox" class="task"> Rename the project folder and title</label>
+      <label><input type="checkbox" class="task"> Update the heading and description</label>
+      <label><input type="checkbox" class="task"> Build the UI in index.html</label>
+      <label><input type="checkbox" class="task"> Style it in styles.css using the variables</label>
+      <label><input type="checkbox" class="task"> Add logic in script.js</label>
+      <label><input type="checkbox" class="task"> Add output images and update README</label>
+      <p id="progress" class="progress" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

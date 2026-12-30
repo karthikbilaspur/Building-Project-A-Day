@@ -1,0 +1,170 @@
+* {
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 90px 20px 70px;
+    background: #0f172a;
+    color: #e2e8f0;
+    text-align: center;
+}
+
+body.dark {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: min(760px, 100%);
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.subtitle {
+    margin: 0;
+    opacity: 0.85;
+    max-width: 560px;
+    line-height: 1.5;
+}
+
+.controls,
+.presets {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+button {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #38bdf8;
+    color: #082f49;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+button.secondary,
+.presets button {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+}
+
+body.dark button.secondary,
+body.dark .presets button {
+    background: #e2e8f0;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+.presets button {
+    padding: 8px 14px;
+    font-weight: 600;
+}
+
+input {
+    padding: 11px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: inherit;
+    color-scheme: dark;
+    width: min(280px, 90vw);
+}
+
+body.dark input {
+    background: #fff;
+    border-color: #cbd5e1;
+    color-scheme: light;
+}
+
+.status {
+    min-height: 1.4em;
+    margin: 0;
+    font-weight: 600;
+    color: #38bdf8;
+}
+
+.status.error {
+    color: #f87171;
+}
+
+.status.done {
+    color: #4ade80;
+    font-size: 1.2rem;
+}
+
+.grid {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 14px;
+    min-width: 110px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px solid #334155;
+}
+
+body.dark .card {
+    background: #fff;
+    border-color: #e2e8f0;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.card b {
+    font-size: 2.4rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.card span {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+@media (max-width: 560px) {
+    .card {
+        min-width: calc(50% - 14px);
+    }
+
+    .controls button {
+        flex: 1;
+    }
+}

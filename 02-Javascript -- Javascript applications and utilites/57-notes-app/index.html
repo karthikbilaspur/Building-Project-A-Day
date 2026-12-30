@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes App</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Notes App</h1>
+    <p class="subtitle">Create, edit, delete and search notes, saved automatically in localStorage.</p>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search notes..." aria-label="Search notes">
+      <button id="add" type="button">+ Add Note</button>
+    </div>
+
+    <p id="count" class="count" role="status" aria-live="polite"></p>
+    <div id="notes" class="grid"></div>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

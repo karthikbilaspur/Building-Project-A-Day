@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drink Water</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Drink Water</h1>
+    <p class="subtitle">Track your daily goal by clicking glasses, with percentage progress.</p>
+
+    <div class="goal-row">
+      <label for="goal">Goal:</label>
+      <select id="goal">
+        <option value="1500">1.5 Liters</option>
+        <option value="2000" selected>2 Liters</option>
+        <option value="2500">2.5 Liters</option>
+        <option value="3000">3 Liters</option>
+        <option value="3500">3.5 Liters</option>
+      </select>
+      <button id="reset" type="button" class="secondary">Reset Day</button>
+    </div>
+
+    <div class="cup" role="progressbar" id="cup" aria-label="Water progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="fill"></div>
+      <span id="pct">0%</span>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p class="hint">Select how many glasses you drank (250ml each). Click the last full glass again to undo it.</p>
+    <div id="glasses" class="glasses"></div>
+  </main>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

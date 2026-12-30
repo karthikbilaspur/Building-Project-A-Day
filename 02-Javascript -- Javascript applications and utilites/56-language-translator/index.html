@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language Translator</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Language Translator</h1>
+    <p class="subtitle">Translate text between languages using the free MyMemory API, with swap, copy and speech.</p>
+
+    <div class="lang-row">
+      <select id="from" aria-label="Translate from"></select>
+      <button id="swap" type="button" title="Swap languages" aria-label="Swap languages">⇄</button>
+      <select id="to" aria-label="Translate to"></select>
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <textarea id="input" maxlength="500" placeholder="Type text... (Ctrl + Enter to translate)" aria-label="Text to translate"></textarea>
+        <div class="panel-bar">
+          <span id="count">0 / 500</span>
+          <span>
+            <button id="speak-input" type="button" class="icon-btn" title="Listen">🔊</button>
+            <button id="clear" type="button" class="icon-btn" title="Clear">✕</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <textarea id="output" readonly placeholder="Translation" aria-label="Translation"></textarea>
+        <div class="panel-bar">
+          <span id="status" role="status" aria-live="polite"></span>
+          <button id="speak-output" type="button" class="icon-btn" title="Listen">🔊</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="translate" type="button">Translate</button>
+      <button id="copy" type="button" class="secondary" disabled>Copy</button>
+    </div>
+  </main>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

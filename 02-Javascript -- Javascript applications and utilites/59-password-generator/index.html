@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Password Generator</h1>
+    <p class="subtitle">Generate strong passwords with length and character options, plus strength meter and copy.</p>
+
+    <div class="result-row">
+      <input id="result" readonly aria-label="Generated password" placeholder="Your password">
+      <button id="copy" type="button">Copy</button>
+    </div>
+
+    <div class="strength-wrap">
+      <div class="strength-bar"><div id="strength-fill"></div></div>
+      <span id="strength" role="status" aria-live="polite"></span>
+    </div>
+
+    <label class="length-row">
+      Length
+      <input type="range" id="len" min="6" max="64" value="16">
+      <span id="lenVal">16</span>
+    </label>
+
+    <div class="options">
+      <label><input type="checkbox" id="upper" checked> Uppercase (A-Z)</label>
+      <label><input type="checkbox" id="lower" checked> Lowercase (a-z)</label>
+      <label><input type="checkbox" id="num" checked> Numbers (0-9)</label>
+      <label><input type="checkbox" id="sym" checked> Symbols (!@#$)</label>
+      <label><input type="checkbox" id="ambiguous"> Exclude ambiguous (l, 1, I, O, 0)</label>
+    </div>
+
+    <p id="error" class="error" role="alert"></p>
+    <button id="gen" type="button">Generate</button>
+  </main>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

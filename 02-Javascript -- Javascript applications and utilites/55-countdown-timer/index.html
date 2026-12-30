@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Countdown Timer</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Countdown Timer</h1>
+    <p class="subtitle">Set a target date and watch days, hours, minutes and seconds tick down live.</p>
+
+    <div class="controls">
+      <input type="datetime-local" id="target" aria-label="Target date and time">
+      <button id="start" type="button">Start</button>
+      <button id="stop" type="button" class="secondary" disabled>Stop</button>
+      <button id="reset" type="button" class="secondary">Reset</button>
+    </div>
+
+    <div class="presets" aria-label="Quick presets">
+      <button type="button" data-minutes="10">+10 min</button>
+      <button type="button" data-minutes="60">+1 hour</button>
+      <button type="button" data-minutes="1440">+1 day</button>
+      <button type="button" data-minutes="10080">+1 week</button>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <div class="grid" id="out" aria-live="off">
+      <div class="card"><b id="days">00</b><span>Days</span></div>
+      <div class="card"><b id="hours">00</b><span>Hours</span></div>
+      <div class="card"><b id="minutes">00</b><span>Minutes</span></div>
+      <div class="card"><b id="seconds">00</b><span>Seconds</span></div>
+    </div>
+  </main>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

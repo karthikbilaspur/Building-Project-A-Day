@@ -1,0 +1,155 @@
+* {
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 90px 20px 70px;
+    background: #0f172a;
+    color: #e2e8f0;
+    text-align: center;
+}
+
+body.dark {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: min(640px, 100%);
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.subtitle,
+.hint {
+    margin: 0;
+    opacity: 0.85;
+    line-height: 1.5;
+}
+
+.goal-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+}
+
+button,
+select {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button {
+    background: #38bdf8;
+    color: #082f49;
+    transition: transform 0.15s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+button.secondary,
+select {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+}
+
+body.dark button.secondary,
+body.dark select {
+    background: #fff;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+.cup {
+    width: 150px;
+    height: 260px;
+    border: 4px solid #38bdf8;
+    border-radius: 0 0 24px 24px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(56, 189, 248, 0.08);
+}
+
+#fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: linear-gradient(180deg, #7dd3fc, #0284c7);
+    transition: height 0.4s ease;
+}
+
+#pct {
+    position: relative;
+    font-weight: 800;
+    font-size: 1.6rem;
+    mix-blend-mode: difference;
+    color: #fff;
+}
+
+.status {
+    margin: 0;
+    min-height: 1.4em;
+    font-weight: 700;
+    color: #38bdf8;
+}
+
+.status.done {
+    color: #4ade80;
+    font-size: 1.15rem;
+}
+
+.glasses {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 480px;
+}
+
+.glass {
+    width: 58px;
+    height: 78px;
+    padding: 6px 2px;
+    border: 3px solid #38bdf8;
+    border-radius: 0 0 14px 14px;
+    background: rgba(56, 189, 248, 0.08);
+    color: inherit;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.glass.full {
+    background: linear-gradient(180deg, #7dd3fc, #0284c7);
+    color: #fff;
+}

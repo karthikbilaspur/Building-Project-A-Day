@@ -64,9 +64,3 @@ Open `index.html`, or serve locally with `npx serve .`
 - HTML5 · CSS3 · Vanilla JavaScript
 
 ---
-
-Project 54 of the 122 Days · 122 Websites Challenge
-
-© 2026 V.Karthik. All Rights Reserved.
-
-</div>
