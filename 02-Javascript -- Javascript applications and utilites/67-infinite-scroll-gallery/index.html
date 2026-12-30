@@ -1,1 +1,41 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Infinite Scroll Gallery</title><link rel="stylesheet" href="../../nav.css"><link rel="stylesheet" href="styles.css"></head><body><h1>Infinite Scroll Gallery</h1><p>IntersectionObserver pagination, skeleton loading, search filter, lazy images.</p><input id="search" placeholder="Filter by id..."><div id="gallery" class="grid"></div><p id="status">Loading...</p><div id="sentinel"></div><button id="top">↑ Top</button><script src="../../nav.js"></script><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinite Scroll Gallery</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Infinite Scroll Gallery</h1>
+    <p class="subtitle">IntersectionObserver pagination, skeleton loading, search filter, lazy images.</p>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Filter loaded photos by id or author..." aria-label="Filter photos">
+      <span id="count" class="count"></span>
+    </div>
+
+    <div id="gallery" class="grid"></div>
+    <p id="status" class="status" role="status" aria-live="polite">Loading...</p>
+    <button id="retry" type="button" hidden>Retry</button>
+    <div id="sentinel"></div>
+  </main>
+
+  <button id="top" type="button" aria-label="Back to top" hidden>↑ Top</button>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button id="lb-close" type="button" aria-label="Close">✕</button>
+    <button id="lb-prev" type="button" aria-label="Previous photo">‹</button>
+    <figure>
+      <img id="lb-img" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button id="lb-next" type="button" aria-label="Next photo">›</button>
+  </div>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

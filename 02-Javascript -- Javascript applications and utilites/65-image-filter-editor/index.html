@@ -1,1 +1,56 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Image Filter Editor</title><link rel="stylesheet" href="../../nav.css"><link rel="stylesheet" href="styles.css"></head><body><h1>Image Filter Editor</h1><p>Upload, filter sliders, presets, before/after, download PNG via Canvas.</p><input type="file" id="file" accept="image/*"><canvas id="cv" width="800" height="500"></canvas><div id="sliders"></div><div><button data-preset="normal">Normal</button><button data-preset="vintage">Vintage</button><button data-preset="bw">B&W</button><button id="reset">Reset</button><button id="download">Download PNG</button></div><script src="../../nav.js"></script><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Filter Editor</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Image Filter Editor</h1>
+    <p class="subtitle">Upload, filter sliders, presets, before/after, download PNG via Canvas.</p>
+
+    <label class="file-label">
+      🖼 Choose Image
+      <input type="file" id="file" accept="image/*" hidden>
+    </label>
+    <p id="file-name" class="file-name">Sample image · or drag &amp; drop an image onto the canvas</p>
+
+    <div id="drop-zone">
+      <canvas id="cv" width="800" height="500"></canvas>
+    </div>
+
+    <label class="compare-row">
+      Before / After
+      <input type="range" id="compare" min="0" max="100" value="100">
+      <span id="compare-val">After</span>
+    </label>
+
+    <div id="sliders" class="sliders"></div>
+
+    <div class="actions">
+      <button type="button" data-preset="normal">Normal</button>
+      <button type="button" data-preset="vintage">Vintage</button>
+      <button type="button" data-preset="bw">B&amp;W</button>
+      <button type="button" data-preset="vivid">Vivid</button>
+      <button type="button" data-preset="warm">Warm</button>
+      <button type="button" data-preset="cool">Cool</button>
+      <button type="button" data-preset="dramatic">Dramatic</button>
+    </div>
+
+    <div class="actions">
+      <button id="rotate" type="button" class="secondary">⟳ Rotate</button>
+      <button id="flip" type="button" class="secondary">⇋ Flip</button>
+      <button id="reset" type="button" class="secondary">Reset</button>
+      <button id="download" type="button">Download PNG</button>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

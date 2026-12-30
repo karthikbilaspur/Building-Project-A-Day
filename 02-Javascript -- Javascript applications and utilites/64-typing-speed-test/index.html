@@ -1,1 +1,42 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Typing Speed Test</title><link rel="stylesheet" href="../../nav.css"><link rel="stylesheet" href="styles.css"></head><body><h1>Typing Speed Test</h1><p>Live character feedback, WPM, accuracy, best score saved.</p><select id="timeSel"><option>30</option><option>60</option></select><p id="timer">30s</p><div id="text" class="card" style="max-width:800px;font-size:1.3rem;line-height:1.8;text-align:left"></div><textarea id="input" placeholder="Start typing..." style="width:min(800px,92vw)"></textarea><button id="restart">Restart</button><h2 id="result"></h2><script src="../../nav.js"></script><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typing Speed Test</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Typing Speed Test</h1>
+    <p class="subtitle">Live character feedback, WPM, accuracy, best score saved.</p>
+
+    <div class="controls">
+      <label>Time
+        <select id="timeSel">
+          <option value="15">15s</option>
+          <option value="30" selected>30s</option>
+          <option value="60">60s</option>
+          <option value="120">120s</option>
+        </select>
+      </label>
+      <p id="timer" class="timer">30s</p>
+      <button id="restart" type="button">↻ Restart</button>
+    </div>
+
+    <div class="live">
+      <span>WPM <b id="live-wpm">0</b></span>
+      <span>Accuracy <b id="live-acc">100%</b></span>
+      <span>Best <b id="best">0</b></span>
+    </div>
+
+    <div id="text" class="card" aria-label="Text to type"></div>
+    <textarea id="input" placeholder="Start typing..." rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Typing input"></textarea>
+    <h2 id="result" role="status" aria-live="polite"></h2>
+  </main>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

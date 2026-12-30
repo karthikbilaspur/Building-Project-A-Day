@@ -28,3 +28,5 @@ Open `index.html` in a browser.
 └── output-images/
 
 Project 58 of the 122 Days · 122 Websites Challenge
+
+© 2026 V.Karthik. All Rights Reserved.

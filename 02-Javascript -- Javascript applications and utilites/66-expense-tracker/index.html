@@ -1,1 +1,57 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expense Tracker</title><link rel="stylesheet" href="../../nav.css"><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head><body><h1>Expense Tracker</h1><p>CRUD, localStorage, category chart with Chart.js, CSV export.</p><h2 id="balance"></h2><p id="summary"></p><input id="title" placeholder="Title"><input id="amount" type="number" placeholder="Amount (+ income, - expense)"><select id="cat"><option>Food</option><option>Travel</option><option>Shopping</option><option>Salary</option><option>Other</option></select><button id="add">Add</button><button id="csv">Export CSV</button><canvas id="chart" width="360" height="360"></canvas><div id="list" class="grid"></div><script src="../../nav.js"></script><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="app">
+    <h1>Expense Tracker</h1>
+    <p class="subtitle">CRUD, localStorage, category chart with Chart.js, CSV export.</p>
+
+    <h2 id="balance"></h2>
+    <div class="summary">
+      <div class="stat income"><span>Income</span><b id="income">₹0</b></div>
+      <div class="stat expense"><span>Expense</span><b id="expense">₹0</b></div>
+      <div class="stat"><span>This Month</span><b id="month-net">₹0</b></div>
+    </div>
+
+    <form id="form" class="form">
+      <input id="title" placeholder="Title" maxlength="60" required aria-label="Title">
+      <input id="amount" type="number" placeholder="Amount" min="0.01" step="0.01" required aria-label="Amount">
+      <select id="type" aria-label="Type">
+        <option value="expense">Expense</option>
+        <option value="income">Income</option>
+      </select>
+      <select id="cat" aria-label="Category"></select>
+      <input id="date" type="date" aria-label="Date">
+      <button id="add" type="submit">Add</button>
+      <button id="cancel-edit" type="button" class="secondary" hidden>Cancel</button>
+    </form>
+    <p id="error" class="error" role="alert"></p>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search transactions..." aria-label="Search">
+      <select id="filter-cat" aria-label="Filter by category">
+        <option value="">All Categories</option>
+      </select>
+      <button id="csv" type="button" class="secondary">Export CSV</button>
+    </div>
+
+    <div class="chart-wrap">
+      <canvas id="chart" width="360" height="360"></canvas>
+      <p id="chart-empty" class="chart-empty" hidden>No expenses yet. Add one to see the chart.</p>
+    </div>
+
+    <div id="list" class="list"></div>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

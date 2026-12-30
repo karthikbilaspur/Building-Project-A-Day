@@ -1,1 +1,250 @@
-*{box-sizing:border-box;font-family:system-ui}body{margin:0;min-height:100vh;background:#0f172a;color:#e2e8f0;display:flex;flex-direction:column;align-items:center;gap:14px;padding:90px 18px 70px;text-align:center}button{padding:10px 16px;border:0;border-radius:10px;background:#38bdf8;font-weight:700;cursor:pointer}input,select,textarea{padding:11px;border-radius:10px;border:1px solid #334155;background:#fff;color:#111}.card{background:#1e293b;padding:16px;border-radius:14px}.grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:1000px}img{max-width:100%;border-radius:12px}canvas{max-width:95vw;background:#020617;border-radius:14px}.correct{color:#4ade80}.wrong{color:#f87171;background:#450a0a}label{display:flex;gap:8px;align-items:center;justify-content:space-between;width:min(420px,90vw)}
+* {
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #0f172a;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 90px 18px 70px;
+    text-align: center;
+}
+
+body.dark {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: min(860px, 100%);
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.subtitle {
+    margin: 0;
+    opacity: 0.85;
+}
+
+#balance {
+    margin: 0;
+    font-size: 2rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.summary {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.stat {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 12px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 140px;
+}
+
+body.dark .stat {
+    background: #fff;
+    border-color: #e2e8f0;
+}
+
+.stat span {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+}
+
+.stat b {
+    font-size: 1.2rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat.income b {
+    color: #4ade80;
+}
+
+.stat.expense b {
+    color: #f87171;
+}
+
+.form,
+.toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+input,
+select {
+    padding: 11px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: inherit;
+    color-scheme: dark;
+}
+
+body.dark input,
+body.dark select {
+    background: #fff;
+    border-color: #cbd5e1;
+    color-scheme: light;
+}
+
+#title {
+    flex: 2 1 180px;
+}
+
+#amount {
+    flex: 1 1 120px;
+}
+
+#search {
+    flex: 1 1 220px;
+}
+
+button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: #38bdf8;
+    color: #082f49;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+button.secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+}
+
+body.dark button.secondary {
+    background: #e2e8f0;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+button.danger {
+    background: #f87171;
+    color: #450a0a;
+}
+
+.error {
+    margin: 0;
+    min-height: 1.2em;
+    color: #f87171;
+    font-weight: 700;
+}
+
+.chart-wrap {
+    width: min(360px, 92vw);
+    position: relative;
+}
+
+canvas {
+    max-width: 100%;
+}
+
+.chart-empty,
+.empty {
+    opacity: 0.7;
+    line-height: 1.6;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+}
+
+.card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #f87171;
+    padding: 13px 16px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+body.dark .card {
+    background: #fff;
+    border-color: #e2e8f0;
+}
+
+.card.income {
+    border-left-color: #4ade80;
+}
+
+.card .info {
+    flex: 1;
+    min-width: 0;
+}
+
+.card .info b {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card .meta {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.card .amt {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.card.income .amt {
+    color: #4ade80;
+}
+
+.card.expense .amt {
+    color: #f87171;
+}
+
+.card .row-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.card .row-actions button {
+    padding: 7px 11px;
+    font-size: 0.85rem;
+}

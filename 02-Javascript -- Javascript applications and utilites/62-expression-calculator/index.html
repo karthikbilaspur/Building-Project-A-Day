@@ -1,1 +1,45 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expression Calculator</title><link rel="stylesheet" href="../../nav.css"><link rel="stylesheet" href="styles.css"></head><body><h1>Expression Calculator</h1><p>Type full expressions, DEG/RAD, history, keyboard support. No eval().</p><input id="expr" placeholder="(12+5)*sqrt(9)^2" style="width:min(520px,90vw);font-size:1.2rem"><div><button id="deg">DEG</button><button id="calc">= Calculate</button><button id="clear">Clear History</button></div><h2 id="result"></h2><div id="history" class="grid"></div><script src="../../nav.js"></script><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expression Calculator</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Expression Calculator</h1>
+    <p class="subtitle">Type full expressions, DEG/RAD, history, keyboard support. No eval().</p>
+
+    <input id="expr" placeholder="(12+5)*sqrt(9)^2" autocomplete="off" spellcheck="false" aria-label="Expression">
+
+    <div class="actions">
+      <button id="deg" type="button" class="secondary" title="Toggle degrees / radians">DEG</button>
+      <button id="calc" type="button">= Calculate</button>
+      <button id="clear-expr" type="button" class="secondary">Clear</button>
+      <button id="clear" type="button" class="secondary">Clear History</button>
+    </div>
+
+    <div class="keys" aria-label="Insert function">
+      <button type="button" data-insert="sqrt(">sqrt</button>
+      <button type="button" data-insert="sin(">sin</button>
+      <button type="button" data-insert="cos(">cos</button>
+      <button type="button" data-insert="tan(">tan</button>
+      <button type="button" data-insert="log(">log</button>
+      <button type="button" data-insert="ln(">ln</button>
+      <button type="button" data-insert="pi">π</button>
+      <button type="button" data-insert="^">^</button>
+      <button type="button" data-insert="!">!</button>
+      <button type="button" data-insert="()">( )</button>
+    </div>
+
+    <h2 id="result" role="status" aria-live="polite"></h2>
+    <p class="hint">Try: <code>2(3+4)</code> · <code>sin(cos(0))</code> · <code>5!</code> · <code>2pi</code> · <code>-3^2</code> · ↑ for last expression</p>
+    <div id="history" class="grid"></div>
+  </main>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

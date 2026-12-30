@@ -1,1 +1,54 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Audio Visualizer</title><link rel="stylesheet" href="../../nav.css"><link rel="stylesheet" href="styles.css"></head><body><h1>Audio Visualizer</h1><p>Upload audio or play a tone, live Canvas bars via Web Audio API.</p><input type="file" id="file" accept="audio/*"><div><button id="tone">Play Tone</button><button id="stop">Stop</button><select id="theme"><option value="#38bdf8">Blue</option><option value="#4ade80">Green</option><option value="#f472b6">Pink</option></select></div><canvas id="cv" width="900" height="360"></canvas><audio id="audio" controls></audio><script src="../../nav.js"></script><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio Visualizer</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Audio Visualizer</h1>
+    <p class="subtitle">Upload audio or play a tone, live Canvas bars via Web Audio API.</p>
+
+    <label class="file-label">
+      🎵 Choose Audio File
+      <input type="file" id="file" accept="audio/*" hidden>
+    </label>
+    <p id="file-name" class="file-name">No file selected</p>
+
+    <div class="actions">
+      <button id="tone" type="button">Play Tone</button>
+      <button id="stop" type="button" class="secondary" disabled>Stop</button>
+      <select id="theme" aria-label="Bar color theme">
+        <option value="blue">Blue</option>
+        <option value="green">Green</option>
+        <option value="pink">Pink</option>
+        <option value="rainbow">Rainbow</option>
+      </select>
+      <select id="mode" aria-label="Visualization mode">
+        <option value="bars">Bars</option>
+        <option value="wave">Waveform</option>
+        <option value="circle">Circle</option>
+      </select>
+    </div>
+
+    <div class="sliders">
+      <label>Tone frequency <span id="freq-val">440 Hz</span>
+        <input type="range" id="freq" min="50" max="2000" value="440">
+      </label>
+      <label>Volume <span id="vol-val">70%</span>
+        <input type="range" id="volume" min="0" max="100" value="70">
+      </label>
+    </div>
+
+    <canvas id="cv" width="900" height="360"></canvas>
+    <audio id="audio" controls></audio>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
