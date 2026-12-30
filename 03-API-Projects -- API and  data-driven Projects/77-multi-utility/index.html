@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Multilingual multi utility app with timestamp converter and local history.">
+    <title>77 · Multi Utility</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../../nav.css">
+    <script src="script.js" defer></script>
+    <script src="../../nav.js" defer></script>
+</head>
+
+<body>
+    <header class="top"><a class="logo" href="#top">🧰 Multi<span>Utility</span></a>
+        <label class="lang"><span data-i18n="language">Language</span>
+            <select id="lang">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="mr">मराठी</option>
+            </select></label>
+    </header>
+    <main id="top">
+        <section class="hero">
+            <h1 data-i18n="title">Everyday tools, one page.</h1>
+            <p data-i18n="instructions">Pick a tool, enter a value, and press convert. Every result is saved in your
+                local history below.</p>
+            <p class="clock"><span data-i18n="now">Current timestamp</span>: <b id="nowTs">—</b> <button id="copyNow"
+                    type="button">Copy</button></p>
+        </section>
+        <div class="grid">
+            <section class="card">
+                <h2>📏 <span data-i18n="unit">Unit Converter</span></h2>
+                <label><span data-i18n="value">Value</span><input id="uVal" type="number" value="1" step="any"></label>
+                <label><span data-i18n="type">Type</span><select id="uType">
+                        <option value="km-mi">Kilometres → Miles</option>
+                        <option value="mi-km">Miles → Kilometres</option>
+                        <option value="kg-lb">Kilograms → Pounds</option>
+                        <option value="lb-kg">Pounds → Kilograms</option>
+                        <option value="c-f">Celsius → Fahrenheit</option>
+                        <option value="f-c">Fahrenheit → Celsius</option>
+                        <option value="mb-gb">MB → GB</option>
+                        <option value="gb-mb">GB → MB</option>
+                    </select></label>
+                <button class="btn" data-tool="unit" data-i18n="convert">Convert</button>
+                <p class="out" id="uOut"></p>
+            </section>
+
+            <section class="card">
+                <h2>🕒 <span data-i18n="timestamp">Timestamp Converter</span></h2>
+                <label><span data-i18n="tsInput">Unix timestamp (seconds or ms)</span><input id="tsVal" type="number"
+                        placeholder="1735689600"></label>
+                <button class="btn" data-tool="ts" data-i18n="convert">Convert</button>
+                <label><span data-i18n="dateInput">Or pick a date & time</span><input id="dateVal"
+                        type="datetime-local"></label>
+                <button class="btn ghost" data-tool="date" data-i18n="toTs">Date → Timestamp</button>
+                <p class="out" id="tsOut"></p>
+            </section>
+
+            <section class="card">
+                <h2>🔤 <span data-i18n="text">Text Tools</span></h2>
+                <label><span data-i18n="yourText">Your text</span><textarea id="txt" rows="4"
+                        placeholder="Type or paste text…"></textarea></label>
+                <div class="actions"><button class="btn" data-tool="count" data-i18n="count">Count</button>
+                    <button class="btn ghost" data-tool="upper">UPPER</button><button class="btn ghost"
+                        data-tool="lower">lower</button>
+                    <button class="btn ghost" data-tool="title">Title Case</button>
+                </div>
+                <p class="out" id="txtOut"></p>
+            </section>
+
+            <section class="card">
+                <h2>🎲 <span data-i18n="gen">Generators</span></h2>
+                <label><span data-i18n="passLen">Password length</span><input id="passLen" type="number" value="16"
+                        min="6" max="64"></label>
+                <button class="btn" data-tool="password" data-i18n="genPass">Generate password</button>
+                <label><span data-i18n="range">Random number up to</span><input id="randMax" type="number" value="100"
+                        min="2"></label>
+                <button class="btn ghost" data-tool="random" data-i18n="genNum">Generate number</button>
+                <p class="out mono" id="genOut"></p>
+            </section>
+        </div>
+        <section class="card history-card">
+            <h2>🗂 <span data-i18n="history">Local History</span></h2>
+            <p class="muted" data-i18n="historyNote">Saved only in this browser (localStorage). Nothing is uploaded.</p>
+            <ul class="history" id="history"></ul>
+            <button class="btn ghost" id="clearHistory" data-i18n="clear">Clear history</button>
+        </section>
+    </main>
+</body>
+
+</html>

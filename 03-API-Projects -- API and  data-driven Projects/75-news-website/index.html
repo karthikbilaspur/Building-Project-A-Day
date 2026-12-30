@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KarthikCoding News - searchable, filterable newsfeed with bookmarks and dark mode.">
+<title>KarthikCoding News</title>
+<script>try{var t=localStorage.getItem("news-theme");if(t)document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../../nav.css">
+<script src="script.js" defer></script>
+<script src="../../nav.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#news-section">Skip to news</a>
+<header class="header">
+  <a class="logo" href="#top">📰 Karthik<span>Coding</span> News</a>
+  <nav id="mainNav" aria-label="Main navigation"><ul>
+    <li><a href="#top" class="active">Home</a></li>
+    <li><a href="#news-section">News</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#sitemap">Sitemap</a></li>
+  </ul></nav>
+  <button id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+  <button id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+</header>
+<div class="ticker" aria-label="Breaking news"><strong>🔴 LIVE</strong><div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div></div>
+<main id="top">
+  <section class="hero">
+    <p class="date" id="today"></p>
+    <h1>Welcome to our News Website</h1>
+    <p>Get the latest news and updates here!</p>
+    <a class="btn" href="#news-section">Read More ↓</a>
+    <div class="stats"><span><b id="statTotal">0</b> Articles</span><span><b id="statSaved">0</b> Bookmarked</span><span><b id="statCats">0</b> Categories</span></div>
+  </section>
+  <section class="toolbar" aria-label="News controls">
+    <input id="search" type="search" placeholder="🔍 Search news, tags..." aria-label="Search news" autocomplete="off">
+    <div class="cats" id="cats" role="group" aria-label="Filter by category"></div>
+    <select id="sort" aria-label="Sort news">
+      <option value="new">Newest first</option><option value="old">Oldest first</option><option value="read">Most read</option>
+    </select>
+    <label class="check"><input type="checkbox" id="savedOnly"> ★ Saved only</label>
+  </section>
+  <section class="news-section" id="news-section">
+    <h2 id="resultTitle">Latest News</h2>
+    <div id="featured"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No articles found. Try another search or category.</p>
+    <button class="btn center" id="loadMore">Load More</button>
+  </section>
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <form id="contact-form" novalidate>
+      <label>Your name<input name="name" placeholder="Your name" required minlength="2" autocomplete="name"></label>
+      <label>Your email<input name="email" type="email" placeholder="Your email" required autocomplete="email"></label>
+      <label>Your message<textarea name="message" placeholder="Your message" required minlength="10" rows="4"></textarea></label>
+      <button class="btn" type="submit">Send Message</button>
+      <p id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer id="sitemap">
+  <nav aria-label="Sitemap"><a href="#top">Home</a> · <a href="#news-section">News</a> · <a href="#contact">Contact</a></nav>
+  <p>© <span id="year"></span> KarthikCoding News. Demo articles and placeholder images.</p>
+</footer>
+<dialog id="reader" aria-labelledby="rTitle">
+  <button id="closeReader" aria-label="Close article">✕</button>
+  <span class="badge" id="rCat"></span>
+  <h2 id="rTitle"></h2>
+  <p class="meta" id="rMeta"></p>
+  <img id="rImg" alt="">
+  <p id="rBody"></p>
+  <button class="btn" id="rSave" type="button">☆ Save</button>
+</dialog>
+<button id="topBtn" aria-label="Back to top">↑</button>
+</body>
+</html>

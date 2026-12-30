@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Real-time currency converter with multilingual instructions.">
+    <title>76 · Currency Converter</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../../nav.css">
+    <script src="script.js" defer></script>
+    <script src="../../nav.js" defer></script>
+</head>
+
+<body>
+    <header class="top"><a class="logo" href="#top">💱 Curren<span>See</span></a>
+        <label class="lang"><span data-i18n="language">Language</span>
+            <select id="lang">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="mr">मराठी</option>
+            </select></label>
+    </header>
+    <main id="top">
+        <section class="hero">
+            <p class="eyebrow" data-i18n="live">Live exchange rates</p>
+            <h1 data-i18n="title">Convert money, anywhere.</h1>
+            <p data-i18n="instructions">Enter an amount, choose two currencies, and see the live converted value. Use
+                swap to reverse them.</p>
+        </section>
+        <section class="card">
+            <div class="row">
+                <label><span data-i18n="amount">Amount</span><input id="amount" type="number" min="0" step="any"
+                        value="100"></label>
+                <label><span data-i18n="from">From</span><select id="from"></select></label>
+                <button id="swap" type="button" aria-label="Swap currencies">⇄</button>
+                <label><span data-i18n="to">To</span><select id="to"></select></label>
+            </div>
+            <div class="result"><span id="result">—</span><small id="rate"></small></div>
+            <p class="status" id="status" aria-live="polite"></p>
+            <div class="actions"><button class="btn" id="convert" data-i18n="convert">Convert</button>
+                <button class="btn ghost" id="copy" data-i18n="copy">Copy result</button>
+            </div>
+            <h2 data-i18n="popular">Popular conversions</h2>
+            <div class="grid" id="popular"></div>
+            <h2 data-i18n="history">Recent conversions</h2>
+            <ul class="history" id="history"></ul>
+            <button class="btn ghost" id="clearHistory" data-i18n="clear">Clear history</button>
+        </section>
+    </main>
+</body>
+
+</html>

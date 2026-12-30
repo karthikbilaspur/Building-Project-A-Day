@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Interactive solar system - click a planet to explore its details.">
+    <title>78 · Solar System Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../../nav.css">
+    <script src="script.js" defer></script>
+    <script src="../../nav.js" defer></script>
+</head>
+
+<body>
+    <header class="top"><a class="logo" href="#top">🪐 Solar<span>System</span></a>
+        <div class="controls"><button id="pauseBtn" type="button">⏸ Pause orbits</button>
+            <label>Speed <input id="speed" type="range" min="0" max="3" step="0.1" value="1"></label>
+        </div>
+    </header>
+    <main id="top">
+        <section class="hero">
+            <h1>Explore our solar system</h1>
+            <p>Click any planet, or pick one below, to see its details. Read more to expand, or open its Wikipedia page.
+            </p>
+        </section>
+        <section class="stage" aria-label="Interactive solar system">
+            <div class="sun" title="Sun">☀</div>
+            <div id="orbits"></div>
+        </section>
+        <nav class="planet-bar" id="planetBar" aria-label="Choose a planet"></nav>
+        <section class="card" id="detail" aria-live="polite"></section>
+    </main>
+</body>
+
+</html>
