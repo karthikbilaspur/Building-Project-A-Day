@@ -1,8 +1,7 @@
-<div align="center">
 
 # 🧮 Calculator Vanilla
 
-**Project 51 · 100 Days · 100 Websites**
+Project 51 · 122 Days · 122 Websites
 
 A vanilla JavaScript calculator with keyboard support and history.
 
@@ -25,11 +24,11 @@ A vanilla JavaScript calculator with keyboard support and history. No frameworks
 
 | Feature | Description |
 | --- | --- |
-| 🧮 **Full Keypad** | Digits, + − × ÷ %, decimal, ±, backspace, clear |
-| ⌨️ **Keyboard** | Type expressions, Enter, Esc, Backspace |
-| 🕘 **History** | Last 12 calculations, click to reuse |
-| 🔒 **Safe Eval** | Input sanitized before evaluation |
-| 🎯 **Precision** | Floating-point results rounded cleanly |
+| 🧮 Full Keypad | Digits, + − × ÷ %, decimal, ±, backspace, clear |
+| ⌨️ Keyboard | Type expressions, Enter, Esc, Backspace |
+| 🕘 History | Last 12 calculations, click to reuse |
+| 🔒 Safe Eval | Input sanitized before evaluation |
+| 🎯 Precision | Floating-point results rounded cleanly |
 
 ## 🚀 Getting Started
 
@@ -62,13 +61,11 @@ Open `index.html`, or serve locally with `npx serve .`
 
 ## 🛠️ Built With
 
-- **HTML5** · **CSS3** · **Vanilla JavaScript**
+- HTML5 · CSS3 · Vanilla JavaScript
 
 ---
 
-<div align="center">
-
-**Project 51 of the 100 Days · 100 Websites Challenge**
+Project 51 of the 122 Days · 122 Websites Challenge
 
 © 2026 V.Karthik. All Rights Reserved.
 

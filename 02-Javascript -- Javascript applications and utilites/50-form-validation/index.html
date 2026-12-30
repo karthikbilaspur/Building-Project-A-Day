@@ -1,22 +1,49 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Sign-up form with live validation, password strength and clear error messages.">
-<meta name="theme-color" content="#7c5cff"><title>Form Validation | Project 50</title>
-<link rel="stylesheet" href="../../nav.css"><link rel="stylesheet" href="styles.css">
-<script src="../../nav.js" defer></script><script src="script.js" defer></script></head>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sign-up form with live validation, password strength and clear error messages.">
+    <meta name="theme-color" content="#7c5cff">
+    <title>Form Validation | Project 50</title>
+    <link rel="stylesheet" href="../../nav.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="../../nav.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
 <body data-prev="../49-event-keycodes/index.html" data-next="../51-calculator-vanilla/index.html">
-<main class="page">
-<section class="panel"><div class="eyebrow">Vanilla Web Project · 50</div><h1>✅ Form Validation</h1><p class="muted">Sign-up form with live validation, password strength and clear error messages.</p></section>
-<section class="panel"><form id="form" novalidate>
-<div class="grid grid2">
-<label>Username<input type="text" id="username" autocomplete="username" placeholder="min. 3 characters"><small class="msg" id="username-msg"></small></label>
-<label>Email<input type="email" id="email" autocomplete="email" placeholder="you@example.com"><small class="msg" id="email-msg"></small></label>
-<label>Password<span class="row"><input type="password" id="password" autocomplete="new-password" placeholder="min. 8 characters" style="flex:1"><button type="button" class="btn secondary" id="toggle-pw">👁️</button></span>
-<span class="strength"><span id="strength-bar"></span></span><small class="msg" id="password-msg"></small></label>
-<label>Confirm Password<input type="password" id="confirm" autocomplete="new-password" placeholder="repeat password"><small class="msg" id="confirm-msg"></small></label>
-</div>
-<label class="check" style="margin:16px 0"><input type="checkbox" id="terms"> I agree to the terms</label>
-<small class="msg" id="terms-msg"></small>
-<div class="row"><button class="btn" type="submit">✅ Create Account</button><button class="btn ghost" type="button" id="reset-btn">Reset</button></div>
-<p class="small" id="status" aria-live="polite">Validation runs as you type and on submit.</p></form></section>
-</main></body></html>
+    <main class="page">
+        <section class="panel">
+            <div class="eyebrow">Vanilla Web Project · 50</div>
+            <h1>✅ Form Validation</h1>
+            <p class="muted">Sign-up form with live validation, password strength and clear error messages.</p>
+        </section>
+        <section class="panel">
+            <form id="form" novalidate>
+                <div class="grid grid2">
+                    <label>Username<input type="text" id="username" autocomplete="username"
+                            placeholder="min. 3 characters"><small class="msg" id="username-msg"></small></label>
+                    <label>Email<input type="email" id="email" autocomplete="email" placeholder="you@example.com"><small
+                            class="msg" id="email-msg"></small></label>
+                    <label>Password<span class="row"><input type="password" id="password" autocomplete="new-password"
+                                placeholder="min. 8 characters" style="flex:1"><button type="button"
+                                class="btn secondary" id="toggle-pw">👁️</button></span>
+                        <span class="strength"><span id="strength-bar"></span></span><small class="msg"
+                            id="password-msg"></small></label>
+                    <label>Confirm Password<input type="password" id="confirm" autocomplete="new-password"
+                            placeholder="repeat password"><small class="msg" id="confirm-msg"></small></label>
+                </div>
+                <label class="check" style="margin:16px 0"><input type="checkbox" id="terms"> I agree to the
+                    terms</label>
+                <small class="msg" id="terms-msg"></small>
+                <div class="row"><button class="btn" type="submit">✅ Create Account</button><button class="btn ghost"
+                        type="button" id="reset-btn">Reset</button></div>
+                <p class="small" id="status" aria-live="polite">Validation runs as you type and on submit.</p>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>

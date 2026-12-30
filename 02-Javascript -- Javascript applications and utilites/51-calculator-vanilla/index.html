@@ -1,16 +1,42 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A vanilla JavaScript calculator with keyboard support and history.">
-<meta name="theme-color" content="#7c5cff"><title>Calculator Vanilla | Project 51</title>
-<link rel="stylesheet" href="../../nav.css"><link rel="stylesheet" href="styles.css">
-<script src="../../nav.js" defer></script><script src="script.js" defer></script></head>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A vanilla JavaScript calculator with keyboard support and history.">
+    <meta name="theme-color" content="#7c5cff">
+    <title>Calculator Vanilla | Project 51</title>
+    <link rel="stylesheet" href="../../nav.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="../../nav.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
 <body data-prev="../50-form-validation/index.html" data-next="../52-gradient-generator/index.html">
-<main class="page">
-<section class="panel"><div class="eyebrow">Vanilla Web Project · 51</div><h1>🧮 Calculator Vanilla</h1><p class="muted">A vanilla JavaScript calculator with keyboard support and history.</p></section>
-<section class="panel calc-wrap"><div class="calc">
-<div class="display"><div class="expr" id="expr">&nbsp;</div><div class="result" id="display">0</div></div>
-<div class="keys" id="keys"></div>
-<p class="small" id="status" aria-live="polite">Keyboard works too: digits, + - * / % . Enter, Backspace, Esc.</p></div>
-<div class="history-panel"><h2 class="section-title">🕘 History</h2><div id="history"></div>
-<button class="btn ghost" id="clear-history">Clear history</button></div></section>
-</main></body></html>
+    <main class="page">
+        <section class="panel">
+            <div class="eyebrow">Vanilla Web Project · 51</div>
+            <h1>🧮 Calculator Vanilla</h1>
+            <p class="muted">A vanilla JavaScript calculator with keyboard support and history.</p>
+        </section>
+        <section class="panel calc-wrap">
+            <div class="calc">
+                <div class="display">
+                    <div class="expr" id="expr">&nbsp;</div>
+                    <div class="result" id="display">0</div>
+                </div>
+                <div class="keys" id="keys"></div>
+                <p class="small" id="status" aria-live="polite">Keyboard works too: digits, + - * / % . Enter,
+                    Backspace, Esc.</p>
+            </div>
+            <div class="history-panel">
+                <h2 class="section-title">🕘 History</h2>
+                <div id="history"></div>
+                <button class="btn ghost" id="clear-history">Clear history</button>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

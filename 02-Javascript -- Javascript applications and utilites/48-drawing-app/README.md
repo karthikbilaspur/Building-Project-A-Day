@@ -87,7 +87,7 @@ Open `index.html`, or serve locally with `npx serve .`
 
 ---
 
-Project 48 of the 100 Days · 100 Websites Challenge
+Project 48 of the 122 Days · 122 Websites Challenge
 
 © 2026 V.Karthik. All Rights Reserved.
 

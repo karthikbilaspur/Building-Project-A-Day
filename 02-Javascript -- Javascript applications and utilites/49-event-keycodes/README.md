@@ -1,8 +1,7 @@
-<div align="center">
 
 # ⌨️ Event Keycodes
 
-**Project 49 · 100 Days · 100 Websites**
+Project 49 · 100 Days · 100 Websites
 
 Press any key to see its key, code, keyCode and modifiers.
 
@@ -25,10 +24,10 @@ Press any key to see its key, code, keyCode and modifiers. No frameworks, no bui
 
 | Feature | Description |
 | --- | --- |
-| ⌨️ **Live Capture** | key, code, keyCode, which, location, modifiers, repeat |
-| 📋 **Copy JSON** | Copy the last key event as JSON |
-| 🕘 **History** | Last 20 keys, persisted |
-| ♿ **Tab Safe** | Tab is not captured, navigation still works |
+| ⌨️ Live Capture | key, code, keyCode, which, location, modifiers, repeat |
+| 📋 Copy JSON | Copy the last key event as JSON |
+| 🕘 History | Last 20 keys, persisted |
+| ♿ Tab Safe | Tab is not captured, navigation still works |
 
 ## 🚀 Getting Started
 
@@ -61,13 +60,11 @@ Open `index.html`, or serve locally with `npx serve .`
 
 ## 🛠️ Built With
 
-- **HTML5** · **CSS3** · **Vanilla JavaScript**
+- HTML5 · CSS3 · Vanilla JavaScript
 
 ---
 
-<div align="center">
-
-**Project 49 of the 100 Days · 100 Websites Challenge**
+Project 49 of the 122 Days · 122 Websites Challenge
 
 © 2026 V.Karthik. All Rights Reserved.
 

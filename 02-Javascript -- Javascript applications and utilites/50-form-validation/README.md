@@ -1,8 +1,7 @@
-<div align="center">
 
 # ✅ Form Validation
 
-**Project 50 · 100 Days · 100 Websites**
+Project 50 · 100 Days · 100 Websites
 
 Sign-up form with live validation, password strength and clear error messages.
 
@@ -25,11 +24,11 @@ Sign-up form with live validation, password strength and clear error messages. N
 
 | Feature | Description |
 | --- | --- |
-| ✅ **Live Validation** | Username, email, password, confirm — on input and blur |
-| 💪 **Strength Meter** | 5-point password scoring with color bar |
-| 👁️ **Show/Hide Password** | Toggle visibility |
-| 🎯 **Focus First Error** | Submit jumps to the first invalid field |
-| ♿ **Accessible** | aria-live status, clear messages |
+| ✅ Live Validation | Username, email, password, confirm — on input and blur |
+| 💪 Strength Meter | 5-point password scoring with color bar |
+| 👁️ Show/Hide Password | Toggle visibility |
+| 🎯 Focus First Error | Submit jumps to the first invalid field |
+| ♿ Accessible | aria-live status, clear messages |
 
 ## 🚀 Getting Started
 
@@ -62,13 +61,11 @@ Open `index.html`, or serve locally with `npx serve .`
 
 ## 🛠️ Built With
 
-- **HTML5** · **CSS3** · **Vanilla JavaScript**
+- HTML5 · CSS3 · Vanilla JavaScript
 
 ---
 
-<div align="center">
-
-**Project 50 of the 100 Days · 100 Websites Challenge**
+Project 50 of the 122 Days · 122 Websites Challenge
 
 © 2026 V.Karthik. All Rights Reserved.
 

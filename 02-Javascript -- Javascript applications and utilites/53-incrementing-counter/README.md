@@ -1,8 +1,7 @@
-<div align="center">
 
 # 🔢 Incrementing Counter
 
-**Project 53 · 100 Days · 100 Websites**
+Project 53 · 122 Days · 122 Websites
 
 Animated number counters with easing, scroll trigger and a custom counter builder.
 
@@ -25,12 +24,12 @@ Animated number counters with easing, scroll trigger and a custom counter builde
 
 | Feature | Description |
 | --- | --- |
-| 🔢 **Stat Counters** | Followers, subscribers, fans, projects |
-| 👀 **Scroll Trigger** | IntersectionObserver starts animation in view |
-| 🎞️ **Easing** | requestAnimationFrame with ease-out cubic |
-| 🎛️ **Custom Counter** | Target, duration, prefix, suffix |
-| 🇮🇳 **Indian Formatting** | toLocaleString en-IN (12,000 style) |
-| ♿ **Reduced Motion** | Jumps straight to final value |
+| 🔢 Stat Counters | Followers, subscribers, fans, projects |
+| 👀 Scroll Trigger | IntersectionObserver starts animation in view |
+| 🎞️ Easing | requestAnimationFrame with ease-out cubic |
+| 🎛️ Custom Counter | Target, duration, prefix, suffix |
+| 🇮🇳 Indian Formatting | toLocaleString en-IN (12,000 style) |
+| ♿ Reduced Motion | Jumps straight to final value |
 
 ## 🚀 Getting Started
 
@@ -63,13 +62,11 @@ Open `index.html`, or serve locally with `npx serve .`
 
 ## 🛠️ Built With
 
-- **HTML5** · **CSS3** · **Vanilla JavaScript**
+- HTML5 · CSS3 · Vanilla JavaScript
 
 ---
 
-<div align="center">
-
-**Project 53 of the 100 Days · 100 Websites Challenge**
+Project 53 of the 122 Days · 122 Websites Challenge
 
 © 2026 V.Karthik. All Rights Reserved.
 

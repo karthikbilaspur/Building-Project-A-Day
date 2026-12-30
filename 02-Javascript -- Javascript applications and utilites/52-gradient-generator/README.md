@@ -1,8 +1,7 @@
-<div align="center">
 
 # 🌈 Gradient Generator
 
-**Project 52 · 100 Days · 100 Websites**
+Project 52 · 122 Days · 122 Websites
 
 Generate linear, radial and conic gradients, copy the CSS or download a PNG.
 
@@ -25,12 +24,12 @@ Generate linear, radial and conic gradients, copy the CSS or download a PNG. No 
 
 | Feature | Description |
 | --- | --- |
-| 🌈 **3 Types** | Linear, radial and conic |
-| 🎛️ **Controls** | Two colors + angle, live preview on page background |
-| 🎲 **Random & Swap** | One-click random gradient |
-| 📋 **Copy CSS** | Ready-to-paste background rule |
-| ⬇️ **Download PNG** | 1920×1080 wallpaper export |
-| 🌈 **Presets** | 8 curated gradients |
+| 🌈 3 Types | Linear, radial and conic |
+| 🎛️ Controls | Two colors + angle, live preview on page background |
+| 🎲 Random & Swap | One-click random gradient |
+| 📋 Copy CSS | Ready-to-paste background rule |
+| ⬇️ Download PNG | 1920×1080 wallpaper export |
+| 🌈 Presets | 8 curated gradients |
 
 ## 🚀 Getting Started
 
@@ -63,13 +62,11 @@ Open `index.html`, or serve locally with `npx serve .`
 
 ## 🛠️ Built With
 
-- **HTML5** · **CSS3** · **Vanilla JavaScript**
+- HTML5 · CSS3 · Vanilla JavaScript
 
 ---
 
-<div align="center">
-
-**Project 52 of the 100 Days · 100 Websites Challenge**
+Project 52 of the 122 Days · 122 Websites Challenge
 
 © 2026 V.Karthik. All Rights Reserved.
 

@@ -1,8 +1,7 @@
-<div align="center">
 
 # ⏳ Animated Countdown
 
-**Project 54 · 100 Days · 100 Websites**
+Project 54 · 122 Days · 122 Websites
 
 Animated countdown with progress ring, custom seconds, speed and final message.
 
@@ -25,11 +24,11 @@ Animated countdown with progress ring, custom seconds, speed and final message. 
 
 | Feature | Description |
 | --- | --- |
-| ⏳ **Countdown** | Custom 1–60 seconds with pop animation |
-| ⭕ **Progress Ring** | SVG ring drains as time passes |
-| 🎛️ **Controls** | Start, pause/resume, reset, speed |
-| 💬 **Final Message** | Custom text like GO! or 🚀 |
-| ⌨️ **Spacebar** | Start / pause from keyboard |
+| ⏳ Countdown | Custom 1–60 seconds with pop animation |
+| ⭕ Progress Ring | SVG ring drains as time passes |
+| 🎛️ Controls | Start, pause/resume, reset, speed |
+| 💬 Final Message | Custom text like GO! or 🚀 |
+| ⌨️ Spacebar | Start / pause from keyboard |
 
 ## 🚀 Getting Started
 
@@ -62,13 +61,11 @@ Open `index.html`, or serve locally with `npx serve .`
 
 ## 🛠️ Built With
 
-- **HTML5** · **CSS3** · **Vanilla JavaScript**
+- HTML5 · CSS3 · Vanilla JavaScript
 
 ---
 
-<div align="center">
-
-**Project 54 of the 100 Days · 100 Websites Challenge**
+Project 54 of the 122 Days · 122 Websites Challenge
 
 © 2026 V.Karthik. All Rights Reserved.
 

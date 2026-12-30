@@ -1,21 +1,51 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Generate linear, radial and conic gradients, copy the CSS or download a PNG.">
-<meta name="theme-color" content="#7c5cff"><title>Gradient Generator | Project 52</title>
-<link rel="stylesheet" href="../../nav.css"><link rel="stylesheet" href="styles.css">
-<script src="../../nav.js" defer></script><script src="script.js" defer></script></head>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Generate linear, radial and conic gradients, copy the CSS or download a PNG.">
+    <meta name="theme-color" content="#7c5cff">
+    <title>Gradient Generator | Project 52</title>
+    <link rel="stylesheet" href="../../nav.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="../../nav.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
 <body data-prev="../51-calculator-vanilla/index.html" data-next="../53-incrementing-counter/index.html">
-<main class="page">
-<section class="panel"><div class="eyebrow">Vanilla Web Project · 52</div><h1>🌈 Gradient Generator</h1><p class="muted">Generate linear, radial and conic gradients, copy the CSS or download a PNG.</p></section>
-<section class="panel"><div class="preview" id="preview"></div>
-<div class="grid grid4" style="margin-top:18px">
-<label>Type<select id="type"><option value="linear">Linear</option><option value="radial">Radial</option><option value="conic">Conic</option></select></label>
-<label>Color 1<input type="color" id="c1" value="#7c5cff"></label>
-<label>Color 2<input type="color" id="c2" value="#22d3ee"></label>
-<label>Angle · <span id="angle-v">135°</span><input type="range" id="angle" min="0" max="360" value="135"></label></div>
-<div class="row" style="margin-top:16px"><button class="btn" id="random-btn">🎲 Random</button>
-<button class="btn secondary" id="swap-btn">⇄ Swap</button><button class="btn secondary" id="copy-btn">📋 Copy CSS</button>
-<button class="btn secondary" id="download-btn">⬇️ Download PNG</button></div>
-<pre id="css-out"></pre><p class="small" id="status" aria-live="polite">Tip: press R for a random gradient.</p></section>
-<section class="panel"><h2 class="section-title">🌈 Presets</h2><div class="grid grid4" id="presets"></div></section>
-</main></body></html>
+    <main class="page">
+        <section class="panel">
+            <div class="eyebrow">Vanilla Web Project · 52</div>
+            <h1>🌈 Gradient Generator</h1>
+            <p class="muted">Generate linear, radial and conic gradients, copy the CSS or download a PNG.</p>
+        </section>
+        <section class="panel">
+            <div class="preview" id="preview"></div>
+            <div class="grid grid4" style="margin-top:18px">
+                <label>Type<select id="type">
+                        <option value="linear">Linear</option>
+                        <option value="radial">Radial</option>
+                        <option value="conic">Conic</option>
+                    </select></label>
+                <label>Color 1<input type="color" id="c1" value="#7c5cff"></label>
+                <label>Color 2<input type="color" id="c2" value="#22d3ee"></label>
+                <label>Angle · <span id="angle-v">135°</span><input type="range" id="angle" min="0" max="360"
+                        value="135"></label>
+            </div>
+            <div class="row" style="margin-top:16px"><button class="btn" id="random-btn">🎲 Random</button>
+                <button class="btn secondary" id="swap-btn">⇄ Swap</button><button class="btn secondary"
+                    id="copy-btn">📋 Copy CSS</button>
+                <button class="btn secondary" id="download-btn">⬇️ Download PNG</button>
+            </div>
+            <pre id="css-out"></pre>
+            <p class="small" id="status" aria-live="polite">Tip: press R for a random gradient.</p>
+        </section>
+        <section class="panel">
+            <h2 class="section-title">🌈 Presets</h2>
+            <div class="grid grid4" id="presets"></div>
+        </section>
+    </main>
+</body>
+
+</html>
