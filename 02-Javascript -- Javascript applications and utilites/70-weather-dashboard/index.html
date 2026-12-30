@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="../../nav.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <h1>Weather Dashboard</h1>
+    <p>Open-Meteo, search, geolocation, Chart.js. No API key.</p>
+    <div><input id="city" placeholder="City"><button id="search">Search</button><button id="geo">My Location</button>
+    </div>
+    <h2 id="status"></h2>
+    <div id="cards" class="grid"></div><canvas id="chart" width="800" height="300"></canvas>
+    <script src="../../nav.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

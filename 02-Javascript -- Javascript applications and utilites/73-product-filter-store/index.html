@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Filter Store</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Product Filter Store</h1>
+  <p>Search+category+sort, cart localStorage.</p>
+
+  <div>
+    <input id="search" placeholder="Search">
+    <select id="cat">
+      <option>All</option>
+      <option>Electronics</option>
+      <option>Fashion</option>
+      <option>Home</option>
+    </select>
+    <select id="sort">
+      <option value="">Sort</option>
+      <option value="low">Low-High</option>
+      <option value="high">High-Low</option>
+    </select>
+    <button id="cartBtn">Cart (<span id="count">0</span>)</button>
+  </div>
+
+  <div id="grid" class="grid"></div>
+  <div id="cart" class="card" hidden></div>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

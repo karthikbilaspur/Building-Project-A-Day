@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Step Form</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Multi-Step Form</h1>
+  <p>Wave labels, per-step validation, progress state — vanilla JS.</p>
+
+  <div class="container">
+    <div class="progress"><div id="bar"></div></div>
+    <p id="stepLabel"></p>
+
+    <form id="form" novalidate>
+      <section class="step active">
+        <h2>Personal Info</h2>
+        <div class="form-control">
+          <input id="name" required>
+          <label>Full Name</label>
+        </div>
+        <div class="form-control">
+          <input id="email" type="email" required>
+          <label>Email</label>
+        </div>
+        <p class="error"></p>
+      </section>
+
+      <section class="step">
+        <h2>Account</h2>
+        <div class="form-control">
+          <input id="username" required>
+          <label>Username</label>
+        </div>
+        <div class="form-control">
+          <input id="password" type="password" required>
+          <label>Password</label>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="show"> Show password
+        </label>
+        <p class="error"></p>
+      </section>
+
+      <section class="step">
+        <h2>Preferences</h2>
+        <label>Interest
+          <select id="interest">
+            <option>JavaScript</option>
+            <option>Python</option>
+            <option>Design</option>
+            <option>AI</option>
+          </select>
+        </label>
+        <label>Experience
+          <select id="level">
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="newsletter" checked> Subscribe to newsletter
+        </label>
+        <p class="error"></p>
+      </section>
+
+      <section class="step">
+        <h2>Review</h2>
+        <div id="review"></div>
+        <p class="error"></p>
+      </section>
+
+      <div class="btns">
+        <button type="button" id="back">Back</button>
+        <button type="button" id="next">Next</button>
+      </div>
+    </form>
+
+    <div id="success" hidden>
+      <h2>✅ Submitted!</h2>
+      <p id="summary"></p>
+      <button onclick="location.reload()">Start Again</button>
+    </div>
+  </div>
+
+  <script src="../../nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
