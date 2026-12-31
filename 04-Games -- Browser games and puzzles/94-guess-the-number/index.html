@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>94 Guess The Number | V.Karthik</title>
+    <link rel="stylesheet" href="../../nav.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <h1>Guess The Number</h1>
+    <p id="range">Guess 1 to 100</p>
+
+    <div class="stats">
+        <span>🎯 Tries: <b id="tries">0</b></span>
+        <span>❤️ Left: <b id="left">10</b></span>
+        <span>🏆 Best: <b id="best">-</b></span>
+        <span>⭐ Score: <b id="score">0</b></span>
+    </div>
+
+    <div class="bar">
+        <div id="fill"></div>
+        <div id="marker"></div>
+    </div>
+    <div class="bar-labels"><span id="lowLabel">1</span><span id="highLabel">100</span></div>
+
+    <div class="row">
+        <input id="guess" type="number" min="1" max="100" placeholder="?">
+        <button id="check">Guess</button>
+    </div>
+
+    <p id="msg"></p>
+    <div id="history"></div>
+
+    <div class="controls">
+        <select id="difficulty">
+            <option value="50,10">Easy · 1-50</option>
+            <option value="100,10" selected>Medium · 1-100</option>
+            <option value="500,12">Hard · 1-500</option>
+            <option value="1000,15">Expert · 1-1000</option>
+        </select>
+        <button id="reset">New Game</button>
+    </div>
+
+    <script src="../../nav.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

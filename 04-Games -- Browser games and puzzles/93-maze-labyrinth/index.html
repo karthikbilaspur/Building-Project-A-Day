@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>93 Maze Labyrinth | V.Karthik</title>
+<link rel="stylesheet" href="../../nav.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1>Maze Labyrinth</h1>
+
+<div class="stats">
+  <span>⏱ Time: <b id="time">0.0s</b></span>
+  <span>👣 Moves: <b id="moves">0</b></span>
+  <span>🏆 Best: <b id="best">-</b></span>
+</div>
+
+<canvas id="c" width="420" height="420"></canvas>
+
+<p>Arrow keys / WASD / swipe to reach 🏁</p>
+<p id="msg"></p>
+
+<div class="controls">
+  <select id="difficulty">
+    <option value="15">Easy</option>
+    <option value="21" selected>Medium</option>
+    <option value="31">Hard</option>
+    <option value="41">Expert</option>
+  </select>
+  <button id="hint">Hint</button>
+  <button id="reset">New Maze</button>
+</div>
+
+<div class="touch">
+  <span></span><button data-dir="up">↑</button><span></span>
+  <button data-dir="left">←</button>
+  <button data-dir="down">↓</button>
+  <button data-dir="right">→</button>
+</div>
+
+<script src="../../nav.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-family: system-ui, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    text-align: center;
+    padding: 90px 16px 70px;
+}
+
+h1,
+p {
+    margin: 0;
+}
+
+#msg {
+    min-height: 24px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #facc15;
+}
+
+.game {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+canvas {
+    background: #1e293b;
+    border-radius: 12px;
+    max-width: 95vw;
+    height: auto;
+}
+
+#c {
+    border: 3px solid #334155;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 110px;
+    padding: 14px;
+    background: #1e293b;
+    border-radius: 12px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #94a3b8;
+}
+
+.panel b {
+    font-size: 22px;
+    color: #f8fafc;
+}
+
+#next {
+    margin: 0 auto;
+    background: #0f172a;
+}
+
+button {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #38bdf8;
+    color: #082f49;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+.touch {
+    display: none;
+    gap: 8px;
+}
+
+.touch button {
+    width: 52px;
+    height: 52px;
+    font-size: 22px;
+    padding: 0;
+}
+
+@media (max-width: 560px) {
+    .touch {
+        display: flex;
+    }
+
+    .panel {
+        min-width: 92px;
+        padding: 10px;
+    }
+}

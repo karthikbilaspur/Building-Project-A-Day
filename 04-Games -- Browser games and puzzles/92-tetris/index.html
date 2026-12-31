@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>92 Tetris | V.Karthik</title>
+<link rel="stylesheet" href="../../nav.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1>Tetris</h1>
+
+<div class="game">
+  <canvas id="c" width="240" height="480"></canvas>
+
+  <div class="panel">
+    <p>Next</p>
+    <canvas id="next" width="96" height="96"></canvas>
+
+    <p>Score<br><b id="score">0</b></p>
+    <p>Best<br><b id="best">0</b></p>
+    <p>Lines<br><b id="lines">0</b></p>
+    <p>Level<br><b id="level">1</b></p>
+  </div>
+</div>
+
+<p>← → ↓ move &nbsp; ↑ rotate &nbsp; Space hard drop &nbsp; P pause</p>
+<p id="msg"></p>
+
+<div class="touch">
+  <button data-key="ArrowLeft">←</button>
+  <button data-key="ArrowDown">↓</button>
+  <button data-key="ArrowRight">→</button>
+  <button data-key="ArrowUp">↻</button>
+  <button data-key="Space">⤓</button>
+</div>
+
+<button id="reset">Reset</button>
+
+<script src="../../nav.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

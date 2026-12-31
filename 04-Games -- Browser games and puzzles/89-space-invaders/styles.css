@@ -1,0 +1,125 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-family: system-ui, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    text-align: center;
+    padding: 90px 16px 70px
+}
+
+h1 {
+    margin: 0
+}
+
+button {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #38bdf8;
+    color: #082f49;
+    font-weight: 700;
+    cursor: pointer
+}
+
+button:disabled {
+    opacity: .4
+}
+
+input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 0;
+    font-size: 18px;
+    width: 120px;
+    text-align: center
+}
+
+canvas {
+    background: #1e293b;
+    border-radius: 12px;
+    max-width: 95vw;
+    height: auto
+}
+
+#board {
+    display: grid;
+    gap: 6px;
+    justify-content: center
+}
+
+#options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 260px
+}
+
+#keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 520px;
+    justify-content: center
+}
+
+.cell {
+    width: 64px;
+    height: 64px;
+    font-size: 28px;
+    background: #e2e8f0
+}
+
+.cell.small {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    padding: 0
+}
+
+.sel {
+    outline: 4px solid #facc15
+}
+
+.dark {
+    background: #b45309
+}
+
+.light {
+    background: #fde68a
+}
+
+.pad {
+    width: 130px;
+    height: 130px;
+    border-radius: 18px;
+    opacity: .55
+}
+
+.pad.on {
+    opacity: 1;
+    transform: scale(.96)
+}
+
+#board:has(.pad) {
+    grid-template-columns: repeat(2, 130px)
+}
+
+#board:has(.cell) {
+    grid-template-columns: repeat(3, 64px)
+}
+
+body:has(#board .small) #board {
+    grid-template-columns: repeat(9, 36px) !important
+}
+
+/* board sizes set per game below */
