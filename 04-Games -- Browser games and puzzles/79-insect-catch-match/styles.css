@@ -9,17 +9,13 @@
     --muted: #a5adba;
     --line: #343b48;
     --accent: #a8e063;
-    --accent2: #75b9ff;
+    --gold: #ffd166;
     --danger: #ff7d85;
     --shadow: 0 18px 60px #0005
 }
 
 * {
     box-sizing: border-box
-}
-
-html {
-    scroll-behavior: smooth
 }
 
 body {
@@ -30,19 +26,9 @@ body {
     font: 16px/1.55 'DM Sans', sans-serif
 }
 
-button,
-input,
-textarea,
-select {
-    font: inherit
-}
-
 button {
+    font: inherit;
     cursor: pointer
-}
-
-a {
-    color: inherit
 }
 
 .shell {
@@ -96,7 +82,7 @@ h2 {
 }
 
 .lead {
-    max-width: 620px;
+    max-width: 640px;
     color: var(--muted);
     font-size: 1.04rem
 }
@@ -113,9 +99,9 @@ h2 {
     color: var(--muted)
 }
 
-.grid {
-    display: grid;
-    gap: 18px
+.notice {
+    color: var(--muted);
+    font-size: .86rem
 }
 
 .btn {
@@ -145,54 +131,6 @@ h2 {
     border-color: var(--line)
 }
 
-.btn.danger {
-    background: #4b242b;
-    color: #ffdce0;
-    border-color: #71333d
-}
-
-.field {
-    display: grid;
-    gap: 7px
-}
-
-.field label {
-    font-size: .84rem;
-    color: var(--muted);
-    font-weight: 600
-}
-
-.field input,
-.field textarea,
-.field select,
-input.control,
-select.control,
-textarea.control {
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #11151b;
-    color: var(--text);
-    padding: 12px 13px;
-    outline: none
-}
-
-.field textarea,
-textarea.control {
-    min-height: 110px;
-    resize: vertical
-}
-
-.field input:focus,
-.field textarea:focus,
-.field select:focus,
-input.control:focus,
-select.control:focus,
-textarea.control:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px #a8e06322
-}
-
 .actions {
     display: flex;
     flex-wrap: wrap;
@@ -208,76 +146,15 @@ textarea.control:focus {
     font-size: .75rem
 }
 
-.notice {
-    color: var(--muted);
-    font-size: .84rem
-}
-
 .status {
     min-height: 24px;
     color: var(--accent);
     font-size: .86rem
 }
 
-.stat {
-    font: 700 2.1rem 'Space Grotesk';
-    letter-spacing: -.05em
-}
-
-.card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 20px
-}
-
-.skip {
-    position: absolute;
-    top: -80px;
-    left: 10px;
-    background: var(--accent);
-    color: #111;
-    padding: 10px;
-    z-index: 99
-}
-
-.skip:focus {
-    top: 10px
-}
-
 :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px
-}
-
-@media(max-width:650px) {
-    .shell {
-        width: min(100% - 26px, 1100px);
-        padding-top: 25px
-    }
-
-    .topline {
-        margin-bottom: 32px
-    }
-
-    .panel {
-        padding: 18px
-    }
-
-    .actions .btn {
-        flex: 1
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-
-    *,
-    *:before,
-    *:after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important
-    }
 }
 
 .setup,
@@ -320,7 +197,7 @@ textarea.control:focus {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-    margin: 14px 0 24px
+    margin: 14px 0 18px
 }
 
 .bug-choice {
@@ -332,7 +209,8 @@ textarea.control:focus {
     border: 1px solid var(--line);
     border-radius: 12px;
     background: #11161d;
-    font-size: 1.8rem
+    font-size: 1.8rem;
+    color: var(--text)
 }
 
 .bug-choice span {
@@ -342,7 +220,7 @@ textarea.control:focus {
 
 .hud {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 8px
 }
 
@@ -364,10 +242,31 @@ textarea.control:focus {
     font: 700 1.35rem 'Space Grotesk'
 }
 
+#combo.hot {
+    color: var(--gold)
+}
+
+.combo-bar {
+    height: 5px;
+    background: #10151b;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    margin-top: 8px;
+    overflow: hidden
+}
+
+.combo-bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--gold);
+    border-radius: 99px
+}
+
 .playfield {
     height: min(48vh, 420px);
     min-height: 270px;
-    margin: 18px 0;
+    margin: 14px 0 18px;
     background: radial-gradient(circle at center, #263342, #11161d 75%);
     border: 1px solid #3a4554;
     border-radius: 15px;
@@ -376,50 +275,149 @@ textarea.control:focus {
     touch-action: manipulation
 }
 
+.playfield.miss {
+    animation: shake .3s;
+    border-color: var(--danger);
+    box-shadow: inset 0 0 0 2px #ff7d8555
+}
+
+@keyframes shake {
+    25% {
+        transform: translateX(-5px)
+    }
+
+    50% {
+        transform: translateX(5px)
+    }
+
+    75% {
+        transform: translateX(-3px)
+    }
+}
+
 .game-hint {
     position: absolute;
     inset: 0;
     display: grid;
     place-items: center;
     color: #8894a3;
+    pointer-events: none;
+    margin: 0
+}
+
+.paused-label {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font: 700 1.4rem 'Space Grotesk';
+    color: var(--muted);
     pointer-events: none
 }
 
 .bug {
     position: absolute;
+    left: 0;
+    top: 0;
     border: 0;
     background: transparent;
-    font-size: clamp(2rem, 5vw, 3rem);
     padding: 4px;
+    line-height: 1;
     filter: drop-shadow(0 5px 8px #0008);
-    animation: bugpop .18s ease-out
+    will-change: transform;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent
 }
 
-.bug:focus-visible {
-    outline: 2px solid var(--accent);
-    border-radius: 50%
+.bug.golden {
+    filter: drop-shadow(0 0 12px var(--gold)) drop-shadow(0 5px 8px #0008)
 }
 
-@keyframes bugpop {
-    from {
-        transform: scale(.4)
-    }
+.bug.caught {
+    pointer-events: none;
+    animation: squash .22s ease-out forwards
+}
 
+@keyframes squash {
     to {
-        transform: scale(1)
+        transform: var(--t) scale(1.6) rotate(25deg);
+        opacity: 0
+    }
+}
+
+.floater {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font: 700 1rem 'Space Grotesk';
+    color: var(--accent);
+    pointer-events: none;
+    animation: floatUp .7s ease-out forwards;
+    z-index: 3
+}
+
+.floater.gold {
+    color: var(--gold);
+    font-size: 1.2rem
+}
+
+@keyframes floatUp {
+    to {
+        transform: translate(-50%, -160%);
+        opacity: 0
     }
 }
 
 .score-final {
     font: 700 4rem 'Space Grotesk';
     color: var(--accent);
-    margin: 10px 0
+    margin: 10px 0;
+    line-height: 1
 }
 
-.foot {
-    text-align: center;
-    margin-top: 34px;
-    font-size: .8rem
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 18px 0 22px
+}
+
+.stats div {
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    background: #10151b;
+    border: 1px solid var(--line);
+    border-radius: 11px
+}
+
+.stats span {
+    font-size: .68rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted)
+}
+
+.stats b {
+    font: 700 1.25rem 'Space Grotesk'
+}
+
+@media(max-width:650px) {
+    .shell {
+        width: min(100% - 26px, 1100px);
+        padding-top: 25px
+    }
+
+    .topline {
+        margin-bottom: 32px
+    }
+
+    .panel {
+        padding: 18px
+    }
+
+    .actions .btn {
+        flex: 1
+    }
 }
 
 @media(max-width:550px) {
@@ -433,6 +431,10 @@ textarea.control:focus {
         align-items: center
     }
 
+    .hud {
+        grid-template-columns: repeat(3, 1fr)
+    }
+
     .hud b {
         font-size: 1.05rem
     }
@@ -443,5 +445,19 @@ textarea.control:focus {
 
     .bugs {
         justify-content: center
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *:before,
+    *:after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important
     }
 }

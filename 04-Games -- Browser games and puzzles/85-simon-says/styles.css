@@ -1,401 +1,128 @@
-/* ============================================================
-   Simon Says — styles.css
-   ============================================================ */
-
-:root {
-    --primary: #e74c3c;
-    --secondary: #f1c40f;
-    --success: #2ecc71;
-    --danger: #c0392b;
-    --info: #3498db;
-    --text: #ecf0f1;
-    --bg-dark: #2c3e50;
-    --bg-light: #34495e;
-    --border: #95a5a6;
-    --font-header: 'Bangers', cursive;
-    --font-game: 'Press Start 2P', monospace;
-    --font-body: 'Roboto', sans-serif;
-}
-
 * {
-    box-sizing: border-box;
+    box-sizing: border-box
 }
 
 body {
-    font-family: var(--font-body);
     margin: 0;
-    padding: 20px;
-    background: linear-gradient(135deg, var(--bg-dark), var(--bg-light));
-    color: var(--text);
-    text-align: center;
     min-height: 100vh;
-    /* NOT flex: nav.js injects its bar + footer into body,
-     and a flex row would push the game off-screen */
-    display: block;
-    overflow-x: hidden;
-}
-
-.game-wrapper {
-    background: rgba(0, 0, 0, 0.7);
-    border: 5px solid var(--border);
-    border-radius: 15px;
-    padding: 30px;
-    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
-    width: min(820px, 100%);
-    margin: 40px auto;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-}
-
-.game-title {
-    font-family: var(--font-header);
-    font-size: clamp(2.6em, 8vw, 4em);
-    color: var(--primary);
-    text-shadow: 4px 4px 0 var(--danger);
-    letter-spacing: 2px;
-    margin: 0 0 6px;
-}
-
-.game-tagline {
-    font-family: var(--font-game);
-    font-size: clamp(0.65em, 2.5vw, 0.85em);
-    color: var(--secondary);
-    margin: 0;
-    line-height: 1.7;
-}
-
-/* ---------- Info bar ---------- */
-#game-info {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-family: var(--font-game);
-    font-size: 0.78em;
-    background: var(--bg-light);
-    padding: 15px 10px;
-    border-radius: 8px;
-    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
-}
-
-#game-info p {
-    margin: 0;
-}
-
-#game-info span {
-    color: var(--secondary);
-    margin-left: 6px;
-}
-
-/* ---------- Display ---------- */
-#game-display {
-    min-height: 190px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    gap: 14px;
-    background: var(--bg-dark);
-    border: 2px dashed var(--border);
-    border-radius: 10px;
-    padding: 22px;
-}
-
-#simon-says-display {
-    font-family: var(--font-game);
-    font-size: clamp(1.1em, 4vw, 1.7em);
-    color: var(--primary);
-    margin: 0;
-    line-height: 1.5;
-}
-
-#simon-says-display.trick {
-    color: var(--info);
-}
-
-#command-display {
-    font-family: var(--font-game);
-    font-size: clamp(0.95em, 3.5vw, 1.4em);
-    color: var(--secondary);
-    min-height: 1.6em;
-    margin: 0;
-    line-height: 1.6;
-    text-transform: capitalize;
-}
-
-#command-display.pop {
-    animation: pop 0.3s ease;
-}
-
-@keyframes pop {
-    0% {
-        transform: scale(0.7);
-        opacity: 0;
-    }
-
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-#progress-display {
-    font-size: 1.3em;
-    letter-spacing: 6px;
-    margin: 0;
-    min-height: 1.4em;
-}
-
-/* Timer: track + fill */
-.timer-track {
-    width: 100%;
-    height: 15px;
-    background: rgba(0, 0, 0, 0.35);
-    border-radius: 99px;
-    overflow: hidden;
-}
-
-#countdown-timer {
-    height: 100%;
-    width: 100%;
-    background: var(--success);
-    border-radius: 99px;
-}
-
-#countdown-timer.low {
-    background: var(--primary);
-}
-
-/* ---------- Action grid ---------- */
-#action-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 12px;
-}
-
-#action-grid:empty {
-    display: none;
-}
-
-.action-btn {
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 1em;
-    text-transform: capitalize;
-    padding: 16px 10px;
-    border: none;
-    border-radius: 10px;
-    background: var(--bg-light);
-    color: var(--text);
-    cursor: pointer;
-    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
-    transition: transform 0.15s ease, background 0.2s ease;
-}
-
-.action-btn:hover:not(:disabled) {
-    background: #3f5873;
-    transform: translateY(-2px);
-}
-
-.action-btn.correct {
-    background: var(--success);
-    color: #123;
-}
-
-.action-btn.wrong {
-    background: var(--danger);
-    animation: shake 0.4s ease;
-}
-
-.action-btn:disabled {
-    opacity: 0.55;
-    cursor: default;
-}
-
-@keyframes shake {
-
-    0%,
-    100% {
-        transform: translateX(0);
-    }
-
-    25% {
-        transform: translateX(-7px);
-    }
-
-    75% {
-        transform: translateX(7px);
-    }
-}
-
-/* ---------- Controls ---------- */
-#game-controls {
-    display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
     gap: 16px;
-    background: var(--bg-light);
-    padding: 18px;
+    font-family: system-ui, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    text-align: center;
+    padding: 90px 16px 70px
+}
+
+h1 {
+    margin: 0
+}
+
+button {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #38bdf8;
+    color: #082f49;
+    font-weight: 700;
+    cursor: pointer
+}
+
+button:disabled {
+    opacity: .4
+}
+
+input {
+    padding: 10px;
     border-radius: 8px;
-    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
+    border: 0;
+    font-size: 18px;
+    width: 120px;
+    text-align: center
 }
 
-.btn {
-    font-family: var(--font-game);
-    font-size: 0.8em;
-    padding: 15px 22px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    text-transform: uppercase;
-    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
-    transition: transform 0.2s ease, background 0.2s ease;
+canvas {
+    background: #1e293b;
+    border-radius: 12px;
+    max-width: 95vw;
+    height: auto
 }
 
-.btn-primary {
-    background: var(--primary);
-    color: #fff;
-    border-bottom: 4px solid var(--danger);
+#board {
+    display: grid;
+    gap: 6px;
+    justify-content: center
 }
 
-.btn-primary:hover:not(:disabled) {
-    background: #ff6b6b;
-    transform: translateY(-2px);
-}
-
-.btn-danger {
-    background: var(--bg-dark);
-    color: var(--text);
-    border-bottom: 4px solid #000;
-}
-
-.btn-small {
-    padding: 12px 16px;
-    background: var(--bg-dark);
-    color: #fff;
-}
-
-.btn:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-}
-
-.btn:focus-visible,
-.action-btn:focus-visible {
-    outline: 3px solid var(--secondary);
-    outline-offset: 2px;
-}
-
-.difficulty-select {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-game);
-    font-size: 0.72em;
-}
-
-.difficulty-select select {
-    padding: 9px 12px;
-    border-radius: 5px;
-    background: var(--bg-dark);
-    color: var(--text);
-    border: 1px solid var(--border);
-    font-size: 1.1em;
-    cursor: pointer;
-}
-
-/* ---------- Feedback ---------- */
-#game-feedback {
-    min-height: 46px;
-    font-family: var(--font-game);
-    font-size: 0.85em;
-    line-height: 1.6;
-    padding: 12px;
-    border-radius: 8px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-#game-feedback.feedback-correct {
-    background: var(--success);
-    color: #123;
-    opacity: 1;
-}
-
-#game-feedback.feedback-wrong {
-    background: var(--danger);
-    color: #fff;
-    opacity: 1;
-}
-
-#game-feedback.feedback-info {
-    background: var(--info);
-    color: #fff;
-    opacity: 1;
-}
-
-/* ---------- Footer ---------- */
-.game-footer {
-    border-top: 1px dashed var(--border);
-    padding-top: 18px;
+#options {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    font-size: 0.9em;
+    gap: 10px;
+    min-width: 260px
 }
 
-.game-footer p {
-    margin: 0;
+#keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 520px;
+    justify-content: center
 }
 
-details {
-    background: var(--bg-light);
-    border-radius: 8px;
-    padding: 12px 16px;
-    text-align: left;
+.cell {
+    width: 64px;
+    height: 64px;
+    font-size: 28px;
+    background: #e2e8f0
 }
 
-summary {
-    font-family: var(--font-game);
-    font-size: 0.75em;
-    color: var(--secondary);
-    cursor: pointer;
+.cell.small {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    padding: 0
 }
 
-details p {
-    margin-top: 10px;
-    line-height: 1.55;
+.sel {
+    outline: 4px solid #facc15
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-    #command-display.pop,
-    .action-btn.wrong {
-        animation: none;
-    }
+.dark {
+    background: #b45309
 }
 
-@media (max-width: 600px) {
-    body {
-        padding: 10px;
-    }
+.light {
+    background: #fde68a
+}
 
-    .game-wrapper {
-        padding: 20px 16px;
-        margin: 20px auto;
-    }
+.pad {
+    width: 130px;
+    height: 130px;
+    border-radius: 18px;
+    opacity: .55
+}
 
-    #game-info {
-        font-size: 0.62em;
-    }
+.pad.on {
+    opacity: 1;
+    transform: scale(.96)
+}
 
-    .btn {
-        width: 100%;
-    }
+#board:has(.pad) {
+    grid-template-columns: repeat(2, 130px)
+}
 
-    #action-grid {
-        grid-template-columns: 1fr 1fr;
-    }
+#board:has(.cell) {
+    grid-template-columns: repeat(3, 64px)
+}
+
+body:has(#board .small) #board {
+    grid-template-columns: repeat(9, 36px) !important
+}
+
+/* board sizes set per game below */
+#board {
+    grid-template-columns: repeat(2, 130px)
 }

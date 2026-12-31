@@ -1,30 +1,53 @@
-# 🧠 Simon Says: The Modern Challenge
+# 85 - Simon Says
 
-Only obey commands that start with "Simon says" — then click them
-back in order from memory.
+A memory sequence game built with HTML, CSS, and JavaScript.
 
-## ✨ Features
+## How to Play
 
-- Real Simon Says rules — trick commands without "Simon says"
-  must be ignored; clicking one costs a life
-- Memory recall — action buttons (real + tricks + distractors,
-  shuffled) must be clicked in the exact order shown
-- 3 lives, replay the round after a mistake
-- Scaling difficulty — sequences grow every 2 rounds and
-  display faster; Easy / Medium / Hard presets
-- Scoring — 10 points per command + time bonus; best score saved
-- Progress dots (●○), timer bar that turns red when low
-- Sound effects via WebAudio (no audio files), mutable
-- Quit button safely cancels the async game loop (token pattern)
-- Retro Bangers / Press Start 2P styling, responsive
+- Press Start.
+- Watch the color sequence.
+- Repeat the sequence in the correct order.
+- Each level adds one more color.
 
-## 🚀 Run
+## Controls
 
-Open `index.html`. Keep the folder one level below the repo root so
-`../nav.css` and `../nav.js` resolve for previous/next navigation.
+- Mouse click / Tap - Select color
+- Start button - Start / restart
 
-## 🛠 Tech
+## Features
 
-HTML5 · CSS animations · Vanilla JS (async/await) · WebAudio · localStorage
+- Level system
+- Random sequence generation
+- Visual flash feedback
+- Game over on wrong input
 
-Made with ❤️ by V.Karthik · KarthikCodingSolutions · MIT
+## Tech Used
+
+- HTML5
+- CSS3
+- JavaScript
+
+## Files
+
+- index.html - structure
+- styles.css - styling
+- script.js - game logic
+- output-images/ - screenshots
+
+## Author
+
+V.Karthik
+
+Shared navigation: `../../nav.css` and `../../nav.js`.
+
+Note: planet sizes and orbit distances are stylised for visibility, not to scale.
+
+License
+
+MIT License
+
+This project is open source and available under the MIT License.
+
+Project 85 of the 122 Days · 122 Websites Challenge
+
+© 2026 V.Karthik. All Rights Reserved.

@@ -1,38 +1,51 @@
-# Hangman
+# 87 - Hangman
 
-Project: `118-hangaman`
-Stack: HTML5, CSS3 and vanilla JavaScript only.
+A word guessing game built with HTML, CSS, and JavaScript.
 
-## Overview
+## How to Play
 
-Guess the hidden word letter by letter before the drawing is complete.
-48 words across 8 categories, each with a clue.
+- A random word is selected.
+- Click letters to guess the word.
+- Correct letters are revealed.
+- Six wrong guesses and the game ends.
+
+## Controls
+
+- Mouse click / Tap - Guess a letter
+- New Word button - Restart
 
 ## Features
 
-- SVG gallows that draws one part per wrong guess, scaled to difficulty
-- On-screen keyboard with correct / wrong states, plus physical keyboard
-- Category picker and three difficulties (8 / 6 / 5 attempts)
-- Clue for every word, hint reveals a letter at the cost of one attempt
-- Guess the whole word from the input box
-- Words never repeat until the selected pool is exhausted
-- Wins, losses, win rate, streak and best streak saved in localStorage
-- Previous / next navigation through shared `../nav.js` and `../nav.css`
+- Random word selection
+- On-screen keyboard
+- Hangman drawing stages
+- Win and game over messages
+
+## Tech Used
+
+- HTML5
+- CSS3
+- JavaScript
 
 ## Files
 
-- `index.html` — semantic page structure, SVG drawing and controls.
-- `styles.css` — Hangman-only responsive styling.
-- `script.js` — word bank, game state, rendering and stats.
-- `output-images/` — reserved for screenshots.
+- index.html - structure
+- styles.css - styling
+- script.js - game logic
+- output-images/ - screenshots
 
-## Run locally
+## Author
 
-Open `index.html` in a modern browser, or run `python -m http.server 8000`
-and visit `http://localhost:8000` so the shared nav files load correctly.
+V.Karthik
 
-## Notes and limitations
+Shared navigation: `../../nav.css` and `../../nav.js`.
 
-- No framework, package installation or build step.
-- The word bank is built into `script.js`; add entries to `WORDS` to expand it.
-- Stats are local to this browser.
+## License
+
+MIT License
+
+This project is open source and available under the MIT License.
+
+Project 87 of the 123 Days · 123 Websites Challenge
+
+© 2026 V.Karthik. All Rights Reserved.

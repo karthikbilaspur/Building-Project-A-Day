@@ -30,7 +30,25 @@
                     <div><span>BEST</span><b id="best">—</b></div>
                 </div>
 
-                <div class="board" id="board" aria-label="Memory card board"></div>
+                <div class="board-wrap">
+                    <div class="board" id="board" aria-label="Memory card board"></div>
+                    <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+                    <div class="win-panel" id="winPanel" hidden>
+                        <p class="eyebrow">All pairs found</p>
+                        <h2 id="winTitle">You won! 🎉</h2>
+                        <div class="win-stats">
+                            <div><span>Moves</span><b id="winMoves">0</b></div>
+                            <div><span>Time</span><b id="winTime">0:00</b></div>
+                            <div><span>Accuracy</span><b id="winAccuracy">0%</b></div>
+                        </div>
+                        <p class="notice" id="winBest"></p>
+                        <div class="actions">
+                            <button class="btn" id="playAgain">Play again</button>
+                            <button class="btn secondary" id="retryBoard">Retry same board</button>
+                        </div>
+                    </div>
+                </div>
 
                 <p class="status" id="status" aria-live="polite">Press New game to begin.</p>
             </div>
@@ -60,14 +78,15 @@
 
                 <div class="actions">
                     <button class="btn" id="start">New game</button>
-                    <button class="btn secondary" id="restart">Restart</button>
-                    <button class="btn secondary" id="pause">Pause</button>
-                    <button class="btn ghost" id="peek">Peek +3</button>
+                    <button class="btn secondary" id="restart" disabled>Restart</button>
+                    <button class="btn secondary" id="pause" disabled>Pause</button>
+                    <button class="btn ghost" id="peek" disabled>Peek +3</button>
                 </div>
 
                 <p class="notice">
-                    Click or tap a card to flip it. <kbd>P</kbd> pause · <kbd>R</kbd> restart.
+                    Click or tap a card to flip it. <kbd>P</kbd> pause · <kbd>R</kbd> restart same board.
                     Peek shows all cards for 1.5 seconds and adds 3 moves.
+                    Changing difficulty or theme starts a new game.
                 </p>
 
                 <div class="legend">
@@ -77,6 +96,6 @@
                 </div>
             </aside>
         </section>
-</main>
+    </main>
 </body>
 </html>

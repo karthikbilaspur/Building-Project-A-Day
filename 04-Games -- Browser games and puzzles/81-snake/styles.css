@@ -1,19 +1,18 @@
-/* ============================================================
-   Retro Snake Classic — styles.css
-   ============================================================ */
-
 :root {
   --bg: #2c3e50;
   --accent: #f1c40f;
   --primary-btn: #27ae60;
   --text: #ecf0f1;
   --panel: #34495e;
-  --overlay-bg: rgba(0, 0, 0, 0.82);
+  --overlay-bg: rgba(0, 0, 0, .82);
+  --danger: #e74c3c;
   --font-game: 'Press Start 2P', monospace;
   --font-header: 'Bangers', cursive;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box
+}
 
 body {
   margin: 0;
@@ -24,34 +23,32 @@ body {
   font-size: 14px;
   text-align: center;
   min-height: 100vh;
-  /* NOT flex + no overflow:hidden: nav.js injects into body */
   display: block;
-  overflow-x: hidden;
+  overflow-x: hidden
 }
 
 .game-container {
   background: var(--panel);
   border: 5px solid var(--accent);
   border-radius: 15px;
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 30px rgba(0, 0, 0, .7);
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 16px;
   width: min(500px, 100%);
-  margin: 24px auto;
+  margin: 24px auto
 }
 
-.game-header .game-title {
+.game-title {
   font-family: var(--font-header);
   font-size: clamp(2.2em, 9vw, 3.2em);
   color: var(--accent);
   text-shadow: 3px 3px 0 var(--bg);
   margin: 0;
-  letter-spacing: 2px;
+  letter-spacing: 2px
 }
 
-/* ---------- Info ---------- */
 .game-info-panel {
   display: flex;
   justify-content: space-around;
@@ -60,24 +57,61 @@ body {
   padding: 12px 6px;
   background: var(--bg);
   border-radius: 8px;
-  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, .3)
 }
-.game-info-panel p { margin: 0; font-size: 0.72em; line-height: 1.8; }
-.game-info-panel span { color: var(--accent); display: block; font-size: 1.25em; }
+
+.game-info-panel p {
+  margin: 0;
+  font-size: .72em;
+  line-height: 1.8
+}
+
+.game-info-panel span {
+  color: var(--accent);
+  display: block;
+  font-size: 1.25em
+}
 
 .effect-bar {
   min-height: 24px;
-  font-size: 0.72em;
+  font-size: .72em;
   color: var(--accent);
-  line-height: 1.8;
+  line-height: 1.8
 }
 
-/* ---------- Canvas + overlays ---------- */
 .canvas-wrap {
   position: relative;
   width: min(400px, 100%);
-  margin: 0 auto;
+  margin: 0 auto
 }
+
+.canvas-wrap.shake {
+  animation: shake .35s
+}
+
+.canvas-wrap.flash #game-canvas {
+  border-color: var(--danger);
+  box-shadow: 0 0 24px var(--danger)
+}
+
+@keyframes shake {
+  20% {
+    transform: translate(-6px, 2px)
+  }
+
+  40% {
+    transform: translate(6px, -2px)
+  }
+
+  60% {
+    transform: translate(-4px, -2px)
+  }
+
+  80% {
+    transform: translate(4px, 2px)
+  }
+}
+
 #game-canvas {
   width: 100%;
   height: auto;
@@ -85,7 +119,47 @@ body {
   background: #0d1f12;
   border: 3px solid var(--accent);
   border-radius: 6px;
-  touch-action: none; /* swipes steer, page doesn't scroll */
+  touch-action: none;
+  transition: border-color .15s, box-shadow .15s
+}
+
+.level-banner {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  font-size: 1.3em;
+  color: var(--accent);
+  text-shadow: 3px 3px 0 #000;
+  pointer-events: none;
+  animation: bannerPop 1.4s ease-out forwards;
+  white-space: nowrap
+}
+
+@keyframes bannerPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.6)
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1)
+  }
+
+  35% {
+    transform: translate(-50%, -50%) scale(1)
+  }
+
+  80% {
+    opacity: 1
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -90%) scale(1)
+  }
 }
 
 .game-overlay {
@@ -97,30 +171,41 @@ body {
   align-items: center;
   z-index: 10;
   border-radius: 6px;
-  animation: fadeIn 0.3s ease-out;
-  padding: 14px;
+  animation: fadeIn .3s ease-out;
+  padding: 14px
 }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0
+  }
+
+  to {
+    opacity: 1
+  }
+}
 
 .overlay-content {
   background: var(--panel);
   border: 3px solid var(--accent);
   border-radius: 10px;
   padding: 22px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 20px rgba(0, 0, 0, .6);
   max-height: 100%;
-  overflow-y: auto;
+  overflow-y: auto
 }
+
 .overlay-content h2 {
   font-size: 1.35em;
   color: var(--accent);
   margin: 0 0 14px;
-  line-height: 1.5;
+  line-height: 1.5
 }
+
 .overlay-content p {
-  font-size: 0.68em;
+  font-size: .68em;
   line-height: 1.9;
-  margin: 0 0 18px;
+  margin: 0 0 18px
 }
 
 .overlay-options {
@@ -128,29 +213,32 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
-  font-size: 0.68em;
+  font-size: .68em;
   margin-bottom: 20px;
-  line-height: 2;
+  line-height: 2
 }
+
 .overlay-options select {
   font-family: var(--font-game);
-  font-size: 0.95em;
+  font-size: .95em;
   padding: 7px;
   border-radius: 6px;
   background: var(--bg);
   color: var(--text);
-  border: 1px solid var(--accent);
+  border: 1px solid var(--accent)
 }
+
 .overlay-options .check {
   display: flex;
   align-items: center;
   gap: 7px;
-  cursor: pointer;
+  cursor: pointer
 }
+
 .overlay-options input[type="checkbox"] {
   width: 17px;
   height: 17px;
-  accent-color: var(--primary-btn);
+  accent-color: var(--primary-btn)
 }
 
 .game-btn {
@@ -160,20 +248,28 @@ body {
   border: none;
   padding: 14px 24px;
   border-radius: 8px;
-  font-size: 0.9em;
+  font-size: .9em;
   cursor: pointer;
-  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
-  transition: background 0.2s ease, transform 0.1s ease;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, .4);
+  transition: background .2s, transform .1s
 }
-.game-btn:hover { background: #2ecc71; transform: translateY(-1px); }
-.game-btn:active { transform: translateY(2px); box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4); }
 
-/* ---------- Controls ---------- */
+.game-btn:hover {
+  background: #2ecc71;
+  transform: translateY(-1px)
+}
+
+.game-btn:active {
+  transform: translateY(2px);
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, .4)
+}
+
 .game-controls {
   display: flex;
   justify-content: center;
-  gap: 15px;
+  gap: 15px
 }
+
 .control-btn {
   background: var(--bg);
   color: var(--text);
@@ -183,23 +279,31 @@ body {
   height: 46px;
   font-size: 1.15em;
   cursor: pointer;
-  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
-  transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease;
-}
-.control-btn:hover { background: var(--accent); color: var(--bg); transform: translateY(-1px); }
-.control-btn:focus-visible, .game-btn:focus-visible, .dpad button:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 2px;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, .3);
+  transition: background .2s, transform .1s;
+  line-height: 1
 }
 
-/* ---------- D-pad (touch) ---------- */
+.control-btn:hover {
+  background: var(--accent);
+  transform: translateY(-1px)
+}
+
+.control-btn:focus-visible,
+.game-btn:focus-visible,
+.dpad button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px
+}
+
 .dpad {
   display: none;
   grid-template-columns: repeat(3, 62px);
   grid-template-rows: repeat(3, 62px);
   justify-content: center;
-  gap: 6px;
+  gap: 6px
 }
+
 .dpad button {
   font-size: 1.4em;
   border: 2px solid var(--accent);
@@ -207,32 +311,67 @@ body {
   background: var(--bg);
   color: var(--text);
   cursor: pointer;
-  touch-action: manipulation;
-}
-.dpad button:active { background: var(--accent); color: var(--bg); }
-.dpad-up { grid-column: 2; grid-row: 1; }
-.dpad-left { grid-column: 1; grid-row: 2; }
-.dpad-down { grid-column: 2; grid-row: 3; }
-.dpad-right { grid-column: 3; grid-row: 2; }
-
-@media (hover: none), (max-width: 640px) {
-  .dpad { display: grid; }
+  touch-action: manipulation
 }
 
-/* ---------- Footer ---------- */
-.game-footer {
-  padding-top: 14px;
-  border-top: 1px dashed var(--accent);
-  font-size: 0.62em;
-  line-height: 2;
+.dpad button:active {
+  background: var(--accent);
+  color: var(--bg)
 }
-.game-footer p { margin: 0; }
 
-.hidden { display: none !important; }
+.dpad-up {
+  grid-column: 2;
+  grid-row: 1
+}
 
-@media (max-width: 600px) {
-  body { padding: 10px; }
-  .game-container { padding: 14px; margin: 12px auto; }
-  .overlay-content { padding: 16px; }
-  .overlay-content h2 { font-size: 1.1em; }
+.dpad-left {
+  grid-column: 1;
+  grid-row: 2
+}
+
+.dpad-down {
+  grid-column: 2;
+  grid-row: 3
+}
+
+.dpad-right {
+  grid-column: 3;
+  grid-row: 2
+}
+
+@media(hover:none), (max-width:640px) {
+  .dpad {
+    display: grid
+  }
+}
+
+.hidden {
+  display: none !important
+}
+
+@media(max-width:600px) {
+  body {
+    padding: 10px
+  }
+
+  .game-container {
+    padding: 14px;
+    margin: 12px auto
+  }
+
+  .overlay-content {
+    padding: 16px
+  }
+
+  .overlay-content h2 {
+    font-size: 1.1em
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  .canvas-wrap.shake,
+  .level-banner {
+    animation-duration: .01ms
+  }
 }

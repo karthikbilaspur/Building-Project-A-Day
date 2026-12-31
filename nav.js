@@ -1,4 +1,3 @@
-
 const C1 = '01-HTML-CSS  -- Websites-and -UI-Projects';
 const C2 = '02-Javascript -- Javascript applications and utilites';
 const C3 = '03-API-Projects -- API and  data-driven Projects';
@@ -99,31 +98,32 @@ const PROJECTS = [
 
     // 03. API Projects — API and Data-Driven Projects
     P(C3, '74-movie-app'),
-    P(C3, '75-newsfeed'),
-    P(C3, '76-pokedex'),
-    P(C3, '77-weather-app'),
-    P(C3, '78-weather-application'),
+    P(C3, '75-news-website'),
+    P(C3, '76-currency-converter'),
+    P(C3, '77-multi-utility'),
+    P(C3, '78-solar-system-explorer'),
 
     // 04. Games — Browser Games and Puzzles
-    P(C4, '79-insect-catch-match'),
-    P(C4, '80-memory-game'),
-    P(C4, '81-snake'),
-    P(C4, '82-coin-collection'),
-    P(C4, '83-insect-game'),
-    P(C4, '84-rock-paper-scissors'),
+    P(C4, '79-whack-a-mole'),
+    P(C4, '80-memory-match'),
+    P(C4, '81-snake-game'),
+    P(C4, '82-flappy-bird'),
+    P(C4, '83-rock-paper-scissors'),
+    P(C4, '84-stacking-game'),
     P(C4, '85-simon-says'),
-    P(C4, '86-tic-tac-toe-website'),
+    P(C4, '86-tic-tac-toe'),
     P(C4, '87-hangman'),
-    P(C4, '88-memory-match'),
+    P(C4, '88-minesweeper'),
     P(C4, '89-space-invaders'),
     P(C4, '90-match-3-game'),
-    P(C4, '91-chinese-checkers'),
+    P(C4, '91-checkers'),
     P(C4, '92-tetris'),
-    P(C4, '93-ladyrith'),
+    P(C4, '93-maze-labyrinth'),
     P(C4, '94-guess-the-number'),
-    P(C4, '95-quiz-app'),
-    P(C4, '96-pixel-battle'),
-    P(C4, '97-tic-tac-toe'),
+    P(C4, '95-quiz-game'),
+    P(C4, '96-breakout-brick-breaker'),
+    P(C4, '97-pong-game'),
+    
 
     // 05. Tools & Utilities — Interactive Tools
     P(C5, '98-chatbot'),
@@ -164,7 +164,6 @@ const PROJECTS = [
 // Make project collection globally accessible
 window.PROJECTS = PROJECTS;
 
-
 // ==================================================
 // GLOBAL NAVIGATION & UI
 // ==================================================
@@ -189,7 +188,6 @@ window.PROJECTS = PROJECTS;
     const urlOf = project =>
         '../../' + encodeURI(project.path) + '/index.html';
 
-
     // --------------------------------------------------
     // Favicon
     // --------------------------------------------------
@@ -205,7 +203,6 @@ window.PROJECTS = PROJECTS;
         document.head.appendChild(icon);
     }
 
-
     // --------------------------------------------------
     // Home Page Title
     // --------------------------------------------------
@@ -213,7 +210,6 @@ window.PROJECTS = PROJECTS;
     if (isHome) {
         document.title = 'Building Project A Day | V.Karthik';
     }
-
 
     // --------------------------------------------------
     // Project Navigation
@@ -276,7 +272,6 @@ window.PROJECTS = PROJECTS;
         }
     }
 
-
     // --------------------------------------------------
     // Global Footer
     // --------------------------------------------------
@@ -292,7 +287,6 @@ window.PROJECTS = PROJECTS;
 
         document.body.appendChild(footer);
     }
-
 
     // --------------------------------------------------
     // Back to Top Button
@@ -321,7 +315,6 @@ window.PROJECTS = PROJECTS;
             passive: true
         });
     }
-
 
     // --------------------------------------------------
     // Keyboard Shortcuts

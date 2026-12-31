@@ -1,36 +1,43 @@
-# 🐍 Retro Snake Classic
+# 81 · Retro Snake Classic
 
-Classic Snake with levels, obstacles, power-ups and golden apples.
-Zero external assets — everything is canvas + WebAudio.
+Classic Snake with levels, obstacles, power-ups, golden apples and touch controls.
 
-## ✨ Features
+## Features
 
-- Levels: speed up every 5 foods, shown in the HUD
-- ⭐ Golden apple: +5 points, appears randomly, vanishes in 6s (blinks)
-- Power-ups (8s each): 🛡️ Shield survives one crash,
-  ✖️ Double points, 🐌 Slow-mo — with live countdown
-- Obstacles 🔺 spawn over time (never right in front of you), toggleable
-- Options: Easy/Normal/Hard, wrap-walls mode, obstacles on/off
-- High score saved per difficulty
-- Direction queue: fast double-turns work, 180° suicide impossible
-- Controls: arrows/WASD, swipe, on-screen D-pad, P/Space pause,
-  auto-pause when tab hidden
-- Checkerboard board, gradient snake with eyes that look where
-  you're going, synthesized retro beeps (mutable)
+- Three difficulties (Easy, Normal, Hard) with separate high scores saved in `localStorage`
+- Levels every 5 foods — speed ramps up with a level-up banner
+- Golden apples worth +5 that blink and vanish after 6 seconds
+- Four power-ups: 🛡 shield (survive one crash with 2s invincibility), ✖2 double points, 🐌 slow-mo, 👻 ghost (pass through walls, body and spikes)
+- Spikes spawn over time at a fair distance from the snake, optional wrap-walls mode
+- Floating score popups, pulsing food, tongue flick, screen shake and red flash on crash
+- Canvas-drawn snake with gradient body and eyes that look where it travels
+- WebAudio beeps with mute toggle — no audio files, no icon fonts, no external assets
+- Keyboard (arrows/WASD, `P`/Space pause), swipe on the canvas, and an on-screen D-pad on touch devices
+- Pause truly freezes power-up, golden apple and obstacle timers; auto-pauses when the tab is hidden
+- Fill the entire board to win
 
-## 🚀 Run
+## Run
 
-Open `index.html`. Keep the folder one level below the repo root so
-`../nav.css` and `../nav.js` resolve for previous/next navigation.
+Open `index.html`, or `python -m http.server 8000`. Works offline except Google Fonts.
 
-## 🛠 Tech
+## Files
 
-HTML5 Canvas · CSS · Vanilla JS · WebAudio · localStorage
+81-retro-snake-classic/
+├── index.html
+├── styles.css
+├── script.js
+└── README.md
 
-## Version History
+Shared navigation: `../../nav.css` and `../../nav.js`.
 
-- 1.0.0: Asset-based version (crashed on first food — undefined constant)
-- 2.0.0: Asset-free rewrite, working power-ups, golden apples,
-  difficulty/wrap options, touch controls
+Note: the game logic ticks on a timer while drawing runs on `requestAnimationFrame`, so animations stay smooth between moves.
 
-Made with ❤️ by V.Karthik · KarthikCodingSolutions · MIT
+License
+
+MIT License
+
+This project is open source and available under the MIT License.
+
+Project 81 of the 122 Days · 122 Websites Challenge
+
+© 2026 V.Karthik. All Rights Reserved.

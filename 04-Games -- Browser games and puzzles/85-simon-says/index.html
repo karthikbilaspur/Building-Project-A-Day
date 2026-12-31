@@ -1,62 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simon Says: The Modern Challenge</title>
-  <meta name="description" content="Simon gives commands — but only obey the ones starting with 'Simon says'. Click them back in order from memory.">
-  <meta name="author" content="V.Karthik">
-  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Press+Start+2P&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../../nav.css">
-  <script src="script.js" defer></script>
-  <script src="../../nav.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>85 Simon Says | V.Karthik</title>
+    <link rel="stylesheet" href="../../nav.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-
-  <div class="game-wrapper">
-    <header class="game-header">
-      <h1 class="game-title">Simon Says</h1>
-      <p class="game-tagline">The Modern Challenge · KarthikCodingSolutions</p>
-    </header>
-
-    <main>
-      <div id="game-info">
-        <p>Round <span id="round-info">0</span></p>
-        <p>Score <span id="score-info">0</span></p>
-        <p>Lives <span id="lives-info">❤️❤️❤️</span></p>
-        <p>Best <span id="best-info">0</span></p>
-      </div>
-
-      <div id="game-display">
-        <p id="simon-says-display">Welcome!</p>
-        <p id="command-display">Click Start to play.</p>
-        <p id="progress-display"></p>
-        <div class="timer-track"><div id="countdown-timer"></div></div>
-      </div>
-
-      <!-- Action buttons appear here during your turn -->
-      <div id="action-grid"></div>
-
-      <div id="game-controls">
-        <button id="start-game" class="btn btn-primary">▶ Start New Game</button>
-        <button id="quit-game" class="btn btn-danger" hidden>⏹ Quit</button>
-        <label class="difficulty-select">Difficulty
-          <select id="difficulty">
-            <option value="easy">Easy</option>
-            <option value="medium" selected>Medium</option>
-            <option value="hard">Hard</option>
-          </select>
-        </label>
-        <button id="sound-toggle" class="btn btn-small" aria-label="Toggle sound">🔊</button>
-      </div>
-
-      <div id="game-feedback" aria-live="polite"></div>
-    </main>
-</div>
-
+    <h1>Simon Says</h1>
+    <div id=board></div>
+    <p id=msg>Press Start</p><button id=start>Start</button>
+    <script src="../../nav.js"></script>
+    <script src="script.js"></script>
 </body>
+
 </html>
