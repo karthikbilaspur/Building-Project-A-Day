@@ -1,1 +1,190 @@
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;text-align:center;padding:90px 16px 70px}h1{margin:0}button{padding:10px 18px;border:0;border-radius:10px;background:#38bdf8;color:#082f49;font-weight:700;cursor:pointer}button:disabled{opacity:.4}input{padding:10px;border-radius:8px;border:0;font-size:18px;width:120px;text-align:center}canvas{background:#1e293b;border-radius:12px;max-width:95vw;height:auto}#board{display:grid;gap:6px;justify-content:center}#options{display:flex;flex-direction:column;gap:10px;min-width:260px}#keys{display:flex;flex-wrap:wrap;gap:6px;max-width:520px;justify-content:center}.cell{width:64px;height:64px;font-size:28px;background:#e2e8f0}.cell.small{width:36px;height:36px;font-size:16px;padding:0}.sel{outline:4px solid #facc15}.dark{background:#b45309}.light{background:#fde68a}.pad{width:130px;height:130px;border-radius:18px;opacity:.55}.pad.on{opacity:1;transform:scale(.96)}#board:has(.pad){grid-template-columns:repeat(2,130px)}#board:has(.cell){grid-template-columns:repeat(3,64px)}body:has(#board .small) #board{grid-template-columns:repeat(9,36px)!important}/* board sizes set per game below */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-family: system-ui, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    text-align: center;
+    padding: 90px 16px 70px;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h2 {
+    font-size: 26px;
+    max-width: 620px;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+}
+
+#msg {
+    min-height: 28px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+#msg.correct {
+    color: #4ade80;
+}
+
+#msg.wrong {
+    color: #f87171;
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 24px;
+    color: #cbd5e1;
+}
+
+.stats b {
+    color: #f8fafc;
+}
+
+.bar {
+    width: min(520px, 92vw);
+    height: 10px;
+    background: #1e293b;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.bar.timer {
+    height: 6px;
+    margin-top: -8px;
+}
+
+#fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #38bdf8, #4ade80);
+    border-radius: 99px;
+    transition: width .35s;
+}
+
+#timeFill {
+    height: 100%;
+    width: 100%;
+    background: #facc15;
+    border-radius: 99px;
+}
+
+#timeFill.low {
+    background: #f87171;
+}
+
+#options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(420px, 92vw);
+}
+
+.option {
+    padding: 14px 18px;
+    border: 2px solid #334155;
+    border-radius: 12px;
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, transform .15s;
+}
+
+.option:hover:not(:disabled) {
+    border-color: #38bdf8;
+    transform: translateX(4px);
+}
+
+.option .key {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    margin-right: 10px;
+    border-radius: 7px;
+    background: #334155;
+    text-align: center;
+    font-size: 14px;
+}
+
+.option.correct {
+    background: #14532d;
+    border-color: #4ade80;
+}
+
+.option.wrong {
+    background: #7f1d1d;
+    border-color: #f87171;
+    animation: shake .35s;
+}
+
+.option:disabled {
+    cursor: default;
+    opacity: .85;
+}
+
+@keyframes shake {
+    25% {
+        transform: translateX(-6px);
+    }
+
+    75% {
+        transform: translateX(6px);
+    }
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+button,
+select {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #38bdf8;
+    color: #082f49;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+select {
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+.hint {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.result {
+    font-size: 54px;
+}

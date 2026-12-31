@@ -1,83 +1,136 @@
-# MediBot: AI Health Information Assistant
 
-A rule based medical information chatbot built with HTML, CSS, and vanilla JavaScript. No frameworks, no build step.
+# 🩺 MediBot
 
-> **Disclaimer:** MediBot provides general health information only. It is not a substitute for professional medical advice, diagnosis, or treatment. In an emergency, contact your local emergency services or go to the nearest emergency room.
+AI Health Information Assistant
 
-## Features
+Chat for general health information on common ailments, with emergency keyword detection, context-aware follow-ups, and dark mode. No frameworks, no build step, no API key.
 
-- Interactive chat interface with typing indicator and timestamps
-- Regex based knowledge base covering fever, headache, cold symptoms, stomach ache, and sore throat
-- Emergency keyword detection for phrases like chest pain or difficulty breathing, checked before all other topics
-- Context aware follow ups, for example asking for headache types after asking about headache
-- Quick reply buttons for common questions
-- Chat history saved in `localStorage` and restored on reload
-- Clear Chat button that also cancels any pending bot reply
-- Fully responsive, full height layout on mobile using `100dvh`
-- Accessible: labelled input, `aria-live` chat region, visible focus states, reduced motion support
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
 
-## Project Structure
+ [🐛 Report Bug](../../issues) · [✨ Request Feature](../../issues)
+
+<!-- Add a screenshot / GIF here: ![Demo](output-images/demo.gif) -->
+
+</div>
+
+> ⚠️ Disclaimer: MediBot provides general health information only. It is not a substitute for professional medical advice, diagnosis, or treatment. In an emergency, contact your local emergency services or go to the nearest emergency room.
+
+---
+
+## 📖 About
+
+Part of my Building-Projects-A-Day challenge. A rule-based chatbot whose knowledge base is checked in a deliberate order: crisis and emergency phrases first, then every matching topic, so *"fever and headache"* answers both instead of stopping at the first hit.
+
+## ✨ Features
+
+| Feature | Details |
+
+|---|---|
+| 🚨 Emergency detection | Chest pain, breathing difficulty, stroke signs and more, checked before all topics, shown as a red alert bubble |
+| 🤝 Crisis response | Self-harm phrases get a supportive reply urging immediate help from a trusted person, emergency services, or a local crisis helpline |
+| 🧠 18 topics | Fever, headache, cold, cough, sore throat, stomach ache, acidity, diarrhoea, constipation, back pain, allergies, dizziness, toothache, ear pain, eye strain, sleep, hydration, exercise |
+| 🔀 Multi-symptom | All matching topics are answered in one reply |
+| 💬 Context follow-ups | *"Fever warning signs"*, *"headache types"* after the main topic |
+| 🏷 Dynamic chips | Quick replies change to relevant follow-ups per topic |
+| 🌙 Dark mode | Toggle + system preference, applied before first paint, saved in `localStorage` |
+| 🎤 Voice input | Web Speech API where supported, hidden gracefully where not |
+| ⬇ Export chat | Download the conversation as `medibot-chat.txt` |
+| 💾 History | Last 100 messages restored on reload; Clear Chat also cancels a pending reply |
+| ♿ Accessible | Labelled input, `aria-live` region, visible focus, reduced-motion support |
+| 📱 Responsive | Full-height layout on mobile via `100dvh` |
+
+## 🛠 Tech Stack
+
+- HTML5 semantic markup, inline pre-paint theme script
+- CSS3 custom properties for light/dark themes, Flexbox, typing animation
+- Vanilla JavaScript regex knowledge base, event delegation, `localStorage`, Web Speech API, Blob download
+
+## 📁 Project Structure
 
 ```text
 medibot/
-├── index.html
-├── styles.css
-├── script.js
-└── README.md
+├── index.html    # Chat UI, header actions, pre-paint theme script
+├── styles.css    # Light/dark variables, bubbles, alert style, responsive
+├── script.js     # Knowledge base, matching, history, theme, voice, export
+└── README.md     # You are here
 ```
 
-## How to Run
+> Uses shared parent files `../../nav.css` and `../../nav.js` for previous/next project navigation.
 
-1. Clone or download this project.
-2. Keep `index.html`, `styles.css`, and `script.js` in the same folder.
-3. Open `index.html` in your browser.
-4. Start chatting.
+## 🚀 Getting Started
 
-## How It Works
+```bash
+git clone https://github.com/<your-username>/Building-Projects-A-Day.git
+cd Building-Projects-A-Day/medibot
+```
 
-1. The user sends a message through the form or a quick reply button.
-2. `getBotResponse()` first checks for a contextual follow up on the last topic.
-3. It then tests the message against each entry in `knowledgeBase` in order. The emergency entry is first, so it always wins.
-4. The matched response is shown after a short typing indicator delay.
-5. Messages are saved to `localStorage` under the key `medicalChatHistory`.
+Open `index.html`, or serve it with `npx serve .` / VS Code Live Server.
 
-## Adding a Topic
+## 🎮 Usage
+
+| You say | MediBot does |
+
+|---|---|
+| `topics` | Lists everything it knows |
+| `I have fever and headache` | Answers both topics |
+| `fever warning signs` | Contextual follow-up |
+| `headache types` | Tension vs migraine vs cluster |
+| `chest pain` | Red emergency alert, no other topic mixed in |
+| `sleep tips` / `hydration` / `exercise` | Lifestyle information |
+
+## 🧠 How It Works
+
+1. `getBotResponse()` checks for a contextual follow-up on the last topic.
+2. Crisis/emergency entries are tested next and return immediately.
+3. Otherwise all matching topics are collected and joined into one reply, with that topic's follow-up chips.
+4. Replies render after a typing indicator; history (capped at 100) is saved to `localStorage` under `medicalChatHistory`.
+5. The theme class is set by a tiny script in `<head>` before CSS paints, so there is no flash.
+
+## ➕ Adding a Topic
 
 Add an entry to `knowledgeBase` in `script.js`. Use word boundaries (`\b`) so short keywords do not match inside other words:
 
 ```js
 {
-  keywords: /\b(back pain|backache)\b/i,
-  response: 'Your general information response here.',
-  topic: 'back_pain'
+    keywords: /\b(knee pain|sore knee)\b/i,
+    response: 'Your general information response here, including when to seek care.',
+    topic: 'knee_pain',
+    chips: ['Back pain', 'Exercise']   // optional follow-up chips
 }
 ```
 
-Place specific topics above general ones, since the first match wins. Keep the emergency entry at the top.
+Keep crisis and emergency entries at the top. Every response should state when to seek professional care.
 
-## Privacy Note
+## 🔒 Privacy Note
 
-Chat history is stored in plain text in the browser's `localStorage` and stays there until the user clicks Clear Chat. On a shared computer, other users of the same browser profile can read it. Do not enter personal or sensitive medical details.
+Chat history is stored in plain text in the browser's `localStorage` until Clear Chat is clicked. On a shared computer, other users of the same browser profile can read it. Do not enter personal or sensitive medical details.
 
-## Limitations
+## ⚠️ Limitations
 
-- Keyword matching only. It does not understand meaning, spelling mistakes, or multiple symptoms in one message.
-- Only the first matching topic is answered.
-- Responses are general information, not personalised medical advice.
+- Keyword matching only: no understanding of meaning, spelling mistakes, severity, or negation (*"no fever"* still matches fever).
+- General information only, never a diagnosis or personalised treatment.
+- Voice input depends on browser support.
 
-## Tech Stack
+## 🔮 Roadmap
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
+- [ ] Negation handling (*"no fever, just cough"*)
+- [ ] Fuzzy matching for typos
+- [ ] Hindi language support
+- [ ] Optional backend / LLM fallback with strict medical guardrails
 
-## Future Ideas
+## 🤝 Contributing
 
-- Larger knowledge base with more topics
-- Better handling of multiple symptoms in one message
-- Voice input and output
-- Optional backend or API integration
+Issues and PRs are welcome. Fork, branch, commit, open a PR. Medical content changes should cite a reputable source.
 
-## License
+## 📄 License
 
-This project is open source and available for learning and personal use.
+Distributed under the MIT License.
+
+## 👨💻 Author
+
+V. Karthik, built as part of the Building-Projects-A-Day challenge.
+
+⭐ Star the repo if this helped you · [⬅ Previous Project](../) · [Next Project ➡](../)

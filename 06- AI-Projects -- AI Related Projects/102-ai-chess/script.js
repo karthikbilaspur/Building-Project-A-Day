@@ -5,12 +5,12 @@ const say = (selector, text) => { const el = $(selector); if (el) el.textContent
 const GLYPH = { w: { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" }, b: { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" } };
 const VALUE = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
 const PST = {
-    p: [0, 0, 0, 0, 0, 0, 0, 0, 50, 50, 50, 50, 50, 50, 50, 50, 10, 10, 20, 30, 30, 20, 10, 10, 5, 5, 10, 25, 25, 10, 5, 5, 0, 0, 0, 20, 20, 0, 0, 0, 5, -5, -10, 0, 0, -10, -5, 5, 5, 10, 10, -20, -20, 10, 10, 5, 0, 0, 0, 0, 0, 0, 0, 0],
-    n: [-50, -40, -30, -30, -30, -30, -40, -50, -40, -20, 0, 0, 0, 0, -20, -40, -30, 0, 10, 15, 15, 10, 0, -30, -30, 5, 15, 20, 20, 15, 5, -30, -30, 0, 15, 20, 20, 15, 0, -30, -30, 5, 10, 15, 15, 10, 5, -30, -40, -20, 0, 5, 5, 0, -20, -40, -50, -40, -30, -30, -30, -30, -40, -50],
-    b: [-20, -10, -10, -10, -10, -10, -10, -20, -10, 0, 0, 0, 0, 0, 0, -10, -10, 0, 5, 10, 10, 5, 0, -10, -10, 5, 5, 10, 10, 5, 5, -10, -10, 0, 10, 10, 10, 10, 0, -10, -10, 10, 10, 10, 10, 10, 10, -10, -10, 5, 0, 0, 0, 0, 5, -10, -20, -10, -10, -10, -10, -10, -10, -20],
-    r: [0, 0, 0, 0, 0, 0, 0, 0, 5, 10, 10, 10, 10, 10, 10, 5, -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5, 0, 0, 0, 5, 5, 0, 0, 0],
-    q: [-20, -10, -10, -5, -5, -10, -10, -20, -10, 0, 0, 0, 0, 0, 0, -10, -10, 0, 5, 5, 5, 5, 0, -10, -5, 0, 5, 5, 5, 5, 0, -5, 0, 0, 5, 5, 5, 5, 0, -5, -10, 5, 5, 5, 5, 5, 0, -10, -10, 0, 5, 0, 0, 0, 0, -10, -20, -10, -10, -5, -5, -10, -10, -20],
-    k: [-30, -40, -40, -50, -50, -40, -40, -30, -30, -40, -40, -50, -50, -40, -40, -30, -30, -40, -40, -50, -50, -40, -40, -30, -30, -40, -40, -50, -50, -40, -40, -30, -20, -30, -30, -40, -40, -30, -30, -20, -10, -20, -20, -20, -20, -20, -20, -10, 20, 20, 0, 0, 0, 0, 20, 20, 20, 30, 10, 0, 0, 10, 30, 20]
+    p: [0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,10,25,25,10,5,5,0,0,0,20,20,0,0,0,5,-5,-10,0,0,-10,-5,5,5,10,10,-20,-20,10,10,5,0,0,0,0,0,0,0,0],
+    n: [-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,0,0,0,-20,-40,-30,0,10,15,15,10,0,-30,-30,5,15,20,20,15,5,-30,-30,0,15,20,20,15,0,-30,-30,5,10,15,15,10,5,-30,-40,-20,0,5,5,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50],
+    b: [-20,-10,-10,-10,-10,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,10,10,5,0,-10,-10,5,5,10,10,5,5,-10,-10,0,10,10,10,10,0,-10,-10,10,10,10,10,10,10,-10,-10,5,0,0,0,0,5,-10,-20,-10,-10,-10,-10,-10,-10,-20],
+    r: [0,0,0,0,0,0,0,0,5,10,10,10,10,10,10,5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,0,0,0,5,5,0,0,0],
+    q: [-20,-10,-10,-5,-5,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,5,5,5,0,-10,-5,0,5,5,5,5,0,-5,0,0,5,5,5,5,0,-5,-10,5,5,5,5,5,0,-10,-10,0,5,0,0,0,0,-10,-20,-10,-10,-5,-5,-10,-10,-20],
+    k: [-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-20,-30,-30,-40,-40,-30,-30,-20,-10,-20,-20,-20,-20,-20,-20,-10,20,20,0,0,0,0,20,20,20,30,10,0,0,10,30,20]
 };
 
 const rowOf = i => Math.floor(i / 8), colOf = i => i % 8;
@@ -28,17 +28,22 @@ function startState() {
 }
 const clone = st => ({ board: st.board.map(p => p && { ...p }), turn: st.turn, castle: { ...st.castle }, ep: st.ep, half: st.half });
 
+/* Position key for threefold repetition */
+const posKey = st =>
+    st.board.map(p => p ? (p.s === "w" ? p.t.toUpperCase() : p.t) : ".").join("") +
+    st.turn + Object.values(st.castle).join("") + st.ep;
+
 function attacked(st, sq, by) {
     const r = rowOf(sq), c = colOf(sq), b = st.board;
     const pr = by === "w" ? r + 1 : r - 1;
     for (const dc of [-1, 1]) if (inside(pr, c + dc)) { const p = b[pr * 8 + c + dc]; if (p && p.s === by && p.t === "p") return true; }
-    for (const [dr, dc] of [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]])
+    for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])
         if (inside(r + dr, c + dc)) { const p = b[(r + dr) * 8 + c + dc]; if (p && p.s === by && p.t === "n") return true; }
     for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
         if (!dr && !dc) continue;
         if (inside(r + dr, c + dc)) { const p = b[(r + dr) * 8 + c + dc]; if (p && p.s === by && p.t === "k") return true; }
     }
-    const rays = [[-1, 0, "rq"], [1, 0, "rq"], [0, -1, "rq"], [0, 1, "rq"], [-1, -1, "bq"], [-1, 1, "bq"], [1, -1, "bq"], [1, 1, "bq"]];
+    const rays = [[-1,0,"rq"],[1,0,"rq"],[0,-1,"rq"],[0,1,"rq"],[-1,-1,"bq"],[-1,1,"bq"],[1,-1,"bq"],[1,1,"bq"]];
     for (const [dr, dc, types] of rays) {
         let R = r + dr, C = c + dc;
         while (inside(R, C)) {
@@ -75,8 +80,8 @@ function pseudoMoves(st, i) {
     }
     if (p.t === "n" || p.t === "k") {
         const dirs = p.t === "n"
-            ? [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]]
-            : [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
+            ? [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]
+            : [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
         for (const [dr, dc] of dirs) {
             if (!inside(r + dr, c + dc)) continue;
             const to = (r + dr) * 8 + c + dc, q = st.board[to];
@@ -88,14 +93,14 @@ function pseudoMoves(st, i) {
                 if (i === home && st.castle[right] && empty.every(x => !st.board[x]) && safe.every(x => !attacked(st, x, enemy)))
                     add(to, { castle: right, rookFrom, rookTo });
             };
-            if (p.s === "w") { tryCastle("wK", [61, 62], [60, 61, 62], 62, 63, 61); tryCastle("wQ", [59, 58, 57], [60, 59, 58], 58, 56, 59); }
-            else { tryCastle("bK", [5, 6], [4, 5, 6], 6, 7, 5); tryCastle("bQ", [3, 2, 1], [4, 3, 2], 2, 0, 3); }
+            if (p.s === "w") { tryCastle("wK", [61,62], [60,61,62], 62, 63, 61); tryCastle("wQ", [59,58,57], [60,59,58], 58, 56, 59); }
+            else { tryCastle("bK", [5,6], [4,5,6], 6, 7, 5); tryCastle("bQ", [3,2,1], [4,3,2], 2, 0, 3); }
         }
         return moves;
     }
-    const dirs = p.t === "r" ? [[-1, 0], [1, 0], [0, -1], [0, 1]]
-        : p.t === "b" ? [[-1, -1], [-1, 1], [1, -1], [1, 1]]
-            : [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [-1, 1], [1, -1], [1, 1]];
+    const dirs = p.t === "r" ? [[-1,0],[1,0],[0,-1],[0,1]]
+        : p.t === "b" ? [[-1,-1],[-1,1],[1,-1],[1,1]]
+        : [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]];
     for (const [dr, dc] of dirs) {
         let R = r + dr, C = c + dc;
         while (inside(R, C)) {
@@ -131,6 +136,17 @@ function legalMoves(st, side = st.turn) {
         for (const m of pseudoMoves(st, i)) if (!inCheck(applyMove(st, m), side)) out.push(m);
     });
     return out;
+}
+
+/* Insufficient material: K vs K, K+minor vs K, K+B vs K+B same-colour bishops */
+function insufficientMaterial(st) {
+    const pieces = st.board.map((p, i) => p && { ...p, i }).filter(Boolean);
+    const rest = pieces.filter(p => p.t !== "k");
+    if (!rest.length) return true;
+    if (rest.length === 1 && "bn".includes(rest[0].t)) return true;
+    if (rest.length === 2 && rest.every(p => p.t === "b") && rest[0].s !== rest[1].s)
+        return (rowOf(rest[0].i) + colOf(rest[0].i)) % 2 === (rowOf(rest[1].i) + colOf(rest[1].i)) % 2;
+    return false;
 }
 
 function evaluate(st) {
@@ -169,6 +185,7 @@ function bestAiMove(st, depth) {
 /* ---------- UI ---------- */
 let state, selected = null, history = [], snapshots = [], caps = { w: [], b: [] };
 let flipped = false, hints = true, gameOver = false, lastMove = null, pendingPromo = null;
+let resultText = "", positionCounts = {};
 
 const humanTurn = () => $("#mode").value === "2p" || state.turn === $("#side").value;
 
@@ -187,6 +204,14 @@ function notation(st, m, next) {
 function suffix(next) {
     if (!legalMoves(next).length) return inCheck(next, next.turn) ? "#" : "";
     return inCheck(next, next.turn) ? "+" : "";
+}
+
+function paintEval() {
+    const cp = evaluate(state);
+    /* Sigmoid squashes centipawns into a 5 to 95 percent bar */
+    const pct = 5 + 90 / (1 + Math.exp(-cp / 400));
+    $("#eval-fill").style.height = (flipped ? 100 - pct : pct) + "%";
+    say("#eval-label", (cp >= 0 ? "+" : "") + (cp / 100).toFixed(1));
 }
 
 function render() {
@@ -213,13 +238,19 @@ function render() {
     }).join("");
 
     const moves = legalMoves(state);
-    gameOver = !moves.length || state.half >= 100;
-    say("#turn", gameOver ? "Game over" : `${state.turn === "w" ? "White" : "Black"} to move${inCheck(state, state.turn) ? " — in check" : ""}`);
-    if (gameOver) {
-        say("#chess-status", !moves.length
-            ? (inCheck(state, state.turn) ? `Checkmate. ${state.turn === "w" ? "Black" : "White"} wins.` : "Stalemate. The game is a draw.")
-            : "Draw by the fifty-move rule.");
+    const repeated = (positionCounts[posKey(state)] || 0) >= 3;
+    if (!resultText) {
+        if (!moves.length) resultText = inCheck(state, state.turn)
+            ? `Checkmate. ${state.turn === "w" ? "Black" : "White"} wins.`
+            : "Stalemate. The game is a draw.";
+        else if (state.half >= 100) resultText = "Draw by the fifty-move rule.";
+        else if (repeated) resultText = "Draw by threefold repetition.";
+        else if (insufficientMaterial(state)) resultText = "Draw by insufficient material.";
     }
+    gameOver = !!resultText;
+    say("#turn", gameOver ? "Game over" : `${state.turn === "w" ? "White" : "Black"} to move${inCheck(state, state.turn) ? ", in check" : ""}`);
+    if (gameOver) say("#chess-status", resultText);
+
     const sortCaps = list => [...list].sort((a, b) => VALUE[b] - VALUE[a]);
     say("#capw", sortCaps(caps.w).map(t => GLYPH.b[t]).join(" ") || "—");
     say("#capb", sortCaps(caps.b).map(t => GLYPH.w[t]).join(" ") || "—");
@@ -228,15 +259,17 @@ function render() {
     say("#diffb", diff < 0 ? "+" + Math.round(-diff / 100) : "");
     $("#moves").innerHTML = history.map((m, i) => i % 2 === 0 ? `<li>${m}${history[i + 1] ? " &nbsp; " + history[i + 1] : ""}</li>` : "").join("");
     $("#moves").scrollTop = $("#moves").scrollHeight;
+    paintEval();
 }
 
 function playMove(m) {
-    snapshots.push(JSON.stringify({ state, caps, history, lastMove }));
+    snapshots.push(JSON.stringify({ state, caps, history, lastMove, positionCounts }));
     const captured = m.enPassant ? "p" : state.board[m.to]?.t;
     const next = applyMove(state, m);
     history.push(notation(state, m, next));
     if (captured) caps[state.turn].push(captured);
     state = next; lastMove = m; selected = null;
+    positionCounts[posKey(state)] = (positionCounts[posKey(state)] || 0) + 1;
     say("#chess-status", `Played ${history[history.length - 1]}.`);
     render();
     maybeAi();
@@ -245,6 +278,7 @@ function maybeAi() {
     if (gameOver || humanTurn()) return;
     say("#chess-status", "AI is thinking…");
     setTimeout(() => {
+        if (gameOver) return;
         const m = bestAiMove(state, +$("#level").value);
         if (m) playMove(m);
     }, 60);
@@ -252,7 +286,8 @@ function maybeAi() {
 
 function newGame() {
     state = startState(); selected = null; history = []; snapshots = [];
-    caps = { w: [], b: [] }; lastMove = null; gameOver = false;
+    caps = { w: [], b: [] }; lastMove = null; gameOver = false; resultText = "";
+    positionCounts = { [posKey(state)]: 1 };
     flipped = $("#mode").value === "ai" && $("#side").value === "b";
     say("#chess-status", "Select a piece, then a destination square.");
     render(); maybeAi();
@@ -271,10 +306,9 @@ $("#chess").onclick = e => {
     render();
 };
 function showPromotion() {
-    const box = $("#promotion");
     $("#promo-choices").innerHTML = pendingPromo.map((m, idx) =>
         `<button class="btn secondary" data-promo="${idx}">${GLYPH[state.turn][m.promotion]}</button>`).join("");
-    box.hidden = false;
+    $("#promotion").hidden = false;
 }
 $("#promo-choices").onclick = e => {
     const b = e.target.closest("[data-promo]");
@@ -288,14 +322,39 @@ $("#mode").onchange = newGame;
 $("#side").onchange = newGame;
 $("#level").onchange = newGame;
 $("#flip").onclick = () => { flipped = !flipped; render(); };
-$("#hints").onclick = () => { hints = !hints; say("#hints", `Hints: ${hints ? "on" : "off"}`); render(); };
+$("#hints").onclick = () => {
+    hints = !hints;
+    say("#hints", `Hints: ${hints ? "on" : "off"}`);
+    $("#hints").setAttribute("aria-pressed", String(hints));
+    render();
+};
+$("#resign").onclick = () => {
+    if (gameOver) return;
+    const loser = $("#mode").value === "ai" ? $("#side").value : state.turn;
+    resultText = `${loser === "w" ? "White" : "Black"} resigned. ${loser === "w" ? "Black" : "White"} wins.`;
+    render();
+};
+$("#copy-pgn").onclick = async () => {
+    const moves = history.map((m, i) => i % 2 === 0 ? `${i / 2 + 1}. ${m}` : m).join(" ");
+    const result = resultText.includes("White wins") ? "1-0"
+        : resultText.includes("Black wins") ? "0-1"
+        : resultText ? "1/2-1/2" : "*";
+    const pgn = `[Event "Casual Game"]\n[Site "Building-Projects-A-Day"]\n[White "${$("#mode").value === "ai" && $("#side").value === "b" ? "AI" : "Player"}"]\n[Black "${$("#mode").value === "ai" && $("#side").value === "w" ? "AI" : "Player"}"]\n[Result "${result}"]\n\n${moves} ${result}`;
+    try {
+        await navigator.clipboard.writeText(pgn);
+        say("#chess-status", "PGN copied. Paste it into Lichess or Chess.com analysis.");
+    } catch {
+        say("#chess-status", "Clipboard blocked. PGN: " + moves);
+    }
+};
 $("#undo").onclick = () => {
     if (!snapshots.length) return;
     const steps = $("#mode").value === "ai" && snapshots.length >= 2 ? 2 : 1;
     let snap;
     for (let k = 0; k < steps; k++) snap = JSON.parse(snapshots.pop());
-    state = snap.state; caps = snap.caps; history = snap.history; lastMove = snap.lastMove;
-    selected = null; gameOver = false;
+    state = snap.state; caps = snap.caps; history = snap.history;
+    lastMove = snap.lastMove; positionCounts = snap.positionCounts;
+    selected = null; gameOver = false; resultText = "";
     say("#chess-status", "Move taken back.");
     render();
 };

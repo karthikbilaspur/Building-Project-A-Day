@@ -1,0 +1,10 @@
+[04:50 PM] MediBot: Hello! I'm MediBot 🩺
+Ask me about fever, headache, cold, stomach ache, sore throat, back pain, allergies, or type 'topics' to see everything I know.
+
+[04:50 PM] You: What should I do for fever?
+
+[04:50 PM] MediBot: A fever is usually a sign your body is fighting an infection. Rest, drink fluids, and consider acetaminophen/paracetamol or ibuprofen only as directed on the label. Seek medical care promptly if it is very high, lasts more than a few days, or you feel very unwell. Want the warning signs?
+
+[04:50 PM] You: Headache
+
+[04:50 PM] MediBot: Headaches can come from stress, dehydration, lack of sleep, or eye strain. Resting in a quiet room, drinking water, and an over the counter pain reliever as directed on the label may help. Get urgent care for a sudden severe headache, weakness, vision change, or the worst headache you have had. Want headache types?

@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A chess game with full legal rules, check and checkmate detection, castling, en passant, promotion, captured pieces, move history and an optional AI opponent.">
+  <meta name="description" content="A chess game with full legal rules, check and checkmate detection, castling, en passant, promotion, captured pieces, move history, evaluation bar and an optional AI opponent.">
   <meta name="theme-color" content="#0b1020">
-  <title>Chess | Project 116</title>
+  <title>Chess | Project 102</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="../../nav.css">
   <script src="script.js" defer></script>
@@ -13,19 +14,12 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="eyebrow">Vanilla Web Project · 116</div>
-    <h1>Chess</h1>
+    <div class="eyebrow">Vanilla Web Project · 102</div>
+    <h1>♞ Chess</h1>
     <p>Full legal chess with check, checkmate, castling, en passant and promotion. Play a friend locally or challenge the built-in AI.</p>
   </header>
 
-  <nav id="project-nav"
-      
-       data-title="Chess"
-       data-prev="../115-snake-game/index.html"
-       data-prev-title="115 · Snake Game"
-       data-next="../117-sudoku/index.html"
-       data-next-title="117 · Sudoku"
-       aria-label="Project navigation"></nav>
+  
 
   <main class="page" id="app">
     <div class="grid grid-2">
@@ -35,12 +29,22 @@
           <button class="btn secondary" id="new">New game</button>
         </div>
         <p id="turn" class="muted">White to move</p>
-        <div id="chess" class="game-board" role="grid" aria-label="Chess board"></div>
-        <p id="chess-status" class="notice">Select a piece, then a destination square.</p>
+
+        <div class="board-wrap">
+          <div class="eval-bar" title="Evaluation">
+            <div id="eval-fill"></div>
+            <span id="eval-label">0.0</span>
+          </div>
+          <div id="chess" class="game-board" role="grid" aria-label="Chess board"></div>
+        </div>
+
+        <p id="chess-status" class="notice" aria-live="polite">Select a piece, then a destination square.</p>
         <div class="row">
           <button class="btn secondary" id="undo">Undo</button>
           <button class="btn secondary" id="flip">Flip board</button>
-          <button class="btn ghost" id="hints">Hints: on</button>
+          <button class="btn ghost" id="hints" aria-pressed="true">Hints: on</button>
+          <button class="btn ghost" id="resign">🏳 Resign</button>
+          <button class="btn ghost" id="copy-pgn">📋 Copy PGN</button>
         </div>
       </section>
 
@@ -67,6 +71,7 @@
               <option value="1">Easy (depth 1)</option>
               <option value="2" selected>Medium (depth 2)</option>
               <option value="3">Hard (depth 3)</option>
+              <option value="4">Expert (depth 4, slower)</option>
             </select>
           </div>
           <p class="small muted">Changing mode, side or difficulty starts a new game. The AI uses minimax search with alpha-beta pruning and piece-square tables, running entirely in your browser.</p>
