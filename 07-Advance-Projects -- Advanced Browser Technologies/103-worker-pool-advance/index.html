@@ -1,63 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Advanced Worker Pool | KarthikCodingSolutions</title>
-  <meta name="author" content="V.Karthik">
-  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../../nav.css">
-  <script src="script.js" defer></script>
-  <script src="../../nav.js" defer></script>
-</head>
-<body>
-  <main class="page-wrap">
-    <h1>🚀 Advanced Worker Pool <span class="brand">by KarthikCodingSolutions</span></h1>
-
-    <section class="panel">
-      <div class="controls-grid">
-        <label>Primes up to
-          <select id="limit-select">
-            <option value="1000000">1,000,000</option>
-            <option value="3000000" selected>3,000,000</option>
-            <option value="5000000">5,000,000</option>
-            <option value="10000000">10,000,000</option>
-          </select>
-        </label>
-        <label>Pool size
-          <select id="pool-select">
-            <option value="1">1 worker</option>
-            <option value="2">2 workers</option>
-            <option value="4" selected>4 workers</option>
-            <option value="8">8 workers</option>
-          </select>
-        </label>
-        <label>Chunks
-          <select id="chunk-select">
-            <option value="8">8 chunks</option>
-            <option value="40" selected>40 chunks</option>
-            <option value="120">120 chunks</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="controls">
-        <button class="btn btn-green" id="run-btn">▶ Run Benchmark</button>
-        <button class="btn btn-red" id="cancel-btn" hidden>⏹ Cancel</button>
-      </div>
-
-      <div class="progress-track"><div class="progress-bar" id="overall-bar"></div></div>
-      <p class="status" id="status">Your CPU reports <strong id="cores"></strong> cores.
-      Try 1 worker, then 4, and compare times.</p>
-
-      <div class="workers" id="workers"></div>
-    </section>
-
-    <section class="panel">
-      <h2>🏆 Benchmark History</h2>
-      <div id="history"><p class="empty">No runs yet.</p></div>
-    </section>
-</main>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><title>Advanced Worker Pool · 103</title><link rel="stylesheet" href="styles.css"><script src="script.js" defer></script></head><body><main class="wrap"><header><p class="eyebrow">PROJECT 103 · BROWSER COMPUTING</p><h1>Advanced Worker Pool</h1><p class="sub">Parallel prime-number benchmark with live worker telemetry.</p></header>
+<section class="panel controls"><label>Workload <select id="limit"><option value="500000">500k</option><option value="1500000" selected>1.5 million</option><option value="3000000">3 million</option></select></label><label>Workers <select id="workers-count"><option>1</option><option>2</option><option selected>4</option><option>6</option><option>8</option></select></label><label>Chunks <select id="chunks"><option>8</option><option selected>32</option><option>64</option><option>128</option></select></label><button id="run">Run benchmark</button><button id="cancel" class="secondary" disabled>Cancel</button></section>
+<section class="stats"><article><small>Progress</small><strong id="progress">0%</strong></article><article><small>Elapsed</small><strong id="elapsed">0.0s</strong></article><article><small>Completed chunks</small><strong id="completed">0 / 0</strong></article><article><small>Prime count</small><strong id="prime-count">—</strong></article></section>
+<section class="panel"><div class="section-head"><h2>Worker activity</h2><span id="state" class="pill">Idle</span></div><div id="worker-list" class="worker-list"><p class="muted">Start a benchmark to see workers.</p></div><div class="bar"><span id="bar"></span></div></section>
+<section class="panel"><div class="section-head"><h2>Benchmark history</h2><button id="clear" class="secondary small">Clear</button></div><div id="history" class="history muted">No benchmark runs yet.</div></section></main></body></html>
