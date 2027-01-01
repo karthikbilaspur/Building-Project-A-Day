@@ -1,217 +1,222 @@
-// ============================================================
-// Dynamic Scroll Experience — script.js
-// ============================================================
+const PROJECT_ID = "115";
+const sections = [...document.querySelectorAll(".section")];
+const progressBar = document.querySelector(".scroll-indicator-bar");
+const progressWrap = document.querySelector(".scroll-indicator");
+const thumb = document.querySelector(".custom-scrollbar-thumb");
+const announcer = document.getElementById("aria-live-announcer");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const sections = Array.from(document.querySelectorAll('.section'));
-const progressBar = document.querySelector('.scroll-indicator-bar');
-const progressWrap = document.querySelector('.scroll-indicator');
-const thumb = document.querySelector('.custom-scrollbar-thumb');
-const announcer = document.getElementById('aria-live-announcer');
+const store = {
+    get(k, fallback) {
+        try { return JSON.parse(localStorage.getItem(PROJECT_ID + ":" + k)) ?? fallback; }
+        catch { return fallback; }
+    },
+    set(k, v) { try { localStorage.setItem(PROJECT_ID + ":" + k, JSON.stringify(v)); } catch { } }
+};
 
-let activeIndex = 0;
+let activeIndex = -1;
 let ticking = false;
 
 function announce(message) {
-    announcer.textContent = '';
-    // Re-setting after a tick makes screen readers re-announce
+    announcer.textContent = "";
     setTimeout(() => { announcer.textContent = message; }, 50);
 }
 
-// ============================================================
-// Progress bar + custom scrollbar (rAF-throttled)
-// ============================================================
+/* ---------- Progress bar + custom scrollbar ---------- */
 
 function updateScrollUI() {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = max > 0 ? window.scrollY / max : 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    progressBar.style.width = progress * 100 + "%";
+    progressWrap.setAttribute("aria-valuenow", Math.round(progress * 100));
 
-    progressBar.style.width = `${progress * 100}%`;
-    progressWrap.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
-
-    // Thumb height proportional to visible fraction
-    const thumbHeight = Math.max(
-        48,
-        (window.innerHeight / document.documentElement.scrollHeight) * window.innerHeight
-    );
-    thumb.style.height = `${thumbHeight}px`;
-    thumb.style.transform =
-        `translateY(${progress * (window.innerHeight - thumbHeight)}px)`;
-
+    const thumbHeight = Math.max(48,
+        innerHeight / document.documentElement.scrollHeight * innerHeight);
+    thumb.style.height = thumbHeight + "px";
+    thumb.style.transform = `translateY(${progress * (innerHeight - thumbHeight)}px)`;
     ticking = false;
 }
 
-window.addEventListener('scroll', () => {
-    if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateScrollUI);
-    }
+addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(updateScrollUI); }
 }, { passive: true });
+addEventListener("resize", updateScrollUI);
 
-window.addEventListener('resize', updateScrollUI);
+thumb.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    thumb.classList.add("dragging");
+    thumb.setPointerCapture(e.pointerId);
+    const startY = e.clientY;
+    const startScroll = scrollY;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const track = innerHeight - thumb.offsetHeight;
 
-// Drag the thumb to scroll
-thumb.addEventListener('pointerdown', (event) => {
-    event.preventDefault();
-    thumb.classList.add('dragging');
-    thumb.setPointerCapture(event.pointerId);
-
-    const startY = event.clientY;
-    const startScroll = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const track = window.innerHeight - thumb.offsetHeight;
-
-    function onMove(moveEvent) {
-        const ratio = (moveEvent.clientY - startY) / track;
-        window.scrollTo(0, startScroll + ratio * max);
-    }
-    function onUp() {
-        thumb.classList.remove('dragging');
-        thumb.removeEventListener('pointermove', onMove);
-        thumb.removeEventListener('pointerup', onUp);
-    }
-    thumb.addEventListener('pointermove', onMove);
-    thumb.addEventListener('pointerup', onUp);
+    const onMove = ev => {
+        if (track > 0) scrollTo(0, startScroll + (ev.clientY - startY) / track * max);
+    };
+    const onUp = () => {
+        thumb.classList.remove("dragging");
+        thumb.removeEventListener("pointermove", onMove);
+        thumb.removeEventListener("pointerup", onUp);
+        thumb.removeEventListener("pointercancel", onUp);
+    };
+    thumb.addEventListener("pointermove", onMove);
+    thumb.addEventListener("pointerup", onUp);
+    thumb.addEventListener("pointercancel", onUp);
 });
 
-// ============================================================
-// Active section via IntersectionObserver
-// ============================================================
+/* Clicking the track jumps there */
+document.querySelector(".custom-scrollbar").addEventListener("pointerdown", e => {
+    if (e.target === thumb) return;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    scrollTo({ top: e.clientY / innerHeight * max, behavior: reducedMotion ? "auto" : "smooth" });
+});
 
-const dotNav = document.getElementById('dot-nav');
+/* ---------- Active section ---------- */
+
+const dotNav = document.getElementById("dot-nav");
 sections.forEach((section, index) => {
-    const dot = document.createElement('button');
+    const dot = document.createElement("button");
+    dot.type = "button";
     dot.dataset.title = section.dataset.title;
-    dot.setAttribute('aria-label', `Go to ${section.dataset.title} section`);
-    dot.addEventListener('click', () => goToSection(index));
+    dot.setAttribute("aria-label", `Go to ${section.dataset.title} section`);
+    dot.addEventListener("click", () => goToSection(index));
     dotNav.appendChild(dot);
 });
-const dots = Array.from(dotNav.children);
+const dots = [...dotNav.children];
 
 function setActive(index) {
-    if (index === activeIndex && sections[index].classList.contains('active')) return;
+    if (index === activeIndex) return;
     activeIndex = index;
     sections.forEach((section, i) => {
-        section.classList.toggle('active', i === index);
-        if (i === index) section.setAttribute('aria-current', 'true');
-        else section.removeAttribute('aria-current');
+        section.classList.toggle("active", i === index);
+        if (i === index) section.classList.add("seen");
     });
-    dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+    dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+        if (i === index) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+    });
+    document.getElementById("section-pill").textContent =
+        `${String(index + 1).padStart(2, "0")} / ${String(sections.length).padStart(2, "0")} · ${sections[index].dataset.title}`;
     announce(`${sections[index].dataset.title} section, ${index + 1} of ${sections.length}`);
+    history.replaceState(null, "", `#${sections[index].id}`);
     runCounters(sections[index]);
 }
 
-const observer = new IntersectionObserver(
-    (entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) setActive(sections.indexOf(entry.target));
-        });
-    },
-    { threshold: 0.55 }
-);
-sections.forEach((section) => observer.observe(section));
+/* rootMargin picks the section crossing the middle of the screen.
+   A 0.55 threshold never fires when a section is taller than the
+   viewport, which left the dots stuck on mobile. */
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) setActive(sections.indexOf(entry.target));
+    });
+}, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+sections.forEach(section => observer.observe(section));
 
-// ============================================================
-// Animated counters (once per section)
-// ============================================================
+/* ---------- Counters ---------- */
 
 function runCounters(section) {
-    section.querySelectorAll('.counter:not(.done)').forEach((counter) => {
-        counter.classList.add('done');
+    section.querySelectorAll(".counter:not(.done)").forEach(counter => {
+        counter.classList.add("done");
         const target = Number(counter.dataset.target);
+        if (reducedMotion) {
+            counter.textContent = target.toLocaleString();
+            return;
+        }
         const duration = 1400;
         const start = performance.now();
-
-        function tick(now) {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            counter.textContent = Math.round(target * eased).toLocaleString();
-            if (progress < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
+        (function tick(now) {
+            const p = Math.min((now - start) / duration, 1);
+            counter.textContent =
+                Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString();
+            if (p < 1) requestAnimationFrame(tick);
+        })(start);
     });
 }
 
-// ============================================================
-// Lazy-load backgrounds (+ shuffle after load)
-// ============================================================
+/* ---------- Lazy backgrounds ---------- */
 
-function loadBackground(section, button, seedSuffix = '') {
+const shuffleCount = new Map();
+
+function loadBackground(section, button) {
+    const shuffles = shuffleCount.get(section) || 0;
     button.disabled = true;
-    button.textContent = 'Loading…';
-
-    const url = `https://picsum.photos/seed/${section.id}${seedSuffix}/1920/1080`;
+    button.textContent = "Loading…";
+    const url = `https://picsum.photos/seed/${section.id}${shuffles ? "-" + shuffles : ""}/1920/1080`;
     const img = new Image();
-
     img.onload = () => {
         section.style.backgroundImage = `url(${url})`;
-        section.classList.add('image-loaded');
+        section.classList.add("image-loaded");
+        shuffleCount.set(section, shuffles + 1);
         button.disabled = false;
-        button.textContent = '🔀 Shuffle Background';
+        button.textContent = "🔀 Shuffle Background";
         announce(`Background image loaded for ${section.dataset.title} section`);
+        updateLoadAll();
     };
     img.onerror = () => {
         button.disabled = false;
-        button.textContent = 'Failed — try again';
+        button.textContent = "Failed, try again";
     };
     img.src = url;
 }
 
-sections.forEach((section) => {
-    const button = section.querySelector('.lazy-load-button');
-    let shuffles = 0;
-    button.addEventListener('click', () => {
-        shuffles++;
-        loadBackground(section, button, shuffles > 1 ? `-${shuffles}` : '');
-    });
+sections.forEach(section => {
+    const button = section.querySelector(".lazy-load-button");
+    button.addEventListener("click", () => loadBackground(section, button));
 });
 
-document.getElementById('load-all').addEventListener('click', (event) => {
-    sections.forEach((section) => {
-        if (!section.classList.contains('image-loaded')) {
-            section.querySelector('.lazy-load-button').click();
+function updateLoadAll() {
+    const all = sections.every(s => s.classList.contains("image-loaded"));
+    const btn = document.getElementById("load-all");
+    btn.textContent = all ? "🖼 Backgrounds Loaded" : "🖼 Load All Backgrounds";
+    btn.disabled = all;
+}
+
+document.getElementById("load-all").addEventListener("click", () => {
+    sections.forEach(section => {
+        if (!section.classList.contains("image-loaded")) {
+            loadBackground(section, section.querySelector(".lazy-load-button"));
         }
     });
-    event.target.textContent = '🖼️ Backgrounds Loaded';
 });
 
-// ============================================================
-// Navigation: keys, snap toggle, back to top
-// ============================================================
+/* ---------- Navigation ---------- */
 
 function goToSection(index) {
     const target = sections[Math.max(0, Math.min(index, sections.length - 1))];
-    target.scrollIntoView({ behavior: 'smooth' });
+    target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
 }
 
-document.addEventListener('keydown', (event) => {
-    // Never hijack keys while the user is on a button/input —
-    // Space/Enter must still activate focused controls
-    if (/BUTTON|INPUT|TEXTAREA|SELECT|A/.test(event.target.tagName)) return;
-
-    if (event.key === 'ArrowDown' || event.key === 'PageDown') {
-        event.preventDefault();
-        goToSection(activeIndex + 1);
-    } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
-        event.preventDefault();
-        goToSection(activeIndex - 1);
-    } else if (event.key === 'Home') {
-        event.preventDefault();
-        goToSection(0);
-    } else if (event.key === 'End') {
-        event.preventDefault();
-        goToSection(sections.length - 1);
-    }
+document.addEventListener("keydown", e => {
+    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const keys = {
+        ArrowDown: activeIndex + 1, PageDown: activeIndex + 1,
+        ArrowUp: activeIndex - 1, PageUp: activeIndex - 1,
+        Home: 0, End: sections.length - 1
+    };
+    if (!(e.key in keys)) return;
+    e.preventDefault();
+    goToSection(keys[e.key]);
 });
 
-document.getElementById('snap-toggle').addEventListener('click', (event) => {
-    const on = document.documentElement.classList.toggle('snap');
-    event.target.textContent = on ? '🧲 Snap: On' : '🧲 Snap: Off';
-    event.target.setAttribute('aria-pressed', String(on));
-});
+const snapToggle = document.getElementById("snap-toggle");
+function setSnap(on, save = true) {
+    document.documentElement.classList.toggle("snap", on);
+    snapToggle.textContent = on ? "🧲 Snap: On" : "🧲 Snap: Off";
+    snapToggle.setAttribute("aria-pressed", String(on));
+    if (save) store.set("snap", on);
+}
+snapToggle.addEventListener("click", () =>
+    setSnap(!document.documentElement.classList.contains("snap")));
+setSnap(store.get("snap", false), false);
 
-document.getElementById('back-to-top').addEventListener('click', () => goToSection(0));
+document.getElementById("back-to-top").addEventListener("click", () => goToSection(0));
 
-// Init
-sections[0].classList.add('active');
-dots[0].classList.add('active');
+/* Deep link: #section-3 opens there */
+const startIndex = sections.findIndex(s => s.id === location.hash.slice(1));
+if (startIndex > 0) {
+    requestAnimationFrame(() => sections[startIndex].scrollIntoView());
+}
+setActive(Math.max(0, startIndex));
 updateScrollUI();

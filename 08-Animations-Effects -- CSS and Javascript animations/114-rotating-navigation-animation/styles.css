@@ -1,65 +1,80 @@
-/* ============================================================
-   Rotating Navigation — styles.css
-   ============================================================ */
-
 @import url('https://fonts.googleapis.com/css?family=Lato&display=swap');
 
 :root {
     --theme: #333333;
-    /* revealed background + circle color */
     --page-bg: #ffffff;
     --text: #222222;
     --muted: #555555;
     --border: #dddddd;
-    --angle: -20deg;
-    /* updated by the slider */
-    font-family: 'Lato', sans-serif;
+    --error: #dc3545;
+    --angle: -20deg
 }
 
 body.dark-mode {
     --page-bg: #1c212b;
     --text: #eeeeee;
     --muted: #aaaaaa;
-    --border: #3a4152;
+    --border: #3a4152
 }
 
 * {
-    box-sizing: border-box;
+    box-sizing: border-box
 }
 
 body {
     margin: 0;
-    /* Dark background is ESSENTIAL — it's what the rotation reveals */
     background-color: var(--theme);
     color: var(--text);
+    font: 16px/1.6 Lato, Arial, sans-serif;
     overflow-x: hidden;
-    transition: background-color 0.4s ease;
+    transition: background-color .4s
 }
 
-/* ---------- Rotating container ---------- */
+button,
+input,
+textarea {
+    font: inherit
+}
+
+kbd,
+code {
+    background: var(--border);
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: .92em
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    margin-bottom: 14px
+}
+
 .container {
     background-color: var(--page-bg);
     transform-origin: top left;
-    transition: transform 0.5s ease;
+    transition: transform .5s ease, width .5s ease;
     width: 100vw;
     min-height: 100vh;
-    padding: 50px;
+    padding: 50px
 }
 
 .container.show-nav {
-    transform: rotate(var(--angle));
+    transform: rotate(var(--angle))
 }
 
 .container.show-nav .content {
-    cursor: pointer;
+    cursor: pointer
 }
 
-/* ---------- Circle button ---------- */
 .circle-container {
     position: fixed;
     top: -100px;
     left: -100px;
-    z-index: 200;
+    z-index: 200
 }
 
 .circle {
@@ -68,11 +83,11 @@ body {
     width: 200px;
     border-radius: 50%;
     position: relative;
-    transition: transform 0.5s ease, background-color 0.4s ease;
+    transition: transform .5s ease, background-color .4s
 }
 
 .container.show-nav .circle {
-    transform: rotate(-70deg);
+    transform: rotate(-70deg)
 }
 
 .circle button {
@@ -84,180 +99,167 @@ body {
     background: transparent;
     border: 0;
     font-size: 26px;
-    color: #fff;
+    color: #fff
 }
 
 .circle button:focus-visible {
     outline: 3px solid #fff;
     outline-offset: 4px;
-    border-radius: 8px;
+    border-radius: 8px
 }
 
 .circle button#open {
-    left: 60%;
+    left: 60%
 }
 
 .circle button#close {
     top: 60%;
     transform: rotate(90deg);
-    transform-origin: top left;
+    transform-origin: top left
 }
 
-/* ---------- Nav (revealed underneath) ---------- */
-nav {
+/* Scoped to #main-nav so it never styles the shared project nav */
+#main-nav {
     position: fixed;
     bottom: 40px;
     left: 0;
     z-index: 100;
+    pointer-events: none
 }
 
-nav ul {
+.container.show-nav+#main-nav {
+    pointer-events: auto
+}
+
+#main-nav ul {
     list-style: none;
     padding-left: 30px;
-    margin: 0;
+    margin: 0
 }
 
-nav ul li {
+#main-nav ul li {
     text-transform: uppercase;
     color: #fff;
     margin: 34px 0;
     transform: translateX(-120%);
-    transition: transform 0.4s ease-in;
+    transition: transform .4s ease-in
 }
 
-nav ul li:nth-child(2) {
+#main-nav ul li:nth-child(2) {
     margin-left: 15px;
-    transform: translateX(-160%);
+    transform: translateX(-160%)
 }
 
-nav ul li:nth-child(3) {
+#main-nav ul li:nth-child(3) {
     margin-left: 30px;
-    transform: translateX(-200%);
+    transform: translateX(-200%)
 }
 
-nav ul li:nth-child(4) {
+#main-nav ul li:nth-child(4) {
     margin-left: 45px;
-    transform: translateX(-240%);
+    transform: translateX(-240%)
 }
 
-.container.show-nav+nav li {
-    transform: translateX(0);
+.container.show-nav+#main-nav li {
+    transform: translateX(0)
 }
 
-.container.show-nav+nav li:nth-child(1) {
-    transition-delay: 0.25s;
+.container.show-nav+#main-nav li:nth-child(1) {
+    transition-delay: .25s
 }
 
-.container.show-nav+nav li:nth-child(2) {
-    transition-delay: 0.35s;
+.container.show-nav+#main-nav li:nth-child(2) {
+    transition-delay: .35s
 }
 
-.container.show-nav+nav li:nth-child(3) {
-    transition-delay: 0.45s;
+.container.show-nav+#main-nav li:nth-child(3) {
+    transition-delay: .45s
 }
 
-.container.show-nav+nav li:nth-child(4) {
-    transition-delay: 0.55s;
+.container.show-nav+#main-nav li:nth-child(4) {
+    transition-delay: .55s
 }
 
-nav ul li i {
+#main-nav ul li i {
     font-size: 20px;
     margin-right: 10px;
     width: 24px;
-    text-align: center;
+    text-align: center
 }
 
-nav a {
+#main-nav a {
     color: #fff;
     text-decoration: none;
-    transition: opacity 0.3s ease, letter-spacing 0.3s ease;
+    transition: letter-spacing .3s
 }
 
-nav a:hover,
-nav a.active {
+#main-nav a:hover,
+#main-nav a.active {
     font-weight: 700;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.5px
 }
 
-nav a:focus-visible {
+#main-nav a:focus-visible {
     outline: 2px solid #fff;
-    outline-offset: 3px;
+    outline-offset: 3px
 }
 
-/* ---------- Content / pages ---------- */
 .content {
     max-width: 1000px;
-    margin: 40px auto;
+    margin: 40px auto
 }
 
 .content h1 {
     margin: 0;
     font-size: clamp(1.8em, 5vw, 2.6em);
+    line-height: 1.15
 }
 
 .content small {
     color: var(--muted);
-    font-style: italic;
-}
-
-.content p {
-    line-height: 1.65;
+    font-style: italic
 }
 
 .content img {
     max-width: 100%;
-    border-radius: 10px;
-}
-
-.content code {
-    background: var(--border);
-    padding: 1px 7px;
-    border-radius: 4px;
-    font-size: 0.92em;
-}
-
-kbd {
-    background: var(--border);
-    padding: 1px 7px;
-    border-radius: 4px;
+    border-radius: 10px
 }
 
 .page {
-    display: none;
+    display: none
 }
 
 .page.active {
     display: block;
-    animation: fadeIn 0.45s ease;
+    animation: fadeIn .45s ease
 }
 
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(14px)
     }
 
     to {
         opacity: 1;
-        transform: none;
+        transform: none
     }
 }
 
 .project-list {
     line-height: 2.1;
-    padding-left: 20px;
+    padding-left: 20px
 }
 
-/* ---------- Form / controls ---------- */
 form {
     max-width: 520px;
     display: flex;
-    flex-direction: column;
+    flex-direction: column
 }
 
 form label {
     font-weight: 700;
-    margin: 14px 0 6px;
+    margin: 14px 0 6px
 }
 
 form input,
@@ -265,22 +267,25 @@ form textarea {
     padding: 12px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    font-size: 1em;
-    font-family: inherit;
     background: var(--page-bg);
-    color: var(--text);
+    color: var(--text)
 }
 
 form input:focus,
 form textarea:focus {
     outline: none;
     border-color: var(--theme);
-    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 0 0 3px rgba(127, 127, 127, .25)
+}
+
+form .invalid {
+    border-color: var(--error)
 }
 
 #form-status {
     min-height: 1.4em;
     font-weight: 700;
+    color: var(--error)
 }
 
 .btn {
@@ -290,20 +295,25 @@ form textarea:focus {
     border-radius: 8px;
     background: var(--theme);
     color: #fff;
-    font-size: 1em;
     font-weight: 700;
     cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.4s ease;
+    transition: transform .2s, background-color .4s
 }
 
 .btn:hover {
-    transform: translateY(-2px);
+    transform: translateY(-2px)
+}
+
+.btn:focus-visible,
+.swatch:focus-visible {
+    outline: 3px solid var(--theme);
+    outline-offset: 2px
 }
 
 .btn-outline {
     background: transparent;
     color: var(--text);
-    border: 2px solid var(--border);
+    border: 2px solid var(--border)
 }
 
 .controls {
@@ -311,24 +321,24 @@ form textarea:focus {
     padding-top: 24px;
     border-top: 1px solid var(--border);
     display: flex;
-    gap: 22px;
+    gap: 16px 22px;
     flex-wrap: wrap;
     align-items: center;
-    font-weight: 700;
+    font-weight: 700
+}
+
+.controls .btn {
+    margin-top: 0
 }
 
 .controls input[type="range"] {
     accent-color: var(--theme);
-    vertical-align: middle;
-}
-
-.controls .btn {
-    margin-top: 0;
+    vertical-align: middle
 }
 
 .swatches {
     display: flex;
-    gap: 9px;
+    gap: 9px
 }
 
 .swatch {
@@ -337,18 +347,18 @@ form textarea:focus {
     border-radius: 50%;
     border: 3px solid transparent;
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: transform .2s;
+    padding: 0
 }
 
 .swatch:hover {
-    transform: scale(1.2);
+    transform: scale(1.2)
 }
 
 .swatch.selected {
-    border-color: var(--text);
+    border-color: var(--text)
 }
 
-/* ---------- Toast ---------- */
 #toast {
     position: fixed;
     left: 50%;
@@ -359,62 +369,68 @@ form textarea:focus {
     padding: 13px 24px;
     border-radius: 99px;
     font-weight: 600;
-    transition: transform 0.35s ease;
+    transition: transform .35s;
     z-index: 300;
+    max-width: 90vw;
+    text-align: center
 }
 
 #toast.show {
-    transform: translate(-50%, 0);
+    transform: translate(-50%, 0)
 }
 
-/* ---------- Reduced motion: actually respect it ---------- */
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion:reduce) {
 
     .container,
     .circle,
-    nav ul li,
-    .page.active {
+    #main-nav ul li,
+    .page.active,
+    #toast {
         transition: none;
-        animation: none;
+        animation: none
     }
 
     .container.show-nav {
-        transform: none;
+        transform: none
     }
 
-    .container.show-nav+nav {
+    .container.show-nav+#main-nav {
         background: var(--theme);
         border-radius: 0 12px 12px 0;
-        padding-right: 24px;
+        padding-right: 24px
+    }
+
+    .btn:hover,
+    .swatch:hover {
+        transform: none
     }
 }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 768px) {
+@media(max-width:768px) {
     .container {
-        padding: 24px;
+        padding: 24px
     }
 
     .circle {
         height: 150px;
-        width: 150px;
+        width: 150px
     }
 
     .circle-container {
         top: -75px;
-        left: -75px;
+        left: -75px
     }
 
     .circle button {
         height: 74px;
-        font-size: 20px;
+        font-size: 20px
     }
 
-    nav {
-        bottom: 18px;
+    #main-nav {
+        bottom: 18px
     }
 
-    nav ul li {
-        margin: 24px 0;
+    #main-nav ul li {
+        margin: 24px 0
     }
 }

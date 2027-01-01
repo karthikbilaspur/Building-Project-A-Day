@@ -1,11 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Progress Steps — Build Your Profile Quest</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A gamified multi-step form wizard with validation, XP progress, confetti and auto-save.">
   <meta name="author" content="V.Karthik">
+  <meta name="theme-color" content="#3498db">
+  <title>Progress Steps | Project 113</title>
   <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="../../nav.css">
@@ -13,73 +14,88 @@
   <script src="../../nav.js" defer></script>
 </head>
 <body>
-
-  <header>
-    <h1>🗺️ Build Your Profile</h1>
-    <button id="theme-toggle" aria-label="Toggle dark mode">💡</button>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">Vanilla Web Project · 113</div>
+      <h1>🗺 Build Your Profile</h1>
+      <p>A four-step quest: about you, your skills, your goal, and your profile card.</p>
+    </div>
+    <button id="theme-toggle" type="button" aria-label="Toggle dark mode">💡</button>
   </header>
 
-  <main>
-    <!-- Progress header -->
-    <div class="progress-head">
-      <span id="step-label">Step 1 of 4</span>
-      <span id="percent-label">0%</span>
-    </div>
+  <nav id="project-nav"
+       data-title="Progress Steps"
+       data-prev="../112-kinetic-loader/index.html"
+       data-prev-title="112 · Kinetic Loader"
+       data-next="../114/index.html"
+       data-next-title="114 · Next Project"
+       aria-label="Project navigation"></nav>
 
-    <div class="progress-container" id="progress-container">
-      <div class="progress-bar" id="progress-bar"></div>
-      <!-- Step circles are rendered by script.js -->
-    </div>
+  <main class="page" id="app">
+    <section class="panel">
+      <div class="progress-head">
+        <span id="step-label">Step 1 of 4</span>
+        <span id="xp-label" class="pill">⭐ 0 XP</span>
+        <span id="percent-label">0%</span>
+      </div>
 
-    <!-- Step 1: About -->
-    <section class="step-panel active" data-step="0">
-      <h2>👤 About You</h2>
-      <label for="name">Your name</label>
-      <input type="text" id="name" placeholder="e.g. Karthik" maxlength="40">
-      <label for="role">You are a...</label>
-      <select id="role">
-        <option value="">Select a role</option>
-        <option>Student</option>
-        <option>Developer</option>
-        <option>Designer</option>
-        <option>Freelancer</option>
-        <option>Just exploring</option>
-      </select>
+      <div class="progress-container" id="progress-container" role="progressbar"
+           aria-label="Quest progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <section class="step-panel active" data-step="0">
+        <h2>👤 About You</h2>
+        <label for="name">Your name</label>
+        <input type="text" id="name" placeholder="e.g. Karthik" maxlength="40" autocomplete="name">
+        <label for="role">You are a...</label>
+        <select id="role">
+          <option value="">Select a role</option>
+          <option>Student</option>
+          <option>Developer</option>
+          <option>Designer</option>
+          <option>Freelancer</option>
+          <option>Just exploring</option>
+        </select>
+      </section>
+
+      <section class="step-panel" data-step="1">
+        <h2>🛠 Pick Your Skills</h2>
+        <p class="hint">Choose at least 2 <span id="skill-count"></span></p>
+        <div class="chips" id="skill-chips"></div>
+      </section>
+
+      <section class="step-panel" data-step="2">
+        <h2>🎯 Your Goal</h2>
+        <div class="goal-grid" id="goal-grid"></div>
+        <label for="days">Target days: <strong id="days-value">100</strong>
+          <span class="hint" id="days-hint"></span>
+        </label>
+        <input type="range" id="days" min="7" max="365" value="100">
+      </section>
+
+      <section class="step-panel" data-step="3">
+        <h2>🏆 Your Profile Card</h2>
+        <div class="profile-card" id="profile-card"></div>
+        <div class="card-actions">
+          <button class="btn btn-outline" id="copy-summary" type="button">📋 Copy Summary</button>
+          <button class="btn btn-outline" id="download-card" type="button">⬇ Download Card</button>
+        </div>
+      </section>
+
+      <p id="error-message" role="alert"></p>
+
+      <div class="controls">
+        <button class="btn" id="prev-btn" type="button" disabled>← Prev</button>
+        <button class="btn btn-ghost" id="reset-btn" type="button">↺ Reset</button>
+        <button class="btn btn-primary" id="next-btn" type="button">Next →</button>
+      </div>
+      <p class="hint center">
+        Use <kbd>←</kbd> <kbd>→</kbd> arrow keys · click a completed step to edit it · progress auto-saves
+      </p>
     </section>
-
-    <!-- Step 2: Skills -->
-    <section class="step-panel" data-step="1">
-      <h2>🛠️ Pick Your Skills</h2>
-      <p class="hint">Choose at least 2</p>
-      <div class="chips" id="skill-chips"></div>
-    </section>
-
-    <!-- Step 3: Goal -->
-    <section class="step-panel" data-step="2">
-      <h2>🎯 Your Goal</h2>
-      <div class="goal-grid" id="goal-grid"></div>
-      <label for="days">Target days: <strong id="days-value">100</strong></label>
-      <input type="range" id="days" min="7" max="365" value="100">
-    </section>
-
-    <!-- Step 4: Review -->
-    <section class="step-panel" data-step="3">
-      <h2>🏆 Your Profile Card</h2>
-      <div class="profile-card" id="profile-card"></div>
-      <button class="btn btn-outline" id="copy-summary">📋 Copy Summary</button>
-    </section>
-
-    <p id="error-message" role="alert"></p>
-
-    <!-- Controls -->
-    <div class="controls">
-      <button class="btn" id="prev-btn" disabled>← Prev</button>
-      <button class="btn btn-ghost" id="reset-btn">↺ Reset</button>
-      <button class="btn btn-primary" id="next-btn">Next →</button>
-    </div>
-    <p class="hint center">Use <kbd>←</kbd> <kbd>→</kbd> arrow keys · progress auto-saves</p>
   </main>
-<canvas id="confetti"></canvas>
 
+  <canvas id="confetti"></canvas>
 </body>
 </html>

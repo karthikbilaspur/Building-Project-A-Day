@@ -1,20 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="A 3D boxes background that slices one image across a grid of cubes and explodes apart with a Magic button.">
+  <meta name="author" content="V.Karthik">
+  <meta name="theme-color" content="#f9ca24">
+  <title>3D Boxes Background | Project 117</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&family=Roboto&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../nav.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Roboto&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <title>3D Boxes Background</title>
+  <link rel="stylesheet" href="../../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../../nav.js" defer></script>
 </head>
+
 <body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 117</div>
+    <h1>3D Boxes Background</h1>
+    <p>One image, sliced across a grid of cubes. Hit Magic.</p>
+  </header>
 
-  <button id="toggle-button" class="magic-button" type="button" aria-pressed="false">Magic</button>
+  <div class="controls">
+    <button id="toggle-button" class="magic-button" type="button" aria-pressed="false">✨ Magic</button>
+    <button id="shuffle-button" class="btn" type="button">🔀 Shuffle Image</button>
+    <label class="control">Grid
+      <select id="grid-select" aria-label="Grid size">
+        <option value="3">3 × 3</option>
+        <option value="4" selected>4 × 4</option>
+        <option value="5">5 × 5</option>
+        <option value="6">6 × 6</option>
+      </select>
+    </label>
+    <label class="control">Gap <strong id="gap-value">18px</strong>
+      <input type="range" id="gap-slider" min="6" max="36" value="18">
+    </label>
+    <button id="pause-button" class="btn" type="button" aria-pressed="false">⏸ Pause Float</button>
+  </div>
+
   <div id="boxes-container" class="boxes" aria-hidden="true"></div>
+  <p class="hint">Press <kbd>M</kbd> for Magic · click any box to spin it</p>
 
-  <script src="../../nav.js"></script>
-  <script src="script.js"></script>
+
 </body>
+
 </html>

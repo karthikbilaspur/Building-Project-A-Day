@@ -1,77 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSS Loaders</title>
-  <meta name="description" content="Eight pure CSS loading animations: spinners, bouncing dots, bars, and pulsing rings. No JavaScript needed for the loaders." />
-  <link rel="icon" href="data:image/svg+xml,[STRIPPED]" />
-  <link rel="stylesheet" href="../../nav.css"><link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eight pure CSS loading animations: spinners, bouncing dots, bars, and pulsing rings. Click any loader to copy its CSS.">
+  <meta name="author" content="V.Karthik">
+  <meta name="theme-color" content="#333333">
+  <title>CSS Loaders | Project 119</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../../nav.js" defer></script>
 </head>
 <body>
   <header>
+    <div class="eyebrow">Vanilla Web Project · 119</div>
     <h1 class="loaders-title">CSS Loaders</h1>
+    <p>Eight loading animations. Zero JavaScript in the loaders themselves.</p>
   </header>
 
   <main>
-    <section class="loaders-panel">
+    <section class="controls-panel">
+      <h2>Controls</h2>
+      <div class="controls">
+        <label>Colour <input type="color" id="color-input" value="#333333"></label>
+        <label>Speed <strong id="speed-value">1×</strong>
+          <input type="range" id="speed-input" min="0.25" max="3" step="0.25" value="1">
+        </label>
+        <label>Size <strong id="size-value">100%</strong>
+          <input type="range" id="size-input" min="60" max="160" step="10" value="100">
+        </label>
+        <button type="button" id="theme-button" aria-pressed="false">🌙 Dark Preview</button>
+        <button type="button" id="toggle-button" aria-pressed="false">⏸ Pause All</button>
+      </div>
+      <div class="swatches" role="group" aria-label="Colour presets">
+        <button type="button" data-color="#333333" style="--sw:#333333" aria-label="Charcoal"></button>
+        <button type="button" data-color="#007bff" style="--sw:#007bff" aria-label="Blue"></button>
+        <button type="button" data-color="#e91e63" style="--sw:#e91e63" aria-label="Pink"></button>
+        <button type="button" data-color="#2ecc71" style="--sw:#2ecc71" aria-label="Green"></button>
+        <button type="button" data-color="#f39c12" style="--sw:#f39c12" aria-label="Orange"></button>
+        <button type="button" data-color="#8e44ad" style="--sw:#8e44ad" aria-label="Purple"></button>
+      </div>
+      <p id="loader-message" class="message" role="status">Click any loader card to copy its CSS.</p>
+    </section>
+
+    <section class="loaders-panel" id="loaders-panel">
       <h2>Loader Collection</h2>
-
-      <div class="row">
-        <div class="col">
-          <div class="loader" id="loader-1"></div>
-          <p>Spinner</p>
-        </div>
-        <div class="col">
-          <div class="loader" id="loader-2"><span></span><span></span><span></span></div>
-          <p>Bouncing Dots</p>
-        </div>
-        <div class="col">
-          <div class="loader" id="loader-3"></div>
-          <p>Dual Ring</p>
-        </div>
-        <div class="col">
-          <div class="loader" id="loader-4"><span></span><span></span><span></span></div>
-          <p>Pulsing Dots</p>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="col">
-          <div class="loader" id="loader-5"><span></span><span></span><span></span><span></span></div>
-          <p>Bars</p>
-        </div>
-        <div class="col">
-          <div class="loader" id="loader-6"><span></span><span></span><span></span><span></span></div>
-          <p>Wave Bars</p>
-        </div>
-        <div class="col">
-          <div class="loader" id="loader-7"></div>
-          <p>Pulse Ring</p>
-        </div>
-        <div class="col">
-          <div class="loader" id="loader-8"></div>
-          <p>Square Flip</p>
-        </div>
-      </div>
-
-      <div class="loader-actions">
-        <button type="button" id="toggle-button">Pause All</button>
-      </div>
-      <p id="loader-message" class="message" role="status"></p>
+      <div class="grid" id="grid"></div>
     </section>
 
-    <section class="social-media">
-      <h2>Share This Project</h2>
-      <div class="social-media-container">
-        <a id="share-facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
-        <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      </div>
-    </section>
+    <nav id="project-nav"
+         data-title="CSS Loaders"
+         data-prev="../118-animated-example/index.html"
+         data-prev-title="118 · Animated Example"
+         data-next="../120/index.html"
+         data-next-title="120 · Next Project"
+         aria-label="Project navigation"></nav>
   </main>
-<script src="../../nav.js"></script>
-  <script src="script.js" defer></script>
 </body>
 </html>

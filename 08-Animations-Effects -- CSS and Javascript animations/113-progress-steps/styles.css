@@ -1,117 +1,193 @@
-/* ============================================================
-   Progress Steps — Build Your Profile Quest
-   ============================================================ */
-
 :root {
     --bg: #f0f2f5;
     --card: #ffffff;
     --text: #222222;
-    --muted: #777777;
+    --muted: #6b7280;
     --border: #dddddd;
     --accent: #3498db;
     --accent-2: #9b59b6;
     --success: #28a745;
     --error: #dc3545;
-    font-family: 'Segoe UI', Arial, sans-serif;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .12)
 }
 
 body.dark-mode {
     --bg: #161a22;
     --card: #232833;
     --text: #eeeeee;
-    --muted: #aaaaaa;
+    --muted: #a8b0bf;
     --border: #3a4152;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .4)
 }
 
 * {
-    box-sizing: border-box;
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
 }
 
 body {
     margin: 0;
-    padding: 20px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     background: var(--bg);
     color: var(--text);
-    transition: background 0.3s ease, color 0.3s ease;
+    font: 15px/1.6 Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    transition: background .3s, color .3s
 }
 
-header {
-    width: 100%;
-    max-width: 640px;
+button,
+input,
+select {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.chip:focus-visible,
+.goal:focus-visible,
+.step-circle:focus-visible,
+#theme-toggle:focus-visible {
+    outline: 3px solid var(--accent-2);
+    outline-offset: 2px
+}
+
+kbd {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: .85em
+}
+
+.site-header {
+    max-width: 680px;
+    margin: auto;
+    padding: 34px 24px 6px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: start;
+    gap: 16px
 }
 
-header h1 {
-    font-size: clamp(1.4em, 4vw, 2em);
+.eyebrow {
+    color: var(--accent);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase
+}
+
+.site-header h1 {
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+    line-height: 1.1;
+    margin: 8px 0 8px;
+    letter-spacing: -.03em
+}
+
+.site-header p {
+    color: var(--muted);
+    margin: 0
 }
 
 #theme-toggle {
-    width: 44px;
-    height: 44px;
+    flex: none;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     border: 1px solid var(--border);
     background: var(--card);
-    font-size: 1.3em;
-    cursor: pointer;
+    font-size: 1.3em
 }
 
-main {
-    width: 100%;
-    max-width: 640px;
+.page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px 24px 70px
+}
+
+.panel {
     background: var(--card);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 28px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--shadow)
+}
+
+.hint {
+    color: var(--muted);
+    font-size: .9em
+}
+
+.center {
+    text-align: center
+}
+
+.pill {
+    display: inline-block;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700
 }
 
 /* ---------- Progress steps ---------- */
+
 .progress-head {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 10px;
     font-weight: 700;
-    margin-bottom: 18px;
+    margin-bottom: 20px
 }
 
 #percent-label {
     color: var(--accent);
+    font-variant-numeric: tabular-nums
 }
 
 .progress-container {
     position: relative;
     display: flex;
     justify-content: space-between;
-    margin-bottom: 34px;
+    margin-bottom: 40px;
+    padding: 0 23px
 }
 
-/* Track line behind the circles */
 .progress-container::before {
     content: '';
     position: absolute;
     top: 50%;
-    left: 0;
-    right: 0;
+    left: 46px;
+    right: 46px;
     height: 4px;
     transform: translateY(-50%);
     background: var(--border);
-    z-index: 0;
+    z-index: 0
 }
 
 .progress-bar {
     position: absolute;
     top: 50%;
-    left: 0;
+    left: 46px;
     height: 4px;
     width: 0;
+    max-width: calc(100% - 92px);
     transform: translateY(-50%);
     background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    transition: width 0.5s ease;
-    z-index: 1;
+    transition: width .5s ease;
+    z-index: 1
 }
 
 .step-circle {
@@ -119,6 +195,7 @@ main {
     z-index: 2;
     width: 46px;
     height: 46px;
+    flex: none;
     border-radius: 50%;
     border: 3px solid var(--border);
     background: var(--card);
@@ -127,65 +204,78 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.4s ease;
+    transition: transform .35s, border-color .35s, background .35s;
+    padding: 0
 }
 
 .step-circle small {
     position: absolute;
     top: 52px;
-    font-size: 0.68em;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: .68em;
     font-weight: 700;
     white-space: nowrap;
+    color: var(--muted)
 }
 
 .step-circle.active {
     border-color: var(--accent);
     color: var(--accent);
     transform: scale(1.15);
-    box-shadow: 0 0 0 5px rgba(52, 152, 219, 0.18);
+    box-shadow: 0 0 0 5px rgba(52, 152, 219, .18)
+}
+
+.step-circle.active small {
+    color: var(--accent)
 }
 
 .step-circle.done {
     border-color: var(--success);
     background: var(--success);
     color: #fff;
-    cursor: pointer;
+    cursor: pointer
+}
+
+.step-circle.done small {
+    color: var(--success)
 }
 
 .step-circle.done:hover {
-    transform: scale(1.12);
+    transform: scale(1.12)
 }
 
 /* ---------- Panels ---------- */
+
 .step-panel {
     display: none;
-    animation: fadeSlide 0.4s ease;
+    animation: fadeSlide .4s ease
 }
 
 .step-panel.active {
-    display: block;
+    display: block
 }
 
 .step-panel h2 {
-    margin-top: 8px;
+    margin: 8px 0 4px
 }
 
 @keyframes fadeSlide {
     from {
         opacity: 0;
-        transform: translateX(24px);
+        transform: translateX(24px)
     }
 
     to {
         opacity: 1;
-        transform: none;
+        transform: none
     }
 }
 
 label {
     display: block;
     font-weight: 600;
-    margin: 16px 0 8px;
+    margin: 16px 0 8px
 }
 
 input[type="text"],
@@ -194,44 +284,33 @@ select {
     padding: 12px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    font-size: 1em;
     background: var(--bg);
     color: var(--text);
+    outline: none
 }
 
 input:focus,
 select:focus {
-    outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, .2)
+}
+
+input.invalid {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, .18)
 }
 
 input[type="range"] {
     width: 100%;
-    accent-color: var(--accent);
+    accent-color: var(--accent)
 }
 
-.hint {
-    color: var(--muted);
-    font-size: 0.9em;
-}
+/* ---------- Chips and goals ---------- */
 
-.center {
-    text-align: center;
-}
-
-kbd {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 1px 7px;
-    border-radius: 4px;
-}
-
-/* ---------- Skill chips ---------- */
 .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 10px
 }
 
 .chip {
@@ -240,27 +319,24 @@ kbd {
     border-radius: 99px;
     background: var(--bg);
     color: var(--text);
-    cursor: pointer;
-    font-size: 0.95em;
-    transition: all 0.2s ease;
+    transition: transform .2s, background .2s, border-color .2s
 }
 
 .chip:hover {
-    transform: translateY(-2px);
+    transform: translateY(-2px)
 }
 
 .chip.selected {
     background: var(--accent);
     border-color: var(--accent);
     color: #fff;
-    font-weight: 700;
+    font-weight: 700
 }
 
-/* ---------- Goal cards ---------- */
 .goal-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 14px;
+    gap: 14px
 }
 
 .goal {
@@ -269,74 +345,91 @@ kbd {
     border-radius: 12px;
     background: var(--bg);
     color: var(--text);
-    cursor: pointer;
-    font-size: 1em;
-    transition: all 0.2s ease;
+    transition: transform .2s, border-color .2s, box-shadow .2s
 }
 
 .goal .emoji {
     display: block;
     font-size: 2em;
-    margin-bottom: 8px;
+    margin-bottom: 8px
 }
 
 .goal:hover {
-    transform: translateY(-3px);
+    transform: translateY(-3px)
 }
 
 .goal.selected {
     border-color: var(--accent-2);
-    box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.25);
-    font-weight: 700;
+    box-shadow: 0 0 0 3px rgba(155, 89, 182, .25);
+    font-weight: 700
 }
 
 /* ---------- Profile card ---------- */
+
 .profile-card {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff;
     border-radius: 14px;
     padding: 26px;
-    margin-bottom: 18px;
+    margin-bottom: 16px
 }
 
 .profile-card h3 {
     margin: 0 0 4px;
     font-size: 1.7em;
+    overflow-wrap: anywhere
 }
 
 .profile-card p {
     margin: 6px 0;
-    opacity: 0.95;
+    opacity: .95
 }
 
-.profile-card .card-skills {
+.profile-card .level {
+    font-weight: 700;
+    letter-spacing: .04em
+}
+
+.card-skills {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 14px;
+    margin-top: 14px
 }
 
-.profile-card .card-skills span {
-    background: rgba(255, 255, 255, 0.25);
+.card-skills span {
+    background: rgba(255, 255, 255, .25);
     padding: 4px 12px;
     border-radius: 99px;
-    font-size: 0.85em;
-    font-weight: 600;
+    font-size: .85em;
+    font-weight: 600
+}
+
+.card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px
 }
 
 /* ---------- Controls ---------- */
+
 #error-message {
     color: var(--error);
     font-weight: 600;
     text-align: center;
-    min-height: 1.4em;
+    min-height: 1.5em;
+    margin: 14px 0 6px
+}
+
+#error-message.success {
+    color: var(--success)
 }
 
 .controls {
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    margin-top: 8px;
+    margin-top: 8px
 }
 
 .btn {
@@ -345,66 +438,109 @@ kbd {
     border-radius: 8px;
     background: var(--border);
     color: var(--text);
-    font-size: 1em;
     font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    transition: transform .2s, filter .2s
 }
 
 .btn:hover:not(:disabled) {
     transform: translateY(-2px);
+    filter: brightness(1.05)
 }
 
 .btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
+    opacity: .45;
+    cursor: not-allowed
 }
 
 .btn-primary {
     background: var(--accent);
-    color: #fff;
+    color: #fff
 }
 
 .btn-ghost {
     background: transparent;
-    color: var(--muted);
+    color: var(--muted)
 }
 
 .btn-outline {
     background: transparent;
     border: 2px solid var(--accent);
     color: var(--accent);
-    width: 100%;
-}
-
-footer {
-    color: var(--muted);
-    margin-top: 22px;
-    font-size: 0.9em;
+    width: 100%
 }
 
 #confetti {
     position: fixed;
     inset: 0;
     pointer-events: none;
+    z-index: 50
 }
 
-@media (max-width: 480px) {
-    main {
-        padding: 20px;
+@media(max-width:520px) {
+
+    .site-header,
+    .page {
+        padding-left: 16px;
+        padding-right: 16px
+    }
+
+    .panel {
+        padding: 20px
+    }
+
+    .progress-container {
+        padding: 0 19px
+    }
+
+    .progress-container::before {
+        left: 38px;
+        right: 38px
+    }
+
+    .progress-bar {
+        left: 38px;
+        max-width: calc(100% - 76px)
     }
 
     .step-circle {
         width: 38px;
         height: 38px;
-        font-size: 1em;
+        font-size: 1em
     }
 
     .step-circle small {
-        display: none;
+        display: none
     }
 
     .btn {
-        padding: 11px 16px;
+        padding: 11px 16px
+    }
+
+    .card-actions {
+        grid-template-columns: 1fr
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto
+    }
+
+    .step-panel {
+        animation: none
+    }
+
+    .progress-bar,
+    .step-circle,
+    .chip,
+    .goal,
+    .btn {
+        transition: none
+    }
+
+    .btn:hover,
+    .chip:hover,
+    .goal:hover {
+        transform: none
     }
 }

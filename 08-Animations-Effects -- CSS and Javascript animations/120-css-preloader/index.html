@@ -1,54 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSS Preloader</title>
-  <meta name="description" content="An SVG circle preloader with gradient stroke, dash animation, and a smooth fade-out that reveals the page." />
-  <link rel="icon" href="data:image/svg+xml,[STRIPPED]" />
-  <link rel="stylesheet" href="../../nav.css"><link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An SVG circle preloader with gradient stroke, dash animation, progress counter, and a smooth fade-out that reveals the page.">
+  <meta name="author" content="V.Karthik">
+  <meta name="theme-color" content="#2c3e50">
+  <title>CSS Preloader | Project 120</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../../nav.js" defer></script>
 </head>
-<body>
-  <div class="preloader" id="preloader" role="status" aria-label="Loading">
+<body class="loading">
+  <div class="preloader" id="preloader" role="status" aria-label="Loading page">
     <div class="loader">
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <defs>
           <linearGradient id="loaderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#3498db" />
-            <stop offset="100%" stop-color="#2ecc71" />
+            <stop id="stop-start" offset="0%" stop-color="#3498db"/>
+            <stop id="stop-end" offset="100%" stop-color="#2ecc71"/>
           </linearGradient>
         </defs>
-        <circle cx="50" cy="50" r="40" />
+        <circle class="track" cx="50" cy="50" r="40"/>
+        <circle class="arc" cx="50" cy="50" r="40"/>
       </svg>
-      <p>Loading...</p>
+      <div class="percent" id="percent" aria-hidden="true">0%</div>
+      <p id="loading-text">Loading...</p>
+      <div class="bar-track" aria-hidden="true"><div id="bar-fill"></div></div>
+      <button type="button" id="skip-button">Skip →</button>
     </div>
   </div>
 
   <header>
+    <div class="eyebrow">Vanilla Web Project · 120</div>
     <h1 class="preloader-title">CSS Preloader</h1>
+    <p>An SVG ring that draws itself, then fades away.</p>
   </header>
 
   <main>
     <section class="content-panel">
-      <h2>Page Loaded</h2>
-      <p>The preloader faded out and scrolling is enabled again. Click below to replay it.</p>
+      <h2>✅ Page Loaded</h2>
+      <p>The preloader faded out and scrolling is enabled again. Customise it below, then replay.</p>
+      <p class="stat" id="load-stat"></p>
+    </section>
+
+    <section class="controls-panel">
+      <h2>Preloader Controls</h2>
+      <div class="controls">
+        <label>Duration <strong id="duration-value">2.5s</strong>
+          <input type="range" id="duration-input" min="0.5" max="6" step="0.5" value="2.5">
+        </label>
+        <label>Start colour <input type="color" id="color-start" value="#3498db"></label>
+        <label>End colour <input type="color" id="color-end" value="#2ecc71"></label>
+        <label>Exit
+          <select id="exit-select">
+            <option value="fade" selected>Fade out</option>
+            <option value="slide">Slide up</option>
+            <option value="zoom">Zoom out</option>
+            <option value="split">Split doors</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="show-percent" checked> Show %</label>
+        <label class="check"><input type="checkbox" id="show-bar" checked> Show bar</label>
+      </div>
+      <div class="gradient-presets" role="group" aria-label="Gradient presets">
+        <button type="button" data-gradient="#3498db,#2ecc71" style="--g:linear-gradient(90deg,#3498db,#2ecc71)">Ocean</button>
+        <button type="button" data-gradient="#f39c12,#e74c3c" style="--g:linear-gradient(90deg,#f39c12,#e74c3c)">Sunset</button>
+        <button type="button" data-gradient="#8e44ad,#e91e63" style="--g:linear-gradient(90deg,#8e44ad,#e91e63)">Berry</button>
+        <button type="button" data-gradient="#111111,#888888" style="--g:linear-gradient(90deg,#111,#888)">Mono</button>
+      </div>
       <div class="preloader-actions">
-        <button type="button" id="replay-button">Replay Preloader</button>
+        <button type="button" id="replay-button">↻ Replay Preloader</button>
       </div>
       <p id="preloader-message" class="message" role="status"></p>
     </section>
 
-    <section class="social-media">
-      <h2>Share This Project</h2>
-      <div class="social-media-container">
-        <a id="share-facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
-        <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      </div>
-    </section>
+    <nav id="project-nav"
+         data-title="CSS Preloader"
+         data-prev="../119-css-loaders/index.html"
+         data-prev-title="119 · CSS Loaders"
+         data-next="../121/index.html"
+         data-next-title="121 · Next Project"
+         aria-label="Project navigation"></nav>
   </main>
-<script src="../../nav.js"></script>
-  <script src="script.js" defer></script>
+
+  <noscript>
+    <style>.preloader{display:none}body.loading{overflow:auto}</style>
+  </noscript>
 </body>
 </html>
