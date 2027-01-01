@@ -1,2 +1,77 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><title>Collaborative Whiteboard · 109</title><link rel="stylesheet" href="styles.css"><script src="script.js" defer></script></head><body><main class="wrap"><header><p class="eyebrow">PROJECT 109 · COLLABORATION</p><h1>Collaborative Whiteboard</h1><p class="sub">Share a tab-local room with other tabs: live cursors, presence and drawing.</p></header><section class="panel controls"><label>Your name<input id="name" maxlength="18" value="Guest"></label><label>Pen colour<input id="color" type="color" value="#6c7cff"></label><button id="clear" class="secondary">Clear board</button><span id="presence" class="pill">Connecting room…</span></section><section class="panel"><div class="section-head"><h2>Shared canvas</h2><span id="peers" class="muted">1 participant</span></div><div id="stage" class="stage"><canvas id="board"></canvas><div id="cursors"></div></div><p class="muted">Open this page in multiple tabs to test collaboration. Events sync between tabs in this browser.</p></section></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A collaborative whiteboard across browser tabs using BroadcastChannel, with live cursors, presence, tools and board sync for late joiners.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Collaborative Whiteboard | Project 109</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../../nav.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 109</div>
+    <h1>🎨 Collaborative Whiteboard</h1>
+    <p>Share a tab-local room with other tabs: live cursors, presence, and drawing.</p>
+  </header>
+
+  <nav id="project-nav"
+       data-title="Collaborative Whiteboard"
+       data-prev="../108-live-crypto-ticker/index.html"
+       data-prev-title="108 · Live Crypto Ticker"
+       data-next="../110/index.html"
+       data-next-title="110 · Next Project"
+       aria-label="Project navigation"></nav>
+
+  <main class="page" id="app">
+    <section class="panel controls">
+      <label>Your name
+        <input id="name" maxlength="18" value="Guest" autocomplete="off">
+      </label>
+      <label>Room
+        <select id="room">
+          <option value="general" selected>general</option>
+          <option value="design">design</option>
+          <option value="notes">notes</option>
+        </select>
+      </label>
+      <label>Pen colour
+        <input id="color" type="color" value="#6c7cff">
+      </label>
+      <label>Size <span id="size-value">3</span>
+        <input id="size" type="range" min="1" max="24" value="3">
+      </label>
+      <div class="tools" role="group" aria-label="Drawing tools">
+        <button class="btn secondary tool active" data-tool="pen">✏️ Pen</button>
+        <button class="btn secondary tool" data-tool="line">📏 Line</button>
+        <button class="btn secondary tool" data-tool="rect">▭ Rect</button>
+        <button class="btn secondary tool" data-tool="circle">◯ Circle</button>
+        <button class="btn secondary tool" data-tool="eraser">🧽 Eraser</button>
+      </div>
+      <button class="btn secondary" id="undo">Undo mine</button>
+      <button class="btn secondary" id="clear">Clear board</button>
+      <button class="btn secondary" id="download">Download JPG</button>
+      <span id="presence" class="pill">Connecting room…</span>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Shared canvas</h2>
+        <span id="peers" class="muted small">1 participant</span>
+      </div>
+      <div id="stage" class="stage">
+        <canvas id="board"></canvas>
+        <div id="cursors"></div>
+      </div>
+      <p class="muted small" id="status">
+        Open this page in multiple tabs to test collaboration. Events sync between tabs in this browser,
+        so use a local server rather than <code>file://</code>.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

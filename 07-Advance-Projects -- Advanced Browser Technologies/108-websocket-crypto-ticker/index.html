@@ -1,2 +1,77 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><title>Live Crypto Ticker · 108</title><link rel="stylesheet" href="styles.css"><script src="script.js" defer></script></head><body><main class="wrap"><header><p class="eyebrow">PROJECT 108 · MARKET DATA</p><h1>Live Crypto Ticker</h1><p class="sub">Streaming prices from Binance public market feeds.</p></header><section class="panel controls"><label>Quote currency <select id="quote"><option value="usdt">USDT</option><option value="btc">BTC</option></select></label><button id="reconnect" class="secondary">Reconnect feed</button><span class="pill" id="status">Connecting…</span></section><section class="stats"><article><small>Tracked assets</small><strong id="assets">4</strong></article><article><small>Last update</small><strong id="updated">—</strong></article><article><small>Watchlist</small><strong id="watch">4 / 4</strong></article></section><section id="coins" class="coin-grid"></section><section class="panel"><div class="section-head"><h2 id="chart-title">BTC / USDT · recent price</h2><label>Asset <select id="asset"><option value="btcusdt">BTC</option><option value="ethusdt">ETH</option><option value="solusdt">SOL</option><option value="dogeusdt">DOGE</option></select></label></div><canvas id="chart" height="180"></canvas><p class="muted">Prices are market data, not investment advice. A network connection is required for live updates.</p></section></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Streaming crypto prices from 【entity-Binance¦canonical_name=Binance】 public WebSocket market feeds, with sparklines, 24h stats and a live chart.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Live Crypto Ticker | Project 108</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../../nav.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 108</div>
+    <h1>📈 Live Crypto Ticker</h1>
+    <p>Streaming prices from 【entity-Binance¦canonical_name=Binance】 public market feeds.</p>
+  </header>
+
+  <nav id="project-nav"
+       data-title="Live Crypto Ticker"
+       data-prev="../107-image-lab/index.html"
+       data-prev-title="107 · Image Lab"
+       data-next="../109/index.html"
+       data-next-title="109 · Next Project"
+       aria-label="Project navigation"></nav>
+
+  <main class="page" id="app">
+    <section class="panel controls">
+      <label>Quote currency
+        <select id="quote">
+          <option value="usdt" selected>USDT</option>
+          <option value="btc">BTC</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="default" selected>Default order</option>
+          <option value="change-desc">24h change, high first</option>
+          <option value="change-asc">24h change, low first</option>
+          <option value="price-desc">Price, high first</option>
+          <option value="volume-desc">Volume, high first</option>
+        </select>
+      </label>
+      <button class="btn secondary" id="pause" aria-pressed="false">Pause feed</button>
+      <button class="btn secondary" id="reconnect">Reconnect feed</button>
+      <span class="pill" id="status">Connecting…</span>
+    </section>
+
+    <section class="stats">
+      <article><small>Tracked assets</small><strong id="assets">0</strong></article>
+      <article><small>Last update</small><strong id="updated">—</strong></article>
+      <article><small>Messages received</small><strong id="messages">0</strong></article>
+      <article><small>Best 24h performer</small><strong id="best">—</strong></article>
+    </section>
+
+    <section id="coins" class="coin-grid" aria-live="off"></section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2 id="chart-title">BTC / USDT · recent price</h2>
+        <label>Asset
+          <select id="asset"></select>
+        </label>
+      </div>
+      <canvas id="chart" height="220"></canvas>
+      <p class="muted small" id="chart-meta">Waiting for data…</p>
+      <p class="muted small">
+        Prices are market data, not investment advice. A network connection is required for live updates,
+        and some regions or networks block Binance endpoints.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

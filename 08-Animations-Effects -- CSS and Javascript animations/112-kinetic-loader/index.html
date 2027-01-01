@@ -1,68 +1,111 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Kinetic — Loader Playground</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="../../nav.css">
-    <script defer src="script.js"></script>
-    <script defer src="../../nav.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preview, tune and copy CSS loading animations: kinetic squares, ring, dots, bars, spinner and pulse.">
+  <meta name="theme-color" content="#101216">
+  <title>Kinetic Loader Playground | Project 41</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../../nav.js" defer></script>
 </head>
-
 <body>
-    <main class="shell">
-        <header class="topline"><a class="brand">kinetic<b>.</b></a><span class="pill">MOTION PLAYGROUND</span></header>
-        <p class="eyebrow">A little motion goes a long way</p>
-        <h1>Loading, with<br>a little character.</h1>
-        <p class="lead">Preview a few progress treatments, tune the motion and copy the CSS variables into your next
-            interface.</p>
-        <section class="workspace">
-            <div class="preview panel">
-                <div class="preview-top"><span class="pill">LIVE PREVIEW</span><span id="stateLabel"
-                        class="muted">Ready</span></div>
-                <div class="loader-stage">
-                    <div id="kinetic" class="loader kinetic" aria-label="Kinetic loading animation">
-                        <i></i><i></i><i></i><i></i></div>
-                    <div id="ring" class="loader ring" hidden><svg viewBox="0 0 100 100" aria-hidden="true">
-                            <circle class="track" cx="50" cy="50" r="42" />
-                            <circle class="progress" cx="50" cy="50" r="42" />
-                        </svg><span id="ringValue">0%</span></div>
-                    <div id="dots" class="loader dots" hidden><i></i><i></i><i></i></div>
-                </div>
-                <div class="progress-track">
-                    <div id="progressBar"></div>
-                </div>
-                <div class="progress-meta"><span id="progressText">0%</span><span id="elapsedText">Ready to start</span>
-                </div>
-            </div>
-            <aside class="panel controls">
-                <p class="eyebrow">Customize</p>
-                <div class="field"><label for="loaderType">Loader type</label><select id="loaderType">
-                        <option value="kinetic">Kinetic squares</option>
-                        <option value="ring">Circular progress</option>
-                        <option value="dots">Bouncing dots</option>
-                    </select></div>
-                <div class="field"><label for="color">Accent color</label><input id="color" type="color"
-                        value="#a8e063"></div>
-                <div class="field"><label for="duration">Simulation duration <strong id="durationLabel">5
-                            seconds</strong></label><input id="duration" type="range" min="2" max="15" value="5"></div>
-                <div class="actions"><button class="btn" id="start">Start demo</button><button class="btn secondary"
-                        id="reset">Reset</button></div>
-                <p class="status" id="status" aria-live="polite"></p>
-            </aside>
-        </section>
-        <section class="panel code-panel">
-            <div>
-                <p class="eyebrow">Take it with you</p>
-                <h2>CSS accent variable</h2>
-                <p class="muted">Use this variable to recolor the loader styles.</p>
-            </div>
-            <pre><code id="cssCode">--loader-accent: #a8e063;</code></pre><button class="btn secondary" id="copy">Copy
-                CSS</button>
-        </section>
-</main>
-</body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 41</div>
+    <h1>⏳ Kinetic Loader Playground</h1>
+    <p>Loading, with a little character. Preview progress treatments, tune the motion, and copy the CSS into your next interface.</p>
+  </header>
 
+  <nav id="project-nav"
+       data-title="Kinetic Loader Playground"
+       data-prev="../40-interactive-hoverboard/index.html"
+       data-prev-title="40 · Interactive Hoverboard"
+       data-next="../42/index.html"
+       data-next-title="42 · Next Project"
+       aria-label="Project navigation"></nav>
+
+  <main class="page" id="app">
+    <section class="workspace">
+      <div class="panel preview">
+        <div class="preview-top">
+          <span class="pill">LIVE PREVIEW</span>
+          <span id="stateLabel" class="muted small">Ready</span>
+        </div>
+
+        <div class="loader-stage">
+          <div id="loader" class="loader kinetic" role="progressbar"
+               aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+        </div>
+
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div class="progress-meta">
+          <span id="progressText">0%</span>
+          <span id="elapsedText">Ready to start</span>
+        </div>
+      </div>
+
+      <aside class="panel controls">
+        <p class="eyebrow">Customize</p>
+
+        <label>Loader type
+          <select id="loaderType">
+            <option value="kinetic" selected>Kinetic squares</option>
+            <option value="ring">Circular progress</option>
+            <option value="dots">Bouncing dots</option>
+            <option value="bars">Equalizer bars</option>
+            <option value="spinner">Spinner</option>
+            <option value="pulse">Pulse rings</option>
+          </select>
+        </label>
+
+        <label>Accent colour
+          <input id="color" type="color" value="#a8e063">
+        </label>
+
+        <label>Size <output id="sizeLabel">1.0×</output>
+          <input id="size" type="range" min="0.6" max="1.8" step="0.1" value="1">
+        </label>
+
+        <label>Animation speed <output id="speedLabel">1.0×</output>
+          <input id="speed" type="range" min="0.4" max="2.4" step="0.2" value="1">
+        </label>
+
+        <label>Simulation duration <output id="durationLabel">5 seconds</output>
+          <input id="duration" type="range" min="2" max="15" value="5">
+        </label>
+
+        <label>Progress behaviour
+          <select id="behaviour">
+            <option value="linear" selected>Linear</option>
+            <option value="ease">Ease out</option>
+            <option value="stalls">Realistic stalls</option>
+            <option value="indeterminate">Indeterminate</option>
+          </select>
+        </label>
+
+        <div class="actions">
+          <button class="btn" id="start" type="button">Start demo</button>
+          <button class="btn secondary" id="pause" type="button" disabled>Pause</button>
+          <button class="btn secondary" id="reset" type="button">Reset</button>
+        </div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </aside>
+    </section>
+
+    <section class="panel code-panel">
+      <div class="code-head">
+        <div>
+          <p class="eyebrow">Take it with you</p>
+          <h2 id="codeTitle">Kinetic squares CSS</h2>
+          <p class="muted small">Complete, self-contained snippet with your colour, size and speed baked in.</p>
+        </div>
+        <button class="btn secondary" id="copy" type="button">Copy CSS</button>
+      </div>
+      <pre><code id="cssCode"></code></pre>
+    </section>
+  </main>
+</body>
 </html>

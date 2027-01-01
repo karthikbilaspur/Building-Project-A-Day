@@ -1,165 +1,181 @@
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => [...document.querySelectorAll(s)];
+const PROJECT_ID = "110";
+const $ = id => document.getElementById(id);
 
-let idx = 0;
-let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-let timer;
+const store = {
+    get(k, fallback) {
+        try { return JSON.parse(localStorage.getItem(PROJECT_ID + ":" + k)) ?? fallback; }
+        catch { return fallback; }
+    },
+    set(k, v) {
+        try { localStorage.setItem(PROJECT_ID + ":" + k, JSON.stringify(v)); } catch {}
+    }
+};
 
-const L = $$(".lslide");
-const R = $$(".rslide");
-const n = R.length;
-const titles = L.map((e) => e.querySelector("h2").textContent);
+/* Slides are data now, so adding one is a single line and the two
+   panels can never fall out of sync in count or order. */
+const SLIDES = [
+    { title: "Nature Flower",  text: "All in pink, a beautiful sight",
+      color: "#FD3555", img: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=80" },
+    { title: "Azure Sky",      text: "Majestic mountains touching the clouds",
+      color: "#2A86BA", img: "https://images.unsplash.com/photo-1519981593452-666cf05569a9?auto=format&fit=crop&w=1000&q=80" },
+    { title: "Ancient Castle", text: "A solitary fortress in the wild",
+      color: "#252E33", img: "https://images.unsplash.com/photo-1486899430790-61dbf6f6d98b?auto=format&fit=crop&w=1000&q=80" },
+    { title: "Flying Eagle",   text: "Soaring high as the sun sets",
+      color: "#FFB866", img: "https://images.unsplash.com/photo-1510942201312-84e7962f6dbb?auto=format&fit=crop&w=1000&q=80" },
+    { title: "Mystic Forest",  text: "Deep greens and ancient trees",
+      color: "#14532d", img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80" }
+];
 
-$("#dots").innerHTML = R
-  .map(
-    (_, i) =>
-      `<button class="dot" aria-label="Go to slide ${i + 1}"></button>`
-  )
-  .join("");
+const n = SLIDES.length;
+const slider = $("slider");
+let idx = Math.min(store.get("index", 0), n - 1);
+let playing = store.get("autoplay", true) &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches;
+let speed = store.get("speed", 4000);
+let hovered = false;
+let timer = null;
 
-const dots = $$(".dot");
+/* ---------- Build ---------- */
 
-function render() {
-  R.forEach((e, i) => {
-    e.style.transform = `translateY(${(i - idx) * 100}%)`;
-  });
+$("left").innerHTML = SLIDES.map((s, i) => `
+    <div class="lslide" style="background:${s.color}">
+        <span class="count">${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span>
+        <h2>${s.title}</h2>
+        <p>${s.text}</p>
+    </div>`).join("");
 
-  L.forEach((e, i) => {
-    e.style.transform = `translateY(${(idx - i) * 100}%)`;
-  });
+$("right").innerHTML = SLIDES.map(s => `
+    <div class="rslide" role="img" aria-label="${s.title}"
+         style="background-color:${s.color};background-image:url(${s.img})"></div>`).join("");
 
-  dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+$("dots").innerHTML = SLIDES.map((s, i) =>
+    `<button class="dot" role="tab" aria-label="Go to slide ${i + 1}: ${s.title}"></button>`
+).join("");
 
-  $("#bar").style.width = ((idx + 1) / n) * 100 + "%";
-  $("#sIdx").textContent = idx + 1 + "/" + n;
-  $("#sTitle").textContent = titles[idx];
-  $("#sAuto").textContent = playing ? "On" : "Off";
-  $("#playBtn").textContent = playing
-    ? "⏸ Pause autoplay"
-    : "▶ Play autoplay";
+const L = [...document.querySelectorAll(".lslide")];
+const R = [...document.querySelectorAll(".rslide")];
+const dots = [...document.querySelectorAll(".dot")];
+
+/* ---------- Core ---------- */
+
+function render(announce = false) {
+    /* Opposite directions, percentage based, so resize and the mobile
+       stacked layout never break alignment. */
+    R.forEach((el, i) => { el.style.transform = `translateY(${(i - idx) * 100}%)`; });
+    L.forEach((el, i) => { el.style.transform = `translateY(${(idx - i) * 100}%)`; });
+
+    dots.forEach((d, i) => {
+        d.classList.toggle("active", i === idx);
+        d.setAttribute("aria-selected", String(i === idx));
+    });
+
+    $("bar").style.width = ((idx + 1) / n) * 100 + "%";
+    $("status").textContent =
+        `${idx + 1} / ${n} · ${SLIDES[idx].title} · Autoplay ${playing ? "on" : "off"}`;
+    $("playBtn").textContent = playing ? "⏸ Pause autoplay" : "▶ Play autoplay";
+    if (announce) $("announcer").textContent = `Slide ${idx + 1} of ${n}: ${SLIDES[idx].title}`;
+    store.set("index", idx);
 }
 
-function go(i) {
-  idx = (i + n) % n;
-  render();
-  restart();
+function go(i, announce = true) {
+    idx = ((i % n) + n) % n;
+    render(announce);
+    restart();
 }
 
 function restart() {
-  clearInterval(timer);
-
-  if (playing && !document.hidden) {
-    timer = setInterval(() => {
-      idx = (idx + 1) % n;
-      render();
-    }, 4000);
-  }
+    clearInterval(timer);
+    timer = null;
+    /* Manual pause, hover, and hidden tab are three separate reasons
+       to stop, and all three must clear before autoplay resumes. */
+    if (playing && !hovered && !document.hidden) {
+        timer = setInterval(() => { idx = (idx + 1) % n; render(); }, speed);
+    }
 }
 
-$("#upBtn").onclick = () => go(idx + 1);
-$("#downBtn").onclick = () => go(idx - 1);
-dots.forEach((d, i) => (d.onclick = () => go(i)));
+/* ---------- Controls ---------- */
 
-addEventListener("keydown", (e) => {
-  if (e.key === "ArrowUp" || e.key === "ArrowRight") go(idx + 1);
-  if (e.key === "ArrowDown" || e.key === "ArrowLeft") go(idx - 1);
+$("upBtn").onclick = () => go(idx + 1);
+$("downBtn").onclick = () => go(idx - 1);
+dots.forEach((d, i) => { d.onclick = () => go(i); });
+
+/* Keyboard only while the slider is focused, so arrow keys still
+   scroll the page and operate other controls normally. */
+slider.addEventListener("keydown", e => {
+    const keys = {
+        ArrowUp: idx + 1, ArrowRight: idx + 1,
+        ArrowDown: idx - 1, ArrowLeft: idx - 1,
+        Home: 0, End: n - 1
+    };
+    if (!(e.key in keys)) return;
+    e.preventDefault();
+    go(keys[e.key]);
 });
 
-// Mouse wheel
+/* Wheel only with Shift held, otherwise the slider traps page scroll */
 let wheelLock = 0;
-
-$("#slider").addEventListener(
-  "wheel",
-  (e) => {
+slider.addEventListener("wheel", e => {
+    if (!e.shiftKey) return;
     e.preventDefault();
-
     const now = Date.now();
     if (now - wheelLock < 700) return;
-
     wheelLock = now;
     go(idx + (e.deltaY > 0 ? 1 : -1));
-  },
-  { passive: false }
-);
+}, { passive: false });
 
-// Touch swipe
-let ty = 0;
+/* Swipe: vertical on desktop layout, horizontal feels natural when
+   stacked on mobile, so accept whichever axis moved further. */
+let startX = 0, startY = 0;
+slider.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+}, { passive: true });
+slider.addEventListener("touchend", e => {
+    const dx = startX - e.changedTouches[0].clientX;
+    const dy = startY - e.changedTouches[0].clientY;
+    const delta = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
+    if (Math.abs(delta) > 40) go(idx + (delta > 0 ? 1 : -1));
+}, { passive: true });
 
-$("#slider").addEventListener(
-  "touchstart",
-  (e) => {
-    ty = e.touches[0].clientY;
-  },
-  { passive: true }
-);
-
-$("#slider").addEventListener("touchend", (e) => {
-  const d = ty - e.changedTouches[0].clientY;
-  if (Math.abs(d) > 40) go(idx + (d > 0 ? 1 : -1));
-});
-
-// Pause autoplay on hover
-$("#slider").addEventListener("mouseenter", () => clearInterval(timer));
-$("#slider").addEventListener("mouseleave", restart);
-
+slider.addEventListener("mouseenter", () => { hovered = true; restart(); });
+slider.addEventListener("mouseleave", () => { hovered = false; restart(); });
+slider.addEventListener("focusin", () => { hovered = true; restart(); });
+slider.addEventListener("focusout", () => { hovered = false; restart(); });
 document.addEventListener("visibilitychange", restart);
 
-$("#playBtn").onclick = () => {
-  playing = !playing;
-  render();
-  restart();
+$("playBtn").onclick = () => {
+    playing = !playing;
+    store.set("autoplay", playing);
+    render(true);
+    restart();
 };
 
-$("#fullBtn").onclick = () => $("#slider").requestFullscreen?.();
-
-// Theme
-let dark = localStorage.theme === "dark";
-document.body.classList.toggle("dark", dark);
-$("#themeBtn").textContent = dark ? "☀" : "🌙";
-
-$("#themeBtn").onclick = () => {
-  dark = !dark;
-  document.body.classList.toggle("dark", dark);
-  localStorage.theme = dark ? "dark" : "light";
-  $("#themeBtn").textContent = dark ? "☀" : "🌙";
+$("speed").value = String(speed);
+$("speed").onchange = e => {
+    speed = +e.target.value;
+    store.set("speed", speed);
+    restart();
 };
 
-$("#fontBtn").onclick = () => document.body.classList.toggle("large");
-$("#menuBtn").onclick = () => $("#sidebar").classList.toggle("open");
-
-$$(".acc").forEach((accordion) => {
-  accordion.onclick = () => {
-    const panel = accordion.nextElementSibling;
-    const open = panel.hidden;
-    panel.hidden = !open;
-    accordion.setAttribute("aria-expanded", open);
-  };
-});
-
-// Share links
-const url = encodeURIComponent(location.href);
-const title = encodeURIComponent(document.title);
-
-$("#shareRow").innerHTML = [
-  ["Facebook", "https://facebook.com/sharer/sharer.php?u=" + url],
-  ["X", "https://twitter.com/intent/tweet?url=" + url + "&text=" + title],
-  ["LinkedIn", "https://linkedin.com/sharing/share-offsite/?url=" + url],
-  ["WhatsApp", "https://wa.me/?text=" + title + "%20" + url],
-]
-  .map(
-    ([name, href]) =>
-      `<a href="${href}" target="_blank" rel="noopener"><button>${name}</button></a>`
-  )
-  .join("");
-
-// Back to top
-onscroll = () => {
-  $("#topBtn").style.display = scrollY > 300 ? "block" : "none";
+$("fullBtn").onclick = async () => {
+    try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await slider.requestFullscreen();
+    } catch {
+        $("status").textContent = "Fullscreen is not available in this browser.";
+    }
 };
 
-$("#topBtn").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+/* ---------- Theme ---------- */
 
-$("#year").textContent = new Date().getFullYear();
+let dark = store.get("theme", "light") === "dark";
+function applyTheme() {
+    document.body.classList.toggle("dark", dark);
+    $("themeBtn").textContent = dark ? "☀ Light" : "🌙 Dark";
+    store.set("theme", dark ? "dark" : "light");
+}
+$("themeBtn").onclick = () => { dark = !dark; applyTheme(); };
 
+applyTheme();
 render();
 restart();

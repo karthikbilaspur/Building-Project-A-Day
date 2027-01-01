@@ -1,6 +1,99 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><title>Advanced Worker Pool · 103</title><link rel="stylesheet" href="styles.css"><script src="script.js" defer></script></head><body><main class="wrap"><header><p class="eyebrow">PROJECT 103 · BROWSER COMPUTING</p><h1>Advanced Worker Pool</h1><p class="sub">Parallel prime-number benchmark with live worker telemetry.</p></header>
-<section class="panel controls"><label>Workload <select id="limit"><option value="500000">500k</option><option value="1500000" selected>1.5 million</option><option value="3000000">3 million</option></select></label><label>Workers <select id="workers-count"><option>1</option><option>2</option><option selected>4</option><option>6</option><option>8</option></select></label><label>Chunks <select id="chunks"><option>8</option><option selected>32</option><option>64</option><option>128</option></select></label><button id="run">Run benchmark</button><button id="cancel" class="secondary" disabled>Cancel</button></section>
-<section class="stats"><article><small>Progress</small><strong id="progress">0%</strong></article><article><small>Elapsed</small><strong id="elapsed">0.0s</strong></article><article><small>Completed chunks</small><strong id="completed">0 / 0</strong></article><article><small>Prime count</small><strong id="prime-count">—</strong></article></section>
-<section class="panel"><div class="section-head"><h2>Worker activity</h2><span id="state" class="pill">Idle</span></div><div id="worker-list" class="worker-list"><p class="muted">Start a benchmark to see workers.</p></div><div class="bar"><span id="bar"></span></div></section>
-<section class="panel"><div class="section-head"><h2>Benchmark history</h2><button id="clear" class="secondary small">Clear</button></div><div id="history" class="history muted">No benchmark runs yet.</div></section></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Web Worker pool benchmark that counts prime numbers in parallel, with live worker telemetry, throughput, ETA and run history.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Advanced Worker Pool | Project 103</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../../nav.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 103</div>
+    <h1>⚙️ Advanced Worker Pool</h1>
+    <p>Parallel prime-number benchmark with live worker telemetry. The same work, split across Web Workers, so the UI never freezes.</p>
+  </header>
+
+  <nav id="project-nav"
+       data-title="Advanced Worker Pool"
+       data-prev="../102-chess-using-ai/index.html"
+       data-prev-title="102 · Chess"
+       data-next="../104/index.html"
+       data-next-title="104 · Next Project"
+       aria-label="Project navigation"></nav>
+
+  <main class="page" id="app">
+    <section class="panel controls">
+      <label>Workload
+        <select id="limit">
+          <option value="500000">500k</option>
+          <option value="1500000" selected>1.5 million</option>
+          <option value="3000000">3 million</option>
+          <option value="5000000">5 million</option>
+        </select>
+      </label>
+      <label>Workers
+        <select id="workers-count">
+          <option>1</option>
+          <option>2</option>
+          <option selected>4</option>
+          <option>6</option>
+          <option>8</option>
+        </select>
+      </label>
+      <label>Chunks
+        <select id="chunks">
+          <option>8</option>
+          <option selected>32</option>
+          <option>64</option>
+          <option>128</option>
+          <option>256</option>
+        </select>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="baseline" checked>
+        Compare with single-thread
+      </label>
+      <button class="btn" id="run">Run benchmark</button>
+      <button class="btn secondary" id="cancel" disabled>Cancel</button>
+      <p class="muted small full" id="cpu-note"></p>
+    </section>
+
+    <section class="stats">
+      <article><small>Progress</small><strong id="progress">0%</strong></article>
+      <article><small>Elapsed</small><strong id="elapsed">0.0s</strong></article>
+      <article><small>ETA</small><strong id="eta">—</strong></article>
+      <article><small>Completed chunks</small><strong id="completed">0 / 0</strong></article>
+      <article><small>Prime count</small><strong id="prime-count">—</strong></article>
+      <article><small>Throughput</small><strong id="throughput">—</strong></article>
+      <article><small>Single-thread</small><strong id="baseline-time">—</strong></article>
+      <article><small>Speedup</small><strong id="speedup">—</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Worker activity</h2>
+        <span id="state" class="pill">Idle</span>
+      </div>
+      <div id="worker-list" class="worker-list">
+        <p class="muted">Start a benchmark to see workers.</p>
+      </div>
+      <div class="bar"><span id="bar"></span></div>
+      <p class="muted small" id="verify" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Benchmark history</h2>
+        <button id="clear" class="btn secondary small">Clear</button>
+      </div>
+      <div id="history" class="history muted">No benchmark runs yet.</div>
+    </section>
+  </main>
+</body>
+</html>

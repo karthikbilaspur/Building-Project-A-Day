@@ -1,2 +1,114 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><title>WebSocket Studio · 105</title><link rel="stylesheet" href="styles.css"><script src="script.js" defer></script></head><body><main class="wrap"><header><p class="eyebrow">PROJECT 105 · NETWORK INSPECTOR</p><h1>WebSocket Studio</h1><p class="sub">Connect, send payloads and inspect live socket traffic.</p></header><section class="panel"><div class="controls"><label class="grow">Server URL<input id="url" value="wss://ws.postman-echo.com/raw"></label><button id="connect">Connect</button><button id="disconnect" class="secondary" disabled>Disconnect</button></div><p class="muted" id="status">Disconnected</p><div class="stats"><article><small>Sent</small><strong id="sent">0</strong></article><article><small>Received</small><strong id="received">0</strong></article><article><small>Latency</small><strong id="latency">—</strong></article><article><small>State</small><strong id="state">Closed</strong></article></div></section><section class="panel"><h2>Send payload</h2><textarea id="payload" rows="4">Hello from WebSocket Studio</textarea><div class="controls"><button id="send" disabled>Send message</button><button id="ping" class="secondary" disabled>Measure round trip</button></div></section><section class="panel"><div class="section-head"><h2>Traffic log</h2><div><button id="copy" class="secondary small">Copy</button> <button id="clear" class="secondary small">Clear</button></div></div><div id="log" class="log muted">No traffic yet.</div></section></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A browser WebSocket inspector. Connect to any ws or wss server, send payloads, measure round-trip latency and inspect live traffic.">
+  <meta name="theme-color" content="#0b1020">
+  <title>WebSocket Studio | Project 105</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../../nav.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 105</div>
+    <h1>🔌 WebSocket Studio</h1>
+    <p>Connect, send payloads, and inspect live socket traffic.</p>
+  </header>
+
+  <nav id="project-nav"
+       data-title="WebSocket Studio"
+       data-prev="../104-worker-pool-basics/index.html"
+       data-prev-title="104 · Worker Pool Basics"
+       data-next="../106/index.html"
+       data-next-title="106 · Next Project"
+       aria-label="Project navigation"></nav>
+
+  <main class="page" id="app">
+    <section class="panel">
+      <div class="controls">
+        <label class="grow">Server URL
+          <input id="url" value="wss://ws.postman-echo.com/raw" spellcheck="false"
+                 list="url-history" autocomplete="off">
+          <datalist id="url-history"></datalist>
+        </label>
+        <label>Preset
+          <select id="preset">
+            <option value="">Choose…</option>
+            <option value="wss://ws.postman-echo.com/raw">Postman Echo</option>
+            <option value="wss://echo.websocket.org">echo.websocket.org</option>
+            <option value="ws://localhost:8080">Localhost :8080</option>
+            <option value="ws://localhost:3000">Localhost :3000</option>
+          </select>
+        </label>
+        <button class="btn" id="connect">Connect</button>
+        <button class="btn secondary" id="disconnect" disabled>Disconnect</button>
+      </div>
+
+      <div class="row status-row">
+        <span class="dot" id="dot" aria-hidden="true"></span>
+        <p class="muted" id="status" aria-live="polite">Disconnected</p>
+        <label class="check"><input type="checkbox" id="auto-reconnect"> Auto-reconnect</label>
+        <label class="check"><input type="checkbox" id="heartbeat"> Heartbeat every 25s</label>
+      </div>
+
+      <div class="stats">
+        <article><small>Sent</small><strong id="sent">0</strong></article>
+        <article><small>Received</small><strong id="received">0</strong></article>
+        <article><small>Bytes out / in</small><strong id="bytes">0 / 0</strong></article>
+        <article><small>State</small><strong id="state">Closed</strong></article>
+        <article><small>Last latency</small><strong id="latency">—</strong></article>
+        <article><small>Avg latency</small><strong id="latency-avg">—</strong></article>
+        <article><small>Min / Max</small><strong id="latency-range">—</strong></article>
+        <article><small>Uptime</small><strong id="uptime">—</strong></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Send payload</h2>
+        <span class="pill" id="payload-info">Plain text</span>
+      </div>
+      <textarea id="payload" rows="4" spellcheck="false">Hello from WebSocket Studio</textarea>
+      <div class="controls">
+        <button class="btn" id="send" disabled>Send message</button>
+        <button class="btn secondary" id="ping" disabled>Measure round trip</button>
+        <button class="btn secondary" id="burst" disabled>Send 10×</button>
+        <button class="btn secondary" id="format">Format JSON</button>
+        <label>Template
+          <select id="template">
+            <option value="">Choose…</option>
+            <option value="hello">Plain hello</option>
+            <option value="ping">{"type":"ping"}</option>
+            <option value="subscribe">Subscribe message</option>
+            <option value="chat">Chat message</option>
+          </select>
+        </label>
+        <span class="muted small">Ctrl + Enter to send</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Traffic log</h2>
+        <div class="row">
+          <label class="sr-only" for="filter">Filter</label>
+          <select id="filter">
+            <option value="all">All traffic</option>
+            <option value="OUT">Sent only</option>
+            <option value="IN">Received only</option>
+            <option value="system">System only</option>
+          </select>
+          <button id="copy" class="btn secondary small">Copy</button>
+          <button id="export" class="btn secondary small">Export .txt</button>
+          <button id="clear" class="btn secondary small">Clear</button>
+        </div>
+      </div>
+      <div id="log" class="log muted">No traffic yet.</div>
+    </section>
+  </main>
+</body>
+</html>

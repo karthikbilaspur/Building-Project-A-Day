@@ -1,2 +1,79 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><title>Realtime Chat Room · 106</title><link rel="stylesheet" href="styles.css"><script src="script.js" defer></script></head><body><main class="wrap chat-wrap"><header><p class="eyebrow">PROJECT 106 · REAL-TIME MESSAGING</p><h1>Realtime Chat Room</h1><p class="sub">A multi-tab chat demo using BroadcastChannel. Open this page in another tab to chat.</p></header><section class="panel join"><label>Your display name<input id="name" maxlength="24" placeholder="e.g. Alex"></label><button id="join">Join room</button><span id="presence" class="pill">Not joined</span></section><section class="panel chat"><div class="section-head"><h2># general</h2><span id="members" class="muted">0 members</span></div><div id="messages" class="messages"><p class="muted">Join to start chatting.</p></div><p id="typing" class="muted"></p><form id="form" class="controls"><input id="message" maxlength="500" placeholder="Write a message…" autocomplete="off" disabled><button id="send" disabled>Send</button></form></section><p class="muted note">This is a same-browser, same-origin demo (not an internet chat server). Use a WebSocket backend for remote users.</p></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A multi-tab realtime chat room using BroadcastChannel, with rooms, presence, typing indicators and history sync. No server needed.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Realtime Chat Room | Project 106</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../../nav.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 106</div>
+    <h1>💬 Realtime Chat Room</h1>
+    <p>A multi-tab chat demo using BroadcastChannel. Open this page in another tab to chat.</p>
+  </header>
+
+  <nav id="project-nav"
+       data-title="Realtime Chat Room"
+       data-prev="../105-websocket-studio/index.html"
+       data-prev-title="105 · WebSocket Studio"
+       data-next="../107/index.html"
+       data-next-title="107 · Next Project"
+       aria-label="Project navigation"></nav>
+
+  <main class="page" id="app">
+    <section class="panel join">
+      <label>Your display name
+        <input id="name" maxlength="24" placeholder="e.g. Alex" autocomplete="off">
+      </label>
+      <label>Room
+        <select id="room">
+          <option value="general" selected># general</option>
+          <option value="random"># random</option>
+          <option value="dev"># dev</option>
+          <option value="study"># study</option>
+        </select>
+      </label>
+      <button class="btn" id="join">Join room</button>
+      <button class="btn secondary" id="leave" disabled>Leave</button>
+      <span id="presence" class="pill">Not joined</span>
+    </section>
+
+    <section class="panel chat">
+      <div class="section-head">
+        <h2 id="room-title"># general</h2>
+        <div class="row">
+          <span id="members" class="muted small">0 members</span>
+          <button id="export" class="btn secondary small">Export</button>
+          <button id="clear" class="btn secondary small">Clear</button>
+        </div>
+      </div>
+
+      <div id="member-list" class="member-list" aria-label="Members online"></div>
+      <div id="messages" class="messages" aria-live="polite">
+        <p class="muted">Join to start chatting.</p>
+      </div>
+      <p id="typing" class="muted small typing" aria-live="polite"></p>
+
+      <form id="form" class="controls">
+        <input id="message" maxlength="500" placeholder="Write a message…" autocomplete="off" disabled>
+        <span id="char-count" class="muted small">0 / 500</span>
+        <button class="btn" id="send" disabled>Send</button>
+      </form>
+      <div class="row emoji-row" id="emoji-row" aria-label="Insert emoji"></div>
+    </section>
+
+    <p class="muted small">
+      This is a same-browser, same-origin demo, not an internet chat server.
+      Tabs must share the same origin, so open it through a local server rather than <code>file://</code>.
+      For remote users, use a WebSocket backend like Project 105.
+    </p>
+  </main>
+</body>
+</html>

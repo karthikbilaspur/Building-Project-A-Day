@@ -1,2 +1,97 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><title>Worker Pool Basics · 104</title><link rel="stylesheet" href="styles.css"><script src="script.js" defer></script></head><body><main class="wrap"><header><p class="eyebrow">PROJECT 104 · TASK SCHEDULING</p><h1>Worker Pool Basics</h1><p class="sub">Queue jobs, prioritize them and watch a small pool process work concurrently.</p></header><section class="panel controls"><label>Pool size <select id="pool"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>6</option></select></label><label>Task type <select id="kind"><option value="quick">Quick</option><option value="normal" selected>Normal</option><option value="heavy">Heavy</option></select></label><button id="add">Add task</button><button id="batch" class="secondary">Add 10 tasks</button><button id="pause" class="secondary">Pause queue</button></section><section class="stats"><article><small>Queued</small><strong id="queued">0</strong></article><article><small>Running</small><strong id="running">0</strong></article><article><small>Completed</small><strong id="done">0</strong></article><article><small>Failed</small><strong id="failed">0</strong></article></section><section class="panel"><div class="section-head"><h2>Workers</h2><span class="pill" id="queue-state">Active</span></div><div id="worker-list" class="worker-list"></div></section><section class="panel"><div class="section-head"><h2>Task queue</h2><button id="clear" class="secondary small">Clear finished</button></div><div id="tasks" class="tasks muted">No tasks added.</div></section></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A real Web Worker pool with a priority task queue. Add tasks, watch workers process them concurrently, with retries, failures and timing stats.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Worker Pool Basics | Project 104</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../../nav.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 104</div>
+    <h1>🧵 Worker Pool Basics</h1>
+    <p>Queue jobs, prioritise them, and watch a small pool of real Web Workers process work concurrently.</p>
+  </header>
+
+  <nav id="project-nav"
+       data-title="Worker Pool Basics"
+       data-prev="../103-advanced-worker-pool/index.html"
+       data-prev-title="103 · Advanced Worker Pool"
+       data-next="../105/index.html"
+       data-next-title="105 · Next Project"
+       aria-label="Project navigation"></nav>
+
+  <main class="page" id="app">
+    <section class="panel controls">
+      <label>Pool size
+        <select id="pool">
+          <option>1</option>
+          <option>2</option>
+          <option selected>3</option>
+          <option>4</option>
+          <option>6</option>
+        </select>
+      </label>
+      <label>Task type
+        <select id="kind">
+          <option value="quick">Quick</option>
+          <option value="normal" selected>Normal</option>
+          <option value="heavy">Heavy</option>
+        </select>
+      </label>
+      <label>Priority
+        <select id="priority">
+          <option value="auto" selected>🎲 Auto (25% high)</option>
+          <option value="high">🔴 High</option>
+          <option value="normal">⚪ Normal</option>
+          <option value="low">🔵 Low</option>
+        </select>
+      </label>
+      <button class="btn" id="add">Add task</button>
+      <button class="btn secondary" id="batch">Add 10 tasks</button>
+      <button class="btn secondary" id="mixed">Add mixed batch</button>
+      <button class="btn secondary" id="pause" aria-pressed="false">Pause queue</button>
+      <p class="muted small full">
+        Tasks run on real Web Workers doing CPU work, so the page stays responsive.
+        About 1 in 8 tasks fails on its first attempt and is retried once.
+      </p>
+    </section>
+
+    <section class="stats">
+      <article><small>Queued</small><strong id="queued">0</strong></article>
+      <article><small>Running</small><strong id="running">0</strong></article>
+      <article><small>Completed</small><strong id="done">0</strong></article>
+      <article><small>Failed</small><strong id="failed">0</strong></article>
+      <article><small>Avg wait</small><strong id="avg-wait">—</strong></article>
+      <article><small>Avg run</small><strong id="avg-run">—</strong></article>
+      <article><small>Throughput</small><strong id="throughput">—</strong></article>
+      <article><small>Pool utilisation</small><strong id="utilisation">0%</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Workers</h2>
+        <span class="pill" id="queue-state">Active</span>
+      </div>
+      <div id="worker-list" class="worker-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Task queue</h2>
+        <div class="row">
+          <button id="cancel-queued" class="btn secondary small">Cancel queued</button>
+          <button id="clear" class="btn secondary small">Clear finished</button>
+        </div>
+      </div>
+      <div id="tasks" class="tasks muted">No tasks added.</div>
+    </section>
+  </main>
+</body>
+</html>

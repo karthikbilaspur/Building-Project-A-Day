@@ -1,2 +1,95 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><title>Image Lab · Web Worker · 107</title><link rel="stylesheet" href="styles.css"><script src="script.js" defer></script></head><body><main class="wrap"><header><p class="eyebrow">PROJECT 107 · IMAGE PROCESSING</p><h1>Image Lab</h1><p class="sub">Apply image effects in a background Web Worker without freezing the interface.</p></header><section class="panel controls"><label class="upload">Choose image<input id="file" type="file" accept="image/*"></label><label>Effect<select id="effect"><option value="grayscale">Grayscale</option><option value="sepia">Sepia</option><option value="invert">Invert</option><option value="brightness">Brighten</option></select></label><button id="apply" disabled>Process in worker</button><button id="reset" class="secondary" disabled>Reset</button></section><section class="stats"><article><small>UI heartbeat</small><strong id="heartbeat">0</strong></article><article><small>Processing time</small><strong id="time">—</strong></article><article><small>Image size</small><strong id="size">—</strong></article></section><section class="panel previews"><div><h2>Original</h2><canvas id="original"></canvas></div><div><h2>Processed</h2><canvas id="result"></canvas></div></section><p id="status" class="muted">Upload an image to begin.</p></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apply image effects in a background Web Worker without freezing the interface, with progress, timing comparison and JPG download.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Image Lab | Project 107</title>
+  <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../nav.css">
+  <script src="script.js" defer></script>
+  <script src="../../nav.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">Vanilla Web Project · 107</div>
+    <h1>🖼️ Image Lab</h1>
+    <p>Apply image effects in a background Web Worker without freezing the interface.</p>
+  </header>
+
+  <nav id="project-nav"
+       data-title="Image Lab"
+       data-prev="../106-realtime-chat-room/index.html"
+       data-prev-title="106 · Realtime Chat Room"
+       data-next="../108/index.html"
+       data-next-title="108 · Next Project"
+       aria-label="Project navigation"></nav>
+
+  <main class="page" id="app">
+    <section class="panel controls">
+      <label class="upload">Choose image
+        <input id="file" type="file" accept="image/*">
+      </label>
+      <button class="btn secondary" id="sample">Use sample image</button>
+      <label>Effect
+        <select id="effect">
+          <optgroup label="Colour">
+            <option value="grayscale">Grayscale</option>
+            <option value="sepia">Sepia</option>
+            <option value="invert">Invert</option>
+            <option value="brightness">Brighten</option>
+            <option value="contrast">Contrast</option>
+            <option value="saturate">Saturate</option>
+            <option value="threshold">Threshold (B/W)</option>
+            <option value="posterize">Posterize</option>
+          </optgroup>
+          <optgroup label="Convolution">
+            <option value="blur">Blur</option>
+            <option value="sharpen">Sharpen</option>
+            <option value="edge">Edge detect</option>
+            <option value="emboss">Emboss</option>
+          </optgroup>
+        </select>
+      </label>
+      <label>Intensity <span id="intensity-value">50</span>
+        <input id="intensity" type="range" min="0" max="100" value="50">
+      </label>
+      <label class="check">
+        <input type="checkbox" id="compare-main"> Also run on main thread
+      </label>
+      <button class="btn" id="apply" disabled>Process in worker</button>
+      <button class="btn secondary" id="reset" disabled>Reset</button>
+      <button class="btn secondary" id="download" disabled>Download JPG</button>
+      <p class="muted small full">Drag and drop an image anywhere, or paste one with Ctrl + V.</p>
+    </section>
+
+    <section class="stats">
+      <article><small>UI heartbeat</small><strong id="heartbeat">0</strong></article>
+      <article><small>Worker time</small><strong id="time">—</strong></article>
+      <article><small>Main-thread time</small><strong id="main-time">—</strong></article>
+      <article><small>Image size</small><strong id="size">—</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Preview</h2>
+        <span class="pill" id="progress-pill">Idle</span>
+      </div>
+      <div class="bar"><span id="bar"></span></div>
+      <div class="previews">
+        <div>
+          <h3>Original</h3>
+          <canvas id="original"></canvas>
+        </div>
+        <div>
+          <h3>Processed <span class="muted small">(hold to compare)</span></h3>
+          <canvas id="result"></canvas>
+        </div>
+      </div>
+      <p id="status" class="muted" aria-live="polite">Upload an image, or use the sample image, to begin.</p>
+    </section>
+  </main>
+</body>
+</html>

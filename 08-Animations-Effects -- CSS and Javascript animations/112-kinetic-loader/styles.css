@@ -9,9 +9,10 @@
     --muted: #a5adba;
     --line: #343b48;
     --accent: #a8e063;
-    --accent2: #75b9ff;
-    --danger: #ff7d85;
-    --shadow: 0 18px 60px #0005
+    --shadow: 0 18px 60px #0005;
+    --loader-accent: #a8e063;
+    --loader-size: 1;
+    --loader-speed: 1
 }
 
 * {
@@ -25,14 +26,13 @@ html {
 body {
     margin: 0;
     min-height: 100vh;
-    background: radial-gradient(circle at 15% 0%, #243044 0, transparent 35%), var(--bg);
     color: var(--text);
-    font: 16px/1.55 'DM Sans', sans-serif
+    background: radial-gradient(circle at 15% 0%, #243044 0, transparent 35%), var(--bg);
+    font: 16px/1.55 'DM Sans', Arial, sans-serif
 }
 
 button,
 input,
-textarea,
 select {
     font: inherit
 }
@@ -41,64 +41,44 @@ button {
     cursor: pointer
 }
 
-a {
-    color: inherit
+.btn:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--loader-accent);
+    outline-offset: 2px
 }
 
-.shell {
-    width: min(1100px, calc(100% - 36px));
-    margin: 0 auto;
-    padding: 42px 0 70px
-}
-
-.topline {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    margin-bottom: 48px
-}
-
-.brand {
-    font: 700 1.15rem 'Space Grotesk';
-    letter-spacing: -.04em
-}
-
-.brand b {
-    color: var(--accent)
+.site-header {
+    max-width: 1100px;
+    margin: auto;
+    padding: 42px 24px 18px
 }
 
 .eyebrow {
     margin: 0 0 9px;
-    color: var(--accent);
+    color: var(--loader-accent);
     font-size: .72rem;
     font-weight: 700;
     letter-spacing: .16em;
     text-transform: uppercase
 }
 
-h1,
-h2,
-h3,
-p {
-    margin-top: 0
+.site-header h1 {
+    font: 700 clamp(2.2rem, 6vw, 4rem)/1.02 'Space Grotesk', Arial, sans-serif;
+    letter-spacing: -.05em;
+    margin: 0 0 14px
 }
 
-h1 {
-    font: 700 clamp(2.5rem, 7vw, 4.7rem)/1.02 'Space Grotesk';
-    letter-spacing: -.06em;
-    margin-bottom: 14px
-}
-
-h2 {
-    font: 600 clamp(1.4rem, 3vw, 2rem) 'Space Grotesk';
-    letter-spacing: -.035em
-}
-
-.lead {
-    max-width: 620px;
+.site-header p {
     color: var(--muted);
-    font-size: 1.04rem
+    max-width: 640px;
+    margin: 0
+}
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 24px 70px
 }
 
 .panel {
@@ -113,90 +93,8 @@ h2 {
     color: var(--muted)
 }
 
-.grid {
-    display: grid;
-    gap: 18px
-}
-
-.btn {
-    border: 1px solid transparent;
-    border-radius: 11px;
-    padding: 11px 16px;
-    background: var(--accent);
-    color: #141810;
-    font-weight: 700;
-    transition: transform .18s, filter .18s
-}
-
-.btn:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.06)
-}
-
-.btn.secondary {
-    background: var(--panel2);
-    color: var(--text);
-    border-color: var(--line)
-}
-
-.btn.ghost {
-    background: transparent;
-    color: var(--muted);
-    border-color: var(--line)
-}
-
-.btn.danger {
-    background: #4b242b;
-    color: #ffdce0;
-    border-color: #71333d
-}
-
-.field {
-    display: grid;
-    gap: 7px
-}
-
-.field label {
-    font-size: .84rem;
-    color: var(--muted);
-    font-weight: 600
-}
-
-.field input,
-.field textarea,
-.field select,
-input.control,
-select.control,
-textarea.control {
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #11151b;
-    color: var(--text);
-    padding: 12px 13px;
-    outline: none
-}
-
-.field textarea,
-textarea.control {
-    min-height: 110px;
-    resize: vertical
-}
-
-.field input:focus,
-.field textarea:focus,
-.field select:focus,
-input.control:focus,
-select.control:focus,
-textarea.control:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px #a8e06322
-}
-
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px
+.small {
+    font-size: .85rem
 }
 
 .pill {
@@ -205,86 +103,55 @@ textarea.control:focus {
     border-radius: 99px;
     padding: 5px 10px;
     color: var(--muted);
-    font-size: .75rem
-}
-
-.notice {
-    color: var(--muted);
-    font-size: .84rem
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em
 }
 
 .status {
     min-height: 24px;
-    color: var(--accent);
+    margin: 0;
+    color: var(--loader-accent);
     font-size: .86rem
 }
 
-.stat {
-    font: 700 2.1rem 'Space Grotesk';
-    letter-spacing: -.05em
+.btn {
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 11px 16px;
+    background: var(--loader-accent);
+    color: #141810;
+    font-weight: 700;
+    transition: transform .18s, filter .18s
 }
 
-.card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 20px
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.06)
 }
 
-.skip {
-    position: absolute;
-    top: -80px;
-    left: 10px;
-    background: var(--accent);
-    color: #111;
-    padding: 10px;
-    z-index: 99
+.btn:disabled {
+    opacity: .45;
+    cursor: not-allowed
 }
 
-.skip:focus {
-    top: 10px
+.btn.secondary {
+    background: var(--panel2);
+    color: var(--text);
+    border-color: var(--line)
 }
 
-:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px
-}
-
-@media(max-width:650px) {
-    .shell {
-        width: min(100% - 26px, 1100px);
-        padding-top: 25px
-    }
-
-    .topline {
-        margin-bottom: 32px
-    }
-
-    .panel {
-        padding: 18px
-    }
-
-    .actions .btn {
-        flex: 1
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-
-    *,
-    *:before,
-    *:after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important
-    }
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px
 }
 
 .workspace {
     display: grid;
     grid-template-columns: 1.4fr .8fr;
     gap: 16px;
-    margin: 35px 0 16px
+    margin: 16px 0
 }
 
 .preview {
@@ -295,7 +162,8 @@ textarea.control:focus {
 .progress-meta {
     display: flex;
     justify-content: space-between;
-    align-items: center
+    align-items: center;
+    gap: 12px
 }
 
 .loader-stage {
@@ -305,8 +173,138 @@ textarea.control:focus {
     position: relative
 }
 
+.progress-track {
+    height: 7px;
+    background: #303845;
+    border-radius: 9px;
+    overflow: hidden;
+    margin-top: 10px
+}
+
+.progress-track div {
+    height: 100%;
+    width: 0;
+    background: var(--loader-accent)
+}
+
+.progress-track.indeterminate div {
+    width: 35%;
+    animation: slide 1.2s ease-in-out infinite alternate
+}
+
+@keyframes slide {
+    from {
+        margin-left: 0
+    }
+
+    to {
+        margin-left: 65%
+    }
+}
+
+.progress-meta {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: .8rem;
+    font-variant-numeric: tabular-nums
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px
+}
+
+.controls .eyebrow {
+    margin-bottom: 0
+}
+
+.controls label {
+    display: grid;
+    gap: 7px;
+    font-size: .84rem;
+    color: var(--muted);
+    font-weight: 600
+}
+
+.controls output {
+    float: right;
+    color: var(--loader-accent);
+    font-variant-numeric: tabular-nums
+}
+
+.controls select,
+.controls input[type="color"] {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #11151b;
+    color: var(--text);
+    padding: 12px 13px;
+    outline: none
+}
+
+.controls input[type="color"] {
+    height: 46px;
+    padding: 4px;
+    cursor: pointer
+}
+
+.controls input[type="range"] {
+    accent-color: var(--loader-accent);
+    width: 100%;
+    margin: 6px 0 0
+}
+
+.controls select:focus {
+    border-color: var(--loader-accent)
+}
+
+.code-panel {
+    margin-top: 16px
+}
+
+.code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 18px;
+    flex-wrap: wrap
+}
+
+.code-head h2 {
+    font: 600 clamp(1.3rem, 3vw, 1.8rem) 'Space Grotesk', Arial, sans-serif;
+    letter-spacing: -.03em;
+    margin: 0 0 6px
+}
+
+.code-head p {
+    margin: 0
+}
+
+pre {
+    margin: 16px 0 0;
+    padding: 16px;
+    background: #0d1117;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: auto;
+    max-height: 380px
+}
+
+pre code {
+    color: #c9e7a8;
+    font: 13px/1.6 ui-monospace, Consolas, monospace;
+    white-space: pre
+}
+
+/* ---------- Loaders ----------
+   All six read --loader-accent, --loader-size and --loader-speed
+   from :root. Nothing redefines them on .loader, which is what
+   broke the colour picker in the original. */
+
 .loader {
-    --loader-accent: #a8e063
+    transform: scale(var(--loader-size))
 }
 
 .kinetic {
@@ -320,19 +318,19 @@ textarea.control:focus {
     height: 17px;
     background: var(--loader-accent);
     border-radius: 4px;
-    animation: kinetic .85s ease-in-out infinite alternate
+    animation: kinetic calc(.85s / var(--loader-speed)) ease-in-out infinite alternate
 }
 
 .kinetic i:nth-child(2) {
-    animation-delay: .14s
+    animation-delay: calc(.14s / var(--loader-speed))
 }
 
 .kinetic i:nth-child(3) {
-    animation-delay: .28s
+    animation-delay: calc(.28s / var(--loader-speed))
 }
 
 .kinetic i:nth-child(4) {
-    animation-delay: .42s
+    animation-delay: calc(.42s / var(--loader-speed))
 }
 
 @keyframes kinetic {
@@ -342,15 +340,133 @@ textarea.control:focus {
     }
 }
 
+.dots {
+    display: flex;
+    gap: 11px;
+    align-items: center
+}
+
+.dots i {
+    width: 14px;
+    height: 14px;
+    background: var(--loader-accent);
+    border-radius: 50%;
+    animation: dot calc(.6s / var(--loader-speed)) ease-in-out infinite alternate
+}
+
+.dots i:nth-child(2) {
+    animation-delay: calc(.18s / var(--loader-speed))
+}
+
+.dots i:nth-child(3) {
+    animation-delay: calc(.36s / var(--loader-speed))
+}
+
+@keyframes dot {
+    to {
+        transform: translateY(-17px);
+        opacity: .4
+    }
+}
+
+.bars {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    height: 56px
+}
+
+.bars i {
+    width: 7px;
+    height: 18px;
+    background: var(--loader-accent);
+    border-radius: 4px;
+    animation: bar calc(.7s / var(--loader-speed)) ease-in-out infinite alternate
+}
+
+.bars i:nth-child(2) {
+    animation-delay: calc(.1s / var(--loader-speed))
+}
+
+.bars i:nth-child(3) {
+    animation-delay: calc(.2s / var(--loader-speed))
+}
+
+.bars i:nth-child(4) {
+    animation-delay: calc(.3s / var(--loader-speed))
+}
+
+.bars i:nth-child(5) {
+    animation-delay: calc(.4s / var(--loader-speed))
+}
+
+@keyframes bar {
+    to {
+        height: 52px;
+        opacity: .55
+    }
+}
+
+.spinner {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 6px solid #303845;
+    border-top-color: var(--loader-accent);
+    animation: spin calc(.8s / var(--loader-speed)) linear infinite
+}
+
+@keyframes spin {
+    to {
+        transform: scale(var(--loader-size)) rotate(360deg)
+    }
+}
+
+.pulse {
+    position: relative;
+    width: 22px;
+    height: 22px
+}
+
+.pulse i {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--loader-accent);
+    animation: pulse calc(1.6s / var(--loader-speed)) ease-out infinite
+}
+
+.pulse i:nth-child(2) {
+    animation-delay: calc(.53s / var(--loader-speed))
+}
+
+.pulse i:nth-child(3) {
+    animation-delay: calc(1.06s / var(--loader-speed))
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(.6);
+        opacity: .9
+    }
+
+    100% {
+        transform: scale(3.4);
+        opacity: 0
+    }
+}
+
 .ring {
     width: 135px;
     height: 135px;
     position: relative;
+    display: grid;
     place-items: center
 }
 
 .ring svg {
     width: 100%;
+    height: 100%;
     transform: rotate(-90deg)
 }
 
@@ -366,117 +482,29 @@ textarea.control:focus {
 .ring .progress {
     stroke: var(--loader-accent);
     stroke-linecap: round;
-    stroke-dasharray: 264;
-    stroke-dashoffset: 264;
-    transition: stroke-dashoffset .1s
+    stroke-dasharray: 263.9;
+    stroke-dashoffset: 263.9
 }
 
 .ring span {
     position: absolute;
-    font: 700 1.5rem 'Space Grotesk'
-}
-
-.dots {
-    display: flex;
-    gap: 11px;
-    align-items: center
-}
-
-.dots i {
-    width: 14px;
-    height: 14px;
-    background: var(--loader-accent);
-    border-radius: 50%;
-    animation: dot .6s ease-in-out infinite alternate
-}
-
-.dots i:nth-child(2) {
-    animation-delay: .18s
-}
-
-.dots i:nth-child(3) {
-    animation-delay: .36s
-}
-
-@keyframes dot {
-    to {
-        transform: translateY(-17px);
-        opacity: .4
-    }
-}
-
-.progress-track {
-    height: 7px;
-    background: #303845;
-    border-radius: 9px;
-    overflow: hidden;
-    margin-top: 10px
-}
-
-.progress-track div {
-    height: 100%;
-    width: 0;
-    background: var(--loader-accent);
-    transition: width .08s
-}
-
-.progress-meta {
-    margin-top: 8px;
-    color: var(--muted);
-    font-size: .78rem
-}
-
-.controls {
-    display: flex;
-    flex-direction: column;
-    gap: 17px
-}
-
-.controls .eyebrow {
-    margin-bottom: 0
-}
-
-.controls input[type=color] {
-    height: 43px;
-    padding: 4px
-}
-
-.controls input[type=range] {
-    accent-color: var(--accent)
-}
-
-.code-panel {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    flex-wrap: wrap
-}
-
-.code-panel>div {
-    flex: 1
-}
-
-pre {
-    margin: 0;
-    padding: 12px 15px;
-    background: #0d1117;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    overflow: auto
-}
-
-pre code {
-    color: var(--accent);
-    font-size: .85rem
-}
-
-.foot {
-    text-align: center;
-    margin-top: 30px;
-    font-size: .8rem
+    font: 700 1.5rem 'Space Grotesk', Arial, sans-serif;
+    font-variant-numeric: tabular-nums
 }
 
 @media(max-width:760px) {
+    .site-header {
+        padding-top: 25px
+    }
+
+    .page {
+        padding-top: 12px
+    }
+
+    .panel {
+        padding: 18px
+    }
+
     .workspace {
         grid-template-columns: 1fr
     }
@@ -488,10 +516,33 @@ pre code {
     .loader-stage {
         height: 190px
     }
+
+    .actions .btn {
+        flex: 1
+    }
+}
+
+@media(max-width:480px) {
+
+    .site-header,
+    .page {
+        padding-left: 16px;
+        padding-right: 16px
+    }
 }
 
 @media(prefers-reduced-motion:reduce) {
-    .loader i {
+    html {
+        scroll-behavior: auto
+    }
+
+    .loader i,
+    .spinner,
+    .progress-track.indeterminate div {
         animation: none !important
+    }
+
+    .btn:hover {
+        transform: none
     }
 }

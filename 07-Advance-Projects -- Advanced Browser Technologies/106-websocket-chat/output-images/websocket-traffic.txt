@@ -1,0 +1,5 @@
+1:05:29 PM	ERROR	Socket error. Check the URL, server, and browser console.
+1:05:29 PM	CLOSE	Connection closed · code 1006 · unclean
+1:05:39 PM	ERROR	Socket error. Check the URL, server, and browser console.
+1:05:39 PM	CLOSE	Connection closed · code 1006 · unclean
+1:05:41 PM	ERROR	Payload is not valid JSON, nothing to format.
